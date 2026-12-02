@@ -16,7 +16,7 @@ var PRICES = {
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
     stickerPack: null,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
-    digitalCard: null     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
+    digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
     card: 6,
@@ -32,7 +32,7 @@ var PRICES = {
     puzzle: 35,
     stickerPack: null,
     digitalInvitation: null,
-    digitalCard: null
+    digitalCard: 2
   }
 };
 // ---------- End of prices ----------
