@@ -14,7 +14,7 @@ export default async (req) => {
   const isSender = k && k === card.key;
 
   if (!isSender) {
-    if (card.status === 'cancelled' || card.status === 'failed') return json({ error: 'not-found' }, 404);
+    if (card.status === 'cancelled' || card.status === 'failed' || card.status === 'unpaid') return json({ error: 'not-found' }, 404);
     if (card.status !== 'sent') return json({ error: 'not-yet' }, 404);
     if (!card.openedAt) {
       card.openedAt = new Date().toISOString();

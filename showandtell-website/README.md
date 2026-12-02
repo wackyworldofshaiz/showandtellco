@@ -50,7 +50,7 @@ Images are in `images/`. Shared files in `assets/`:
 - `dc-lite.js` and `morphdom.min.js`: the engine behind the builder, cards and design pages.
 
 
-## Digital cards (testing, payments off)
+## Digital cards
 
 People pick a card, write inside it in a handwriting style and ink colour, and we email it to someone now or at a date and time they choose (up to a year ahead, in the recipient's time zone). The recipient gets an email with an **Open your card** button. On the card page the envelope opens, then the card opens like a book to show the message.
 
@@ -72,7 +72,8 @@ People pick a card, write inside it in a handwriting style and ink colour, and w
 - The recipient gets "Tolu sent you a card". The sender gets a receipt with their private link, then "delivered" (for scheduled cards) and "opened" emails.
 
 **Settings** (Netlify › Site configuration › Environment variables):
-- `CARDS_TEST_CODE`: needed. While payments are off, a card only sends with this code, so strangers can't use the site to send free emails. Until it's set, sending is switched off.
+- `CARDS_TEST_CODE`: optional. In step 4, **Have a test code?** lets the team send a card free with this code (for testing, or a free card). Without it set, every card has to be paid for.
+- `FLW_SECRET_KEY` and `FLW_SECRET_HASH`: turn payments on (see **Paying with Flutterwave** below).
 - `RESEND_API_KEY`: turns real emails on (resend.com). Without it, cards are still saved and "sent", but no email goes out. Use **See the card** after sending to check what they'd get.
 - `CARDS_FROM`: who the emails come from, for example `Show and Tell Co <cards@showandtellco.shop>`. To send from your own domain, add the domain in Resend and the DNS records it gives you. Until then, Resend's test sender only delivers to your own Resend account email.
 
@@ -80,7 +81,25 @@ People pick a card, write inside it in a handwriting style and ink colour, and w
 
 **Trying it on your computer:** run `npm install` once, then `CARDS_TEST_CODE=letmein npx netlify dev` in this folder and open http://localhost:8888/send-a-card.html. To send scheduled cards that are due, run `npx netlify functions:invoke cards-send-due` in a second terminal; scheduled functions don't run on their own locally.
 
-**When payments go in:** `card-create.mjs` is the step that will wait for a confirmed Paystack (NGN) or Stripe (EUR) payment in place of the test code. Then remove the test code box in step 4 of `send-a-card.html` and add a price for digital cards to `assets/prices.js`.
+### Paying with Flutterwave
+
+Senders pay on Flutterwave's own secure page (card, bank transfer, USSD and so on), then come back to `send-a-card.html`, which shows the "card sent" screen. The card isn't sent, and can't be opened, until Flutterwave confirms the payment.
+
+**The price** is `digitalCard` in `assets/prices.js`, one for naira and one for euros, like every other price. While it's `null`, cards can't be paid for. Naira visitors pay in NGN and euro visitors in EUR, so your Flutterwave account needs to accept euros for the euro price to work.
+
+**To switch it on:**
+1. In Flutterwave, go to **Settings › API keys** and copy your **secret key**. Start with the **test** key (test mode takes Flutterwave's test cards, and no real money moves).
+2. In Netlify, add `FLW_SECRET_KEY` with that key.
+3. Make up a long password for the webhook. In Flutterwave, go to **Settings › Webhooks**, set the URL to `https://showandtellco.shop/api/pay/flutterwave` and put the password in **Secret hash**. In Netlify, add the same password as `FLW_SECRET_HASH`.
+4. Set `digitalCard` in `assets/prices.js`, then send yourself a card with a Flutterwave test card.
+5. When it all works, swap `FLW_SECRET_KEY` for your **live** secret key, and set the webhook in live mode too.
+
+**How it works (`netlify/`):**
+- `card-create.mjs` saves the card as "unpaid", asks Flutterwave for a payment page, and sends the sender there. The price is read from `assets/prices.js` on the server, so nobody can change what they pay.
+- When they come back, `card-confirm.mjs` asks Flutterwave whether the payment went through, for the right amount, then sends or schedules the card.
+- `pay-flutterwave.mjs` is the webhook. It covers people who pay but close the page before coming back. It checks the secret hash, then asks Flutterwave about the payment too.
+- Whichever arrives first sends the card; the other sees it's done, so the card never sends twice. Shared payment code is in `lib/pay.mjs`.
+- If someone cancels or the payment fails, they're back at step 4 with their card as they left it.
 
 ## Digital invitations
 

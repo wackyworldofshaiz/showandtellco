@@ -204,3 +204,9 @@ body.oc { min-height: 100vh; background: #EFE9FF; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .oc-env-card, .oc-env-flap, .oc-cover, .oc-book { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none; }
 }
+
+/* Paying with Flutterwave */
+.dc-paynote { margin: 0 0 14px; font-size: 14px; color: #6B6B68; }
+.dc-paynote[hidden] { display: none; }
+.dc-testlink { margin: 0 0 18px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #5D1AFA; text-decoration: underline; cursor: pointer; }
+.dc-testcode[hidden] { display: none; }
