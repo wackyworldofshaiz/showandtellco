@@ -15,7 +15,8 @@ var PRICES = {
     storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
     stickerPack: null,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
-    digitalInvitation: null // Digital invitation, made for you. null shows [PRICE] until you set it
+    digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
+    digitalCard: null     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
     card: 6,
@@ -30,7 +31,8 @@ var PRICES = {
     storyKit: 35,
     puzzle: 35,
     stickerPack: null,
-    digitalInvitation: null
+    digitalInvitation: null,
+    digitalCard: null
   }
 };
 // ---------- End of prices ----------

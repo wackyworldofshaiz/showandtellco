@@ -171,11 +171,13 @@
             <h2 class="lockup" id="step-4-title"><span class="wide">Check</span><span class="script">and send</span></h2>
           </div>
           <dl class="dc-summary" id="dc-summary"></dl>
-          <div class="dc-testcode">
+          <p class="dc-paynote" id="dc-paynote">You’ll pay on Flutterwave’s secure page, by card, bank transfer or USSD, then come straight back here.</p>
+          <button type="button" class="dc-testlink" id="dc-testlink" aria-expanded="false" aria-controls="dc-testcode">Have a test code?</button>
+          <div class="dc-testcode" id="dc-testcode" hidden>
             <div class="dc-field">
               <label for="test-code">Test code</label>
               <input id="test-code" class="dc-input" autocomplete="off">
-              <span class="dc-hint">Payments aren't on yet. The test code sends a card without paying.</span>
+              <span class="dc-hint">For the Show and Tell team. It sends the card without paying.</span>
             </div>
           </div>
           <p class="dc-error" id="err-4" role="alert" hidden></p>
@@ -207,7 +209,8 @@
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ cardNo: state.cardNo, message: state.message, font: state.font, ink: state.ink,
         toName: $('to-name').value, toEmail: $('to-email').value, fromName: $('from-name').value, fromEmail: $('from-email').value,
-        via: via(), toPhone: $('to-phone').value }));
+        via: via(), toPhone: $('to-phone').value,
+        when: when(), sendDate: $('send-date').value, sendTime: $('send-time').value, sendTz: $('send-tz').value }));
     } catch (e) {}
   }
   var linkCard = new URLSearchParams(location.search).get('card');
@@ -367,6 +370,10 @@
     $('send-tz').innerHTML = html;
     $('send-tz').value = myTz;
   })();
+  if (state.when === 'later') document.querySelector('input[name="when"][value="later"]').checked = true;
+  if (state.sendDate) $('send-date').value = state.sendDate;
+  if (state.sendTime) $('send-time').value = state.sendTime;
+  if (state.sendTz && $('send-tz').querySelector('option[value="' + state.sendTz + '"]')) $('send-tz').value = state.sendTz;
   function todayIn(tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
   $('send-date').min = todayIn(myTz);
   function when() { return document.querySelector('input[name="when"]:checked').value; }
@@ -384,8 +391,8 @@
     }
     $('dc-arrives').textContent = out;
   }
-  document.querySelectorAll('input[name="when"]').forEach(function (r) { r.addEventListener('change', function () { showError(3, ''); drawArrives(); }); });
-  ['send-date', 'send-time', 'send-tz'].forEach(function (id) { $(id).addEventListener('input', function () { showError(3, ''); drawArrives(); }); });
+  document.querySelectorAll('input[name="when"]').forEach(function (r) { r.addEventListener('change', function () { showError(3, ''); drawArrives(); saveDraft(); }); });
+  ['send-date', 'send-time', 'send-tz'].forEach(function (id) { $(id).addEventListener('input', function () { showError(3, ''); drawArrives(); saveDraft(); }); });
 
   var EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
   function checkWho() {
@@ -420,30 +427,49 @@
       ['To', dcEsc($('to-name').value.trim()) + '<br>' + (via() === 'whatsapp' ? 'On WhatsApp' + ($('to-phone').value.trim() ? ', ' + dcEsc($('to-phone').value.trim()) : ', you pick them') : dcEsc($('to-email').value.trim())), 3],
       ['From', dcEsc($('from-name').value.trim()) + '<br>' + dcEsc($('from-email').value.trim()), 3],
       [via() === 'whatsapp' ? 'Send it' : 'Arrives', d ? (via() === 'whatsapp' ? 'We’ll remind you ' : '') + dcEsc(dcWhenLabel(d, $('send-tz').value)) : 'Now', 3],
-      ['Price', 'Free while testing', 0]
+      ['Price', testing() ? 'Free with the test code' : price() == null ? 'Coming soon' : money(price()), 0]
     ];
     $('dc-summary').innerHTML = rows.map(function (r) {
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + (r[2] ? ' <button type="button" class="dc-change edit" data-go="' + r[2] + '">Change</button>' : '') + '</dd>';
     }).join('');
-    $('dc-send').textContent = d ? 'Schedule card' : via() === 'whatsapp' ? 'Get my WhatsApp link' : 'Send card';
+    var action = d ? 'schedule' : via() === 'whatsapp' ? 'get my link' : 'send';
+    $('dc-send').textContent = testing() ? (d ? 'Schedule card' : via() === 'whatsapp' ? 'Get my WhatsApp link' : 'Send card')
+      : price() == null ? 'Pay and ' + action : 'Pay ' + money(price()) + ' and ' + action;
+    $('dc-paynote').hidden = testing();
   }
+  function price() { return priceFor('digitalCard'); }
+  function testing() { return !!$('test-code').value.trim(); }
+  $('dc-testlink').addEventListener('click', function () {
+    var open = $('dc-testcode').hidden;
+    $('dc-testcode').hidden = !open; this.setAttribute('aria-expanded', String(open));
+    if (open) $('test-code').focus(); else { $('test-code').value = ''; drawSummary(); }
+  });
+  $('test-code').addEventListener('input', function () { showError(4, ''); drawSummary(); });
+  window.addEventListener('regionchange', function () { if (state.step === 4) drawSummary(); });
   $('dc-send').addEventListener('click', function () {
     var btn = this, d = sendAtDate(), c = dcCard(state.cardNo);
-    if (!$('test-code').value.trim()) { showError(4, 'Enter the test code to send.'); $('test-code').focus(); return; }
+    if (!testing() && price() == null) { showError(4, 'Digital cards can’t be paid for just yet. Please check back soon.'); return; }
     showError(4, '');
-    btn.disabled = true; btn.textContent = d ? 'Scheduling…' : via() === 'whatsapp' ? 'Getting it ready…' : 'Sending…';
+    btn.disabled = true; btn.textContent = !testing() ? 'Opening the payment page…' : d ? 'Scheduling…' : via() === 'whatsapp' ? 'Getting it ready…' : 'Sending…';
     fetch('/api/cards/create', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         cardNo: c.no, cardSrc: c.src, cardTitle: c.title, message: state.message, font: state.font, ink: state.ink,
         toName: $('to-name').value, toEmail: $('to-email').value, fromName: $('from-name').value, fromEmail: $('from-email').value,
         when: d ? 'later' : 'now', sendAt: d ? d.toISOString() : null, sendAtLabel: d ? dcWhenLabel(d, $('send-tz').value) : '',
-        tz: d ? $('send-tz').value : myTz, testCode: $('test-code').value, via: via(), toPhone: $('to-phone').value
+        tz: d ? $('send-tz').value : myTz, testCode: $('test-code').value, via: via(), toPhone: $('to-phone').value,
+        region: region()
       })
     }).then(function (r) {
       return r.json().catch(function () { return { error: 'The card service isn\'t answering. If you\'re testing on your computer, run "netlify dev".' }; });
     }).then(function (res) {
       if (res.error) throw new Error(res.error);
+      if (res.pay) {
+        // Off to Flutterwave. We keep the private key in this tab to show the card when they come back.
+        try { sessionStorage.setItem(PAY_KEY, JSON.stringify({ id: res.id, key: res.key })); } catch (e) {}
+        location.href = res.pay;
+        return;
+      }
       done(res);
     }).catch(function (err) {
       showError(4, err.message || 'Something went wrong. Please try again.');
@@ -452,7 +478,7 @@
   });
   function done(res) {
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-    var to = dcEsc($('to-name').value.trim());
+    var to = dcEsc(res.toName || $('to-name').value.trim());
     var view = 'open-card.html?id=' + encodeURIComponent(res.id) + '&k=' + encodeURIComponent(res.key);
     var scheduled = res.status === 'scheduled';
     var head = scheduled ? '<span class="script">All set,</span>Scheduled' : '<span class="script">Off it goes,</span>Card sent';
@@ -488,10 +514,61 @@
     $('dc-steps').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // ---------- Back from paying ----------
+  // Flutterwave sends people back to send-a-card.html?paid=<card id>&status=...&transaction_id=...
+  var PAY_KEY = 'stc-card-paying';
+  function backFromPaying(q) {
+    var id = q.get('paid'), mine = {};
+    try { mine = JSON.parse(sessionStorage.getItem(PAY_KEY) || '{}'); } catch (e) {}
+    var k = mine.id === id ? mine.key : '';
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    for (var i = 1; i <= 4; i++) $('step-' + i).hidden = i !== 4;
+    state.step = 4;
+    $('dc-review').hidden = true; $('dc-done').hidden = false;
+    $('dc-done').innerHTML = '<h2 class="wide"><span class="script">One moment,</span>Checking</h2><p>We’re checking your payment with Flutterwave…</p>';
+    document.querySelectorAll('#dc-steps button').forEach(function (b) { b.disabled = true; });
+    var tries = 0;
+    (function ask() {
+      fetch('/api/cards/confirm', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ id: id, k: k, transactionId: q.get('transaction_id') || '', status: q.get('status') || '' })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res.paid) {
+          try { sessionStorage.removeItem(PAY_KEY); } catch (e) {}
+          if (res.key) { done(res); return; }
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+          $('dc-done').innerHTML = '<h2 class="wide"><span class="script">Thank you,</span>Paid</h2><p>Your card for ' + dcEsc(res.toName || 'them') + ' is all set. We’ve emailed you your receipt with your private link to the card.</p>'
+            + '<div class="dc-actions"><a class="btn btn-line" href="send-a-card.html">Send another</a></div>';
+          return;
+        }
+        if (res.reason === 'pending' && tries++ < 5) { setTimeout(ask, 3000); return; }
+        if (res.reason === 'pending') {
+          $('dc-done').innerHTML = '<h2 class="wide"><span class="script">Nearly,</span>Still going through</h2><p>Your payment hasn’t been confirmed yet. As soon as it is, we’ll send your card and email you your receipt. You don’t need to pay again.</p>';
+          return;
+        }
+        backToReview(res.reason === 'cancelled' ? 'You cancelled the payment, so nothing was sent. Your card is still here when you’re ready.' : 'The payment didn’t go through, so nothing was sent. Your card is still here: you can try again.');
+      }).catch(function () {
+        backToReview('We couldn’t check your payment just now. If you paid, we’ll still send your card and email you; please don’t pay twice. If you didn’t, you can try again.');
+      });
+    })();
+  }
+  function backToReview(msg) {
+    if (!canReach(4)) {
+      // Paid from another browser or tab, so this one doesn't have the card.
+      $('dc-done').innerHTML = '<p>' + dcEsc(msg.replace(/ Your card is still here.*$/, ' This browser doesn’t have your card, so please start it again.')) + '</p><div class="dc-actions"><a class="btn btn-line" href="send-a-card.html">Start a card</a></div>';
+      return;
+    }
+    $('dc-done').hidden = true; $('dc-review').hidden = false;
+    go(4, false);
+    showError(4, msg);
+  }
+
   // ---------- Start ----------
   drawCats(); drawGrid(); drawFonts(); drawCount(); drawVia(); drawArrives();
   dcRefitWhenFontsLoad(function () { if (state.step === 2 || state.step === 4) drawPreviews(); });
-  go(state.cardNo && linkCard ? 2 : 1, false);
+  var q = new URLSearchParams(location.search);
+  if (q.get('paid') && /^[A-Za-z0-9]{1,40}$/.test(q.get('paid'))) backFromPaying(q);
+  else go(state.cardNo && linkCard ? 2 : 1, false);
 })();
 </script>
 <script src="assets/menu.js"></script>

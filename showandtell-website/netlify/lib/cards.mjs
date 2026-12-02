@@ -6,7 +6,8 @@
 // WhatsApp use /c/<id> (functions/card-link.mjs), which shows the card in the link preview.
 //   due/<send time>__<id>     one entry per scheduled card, removed once it is sent or cancelled
 // Settings are environment variables in Netlify (Site configuration › Environment variables):
-//   CARDS_TEST_CODE   the code that sends a card without paying, while payments are off
+//   CARDS_TEST_CODE   a code that sends a card without paying (for testing, or a free card from the team)
+//   FLW_SECRET_KEY    turns payments on (see lib/pay.mjs). The price is digitalCard in assets/prices.js
 //   RESEND_API_KEY    turns real emails on (resend.com). Without it, cards are saved and "sent"
 //                     but no email goes out, so you can test with the card link instead
 //   CARDS_FROM        who the emails come from, for example: Show and Tell Co <cards@showandtellco.shop>
@@ -288,4 +289,34 @@ export async function deliver(s, card, site, { notifySender }) {
   await s.delete(dueKey(card));
   if (notifySender && !r.skipped) await sendEmail(senderUpdateEmail(card, site, 'delivered')).catch(() => {});
   return card;
+}
+
+// Sends (or schedules) a card once it is paid for, or sent with the test code, and emails the
+// sender their receipt. Returns the saved card.
+export async function activate(s, card, site) {
+  card.status = 'scheduled';
+  card.activatedAt = new Date().toISOString();
+  await s.setJSON('card/' + card.id, card);
+  await s.set(dueKey(card), card.id);
+  let result = card;
+  if (Date.parse(card.sendAt) <= Date.now() + 60 * 1000) result = await deliver(s, card, site, { notifySender: false });
+  // The sender's receipt, with their private link to see (and, if scheduled, cancel) the card.
+  const receipt = await sendEmail(senderReceiptEmail(result, site)).catch((e) => ({ error: String(e) }));
+  result.receipt = receipt.id ? 'sent' : (receipt.note || receipt.error || '');
+  await s.setJSON('card/' + result.id, result);
+  return result;
+}
+
+// What the "card sent" screen needs. Only for the sender (it includes their private key).
+export function doneView(card, site) {
+  return {
+    id: card.id, key: card.key, status: card.status, sendAt: card.sendAt, sendAtLabel: card.sendAtLabel || '',
+    toName: card.toName,
+    emailed: !!(card.delivery && card.delivery.recipient),
+    emailNote: (card.delivery && (card.delivery.note || card.delivery.error)) || '',
+    receipt: card.receipt || '',
+    via: card.via || 'email',
+    whatsappUrl: card.via === 'whatsapp' ? whatsappUrl(card, site) : null,
+    shareLink: card.via === 'whatsapp' ? shareLink(card, site) : null
+  };
 }

@@ -1,7 +1,10 @@
-// POST /api/cards/create — saves a card from send-a-card.html, then sends it now or queues it.
-// While payments are off, it needs the test code (CARDS_TEST_CODE). When payments go in,
-// this is the step that will wait for the payment to be confirmed instead.
-import { store, validate, newId, json, env, siteUrl, dueKey, deliver, sendEmail, senderReceiptEmail, whatsappUrl, shareLink } from '../lib/cards.mjs';
+// POST /api/cards/create — saves a card from send-a-card.html.
+// With the right test code (CARDS_TEST_CODE) it is sent or scheduled straight away, free.
+// Otherwise it is saved as "unpaid" and we send back a link to Flutterwave's payment page.
+// When the payment is confirmed (functions/card-confirm.mjs or the webhook, functions/pay-flutterwave.mjs)
+// the card is sent or scheduled.
+import { store, validate, newId, json, env, siteUrl, activate, doneView } from '../lib/cards.mjs';
+import { paymentsOn, priceOf, startPayment, CURRENCY } from '../lib/pay.mjs';
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST.' }, 405);
@@ -9,38 +12,50 @@ export default async (req) => {
   try { input = await req.json(); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 400); }
 
   const testCode = env('CARDS_TEST_CODE');
-  if (!testCode) return json({ error: 'Sending is switched off: CARDS_TEST_CODE is not set in Netlify yet.' }, 503);
-  if (String(input.testCode || '').trim() !== testCode) return json({ error: 'That test code is not right.', field: 'testCode' }, 403);
+  const typed = String(input.testCode || '').trim();
+  const free = !!typed;
+  if (free && (!testCode || typed !== testCode)) return json({ error: 'That test code is not right.', field: 'testCode' }, 403);
+  if (!free && !paymentsOn()) return json({ error: 'Card payments aren’t switched on yet. Please try again soon.' }, 503);
 
   const { card, error } = validate(input);
   if (error) return json({ error }, 400);
 
   const s = store();
+  const site = siteUrl(req);
   card.id = newId(14);
   card.key = newId(24);
   card.createdAt = new Date().toISOString();
-  card.paid = 'test';
-  const now = Date.now();
-  const sendNow = Date.parse(card.sendAt) <= now + 60 * 1000;
-  card.status = 'scheduled';
+
+  if (free) {
+    card.paid = 'test';
+    return json(doneView(await activate(s, card, site), site));
+  }
+
+  const origin = new URL(req.url).origin;
+  const region = CURRENCY[input.region] ? input.region : 'ng';
+  let price;
+  try { price = await priceOf(origin, 'digitalCard', region); } catch (e) { price = null; }
+  if (!price) return json({ error: 'Digital cards don’t have a price yet, so they can’t be paid for. Please try again soon.' }, 503);
+
+  card.status = 'unpaid';
+  card.price = price;
+  card.currency = CURRENCY[region];
+  card.txRef = 'card-' + card.id;
   await s.setJSON('card/' + card.id, card);
-  await s.set(dueKey(card), card.id);
 
-  const site = siteUrl(req);
-  let result = card;
-  if (sendNow) result = await deliver(s, card, site, { notifySender: false });
-  // The sender's receipt, with their private link to see (and, if scheduled, cancel) the card.
-  const receipt = await sendEmail(senderReceiptEmail(result, site)).catch((e) => ({ error: String(e) }));
-
-  return json({
-    id: result.id, key: result.key, status: result.status, sendAt: result.sendAt, sendAtLabel: result.sendAtLabel || '',
-    emailed: !!(result.delivery && result.delivery.recipient),
-    emailNote: (result.delivery && (result.delivery.note || result.delivery.error)) || '',
-    receipt: receipt.id ? 'sent' : (receipt.note || receipt.error || ''),
-    via: result.via,
-    whatsappUrl: result.via === 'whatsapp' ? whatsappUrl(result, site) : null,
-    shareLink: result.via === 'whatsapp' ? shareLink(result, site) : null
-  });
+  let payLink;
+  try {
+    payLink = await startPayment({
+      txRef: card.txRef, amount: price, currency: card.currency,
+      redirectUrl: origin + '/send-a-card.html?paid=' + encodeURIComponent(card.id),
+      email: card.fromEmail, name: card.fromName,
+      title: 'Show and Tell Co', description: 'Digital card for ' + card.toName
+    });
+  } catch (e) {
+    console.log('Flutterwave payment start failed: ' + e.message);
+    return json({ error: 'We couldn’t open the payment page just now. Please try again in a minute.' }, 502);
+  }
+  return json({ pay: payLink, id: card.id, key: card.key });
 };
 
 export const config = { path: '/api/cards/create' };
