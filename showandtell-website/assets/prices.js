@@ -10,7 +10,7 @@ var PRICES = {
     premiumTote: 20000,
     tshirt: 15000,
     print: 1000,
-    patch: 9500,
+    patch: 5000,
     pin: 6500,
     storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
