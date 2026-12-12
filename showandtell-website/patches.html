@@ -55,8 +55,8 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
 <section class="st-hero" aria-labelledby="designs-title">
 <div class="st-hero-inner">
-<h1 id="designs-title"><span>The</span>Design menu</h1>
-<p>Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Add them to a tote or tee and we'll press them on, or buy patches and pins on their own.</p>
+<h1 id="designs-title"><span>{{ hero.kicker }}</span>{{ hero.title }}</h1>
+<p>{{ hero.text }}</p>
 </div>
 </section>
 </sc-if>
@@ -334,6 +334,15 @@ function startType(d, want) {
   return t.indexOf(want) >= 0 ? want : (t.indexOf('patch') >= 0 ? 'patch' : t[0]);
 }
 
+// The banner at the top of the list. With one type ticked (from the Prints or Patches menu links,
+// or the Type filter), it names that type; otherwise it's the whole design menu.
+var HERO = {
+  all:   { kicker: 'The', title: 'Design menu', text: "Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Add them to a tote or tee and we'll press them on, or buy patches and pins on their own." },
+  print: { kicker: 'Show and Tell', title: 'Prints', text: "Our sticker-style designs in full colour. Pick your favourites and we'll press them onto a tote or tee for you." },
+  patch: { kicker: 'Show and Tell', title: 'Patches', text: "Our designs in raised embroidery with an iron-on back. Buy them on their own for a jacket, cap or bag, or add them to a tote or tee and we'll press them on." },
+  pin:   { kicker: 'Show and Tell', title: 'Pins', text: 'Enamel pins with a locking back. Clip them on, swap them around.' }
+};
+
 var SPEC_TYPE = { print: 'Print: full-colour heat transfer (DTF), pressed on by us', patch: 'Embroidered patch, iron-on backing', pin: 'Enamel pin, locking back' };
 var MORE_LINE = {
   print: "Choose it as a print and we'll press it onto one of our totes or tees for you.",
@@ -465,6 +474,7 @@ class Component extends DCLogic {
 
     return {
       isList: st.mode === 'list', isDetail: st.mode === 'detail',
+      hero: HERO[typeFilter] || HERO.all,
       groups: groups, chips: chips, q: st.q,
       anyFilter: nPicked > 0 || !!st.q.trim(),
       noResults: visible.length === 0,

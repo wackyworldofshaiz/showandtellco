@@ -54,7 +54,7 @@ var NAV = [
     // ?type= opens the designs page already filtered to that type.
     { label: 'Prints', href: 'patches.html?type=print' },
     { label: 'Patches', href: 'patches.html?type=patch' },
-    { label: 'Pins', href: 'patches.html?type=pin' }
+    { label: 'Pins', href: 'pins.html' }    // coming soon: back to patches.html?type=pin once PATCHES has pins
   ] },
   { page: 'games', label: 'Games', href: 'games.html' },
   { page: 'story-kits', label: 'Story Kits', href: 'story-kit.html' },
