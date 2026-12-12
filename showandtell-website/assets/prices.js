@@ -9,7 +9,7 @@ var PRICES = {
     classicTote: 10000,
     premiumTote: 20000,
     tshirt: 15000,
-    print: 5000,
+    print: 1000,
     patch: 9500,
     pin: 6500,
     storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
