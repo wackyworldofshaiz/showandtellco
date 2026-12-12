@@ -25,7 +25,7 @@ var PRICES = {
     classicTote: 10,
     premiumTote: 40,
     tshirt: 15,
-    print: 5,
+    print: 1,
     patch: 9,
     pin: 7,
     storyKit: 35,
