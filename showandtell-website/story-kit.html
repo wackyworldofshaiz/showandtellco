@@ -177,6 +177,7 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
       +     '<div class="kit-price-row"><span class="kit-price">' + esc(money(price)) + '</span>'
       +       '<span class="kit-left' + (soldOut ? ' is-out' : '') + '">' + (soldOut ? 'Sold out' : 'Only ' + n + ' left') + '</span></div>'
       +     '<p class="kit-desc">' + esc(kit.desc) + '</p>'
+      +     (kit.id === 'danfo-days' ? '<p class="kit-hint"><a href="story-kit-playground.html" style="color:#5D1AFA;font-weight:700">Try it first: build your scene online →</a></p>' : '')
       +     '<fieldset class="kit-field" id="kit-size"><legend class="label">Size</legend><div class="kit-sizes">' + sizeBtns + '</div>'
       +       '<p class="kit-hint">Unisex fit. See the size guide below.</p></fieldset>'
       +     '<p class="kit-hint">Made in Nigeria.</p>'
