@@ -258,6 +258,15 @@ var SKETCHBOOKS = [
   }
 ];
 
+// ---------- Sticker packs ----------
+// So the packs can show on other pages (Stationery). Their own page is stickers.html, where the
+// stickers inside each pack are listed (assets/stickers.js). Price: 'stickerPack' in assets/prices.js.
+var STICKER_PACKS = [
+  { id: 'lagos-life', name: 'Lagos Life sticker pack', img: 'images/stickers/card-lagos-life.webp' },
+  { id: 'japa-1', name: 'Japa Edition 1 sticker pack', img: 'images/stickers/card-japa-1.webp' },
+  { id: 'japa-2', name: 'Japa Edition 2 sticker pack', img: 'images/stickers/card-japa-2.webp' }
+];
+
 // Digital invitations. Each design has a live sample guests would see (live) and a product page:
 // digital-invitation.html?design=<id>. The gallery pictures are phone screenshots of the sample.
 var INVITATIONS = [
@@ -303,7 +312,8 @@ var INVITATIONS = [
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
 // cards as 'card-01', designs as 'p24', blanks as 'classic', 'pocket' or 'tee',
-// Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist'.
+// Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
+// sticker packs as 'stickers-lagos-life'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
 // 'all-cards' and 'all-designs' add every card or design.
 // 'bestsellers' and 'new-arrivals' also decide the BESTSELLER and NEW badges:
@@ -381,7 +391,12 @@ var COLLECTIONS = {
     kicker: 'Show and Tell',           // the script line above the title in the banner
     intro: 'Stickers and sketchbooks with our favourite designs, for your desk, your bag and everything in between.',
     colour: '#FFE3F2',
-    items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'],
+    sections: [
+      { id: 'sketchbooks', title: 'Sketchbooks', note: 'Spiral sketchbooks with our covers. Only 5 of each.',
+        items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'] },
+      { id: 'stickers', title: 'Sticker packs', note: '10 stickers in every pack, plus a free logo sticker.',
+        items: ['stickers-lagos-life', 'stickers-japa-1', 'stickers-japa-2'] }
+    ],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first stickers and sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'classic']
@@ -512,6 +527,12 @@ function catalogItem(id) {
     if (!z) return null;
     return { id: id, group: 'Games', kind: z.stock > 0 ? 'Puzzle · ' + z.stock + ' left' : 'Puzzle · sold out', name: z.name, img: z.img, fit: z.imgBg ? 'cover' : 'contain', bg: z.imgBg,
       href: 'puzzle.html?puzzle=' + z.id, price: priceFor(z.priceKey), from: false, cat: 'Puzzle' };
+  }
+  if (id.indexOf('stickers-') === 0) {
+    var sp = STICKER_PACKS.find(function (x) { return 'stickers-' + x.id === id; });
+    if (!sp) return null;
+    return { id: id, group: 'Stationery', kind: 'Sticker pack · 10 stickers', name: sp.name, img: sp.img, fit: 'contain',
+      href: 'stickers.html#packs', price: priceFor('stickerPack'), from: false, cat: 'Sticker pack' };
   }
   if (id.indexOf('sketchbook-') === 0) {
     var sb = SKETCHBOOKS.find(function (x) { return 'sketchbook-' + x.id === id; });
