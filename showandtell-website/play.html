@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <a href="#home" data-tab="home">Home</a>
       <a href="#puzzles" data-tab="puzzles">Puzzles</a>
       <a href="#stop" data-tab="stop">Stop!</a>
-      <a href="story-kit.html">Story Kits</a>
+      <a href="story-kit-playground.html">Story Kits</a>
       <a href="index.html">← Shop</a>
     </nav>
     <div class="as"><span id="asLabel">Viewing as</span>
@@ -95,16 +95,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <p>Build a Story Kit scene, do the jigsaws and play Stop! with your people. New scenes, puzzles and twist decks join the library, and the membership stays the same.</p>
   </div>
   <div class="tiles">
-    <a class="tile t1" href="story-kit.html">
-      <div class="pills"><span class="pill free">Coming next</span></div>
+    <a class="tile t1" href="story-kit-playground.html">
+      <div class="pills"><span class="pill free">Free</span></div>
       <h2>Story Kits</h2>
-      <p>Soon you can drag the Danfo Days pieces onto the scene here and see your tee before you press it.</p>
-      <span class="go">See the Story Kit →</span>
+      <p>Drag the 16 Danfo Days pieces onto the scene and build your story before you press it.</p>
+      <span class="go">Build your scene →</span>
     </a>
     <a class="tile t2" href="#puzzles">
       <div class="pills"><span class="pill free">1 free</span><span class="pill member">3 for members</span></div>
       <h2>Puzzles</h2>
-      <p>Owambe Wahala and Lagos Traffic Chronicles as online jigsaws, in 24, 60 or 120 pieces.</p>
+      <p>Owambe Wahala and Lagos Traffic Chronicles as online jigsaws, 120 pieces each, like the boxed sets.</p>
       <span class="go">Start a puzzle →</span>
     </a>
     <a class="tile t3" href="#stop">
@@ -115,7 +115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </a>
   </div>
   <div class="pass">
-    <div><h3>Free for everyone</h3><ul><li>One puzzle: Owambe Wahala, The Party</li><li>The Stop! daily round</li><li>The Danfo Days Story Kit builder, when it lands</li></ul></div>
+    <div><h3>Free for everyone</h3><ul><li>One puzzle: Owambe Wahala, The Party</li><li>The Stop! daily round</li><li>The Danfo Days Story Kit playground</li></ul></div>
     <div><h3>With the membership</h3><ul><li>Every puzzle, with new ones as they launch</li><li>Stop! party mode for 3 to 8 players. One member hosts, guests need nothing.</li><li>Every Story Kit scene</li></ul></div>
     <div><h3>Membership</h3><div class="price">[PRICE] <span style="font-size:15px;font-weight:500;font-stretch:100%;text-transform:none;font-family:var(--body)">a month</span></div><p style="font-size:15px">The price isn't set yet. In this prototype, the Member switch at the top unlocks everything.</p></div>
   </div>
@@ -154,7 +154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div id="pzPick">
     <div class="vhead">
       <h1>Puzzles</h1>
-      <p>Pick a picture and a size. Drag each piece to its place on the board and it clicks in. Your progress is kept on this device.</p>
+      <p>Pick a picture: every puzzle is 120 pieces. Drag each piece to its place on the board and it clicks in. Your progress is kept on this device.</p>
     </div>
     <div class="sizes" role="group" aria-label="Number of pieces" id="pzSizes"></div>
     <div class="pgrid" id="pzGrid"></div>
@@ -309,11 +309,13 @@ var PUZZLES=[
  {id:'owambe-wahala',set:'Owambe Wahala',name:'The Wahala',src:'images/puzzles/owambe-wahala.webp'},
  {id:'lagos-go-slow',set:'Lagos Traffic Chronicles',name:'The Go-Slow',src:'images/puzzles/lagos-go-slow.webp'},
  {id:'lagos-night-feast',set:'Lagos Traffic Chronicles',name:'The Night Feast',src:'images/puzzles/lagos-night-feast.webp'}];
-var SIZES=[{n:24,c:6,r:4,label:'24 pieces'},{n:60,c:10,r:6,label:'60 pieces'},{n:120,c:12,r:10,label:'120 pieces'}];
-var pickN=store.get('st-play:pz:size',24);
+// Every puzzle is 120 pieces (12 across, 10 down), like the boxed sets. Add sizes here to offer a choice again.
+var SIZES=[{n:120,c:12,r:10,label:'120 pieces'}];
+var pickN=SIZES[0].n;
 function pzKey(id,n){return 'st-play:pz:'+id+':'+n}
 
 function renderPicker(){
+  $('#pzSizes').hidden=SIZES.length<2;
   $('#pzSizes').innerHTML=SIZES.map(function(s){return '<button type="button" data-n="'+s.n+'" aria-pressed="'+(s.n===pickN)+'">'+s.label+'</button>'}).join('');
   $('#pzGrid').innerHTML=PUZZLES.map(function(p){
     var locked=!p.free&&!member,sv=store.get(pzKey(p.id,pickN),null),st='Not started';
