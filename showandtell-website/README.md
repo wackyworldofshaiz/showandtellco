@@ -200,6 +200,12 @@ The page shows "Only N left", each size shows its own count, and the quantity ca
 
 **To add the next scene:** copy the Danfo Days entry in `STORY_KITS`, give it a new `id`, and add `'kit-<id>'` to any collection.
 
+## Sketchbooks (limited stock)
+
+Spiral sketchbooks are in `SKETCHBOOKS` in `assets/catalog.js`: name, tagline, description, photos, the little fact tags, and `stock` (how many are left). Each has its own page, `sketchbook.html?book=<id>`, with an **Order on WhatsApp** button. When you sell one, lower its `stock` and upload the file again; at 0 it shows **Sold out**. The price is `sketchbook` in `assets/prices.js`. Photos are in `images/sketchbooks/`.
+
+They show on the Sketchbooks and Stationery pages, in All products, and at the front of New arrivals (so also on the homepage). Use `'sketchbook-<id>'` to add one to any other list.
+
 ## Prints, patches and pins
 
 Every design can come as a **print** (a heat transfer pressed flat on), a **patch** (embroidered, iron-on) or a **pin** (enamel, locking back). `TYPES` is near the top of the script in both `build-your-tote.html` and `patches.html` (keep the two the same); the designs themselves are in `assets/catalog.js`.

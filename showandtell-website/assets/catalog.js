@@ -200,6 +200,64 @@ var PUZZLES = [
   }
 ];
 
+// ---------- Sketchbooks ----------
+// Spiral sketchbooks with our covers. Product page: sketchbook.html?book=<id>.
+// stock: how many are left. Change it as you sell; 0 shows "Sold out".
+// Price: 'sketchbook' in assets/prices.js. facts: the little tags under the price.
+var SKETCHBOOKS = [
+  {
+    id: 'put-it-somewhere',
+    name: 'I Had to Put It Somewhere',
+    tagline: 'Stuff that happened, and the drawings that followed.',
+    desc: 'A spiral sketchbook for the days that need writing down, or drawing out. Bold black hand lettering on a clean white cover, and a bright yellow page inside to welcome you: congratulations, you now have somewhere to put the things taking up space in your head. 80 pages, and a reminder on the back that you are under no obligation to make any of them good.',
+    img: 'images/sketchbooks/put-it-somewhere-front.jpg',
+    gallery: [
+      { src: 'images/sketchbooks/put-it-somewhere-front.jpg', alt: 'The white cover, with "I had to put it somewhere: stuff that happened & drawings that followed" in black hand lettering' },
+      { src: 'images/sketchbooks/put-it-somewhere-inside.jpg', alt: 'Open at the first page: a yellow page that says "Congratulations, you have acquired a place to put things that would otherwise be taking up space in your head", next to a blank page' },
+      { src: 'images/sketchbooks/put-it-somewhere-last-page.jpg', alt: 'Open at the back: a blank page next to the yellow inside back cover' },
+      { src: 'images/sketchbooks/put-it-somewhere-back.jpg', alt: 'The back cover: "This notebook has 80 pages. You are under no obligation to make any of them good", with the Show and Tell logo' }
+    ],
+    facts: ['Spiral bound', '80 pages'],
+    bg: '#F2DCC6',   // the colour behind the photos, for the product tiles
+    stock: 5,
+    priceKey: 'sketchbook'
+  },
+  {
+    id: 'tiny-artist',
+    name: 'The Tiny Artist',
+    tagline: 'For little hands with big ideas.',
+    desc: 'A spiral sketchbook for kids, with a cover that looks like a page from a school exercise book and The Tiny Artist in bright, patterned letters. Inside, a note says hello: draw a dinosaur eating pizza, give a fish some shoes, there are no rules here (well, except one: have fun). At the back there is a page for a quote from the artist, so they can sign off their masterpieces.',
+    img: 'images/sketchbooks/tiny-artist-front.jpg',
+    gallery: [
+      { src: 'images/sketchbooks/tiny-artist-front.jpg', alt: 'The cover: The Tiny Artist in colourful patterned letters on a lined page, with a little stick figure cheering on top' },
+      { src: 'images/sketchbooks/tiny-artist-inside.jpg', alt: 'Open at the first page: "Hey, you! Yes, you! Are you ready to make some art?" with a rocket and a paint palette, next to a blank page' },
+      { src: 'images/sketchbooks/tiny-artist-last-page.jpg', alt: 'Open at the back: a blank page next to a lined page titled "Quote from the artist"' },
+      { src: 'images/sketchbooks/tiny-artist-back.jpg', alt: 'The back cover: the cheering stick figure on a green hill, with the Show and Tell logo' }
+    ],
+    facts: ['Spiral bound', 'For kids'],
+    bg: '#C98E5C',
+    stock: 5,
+    priceKey: 'sketchbook'
+  },
+  {
+    id: 'stuff-i-will-forget',
+    name: 'Stuff I Will Forget',
+    tagline: 'Stuff I will forget if I don’t draw them. Draw it before it’s gone.',
+    desc: 'A spiral sketchbook with a street lamp shining down on its title, in bright orange and yellow. Inside, a note to get you going: a blank page is just a page that hasn’t heard your nonsense yet. Go ahead. A page at the back is saved for a quote from the artist, and the back cover says it plainly: this is a sketchbook, not a personality test.',
+    img: 'images/sketchbooks/stuff-i-will-forget-front.jpg',
+    gallery: [
+      { src: 'images/sketchbooks/stuff-i-will-forget-front.jpg', alt: 'The orange cover: a black street lamp shining yellow light on the words "Stuff I will forget if I don\'t draw them"' },
+      { src: 'images/sketchbooks/stuff-i-will-forget-inside.jpg', alt: 'Open at the first page: "A blank page is just a page that hasn\'t heard your nonsense yet. Go ahead." in orange, next to a blank page' },
+      { src: 'images/sketchbooks/stuff-i-will-forget-last-page.jpg', alt: 'Open at the back: a blank page next to a lined page titled "Quote from the artist"' },
+      { src: 'images/sketchbooks/stuff-i-will-forget-back.jpg', alt: 'The orange back cover: "This is a sketchbook. Not a personality test.", with the Show and Tell logo' }
+    ],
+    facts: ['Spiral bound'],
+    bg: '#F1ECE6',
+    stock: 5,
+    priceKey: 'sketchbook'
+  }
+];
+
 // Digital invitations. Each design has a live sample guests would see (live) and a product page:
 // digital-invitation.html?design=<id>. The gallery pictures are phone screenshots of the sample.
 var INVITATIONS = [
@@ -245,7 +303,7 @@ var INVITATIONS = [
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
 // cards as 'card-01', designs as 'p24', blanks as 'classic', 'pocket' or 'tee',
-// Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala'.
+// Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
 // 'all-cards' and 'all-designs' add every card or design.
 // 'bestsellers' and 'new-arrivals' also decide the BESTSELLER and NEW badges:
@@ -267,7 +325,7 @@ var COLLECTIONS = {
     intro: 'The latest from Show and Tell, from puzzles and Story Kits to cards, patches and prints.',
     colour: '#E4EE3F',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'card-47', 'card-50', 'card-55', 'card-42', 'card-15', 'card-30', 'card-39', 'card-34', 'card-21', 'p31', 'p40', 'card-10', 'p24', 'card-11', 'p32', 'card-02', 'p25', 'card-12', 'p41']
+    items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget', 'puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'card-47', 'card-50', 'card-55', 'card-42', 'card-15', 'card-30', 'card-39', 'card-34', 'card-21', 'p31', 'p40', 'card-10', 'p24', 'card-11', 'p32', 'card-02', 'p25', 'card-12', 'p41']
   },
   'holiday-gift-guide': {
     // Drawn by assets/gift-guide.js: a banner, then one row per section with a coloured
@@ -323,7 +381,7 @@ var COLLECTIONS = {
     kicker: 'Show and Tell',           // the script line above the title in the banner
     intro: 'Stickers and sketchbooks with our favourite designs, for your desk, your bag and everything in between.',
     colour: '#FFE3F2',
-    items: [],
+    items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first stickers and sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'classic']
@@ -331,9 +389,9 @@ var COLLECTIONS = {
   'sketchbooks': {
     title: 'Sketchbooks',
     kicker: 'Show and Tell',           // the script line above the title in the banner
-    intro: 'Sketchbooks with our designs on the cover, for doodles, plans, lists and big ideas.',
+    intro: 'Spiral sketchbooks with our covers, for doodles, plans, lists and big ideas. Only 5 of each.',
     colour: '#FFF6C9',
-    items: [],
+    items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'classic']
@@ -385,7 +443,7 @@ var COLLECTIONS = {
     intro: 'Everything we make, in one place.',
     colour: '#F4F0FF',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'classic', 'pocket', 'tee', 'all-cards', 'all-designs']
+    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'classic', 'pocket', 'tee', 'all-cards', 'all-designs']
   }
 };
 
@@ -415,6 +473,7 @@ function catalogItems(ids) {
   ids.forEach(function (id) {
     if (id === 'all-cards') { CARDS.forEach(function (c) { out.push(catalogItem('card-' + c.no)); }); return; }
     if (id === 'all-designs') { PATCHES.forEach(function (d) { out.push(catalogItem(d.id)); }); return; }
+    if (id === 'all-sketchbooks') { SKETCHBOOKS.forEach(function (b) { out.push(catalogItem('sketchbook-' + b.id)); }); return; }
     var it = catalogItem(id);
     if (it) out.push(it);
   });
@@ -443,6 +502,12 @@ function catalogItem(id) {
     if (!z) return null;
     return { id: id, group: 'Games', kind: z.stock > 0 ? 'Puzzle · ' + z.stock + ' left' : 'Puzzle · sold out', name: z.name, img: z.img, fit: z.imgBg ? 'cover' : 'contain', bg: z.imgBg,
       href: 'puzzle.html?puzzle=' + z.id, price: priceFor(z.priceKey), from: false, cat: 'Puzzle' };
+  }
+  if (id.indexOf('sketchbook-') === 0) {
+    var sb = SKETCHBOOKS.find(function (x) { return 'sketchbook-' + x.id === id; });
+    if (!sb) return null;
+    return { id: id, group: 'Stationery', kind: sb.stock > 0 ? 'Sketchbook · ' + sb.stock + ' left' : 'Sketchbook · sold out', name: sb.name, img: sb.img, fit: 'cover', bg: sb.bg,
+      href: 'sketchbook.html?book=' + sb.id, price: priceFor(sb.priceKey), from: false, cat: 'Sketchbook' };
   }
   var parts = id.split(':');
   var d = PATCHES.find(function (x) { return x.id === parts[0]; });
