@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <a class="tile t2" href="#puzzles">
       <div class="pills"><span class="pill free">1 free</span><span class="pill member">3 for members</span></div>
       <h2>Puzzles</h2>
-      <p>Owambe Wahala and Lagos Traffic Chronicles as online jigsaws, in 24, 60 or 120 pieces.</p>
+      <p>Owambe Wahala and Lagos Traffic Chronicles as online jigsaws, 120 pieces each, like the boxed sets.</p>
       <span class="go">Start a puzzle →</span>
     </a>
     <a class="tile t3" href="#stop">
@@ -154,7 +154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div id="pzPick">
     <div class="vhead">
       <h1>Puzzles</h1>
-      <p>Pick a picture and a size. Drag each piece to its place on the board and it clicks in. Your progress is kept on this device.</p>
+      <p>Pick a picture: every puzzle is 120 pieces. Drag each piece to its place on the board and it clicks in. Your progress is kept on this device.</p>
     </div>
     <div class="sizes" role="group" aria-label="Number of pieces" id="pzSizes"></div>
     <div class="pgrid" id="pzGrid"></div>
@@ -309,11 +309,13 @@ var PUZZLES=[
  {id:'owambe-wahala',set:'Owambe Wahala',name:'The Wahala',src:'images/puzzles/owambe-wahala.webp'},
  {id:'lagos-go-slow',set:'Lagos Traffic Chronicles',name:'The Go-Slow',src:'images/puzzles/lagos-go-slow.webp'},
  {id:'lagos-night-feast',set:'Lagos Traffic Chronicles',name:'The Night Feast',src:'images/puzzles/lagos-night-feast.webp'}];
-var SIZES=[{n:24,c:6,r:4,label:'24 pieces'},{n:60,c:10,r:6,label:'60 pieces'},{n:120,c:12,r:10,label:'120 pieces'}];
-var pickN=store.get('st-play:pz:size',24);
+// Every puzzle is 120 pieces (12 across, 10 down), like the boxed sets. Add sizes here to offer a choice again.
+var SIZES=[{n:120,c:12,r:10,label:'120 pieces'}];
+var pickN=SIZES[0].n;
 function pzKey(id,n){return 'st-play:pz:'+id+':'+n}
 
 function renderPicker(){
+  $('#pzSizes').hidden=SIZES.length<2;
   $('#pzSizes').innerHTML=SIZES.map(function(s){return '<button type="button" data-n="'+s.n+'" aria-pressed="'+(s.n===pickN)+'">'+s.label+'</button>'}).join('');
   $('#pzGrid').innerHTML=PUZZLES.map(function(p){
     var locked=!p.free&&!member,sv=store.get(pzKey(p.id,pickN),null),st='Not started';
