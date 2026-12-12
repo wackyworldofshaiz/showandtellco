@@ -14,7 +14,7 @@ var PRICES = {
     pin: 6500,
     storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
-    stickerPack: null,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
+    stickerPack: 8000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
@@ -33,7 +33,7 @@ var PRICES = {
     puzzle: 35,
     stickerPack: 5,
     digitalInvitation: null,
-    sketchbook: null,
+    sketchbook: 5,
     digitalCard: 2
   }
 };
