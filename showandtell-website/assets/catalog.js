@@ -404,7 +404,7 @@ var COLLECTIONS = {
   'sketchbooks': {
     title: 'Sketchbooks',
     kicker: 'Show and Tell',           // the script line above the title in the banner
-    intro: 'Spiral sketchbooks with our covers, for doodles, plans, lists and big ideas. Only 5 of each.',
+    intro: 'Spiral sketchbooks with our covers, for doodles, plans, lists and big ideas.',
     colour: '#FFF6C9',
     items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'],
     emptyTitle: 'Coming soon',
