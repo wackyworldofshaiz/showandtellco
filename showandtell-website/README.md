@@ -170,7 +170,7 @@ To use your own domain (for example showandtell.co), add it under **Settings ›
 
 **Ordering on or off.** `SHOP_OPEN` at the top of `assets/header.js` turns every order button on or off. While it's `false`, the buttons on cards, designs, totes, Story Kits and puzzles say "Available soon" (greyed out, `SOON_LABEL`). Set it to `true` after the pop-up to start taking orders again.
 
-**Prices to check.** Every price in `assets/prices.js` has a placeholder so the site shows real numbers. Confirmed so far: classic tote ₦10,000 / €10, premium tote bag ₦20,000 / €40, T-shirt ₦15,000 / €15, patch ₦9,500 and card ₦3,500; replace the rest with your own. A price set to `null` shows as [PRICE], and totals that include it show [TOTAL].
+**Prices to check.** Every price in `assets/prices.js` has a placeholder so the site shows real numbers. Confirmed so far: classic tote ₦10,000 / €10, premium tote bag ₦20,000 / €40, T-shirt ₦15,000 / €15, patch ₦5,000, print ₦1,000 and card ₦3,500; replace the rest with your own. A price set to `null` shows as [PRICE], and totals that include it show [TOTAL].
 
 **Text placeholders in square brackets:**
 - Design menu: the size of each type

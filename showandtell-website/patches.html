@@ -319,10 +319,10 @@ function designGroups() {
 function designValues(d, key) { return key === 'type' ? typesOf(d) : [d.cat]; }
 function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ''); }
 
-// The lowest price set across a design's types, shown as "from ...".
-function fromLabel(d) {
-  var set = typesOf(d).map(function (t) { return priceOf(d, t); }).filter(function (n) { return n != null; });
-  return set.length ? 'from ' + money(Math.min.apply(null, set)) : '[PRICE]';
+// A tile's price: the price of the type it opens as (the type being filtered, else patch, else its only type).
+function tilePrice(d, want) {
+  var n = priceOf(d, startType(d, want || 'all'));
+  return n == null ? '[PRICE]' : money(n);
 }
 function plural(type, n) {
   var w = TYPES[type].label.toLowerCase();
@@ -436,7 +436,7 @@ class Component extends DCLogic {
 
     var visible = PATCHES.filter(function (d) { return matchesAllBut(d, null); });
     var patches = visible.map(function (p) {
-      return { name: p.name, cat: p.cat, src: imgOf(p, typeFilter), thumb: imgAt(imgOf(p, typeFilter), 600), price: fromLabel(p), pick: open(p.id) };
+      return { name: p.name, cat: p.cat, src: imgOf(p, typeFilter), thumb: imgAt(imgOf(p, typeFilter), 600), price: tilePrice(p, typeFilter), pick: open(p.id) };
     });
     var pool = visible.length ? visible : PATCHES;
     var idx = pool.findIndex(function (p) { return p.id === st.patch; });
@@ -447,7 +447,7 @@ class Component extends DCLogic {
     }
 
     var related = PATCHES.filter(function (p) { return p.cat === p0.cat && p.id !== p0.id; }).slice(0, 4).map(function (p) {
-      return { name: p.name, src: p.src, thumb: imgAt(p.src, 480), price: fromLabel(p), pick: open(p.id) };
+      return { name: p.name, src: p.src, thumb: imgAt(p.src, 480), price: tilePrice(p), pick: open(p.id) };
     });
 
     var typeOpts = types.map(function (t) {

@@ -10,7 +10,7 @@ var ANNOUNCEMENTS = [
   'New: Story Kits. Only 10 made',
   'Totes ready in 3 working days',
   'Patch bar in Abuja and Barcelona',
-  'Prints from <span data-price="print"></span> · patches <span data-price="patch"></span> · pins from <span data-price="pin"></span>'
+  'Prints <span data-price="print"></span> · patches <span data-price="patch"></span> · pins from <span data-price="pin"></span>'
 ];
 
 // ---------- Your WhatsApp number ----------
