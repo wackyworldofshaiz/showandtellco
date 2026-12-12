@@ -67,7 +67,8 @@ var NAV = [
     { label: 'For kids', href: 'holiday-gift-guide.html#for-kids' },
     { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' }
   ] },
-  { page: 'all-products', label: 'All products', href: 'all-products.html' }
+  { page: 'all-products', label: 'All products', href: 'all-products.html' },
+  { page: 'play', label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
   // About us and FAQ are in the footer.
 ];
 
