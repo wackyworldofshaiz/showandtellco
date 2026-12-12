@@ -31,7 +31,7 @@ var PRICES = {
     pin: 7,
     storyKit: 35,
     puzzle: 35,
-    stickerPack: null,
+    stickerPack: 5,
     digitalInvitation: null,
     sketchbook: null,
     digitalCard: 2
