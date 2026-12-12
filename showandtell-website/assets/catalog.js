@@ -386,6 +386,16 @@ var COLLECTIONS = {
     emptyText: 'Our first stickers and sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'classic']
   },
+  'pins': {
+    title: 'Pins',
+    kicker: 'Show and Tell',
+    intro: 'Enamel pins of our favourite designs, with a locking back. Clip them on, swap them around.',
+    colour: '#FFE3F2',
+    items: [],                         // empty, so the page shows Coming soon
+    emptyTitle: 'Coming soon',
+    emptyText: 'Our first pins are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
+    fallback: ['p19', 'p05', 'card-11', 'classic']
+  },
   'sketchbooks': {
     title: 'Sketchbooks',
     kicker: 'Show and Tell',           // the script line above the title in the banner
