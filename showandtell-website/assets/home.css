@@ -104,7 +104,7 @@ body.home { margin: 0; background: #FFFFFF; color: #1F1F1F; font-family: 'Jost',
 .pun-ways-title { margin: 0 8px; display: flex; flex-direction: column; line-height: 1; text-align: center; }
 .pun-ways-title .script { font-size: 30px; color: #E4EE3F; }
 .pun-ways-title .wide { font-size: 22px; }
-.pun-way { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; background: #F6F1E7; color: #1A0B45; text-decoration: none; }
+.pun-way { align-self: stretch; display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; background: #F6F1E7; color: #1A0B45; text-decoration: none; }
 .home .pun-way, .home .pun-way:hover { color: #1A0B45; }
 .pun-way:hover { background: #E4EE3F; }
 .pun-way-name { font-size: 18px; font-weight: 700; }
