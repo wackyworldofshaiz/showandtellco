@@ -128,8 +128,8 @@ function customerEmail(o) {
   return {
     to: o.customer.email, replyTo: env('ORDERS_EMAIL'),
     subject: 'Your Show and Tell order ' + o.number,
-    html: emailHtml('Thank you, ' + o.customer.name.split(' ')[0] + '!', 'We’ve got your order and payment. We’ll message you on WhatsApp at ' + esc(o.customer.phone) + ' about delivery or pickup.', o),
-    text: 'Thank you! Order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\nWe’ll message you on WhatsApp at ' + o.customer.phone + '.'
+    html: emailHtml('Thank you, ' + o.customer.name.split(' ')[0] + '!', 'We’ve got your order and payment. We’ll message you on WhatsApp at ' + esc(o.customer.phone) + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it. In Abuja it’s the fee on the delivery app; elsewhere in Nigeria, what our delivery partner charges.'), o),
+    text: 'Thank you! Order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\nWe’ll message you on WhatsApp at ' + o.customer.phone + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it.')
   };
 }
 function shopEmail(o) {

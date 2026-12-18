@@ -56,7 +56,7 @@
       + '<fieldset><legend>How do you want it?</legend><div class="ck-two">'
       + '<label class="ck-opt"><input type="radio" name="delivery" value="delivery"' + (me.delivery !== 'pickup' ? ' checked' : '') + '> Delivery</label>'
       + '<label class="ck-opt"><input type="radio" name="delivery" value="pickup"' + (me.delivery === 'pickup' ? ' checked' : '') + '> Pickup</label>'
-      + '</div><small>Delivery isn’t included in this price. We’ll message you on WhatsApp with the delivery fee, or to arrange pickup.</small></fieldset>'
+      + '</div><small>Delivery isn’t included in this price. <b>In Abuja</b>, we use local delivery apps: we check the fee on the app, and that’s what you pay. <b>Elsewhere in Nigeria</b>, we send it with our delivery partners and charge what they charge. We’ll message you on WhatsApp with the fee before we send it, or to arrange pickup.</small></fieldset>'
       + '<label data-address>Delivery address<textarea name="address" autocomplete="street-address" maxlength="300">' + esc(me.address) + '</textarea></label>'
       + '<label>Note for us (optional)<textarea name="note" maxlength="300" placeholder="Anything we should know?"></textarea></label>'
       + '<p class="ck-err" role="alert" hidden></p>'
