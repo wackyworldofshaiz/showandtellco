@@ -124,6 +124,20 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-table button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #5D1AFA; text-decoration: underline; cursor: pointer; }
 .pt-empty { padding: 26px; border-radius: 14px; background: #F4F0FF; color: #3B2E6B; }
 
+/* Orders (paid online on the shop) */
+.pt-ord-list { display: flex; flex-direction: column; gap: 12px; }
+.pt-ord { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 2px solid #E3DCF7; }
+.pt-ord.is-done { opacity: .6; }
+.pt-ord.is-unpaid { border-style: dashed; }
+.pt-ord h3 { margin: 0; font-size: 18px; }
+.pt-ord p { margin: 0; font-size: 15px; line-height: 1.5; color: #3B2E6B; }
+.pt-ord .amt { font-size: 18px; font-weight: 700; text-align: right; }
+.pt-ord .tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #E4EE3F; font-size: 12px; font-weight: 700; vertical-align: middle; }
+.pt-ord .tag.is-unpaid { background: #EEE; color: #6B6B68; }
+.pt-ord label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.pt-ord input { width: 20px; height: 20px; accent-color: #5D1AFA; }
+.pt-ord a { color: #5D1AFA; font-weight: 700; }
+
 /* Inventory */
 .pt-inv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 18px 0 16px; }
 .pt-inv-top input[type=search], .pt-inv-top input[type=text] { width: auto; flex: 1 1 220px; min-height: 46px; padding: 0 13px; border: 1.5px solid #CFC6F2; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1A0B45; box-sizing: border-box; }
@@ -276,6 +290,11 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     </section>
     </div>
 
+    <div id="pt-tool-orders" hidden>
+      <p class="pt-error" id="ord-error" role="alert"></p>
+      <div class="pt-ord-list" id="ord-list" aria-live="polite"></div>
+    </div>
+
     <div id="pt-tool-inventory" hidden>
       <div class="pt-inv-stats" id="inv-stats" aria-live="polite"></div>
       <div class="pt-inv-top">
@@ -320,6 +339,8 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   // Each tool gets a tile on the portal home and opens at portal.html#<id>.
   // To add one: add it here and give it a <div id="pt-tool-<id>" hidden> section above.
   var TOOLS = [
+    { id: 'orders', name: 'Orders', blurb: 'Cards paid for online. Tick each one off when it’s sent or collected.', onOpen: function () { loadOrders(); },
+      icon: '<path d="M4 7h16l-1.5 12h-13z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/>' },
     { id: 'receipts', name: 'Receipts', blurb: 'Make a receipt and email it to a customer.', onOpen: function () { loadList(); },
       icon: '<path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>' },
     { id: 'inventory', name: 'Inventory', blurb: 'See what’s in stock, count it and spot what’s running low.', onOpen: function () { loadStock(); },
@@ -516,6 +537,42 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
         var again = document.querySelector('[data-resend="' + n + '"]');
         if (again) again.insertAdjacentHTML('afterend', '<span class="pt-row-msg">' + esc(res.message || 'The email didn’t go. Please try again.') + '</span>');
       }, 400);
+    });
+  });
+
+  // ---------- Orders ----------
+  // Orders paid online (cards.html › Buy now › Flutterwave). Data: netlify/functions/portal-orders.mjs.
+  function loadOrders() {
+    $('ord-error').textContent = '';
+    $('ord-list').innerHTML = '<p>Loading…</p>';
+    api('/api/portal/orders').then(function (d) {
+      if (!d.orders) { $('ord-error').textContent = d.message || 'The orders couldn’t be loaded.'; $('ord-list').innerHTML = ''; return; }
+      if (!d.orders.length) { $('ord-list').innerHTML = '<p>No online orders yet.</p>'; return; }
+      $('ord-list').innerHTML = d.orders.map(function (o) {
+        var paid = o.status === 'paid';
+        var when = new Date(o.paidAt || o.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        var sym = o.currency === 'EUR' ? '€' : '₦';
+        var wa = String(o.phone || '').replace(/[^0-9]/g, '');
+        return '<article class="pt-ord' + (o.done ? ' is-done' : '') + (paid ? '' : ' is-unpaid') + '">'
+          + '<h3>' + esc(o.number || 'Not paid') + (paid ? '' : '<span class="tag is-unpaid">Not paid</span>') + (o.done ? '<span class="tag">Done</span>' : '') + '</h3>'
+          + '<span class="amt">' + sym + Number(o.total).toLocaleString('en-GB') + '</span>'
+          + '<p style="grid-column:1/-1">' + o.items.map(esc).join('<br>') + '</p>'
+          + '<p style="grid-column:1/-1"><b>' + esc(o.name) + '</b> · ' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(o.phone) + '</a>' : '') + ' · ' + esc(o.email) + '</p>'
+          + '<p style="grid-column:1/-1">' + (o.delivery && o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery to: ' + esc(o.delivery && o.delivery.address)) + (o.note ? '<br>Note: ' + esc(o.note) : '') + '<br><small>' + esc(when) + '</small></p>'
+          + (paid ? '<label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>' : '')
+          + '</article>';
+      }).join('');
+    });
+  }
+  $('ord-list').addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-done');
+    if (!id) return;
+    var box = e.target;
+    box.disabled = true;
+    api('/api/portal/orders', { method: 'POST', body: { action: 'done', id: id, done: box.checked } }).then(function (d) {
+      box.disabled = false;
+      if (!d.ok) { box.checked = !box.checked; $('ord-error').textContent = 'That didn’t save. Please try again.'; return; }
+      box.closest('.pt-ord').classList.toggle('is-done', d.done);
     });
   });
 

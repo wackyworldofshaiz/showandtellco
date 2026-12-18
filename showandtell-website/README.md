@@ -101,6 +101,15 @@ Senders pay on Flutterwave's own secure page (card, bank transfer, USSD and so o
 - Whichever arrives first sends the card; the other sees it's done, so the card never sends twice. Shared payment code is in `lib/pay.mjs`.
 - If someone cancels or the payment fails, they're back at step 4 with their card as they left it.
 
+## Printed cards: buying online
+
+On `cards.html` each card has **Buy now**. It opens a short form (name, email, WhatsApp number, delivery or pickup, address), then sends the buyer to Flutterwave's payment page, the same Flutterwave set-up as digital cards (see **Paying with Flutterwave** above). One card per order for now. Junior cards still say **Available soon**.
+
+- **Price:** `card` plus `kraftEnvelope` if they pick a kraft envelope, both in `assets/prices.js`. The server works the price out itself, so nobody can change what they pay. Delivery isn't included: you message the buyer on WhatsApp with the delivery fee, or to arrange pickup.
+- **When it's paid,** the order gets a number (ST-0001, ST-0002…), the buyer gets a confirmation email, and it shows in the staff portal under **Orders**, where you tick it off once it's sent or collected.
+- **To get an email for each new order,** add `ORDERS_EMAIL` in Netlify (Site configuration › Environment variables) with the address to send them to, then redeploy. Emails go through Resend, like the digital cards.
+- **Code:** `assets/checkout.js` (the form and the "Thank you" screen), `netlify/lib/orders.mjs`, `netlify/functions/order-create.mjs`, `order-confirm.mjs` and `portal-orders.mjs`. The Flutterwave webhook (`pay-flutterwave.mjs`) handles both digital cards and orders.
+
 ## Digital invitations
 
 Invitations sent by link, starting with **Luxe Wedding**.

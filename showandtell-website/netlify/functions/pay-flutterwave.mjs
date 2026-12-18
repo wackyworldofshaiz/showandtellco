@@ -4,6 +4,7 @@
 // payment before doing anything. It covers customers who pay but close the page before coming back.
 import { siteUrl } from '../lib/cards.mjs';
 import { webhookIsReal, finishCardPayment } from '../lib/pay.mjs';
+import { finishOrderPayment } from '../lib/orders.mjs';
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response('Use POST.', { status: 405 });
@@ -16,6 +17,10 @@ export default async (req) => {
   if (ref.startsWith('card-') && txId) {
     const r = await finishCardPayment(ref.slice(5), txId, siteUrl(req));
     console.log('Flutterwave webhook for ' + ref + ': ' + (r.card ? r.card.status : r.error) + (r.notPaid ? ' (' + r.notPaid + ')' : ''));
+  }
+  if (ref.startsWith('order-') && txId) {
+    const r = await finishOrderPayment(ref.slice(6), txId);
+    console.log('Flutterwave webhook for ' + ref + ': ' + (r.order ? r.order.status : r.error) + (r.notPaid ? ' (' + r.notPaid + ')' : ''));
   }
   return new Response('ok');
 };

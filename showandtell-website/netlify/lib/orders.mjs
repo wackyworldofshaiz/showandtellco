@@ -1,0 +1,183 @@
+// Shop orders paid online with Flutterwave. For now: one printed card per order (cards.html).
+// An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
+// confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
+// the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
+// staff portal's Orders tool.
+// Settings (Netlify › Site configuration › Environment variables), on top of the Flutterwave ones in pay.mjs:
+//   ORDERS_EMAIL   where new paid orders are emailed, for example hello@showandtellco.shop (optional:
+//                  without it, orders are only in the staff portal)
+import vm from 'node:vm';
+import { getStore } from '@netlify/blobs';
+import { env, newId, json, sendEmail } from './cards.mjs';
+import { loadPrices, checkPayment, CURRENCY } from './pay.mjs';
+
+export { json };
+
+export function store() {
+  return getStore({ name: 'orders', consistency: 'strong' });
+}
+
+const INDEX = 'index/orders';
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
+const SYMBOL = { NGN: '₦', EUR: '€' };
+export const ENVELOPES = { white: { name: 'White envelope', priceKey: null }, kraft: { name: 'Kraft envelope', priceKey: 'kraftEnvelope' } };
+
+function clean(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+export function money(n, currency) {
+  const d = currency === 'EUR' && n % 1 ? 2 : 0;
+  return (SYMBOL[currency] || '') + Number(n).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: 2 });
+}
+
+// The cards list (CARDS) from the site's own assets/catalog.js, so names and Junior cards match the shop.
+async function loadCards(origin) {
+  const res = await fetch(origin + '/assets/catalog.js', { cache: 'no-store' });
+  if (!res.ok) throw new Error('Could not read the catalogue.');
+  const js = await res.text();
+  const start = js.indexOf('var CARDS = [');
+  const end = js.indexOf('\n];', start);
+  if (start < 0 || end < 0) throw new Error('Could not read the catalogue.');
+  return vm.runInNewContext('(' + js.slice(start + 'var CARDS ='.length, end + 2) + ')', Object.create(null), { timeout: 50 });
+}
+
+// Checks the order form and works out the price on the server, from prices.js and catalog.js.
+// Returns { order } or { error, field }.
+export async function buildOrder(input, origin) {
+  const region = CURRENCY[input.region] ? input.region : 'ng';
+  const currency = CURRENCY[region];
+  const no = clean(input.card, 6);
+  const envelope = ENVELOPES[input.envelope] ? input.envelope : 'white';
+
+  const cards = await loadCards(origin);
+  const card = cards.find((c) => c.no === no);
+  if (!card) return { error: 'That card wasn’t found. Please pick it again.' };
+  const forWho = card.for || [];
+  if (forWho.indexOf('junior') >= 0 && forWho.indexOf('adults') < 0) return { error: 'Junior cards aren’t available to buy yet.' };
+
+  const prices = (await loadPrices(origin))[region] || {};
+  const base = prices.card;
+  const extra = ENVELOPES[envelope].priceKey ? prices[ENVELOPES[envelope].priceKey] : 0;
+  if (typeof base !== 'number' || base <= 0) return { error: 'Cards don’t have a price yet. Please try again soon.' };
+  if (typeof extra !== 'number' || extra < 0) return { error: 'The kraft envelope isn’t available here yet. Please pick the white one.', field: 'envelope' };
+
+  const customer = { name: clean(input.name, 80), email: clean(input.email, 200).toLowerCase(), phone: clean(input.phone, 30) };
+  if (!customer.name) return { error: 'Please add your name.', field: 'name' };
+  if (!EMAIL_RE.test(customer.email)) return { error: 'Please check your email address.', field: 'email' };
+  if (!/^\+?[0-9 ()-]{7,20}$/.test(customer.phone)) return { error: 'Please add your WhatsApp number, with the country code.', field: 'phone' };
+
+  const method = input.delivery === 'pickup' ? 'pickup' : 'delivery';
+  const delivery = { method, address: method === 'delivery' ? clean(input.address, 300) : '' };
+  if (method === 'delivery' && delivery.address.length < 8) return { error: 'Please add the full delivery address.', field: 'address' };
+
+  const item = { type: 'card', no: card.no, title: card.title, size: (card.sizes || ['A5'])[0], envelope, envelopeName: ENVELOPES[envelope].name, price: base + extra };
+  return {
+    order: {
+      id: newId(14), status: 'unpaid', region, currency,
+      items: [item], total: item.price,
+      customer, delivery, note: clean(input.note, 300),
+      createdAt: new Date().toISOString()
+    }
+  };
+}
+
+function summary(o) {
+  return { id: o.id, number: o.number || null, status: o.status, name: o.customer.name, phone: o.customer.phone, email: o.customer.email,
+    items: o.items.map((i) => i.title + ' · ' + i.envelopeName), total: o.total, currency: o.currency, delivery: o.delivery,
+    note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done };
+}
+export async function saveIndex(s, o) {
+  const list = (await s.get(INDEX, { type: 'json' })) || [];
+  const at = list.findIndex((x) => x.id === o.id);
+  if (at >= 0) list[at] = summary(o); else list.unshift(summary(o));
+  await s.setJSON(INDEX, list.slice(0, 1000));
+}
+export async function listOrders(s) { return (await s.get(INDEX, { type: 'json' })) || []; }
+
+// Order numbers people can read out: ST-0001, ST-0002...
+async function nextNumber(s) {
+  for (let i = 0; i < 20; i++) {
+    const n = ((await s.get('counter/orders', { type: 'json' })) || 0) + 1;
+    const { modified } = await s.set('number/' + n, '1', { onlyIfNew: true });
+    if (modified) { await s.setJSON('counter/orders', n); return 'ST-' + String(n).padStart(4, '0'); }
+    await s.setJSON('counter/orders', n);
+  }
+  return 'ST-' + Date.now().toString(36).toUpperCase();
+}
+
+function lines(o) {
+  const d = o.delivery.method === 'pickup' ? 'Pickup (we’ll message you on WhatsApp to arrange it)' : 'Delivery to: ' + o.delivery.address;
+  return {
+    items: o.items.map((i) => i.title + ' (' + i.size + ', ' + i.envelopeName.toLowerCase() + ') · ' + money(i.price, o.currency)),
+    delivery: d
+  };
+}
+function emailHtml(title, intro, o, extra) {
+  const l = lines(o);
+  const row = (a, b) => '<tr><td style="padding:6px 0;color:#6B6B68;vertical-align:top;width:120px">' + esc(a) + '</td><td style="padding:6px 0;color:#1A0B45">' + b + '</td></tr>';
+  return '<!doctype html><html><body style="margin:0;background:#F6F1E7;padding:32px 16px;font:16px/1.55 Helvetica,Arial,sans-serif;color:#1A0B45">'
+    + '<div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:18px;padding:28px">'
+    + '<h1 style="margin:0 0 12px;font-size:24px">' + esc(title) + '</h1><p style="margin:0 0 18px">' + intro + '</p>'
+    + '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">'
+    + row('Order', esc(o.number)) + row('Card', l.items.map(esc).join('<br>')) + row('Paid', esc(money(o.total, o.currency)))
+    + row(o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery', esc(o.delivery.method === 'pickup' ? 'We’ll message you on WhatsApp to arrange it' : o.delivery.address))
+    + (o.note ? row('Note', esc(o.note)) : '') + (extra || '')
+    + '</table></div><p style="max-width:520px;margin:16px auto 0;font-size:13px;color:#6B6B68">Show and Tell Co · Everyday joy, printed to keep</p></body></html>';
+}
+function customerEmail(o) {
+  const l = lines(o);
+  return {
+    to: o.customer.email, replyTo: env('ORDERS_EMAIL'),
+    subject: 'Your Show and Tell order ' + o.number,
+    html: emailHtml('Thank you, ' + o.customer.name.split(' ')[0] + '!', 'We’ve got your order and payment. We’ll message you on WhatsApp at ' + esc(o.customer.phone) + ' about delivery or pickup.', o),
+    text: 'Thank you! Order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\nWe’ll message you on WhatsApp at ' + o.customer.phone + '.'
+  };
+}
+function shopEmail(o) {
+  const l = lines(o);
+  const extra = '<tr><td style="padding:6px 0;color:#6B6B68">Customer</td><td style="padding:6px 0">' + esc(o.customer.name) + '<br>' + esc(o.customer.email) + '<br>WhatsApp ' + esc(o.customer.phone) + '</td></tr>';
+  return {
+    to: env('ORDERS_EMAIL'), replyTo: o.customer.email,
+    subject: 'New order ' + o.number + ': ' + o.items.map((i) => i.title).join(', '),
+    html: emailHtml('New paid order', 'Paid online with Flutterwave' + (o.paid && o.paid.id ? ' (transaction ' + esc(o.paid.id) + ')' : '') + '.', o, extra),
+    text: 'New paid order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\n' + o.customer.name + ', ' + o.customer.email + ', WhatsApp ' + o.customer.phone + (o.note ? '\nNote: ' + o.note : '')
+  };
+}
+
+// Once Flutterwave confirms the payment. The "paid/<id>" entry makes sure this runs once,
+// even when the customer's return and the webhook arrive together.
+export async function finishOrderPayment(id, transactionId) {
+  const s = store();
+  let o = await s.get('order/' + id, { type: 'json' });
+  if (!o) return { error: 'not-found' };
+  if (o.status !== 'unpaid') return { order: await settled(s, o) };
+  const check = await checkPayment(transactionId, { txRef: o.txRef, amount: o.total, currency: o.currency });
+  if (!check.ok) return { order: o, notPaid: check.reason, status: check.status };
+  const { modified } = await s.set('paid/' + id, check.tx.id, { onlyIfNew: true });
+  if (!modified) return { order: await settled(s, await s.get('order/' + id, { type: 'json' })) };
+
+  o.status = 'paid';
+  o.paid = { by: 'flutterwave', ...check.tx };
+  o.number = await nextNumber(s);
+  await s.setJSON('order/' + id, o);
+  await saveIndex(s, o);
+  const sent = await sendEmail(customerEmail(o));
+  o.emails = { customer: sent.id ? 'sent' : (sent.error || sent.note || 'not sent') };
+  if (env('ORDERS_EMAIL')) { const shop = await sendEmail(shopEmail(o)); o.emails.shop = shop.id ? 'sent' : (shop.error || 'not sent'); }
+  o.finishedAt = new Date().toISOString();
+  await s.setJSON('order/' + id, o);
+  return { order: o };
+}
+
+// Waits for the other request to finish marking the order paid.
+async function settled(s, o) {
+  for (let i = 0; i < 15 && o && o.status === 'paid' && !o.finishedAt; i++) {
+    await new Promise((r) => setTimeout(r, 400));
+    o = await s.get('order/' + o.id, { type: 'json' });
+  }
+  return o;
+}
+
+// What the shop page shows the customer after paying.
+export function receiptView(o) {
+  return { number: o.number, total: money(o.total, o.currency), items: lines(o).items, delivery: lines(o).delivery, email: o.customer.email, phone: o.customer.phone };
+}
