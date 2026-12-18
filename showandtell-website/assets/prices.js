@@ -4,7 +4,8 @@
 var PRICES = {
   ng: {
     card: 3500,           // each card
-    cardBulk: { 5: 3250, 10: 3100 }, // price per card at that quantity (null = the normal card price). 10 cards is the most per order
+    cardBulk: null,       // price per card at 5 or 10, e.g. { 5: 3250, 10: 3100 }. null = every card is the normal card price. 10 cards is the most per order
+    kraftEnvelope: 500,   // added to each card when someone picks a kraft envelope instead of the free white one
     cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows [PRICE] until you set it
     classicTote: 10000,
     premiumTote: 20000,
@@ -22,6 +23,7 @@ var PRICES = {
   eu: {
     card: 6,
     cardBulk: { 5: 5.5, 10: 5.25 },
+    kraftEnvelope: null,
     cardA4Extra: null,
     classicTote: 10,
     premiumTote: 40,

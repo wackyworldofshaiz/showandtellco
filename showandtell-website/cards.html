@@ -262,6 +262,16 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 </div>
 </fieldset>
 
+<!-- Envelope: white is free, kraft costs kraftEnvelope in assets/prices.js per card -->
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="card-envelope" style="font-size: 16px; font-weight: 700">Envelope</label>
+<select id="card-envelope" onChange="{{ pickEnvelope }}" style="min-height: 56px; padding: 0 44px 0 16px; border-radius: 14px; border: 2px solid #E3DCF7; background: #FDFDFD url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231A0B45' stroke-width='2'/%3E%3C/svg%3E&quot;) no-repeat right 14px center / 20px; color: #1A0B45; font-family: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; cursor: pointer">
+<sc-for list="{{ envelopes }}" as="ev" hint-placeholder-count="2">
+<option value="{{ ev.id }}" selected="{{ ev.on }}">{{ ev.label }}</option>
+</sc-for>
+</select>
+</div>
+
 <!-- Order -->
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
@@ -283,7 +293,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <summary style="display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 20px; font-weight: 700"><span class="disp">Product description</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; transition: transform 0.2s"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#1A0B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
 <div style="padding: 0 0 24px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; font-size: 16px; line-height: 1.65; color: #3B2E6B">
 <p style="margin: 0">{{ card.desc }}</p>
-<p style="margin: 0">Every Show and Tell card is designed in-house and made in Nigeria, printed in bright colour with a pun worth keeping. It comes with an envelope and is blank inside, so you can write your own message.</p>
+<p style="margin: 0">Every Show and Tell card is designed in-house and made in Nigeria, printed in bright colour with a pun worth keeping. It comes with a white envelope (or a kraft one, if you pick it) and is blank inside, so you can write your own message.</p>
 </div>
 </details>
 <details class="acc" style="border-bottom: 1px solid #E3DCF7">
@@ -339,6 +349,12 @@ var PAPER = {
   ]
 };
 
+// Envelopes. White comes free; kraft adds kraftEnvelope (assets/prices.js) to each card.
+var ENVELOPES = [
+  { id: 'white', name: 'White envelope', priceKey: null },
+  { id: 'kraft', name: 'Kraft envelope', priceKey: 'kraftEnvelope' }
+];
+
 // Quantity options. 10 is the most one order can have. Bulk prices per card are set in cardBulk in assets/prices.js.
 var QTYS = [1, 5, 10];
 
@@ -367,7 +383,7 @@ class Component extends DCLogic {
     super(props);
     var self0 = this;
     window.addEventListener('regionchange', function () { self0.setState({}); });
-    this.state = { mode: 'list', card: '01', view: 'front', picked: { for: [], cat: [], size: [] }, q: '', railOpen: false, size: 'A5', qty: 1 };
+    this.state = { mode: 'list', card: '01', view: 'front', picked: { for: [], cat: [], size: [] }, q: '', railOpen: false, size: 'A5', qty: 1, envelope: 'white' };
     // A link like cards.html?card=03 opens that card; ?for=, ?cat=, ?size= and ?q= set the list filters.
     var params = new URLSearchParams(location.search);
     var want = params.get('card');
@@ -399,8 +415,10 @@ class Component extends DCLogic {
       var sizeExtra = size === 'A4' ? priceFor('cardA4Extra') : 0;
       var bulk = priceFor('cardBulk') || {};
       var base = bulk[qty] != null ? bulk[qty] : priceFor('card');
-      if (base == null || sizeExtra == null) return null;
-      return base + sizeExtra;
+      var env = ENVELOPES.filter(function (e) { return e.id === st.envelope; })[0] || ENVELOPES[0];
+      var envExtra = env.priceKey ? priceFor(env.priceKey) : 0;
+      if (base == null || sizeExtra == null || envExtra == null) return null;
+      return base + sizeExtra + envExtra;
     }
     var unit = unitFor(st.qty);
     var total = unit == null ? null : unit * st.qty;
@@ -492,7 +510,15 @@ class Component extends DCLogic {
         pick: function () { self.setState({ size: id }); }
       };
     });
-    var orderMsg = "Hi Show and Tell! I'd like " + st.qty + ' x the card "' + card.title + '" in ' + size
+    var envelope = ENVELOPES.filter(function (e) { return e.id === st.envelope; })[0] || ENVELOPES[0];
+    var envelopes = ENVELOPES.map(function (e) {
+      var ex = e.priceKey ? priceFor(e.priceKey) : 0;
+      return { id: e.id, on: e.id === envelope.id, label: e.name + (e.priceKey ? (ex == null ? ' · [PRICE]' : ' · +' + money(ex) + ' per card') : ' · free') };
+    });
+    // Junior cards aren't for sale yet: they show Available soon.
+    var isJunior = (c0.for || []).indexOf('junior') >= 0 && (c0.for || []).indexOf('adults') < 0;
+    var cardOpen = isOpen('cards') && !isJunior;
+    var orderMsg = "Hi Show and Tell! I'd like " + st.qty + ' x the card "' + card.title + '" in ' + size + ', with a ' + envelope.name.toLowerCase()
       + (total != null ? ' (' + money(total) + ')' : '') + '.' + regionNote();
 
     return {
@@ -525,7 +551,9 @@ class Component extends DCLogic {
       unitLabel: money(unit),
       totalLine: total == null ? 'Total shown once the card price is set' : 'Total for ' + (st.qty === 1 ? '1 card' : st.qty + ' cards') + ': ' + money(total),
       totalShort: total == null ? '[TOTAL]' : money(total),
-      shopOpen: SHOP_OPEN, shopClosed: !SHOP_OPEN, soonLabel: SOON_LABEL,
+      shopOpen: cardOpen, shopClosed: !cardOpen, soonLabel: SOON_LABEL,
+      envelopes: envelopes,
+      pickEnvelope: function (e) { self.setState({ envelope: e.target.value }); },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg),
       digitalLink: 'send-a-card.html?card=' + encodeURIComponent(c0.no),
     };
