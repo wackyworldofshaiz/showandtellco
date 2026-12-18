@@ -235,7 +235,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 22px; border-bottom: 1px solid #E3DCF7">
-<p style="margin: 0; font-size: 30px; font-weight: 700">{{ unitLabel }} <span style="font-size: 16px; font-weight: 500; color: #3B2E6B">per card</span></p>
+<p style="margin: 0; font-size: 30px; font-weight: 700">{{ unitLabel }}</p>
 <p style="margin: 0; font-size: 15px; color: #3B2E6B">{{ totalLine }}</p>
 </div>
 
@@ -245,19 +245,6 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ sizes }}" as="sz" hint-placeholder-count="2">
 <button class="opt" type="button" aria-pressed="{{ sz.on }}" onClick="{{ sz.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 64px; padding: 10px 14px; border-radius: 14px; border: {{ sz.border }}; background: #FDFDFD; color: #1A0B45; font-family: inherit; text-align: left; cursor: pointer"><span style="font-size: 15px; font-weight: 700">{{ sz.name }}</span><span style="font-size: 13px; color: #3B2E6B">{{ sz.note }}</span></button>
-</sc-for>
-</div>
-</fieldset>
-
-<!-- Quantity -->
-<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">Quantity: <span style="font-weight: 500">{{ qtyName }}</span></legend>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{ qtys }}" as="q" hint-placeholder-count="3">
-<button class="opt" type="button" aria-pressed="{{ q.on }}" onClick="{{ q.pick }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px; border-radius: 14px; border: {{ q.border }}; background: #FDFDFD; color: #1A0B45; font-family: inherit; cursor: pointer">
-<span style="font-size: 16px; font-weight: 700">{{ q.label }}</span>
-<span style="font-size: 12px; color: #3B2E6B">{{ q.total }}</span>
-</button>
 </sc-for>
 </div>
 </fieldset>
@@ -355,8 +342,9 @@ var ENVELOPES = [
   { id: 'kraft', name: 'Kraft envelope', priceKey: 'kraftEnvelope' }
 ];
 
-// Quantity options. 10 is the most one order can have. Bulk prices per card are set in cardBulk in assets/prices.js.
-var QTYS = [1, 5, 10];
+// Quantity options. One card per order for now: put back [1, 5, 10] and the Quantity buttons
+// (see git history) to sell more. Bulk prices per card are set in cardBulk in assets/prices.js.
+var QTYS = [1];
 
 // The cards (CARDS) are in assets/catalog.js.
 // ---------- End of settings ----------
@@ -513,12 +501,12 @@ class Component extends DCLogic {
     var envelope = ENVELOPES.filter(function (e) { return e.id === st.envelope; })[0] || ENVELOPES[0];
     var envelopes = ENVELOPES.map(function (e) {
       var ex = e.priceKey ? priceFor(e.priceKey) : 0;
-      return { id: e.id, on: e.id === envelope.id, label: e.name + (e.priceKey ? (ex == null ? ' · [PRICE]' : ' · +' + money(ex) + ' per card') : ' · free') };
+      return { id: e.id, on: e.id === envelope.id, label: e.name + (e.priceKey ? (ex == null ? ' · [PRICE]' : ' · +' + money(ex)) : ' · free') };
     });
     // Junior cards aren't for sale yet: they show Available soon.
     var isJunior = (c0.for || []).indexOf('junior') >= 0 && (c0.for || []).indexOf('adults') < 0;
     var cardOpen = isOpen('cards') && !isJunior;
-    var orderMsg = "Hi Show and Tell! I'd like " + st.qty + ' x the card "' + card.title + '" in ' + size + ', with a ' + envelope.name.toLowerCase()
+    var orderMsg = "Hi Show and Tell! I'd like the card \"" + card.title + '" in ' + size + ', with a ' + envelope.name.toLowerCase()
       + (total != null ? ' (' + money(total) + ')' : '') + '.' + regionNote();
 
     return {
@@ -549,7 +537,7 @@ class Component extends DCLogic {
       paperPoints: PAPER.points,
       qtys: qtys, qtyName: st.qty === 1 ? '1 card' : st.qty + ' cards',
       unitLabel: money(unit),
-      totalLine: total == null ? 'Total shown once the card price is set' : 'Total for ' + (st.qty === 1 ? '1 card' : st.qty + ' cards') + ': ' + money(total),
+      totalLine: total == null ? 'Total shown once the card price is set' : 'One card per order',
       totalShort: total == null ? '[TOTAL]' : money(total),
       shopOpen: cardOpen, shopClosed: !cardOpen, soonLabel: SOON_LABEL,
       envelopes: envelopes,
