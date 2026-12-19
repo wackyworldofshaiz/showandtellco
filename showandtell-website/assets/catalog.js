@@ -309,11 +309,28 @@ var INVITATIONS = [
 ];
 
 
+// ---------- Notebooks ----------
+// Slim, thread-stitched, line-ruled notebooks. One product: the designs vary, so buyers pay first and
+// we tell them on WhatsApp which designs are available. Product page: notebook.html. Price: notebook in prices.js.
+var NOTEBOOK = {
+  id: 'notebook',
+  name: 'Slim notebook',
+  tagline: 'Thread-stitched, line ruled, and slim enough for any bag.',
+  desc: 'A slim notebook with a bright cover, stitched with thread at the spine, and line-ruled pages inside. The designs vary and change often: pay for yours, and we’ll message you on WhatsApp with the designs we have so you can pick your favourite.',
+  img: 'images/notebooks/notebooks-flatlay.webp',
+  gallery: [
+    { src: 'images/notebooks/notebooks-flatlay.webp', alt: 'Eight slim notebooks on pink marble, each with a different bright cover: dogs, a dalmatian, a lobster, cats, a cat in sunglasses, a martini, a snail and a dog in a headscarf' }
+  ],
+  facts: ['Thread-stitched spine', 'Line ruled', 'Slim'],
+  bg: '#F6D5CF',
+  priceKey: 'notebook'
+};
+
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
 // cards as 'card-01', designs as 'p24', blanks as 'classic', 'pocket' or 'tee',
 // Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
-// sticker packs as 'stickers-lagos-life'.
+// sticker packs as 'stickers-lagos-life', notebooks as 'notebook'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
 // 'all-cards' and 'all-designs' add every card or design.
 // 'bestsellers' and 'new-arrivals' also decide the BESTSELLER and NEW badges:
@@ -389,16 +406,28 @@ var COLLECTIONS = {
   'stationery': {
     title: 'Stationery',
     kicker: 'Show and Tell',           // the script line above the title in the banner
-    intro: 'Stickers and sketchbooks with our favourite designs, for your desk, your bag and everything in between.',
+    intro: 'Stickers, sketchbooks and notebooks with our favourite designs, for your desk, your bag and everything in between.',
     colour: '#FFE3F2',
     sections: [
       { id: 'sketchbooks', title: 'Sketchbooks', note: 'Spiral sketchbooks with our covers. Only 5 of each.',
         items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'] },
+      { id: 'notebooks', title: 'Notebooks', note: 'Slim, thread-stitched and line ruled. Designs vary: pick yours with us on WhatsApp after you pay.',
+        items: ['notebook'] },
       { id: 'stickers', title: 'Sticker packs', note: '10 stickers in every pack, plus a free logo sticker.',
         items: ['stickers-lagos-life', 'stickers-japa-1', 'stickers-japa-2'] }
     ],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first stickers and sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
+    fallback: ['p19', 'p05', 'card-11', 'classic']
+  },
+  'notebooks': {
+    title: 'Notebooks',
+    kicker: 'Show and Tell',
+    intro: 'Slim notebooks, stitched with thread at the spine and line ruled inside. The designs vary: pay for yours, then pick your favourite with us on WhatsApp.',
+    colour: '#FFE3F2',
+    items: ['notebook'],
+    emptyTitle: 'Coming soon',
+    emptyText: 'Our notebooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'classic']
   },
   'pins': {
@@ -533,6 +562,10 @@ function catalogItem(id) {
     if (!sp) return null;
     return { id: id, group: 'Stationery', kind: 'Sticker pack · 10 stickers', name: sp.name, img: sp.img, fit: 'contain',
       href: 'stickers.html#packs', price: priceFor('stickerPack'), from: false, cat: 'Sticker pack' };
+  }
+  if (id === 'notebook') {
+    return { id: id, group: 'Stationery', kind: 'Notebook · designs vary', name: NOTEBOOK.name, img: NOTEBOOK.img, fit: 'cover', bg: NOTEBOOK.bg,
+      href: 'notebook.html', price: priceFor(NOTEBOOK.priceKey), from: false, cat: 'Notebook' };
   }
   if (id.indexOf('sketchbook-') === 0) {
     var sb = SKETCHBOOKS.find(function (x) { return 'sketchbook-' + x.id === id; });

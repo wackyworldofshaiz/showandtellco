@@ -18,6 +18,7 @@ var PRICES = {
     stickerPack: 12000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
+    notebook: 4500,       // each slim notebook (notebook.html)
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
@@ -36,6 +37,7 @@ var PRICES = {
     stickerPack: 5,
     digitalInvitation: null,
     sketchbook: 5,
+    notebook: null,
     digitalCard: 2
   }
 };

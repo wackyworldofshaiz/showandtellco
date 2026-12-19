@@ -272,13 +272,16 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <textarea id="tote-notes" class="field" rows="3" maxlength="300" value="{{ notes }}" onChange="{{ onNotes }}" placeholder="A deadline, a gift note, anything else..." style="width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 2px solid #CFC6F2; background: #FDFDFD; font-family: inherit; font-size: 16px; line-height: 1.5; color: #1A0B45; resize: vertical"></textarea>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 20px; background: #E4EE3F">
-<p style="margin: 0; font-size: 15px; line-height: 1.5">Send us your design and a screenshot. We'll confirm the price and timing, then press every print and patch on by hand.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{ orderText }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
-<a href="{{ waLink }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-size: 16px; font-weight: 700; text-decoration: none">Order on WhatsApp</a>
+<button type="button" onClick="{{ buy }}" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Buy now · {{ total }}</button>
 </sc-if>
 <sc-if value="{{ shopClosed }}" hint-placeholder-val="{{ true }}">
 <span aria-disabled="true" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #E6E6E3; color: #6B6B68; font-size: 16px; font-weight: 700; cursor: not-allowed">{{ soonLabel }}</span>
+</sc-if>
+<sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; border: 2px solid #1A0B45; color: #1A0B45; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">Order on WhatsApp</a>
 </sc-if>
 <a href="cards.html" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; border: 2px solid #1A0B45; color: #1A0B45; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">Add a matching card</a>
 </div>
@@ -300,6 +303,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <script src="assets/menu.js"></script>
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/checkout.js"></script>
 <script>
 // ---------- Your settings ----------
 // The WhatsApp number is WHATSAPP_NUMBER in assets/header.js.
@@ -401,6 +405,22 @@ class Component extends DCLogic {
     // A link like build-your-tote.html?style=tee starts building on that blank.
     var want = STYLES.find(function (s) { return s.id === new URLSearchParams(location.search).get('style'); });
     if (want) Object.assign(this.state, { mode: 'build', style: want.id, colour: want.colours[0] });
+    // A link like build-your-tote.html?view=... (from a paid order, in the staff portal and the emails)
+    // opens that customer's tote with every design where they put it.
+    try {
+      var view = new URLSearchParams(location.search).get('view');
+      if (view) {
+        var v = JSON.parse(atob(view.replace(/-/g, '+').replace(/_/g, '/')));
+        var vs = STYLES.find(function (s) { return s.id === v.st; });
+        if (vs) {
+          var self1 = this;
+          var placed0 = (v.d || []).filter(function (q) { return patchInfo(q[0]); }).map(function (q) {
+            return { uid: self1.nextId(), pid: q[0], type: q[1], x: q[2], y: q[3], s: q[4], r: q[5], side: q[6] ? 'back' : 'front' };
+          });
+          Object.assign(this.state, { mode: 'build', step: 3, style: vs.id, colour: vs.colours[0], placed: placed0 });
+        }
+      }
+    } catch (e) {}
   }
 
   nextId() { this.uid += 1; return this.uid; }
@@ -555,6 +575,9 @@ class Component extends DCLogic {
       return { label: (sd === 'front' ? 'Front' : 'Back') + (n ? ' (' + n + ')' : ''), on: on ? 'true' : 'false', bg: on ? '#5D1AFA' : 'transparent', fg: on ? '#FDFDFD' : '#1A0B45', pick: function () { self.setState({ side: sd, sel: null }); } };
     });
     var total = totalLabel(totalFor(style.id, st.placed));
+    // Totes can be paid for online (OPEN_NOW.totes in assets/header.js). T-shirts wait for SHOP_OPEN.
+    var isTote = style.id !== 'tee';
+    var canBuy = isTote ? isOpen('totes') && totalFor(style.id, st.placed) != null : SHOP_OPEN;
     var msg = "Hi Show and Tell! I'd like a " + style.name + ' in ' + c.name + ' with ' + st.placed.length
       + (st.placed.length === 1 ? ' design: ' : ' designs: ') + (names.length ? names.join(', ') : 'none yet') + '.'
       + (st.notes.trim() ? ' Notes: ' + st.notes.trim() : '')
@@ -572,7 +595,19 @@ class Component extends DCLogic {
       maxLabel: st.placed.length + ' of ' + MAX_DESIGNS + ' added',
       hint: full ? 'That’s the limit. Remove a design to add another.' : (st.placed.length ? 'Drag designs to move them. Tap one to edit it.' : 'Ready for designs.'),
       total: total, notes: st.notes,
-      shopOpen: SHOP_OPEN, shopClosed: !SHOP_OPEN, soonLabel: SOON_LABEL,
+      shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,
+      orderText: canBuy
+        ? 'Pay online and we’ll press every print and patch on by hand. Ready in 3 working days. Delivery is paid separately: we message you on WhatsApp with the fee.'
+        : 'Send us your design and a screenshot. We’ll confirm the price and timing, then press every print and patch on by hand.',
+      buy: function () {
+        openCheckout({
+          order: { item: 'tote', style: style.id, notes: st.notes,
+            designs: st.placed.map(function (p) { return { pid: p.pid, type: itemType(p), side: p.side || 'front', x: p.x, y: p.y, s: p.s, r: p.r }; }) },
+          title: style.name,
+          sub: st.placed.length + (st.placed.length === 1 ? ' design' : ' designs') + ', pressed on by us',
+          total: total
+        });
+      },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg),
       toStep2: function () { self.setState({ step: 2 }); },
       toStep3: function () { self.setState({ step: 3, sel: null }); },

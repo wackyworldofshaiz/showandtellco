@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { cards: true, sketchbooks: true, stickers: true, patches: true, storyKits: true };
+var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, stickers: true, patches: true, storyKits: true, totes: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------
@@ -46,7 +46,8 @@ function imgAt(src, width) {
 var NAV = [
   { page: 'stationery', label: 'Stationery', href: 'stationery.html', children: [
     { label: 'Stickers', href: 'stickers.html' },
-    { label: 'Sketchbooks', href: 'sketchbooks.html' }
+    { label: 'Sketchbooks', href: 'sketchbooks.html' },
+    { label: 'Notebooks', href: 'notebooks.html' }
   ] },
   { page: 'cards', label: 'Cards', href: 'cards.html', children: [
     { label: 'Physical cards', href: 'cards.html' },

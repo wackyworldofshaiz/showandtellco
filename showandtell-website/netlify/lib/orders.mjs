@@ -1,6 +1,6 @@
 // Shop orders paid online with Flutterwave, one product per order: a printed card (cards.html),
-// sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html) or
-// Story Kits (story-kit.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
+// sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html),
+// Story Kits (story-kit.html), notebooks (notebook.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
 // the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
@@ -69,6 +69,8 @@ export function returnPath(i) {
   if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
   if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
   if (i.type === 'stickers') return '/stickers.html?';
+  if (i.type === 'notebook') return '/notebook.html?';
+  if (i.type === 'tote') return '/build-your-tote.html?';
   return '/cards.html?';
 }
 
@@ -76,6 +78,51 @@ export function returnPath(i) {
 async function pickItem(input, origin, prices) {
   const qtyOf = () => { const q = Math.floor(Number(input.qty)); return q >= 1 && q <= 10 ? q : 0; };
   const priced = (unit, what) => (typeof unit === 'number' && unit > 0 ? null : { error: what + ' don’t have a price here yet. Please order on WhatsApp for now.' });
+
+  if (input.item === 'notebook') {
+    const unit = prices.notebook;
+    const bad = priced(unit, 'Notebooks');
+    if (bad) return bad;
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
+    const gift = !!input.gift;
+    return { item: { type: 'notebook', id: 'notebook', title: 'Slim notebook', qty, gift, unit, price: unit * qty,
+      detail: qty + (qty === 1 ? ' notebook' : ' notebooks') + ', design to pick on WhatsApp' + (gift ? ', gift note' : '') } };
+  }
+
+  if (input.item === 'tote') {
+    const blanks = await loadList(origin, 'BLANKS');
+    const blank = blanks.find((b) => b.id === clean(input.style, 20));
+    if (!blank) return { error: 'Please pick a tote first.' };
+    if (blank.kind !== 'Tote') return { error: 'T-shirts can’t be bought online yet. Please order on WhatsApp for now.' };
+    const base = prices[blank.priceKey];
+    const bad = priced(base, 'Totes');
+    if (bad) return bad;
+    const list = Array.isArray(input.designs) ? input.designs : [];
+    if (list.length > 10) return { error: 'That’s more than 10 designs. Please remove some.' };
+    const designs = await loadList(origin, 'PATCHES');
+    const own = (d) => d.prices && d.prices[input.region === 'eu' ? 'eu' : 'ng'];
+    const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) * 10) / 10 || 0));
+    const placed = [];
+    let sum = base;
+    for (const x of list) {
+      const d = designs.find((q) => q.id === clean(x && x.pid, 20));
+      const type = clean(x && x.type, 10);
+      const types = (d && d.types) || ['print', 'patch'];
+      const has = d && (types.indexOf(type) >= 0 || (type === 'pin' && d.pinSrc));
+      if (!has) return { error: 'One of the designs on your tote wasn’t found. Please remove it and add it again.' };
+      const p = own(d) && own(d)[type] != null ? own(d)[type] : prices[type];
+      if (typeof p !== 'number' || p < 0) return { error: 'Some designs don’t have a price here yet. Please order on WhatsApp for now.' };
+      sum += p;
+      placed.push({ pid: d.id, name: d.name, type, price: p, side: x.side === 'back' ? 'back' : 'front',
+        x: num(x.x, 0, 100), y: num(x.y, 0, 100), s: num(x.s, 0, 4), r: num(x.r, -360, 360) });
+    }
+    const view = Buffer.from(JSON.stringify({ st: blank.id, d: placed.map((q) => [q.pid, q.type, q.x, q.y, q.s, q.r, q.side === 'back' ? 1 : 0]) })).toString('base64url');
+    const names = placed.map((q) => q.name + ' (' + q.type + ')');
+    return { item: { type: 'tote', id: blank.id, title: blank.name, qty: 1, designs: placed, notes: clean(input.notes, 300), price: sum,
+      layoutUrl: origin + '/build-your-tote.html?view=' + view,
+      detail: placed.length ? placed.length + (placed.length === 1 ? ' design: ' : ' designs: ') + names.join(', ') : 'no designs' } };
+  }
 
   if (input.item === 'stickers') {
     const packs = await loadList(origin, 'STICKER_PACKS');
@@ -181,7 +228,8 @@ export async function buildOrder(input, origin) {
 
 function summary(o) {
   return { id: o.id, number: o.number || null, status: o.status, name: o.customer.name, phone: o.customer.phone, email: o.customer.email,
-    items: o.items.map((i) => i.title + ' · ' + detailOf(i)), total: o.total, currency: o.currency, delivery: o.delivery,
+    items: o.items.map((i) => i.title + ' · ' + detailOf(i) + (i.notes ? ' · Notes: ' + i.notes : '')),
+    links: o.items.filter((i) => i.layoutUrl).map((i) => i.layoutUrl), total: o.total, currency: o.currency, delivery: o.delivery,
     note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done };
 }
 export async function saveIndex(s, o) {
@@ -220,6 +268,8 @@ function emailHtml(title, intro, o, extra) {
     + '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">'
     + row('Order', esc(o.number)) + row('Order details', l.items.map(esc).join('<br>')) + row('Paid', esc(money(o.total, o.currency)))
     + row(o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery', esc(o.delivery.method === 'pickup' ? 'We’ll message you on WhatsApp to arrange it' : o.delivery.address))
+    + o.items.filter((i) => i.layoutUrl).map((i) => row('Layout', '<a href="' + esc(i.layoutUrl) + '" style="color:#5D1AFA">See the ' + esc(i.title.toLowerCase()) + ' design</a>')).join('')
+    + o.items.filter((i) => i.notes).map((i) => row('Notes', esc(i.notes))).join('')
     + (o.note ? row('Note', esc(o.note)) : '') + (extra || '')
     + '</table></div><p style="max-width:520px;margin:16px auto 0;font-size:13px;color:#6B6B68">Show and Tell Co · Everyday joy, printed to keep</p></body></html>';
 }
