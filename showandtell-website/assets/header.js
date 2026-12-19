@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, earrings: true, stickers: true, patches: true, storyKits: true, totes: true };
+var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, earrings: true, giftWrap: true, stickers: true, patches: true, storyKits: true, totes: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------
@@ -71,7 +71,8 @@ var NAV = [
     { label: 'For him', href: 'holiday-gift-guide.html#for-him' },
     { label: 'For the foodie', href: 'holiday-gift-guide.html#for-the-foodie' },
     { label: 'For kids', href: 'holiday-gift-guide.html#for-kids' },
-    { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' }
+    { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' },
+    { label: 'Gift wrapping', href: 'gift-wrapping.html' }
   ] },
   { page: 'all-products', label: 'All products', href: 'all-products.html' },
   { page: 'play', label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
