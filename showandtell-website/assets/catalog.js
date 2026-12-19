@@ -581,10 +581,10 @@ function catalogItem(id) {
       href: 'patches.html?design=' + d.id + '&type=' + t, price: priceOf(d, t), from: false, cat: d.cat };
   }
   if (d) {
-    var set = typesOf(d).map(function (t) { return priceOf(d, t); }).filter(function (n) { return n != null; });
     var labels = typesOf(d).map(function (t) { return t; });
     return { id: id, group: 'Designs', kind: labels.join(', ').replace(/^./, function (m) { return m.toUpperCase(); }), name: d.name, img: d.src, fit: 'contain', href: 'patches.html?design=' + d.id,
-      price: set.length ? Math.min.apply(null, set) : null, from: set.length > 1, cat: d.cat };
+      // The price of the type the design opens as: patch if it comes as one, else its first type.
+      price: priceOf(d, typesOf(d).indexOf('patch') >= 0 ? 'patch' : typesOf(d)[0]), from: false, cat: d.cat };
   }
   var b = BLANKS.find(function (x) { return x.id === id; });
   if (b) return { id: id, group: 'Totes and tees', kind: b.kind + ', build your own', name: b.name, img: b.img, fit: 'contain', href: 'build-your-tote.html?style=' + b.id, price: priceFor(b.priceKey), from: true, cat: b.kind };
