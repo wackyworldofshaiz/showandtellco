@@ -114,7 +114,7 @@ var BLANKS = [
   { id: 'white-canvas', name: 'White canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteCanvasBag', img: 'images/totes/white-canvas-bag.webp' },
   { id: 'black-canvas', name: 'Black canvas bag', kind: 'Tote', size: 'Small', priceKey: 'blackCanvasBag', img: 'images/totes/black-canvas-bag.webp' },
   { id: 'white-blue', name: 'White and blue canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteBlueBag', img: 'images/totes/white-blue-canvas-bag.webp' },
-  { id: 'jean-hobo', name: 'Jean hobo bag', kind: 'Tote', priceKey: 'jeanHoboBag', img: 'images/totes/jean-hobo-bag.webp' },
+  { id: 'jean-hobo', name: 'Jean hobo bag', kind: 'Tote', size: 'Medium', priceKey: 'jeanHoboBag', img: 'images/totes/jean-hobo-bag.webp' },
   { id: 'black-xl', name: 'Black XL tote', kind: 'Tote', size: 'XL', priceKey: 'blackXlTote', img: 'images/totes/black-xl-tote.webp' },
   // zipPriceKey: the bag also comes with a zip, at that price.
   { id: 'logo-black', name: 'Show and Tell tote, black', kind: 'Tote', size: 'Large', priceKey: 'logoTote', zipPriceKey: 'logoToteZip', img: 'images/totes/logo-tote-black.webp' },
