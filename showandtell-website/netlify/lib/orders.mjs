@@ -32,7 +32,7 @@ export function money(n, currency) {
 }
 
 // A list (CARDS, SKETCHBOOKS) from the site's own assets/catalog.js, so names, Junior cards and stock match the shop.
-async function loadList(origin, name) {
+export async function loadList(origin, name) {
   const res = await fetch(origin + '/assets/catalog.js', { cache: 'no-store' });
   if (!res.ok) throw new Error('Could not read the catalogue.');
   const js = await res.text();
@@ -370,17 +370,25 @@ export async function deleteManualOrder(s, id) {
 }
 
 // Naira totals of paid orders, for the cards at the top of the portal's Orders. Days are Lagos days.
-export function orderStats(list) {
+// costOf(order summary): { cost, missing } (see lib/costs.mjs); without it there's no profit.
+export function orderStats(list, costOf) {
   const lagos = (t) => new Date(t + 3600e3); // UTC+1, no daylight saving
   const now = lagos(Date.now());
   const today = now.toISOString().slice(0, 10), month = today.slice(0, 7);
   const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (now.getUTCDay() + 6) % 7)).toISOString().slice(0, 10);
-  const out = { today: { total: 0, count: 0 }, week: { total: 0, count: 0 }, month: { total: 0, count: 0 }, all: { total: 0, count: 0 }, unpaid: 0 };
+  const blank = () => ({ total: 0, count: 0, cost: 0, profit: 0, missing: 0 });
+  const out = { today: blank(), week: blank(), month: blank(), all: blank(), unpaid: 0, missingNames: [] };
   for (const o of list) {
     if (o.currency !== 'NGN') continue;
     if (o.status !== 'paid') { out.unpaid++; continue; }
     const d = lagos(Date.parse(o.paidAt || o.createdAt)).toISOString().slice(0, 10);
-    const add = (k) => { out[k].total += Number(o.total) || 0; out[k].count++; };
+    const c = costOf ? costOf(o) : { cost: 0, missing: [] };
+    for (const n of c.missing) if (!out.missingNames.includes(n) && out.missingNames.length < 12) out.missingNames.push(n);
+    const add = (k) => {
+      const x = out[k], t = Number(o.total) || 0;
+      x.total += t; x.count++; x.cost += c.cost; x.profit += t - c.cost;
+      if (c.missing.length) x.missing++;
+    };
     add('all');
     if (d.slice(0, 7) === month) add('month');
     if (d >= monday) add('week');
