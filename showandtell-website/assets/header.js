@@ -10,7 +10,7 @@ var ANNOUNCEMENTS = [
   'New: Story Kits. Only 10 made',
   'Totes made online, ready in 3 days',
   'Patch bar in Abuja and Barcelona',
-  'Prints <span data-price="print"></span> · patches <span data-price="patch"></span> · pins from <span data-price="pin"></span>'
+  'Prints <span data-price="print"></span> · patches <span data-price="patch"></span> · pins <span data-price="pin"></span>'
 ];
 
 // ---------- Your WhatsApp number ----------
@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, earrings: true, giftWrap: true, stickers: true, patches: true, storyKits: true, totes: true };
+var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, earrings: true, pins: true, giftWrap: true, stickers: true, patches: true, storyKits: true, totes: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------

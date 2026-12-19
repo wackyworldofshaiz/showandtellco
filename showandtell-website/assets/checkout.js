@@ -27,6 +27,8 @@
     + '.ck-go[disabled]{opacity:.6;cursor:wait}'
     + '.ck-x{align-self:center;min-height:44px;border:0;background:none;color:#3B2E6B;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}'
     + '.ck-msg p{margin:0;font-size:16px;line-height:1.55}'
+    + '.ck-skip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:12px 14px;border-radius:14px;border:2px dashed #CFC6F2;font-size:14px;color:#3B2E6B}'
+    + '.ck-skip button{border:0;background:none;padding:6px 0;color:#5D1AFA;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}'
     + '@media (max-width:480px){.ck-two{grid-template-columns:1fr}}';
   var style = document.createElement('style');
   style.textContent = css;
@@ -51,14 +53,16 @@
       '<form novalidate>'
       + '<h2 class="disp">Your details</h2>'
       + '<div class="ck-sum"><span>' + esc(o.title) + '<br><small>' + esc(o.sub) + '</small></span><b>' + esc(o.total) + '</b></div>'
-      + '<label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" required value="' + esc(me.name) + '"></label>'
+      + '<div class="ck-skip"><span data-skip-text>In a hurry? Only your email is needed.</span><button type="button" data-skip>Skip the rest</button></div>'
+      + '<label data-full>Your name<input type="text" name="name" autocomplete="name" maxlength="80" required value="' + esc(me.name) + '"></label>'
       + '<label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required value="' + esc(me.email) + '"><small>We email your receipt here.</small></label>'
-      + '<label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" maxlength="30" required placeholder="With country code, e.g. +234" value="' + esc(me.phone) + '"><small>We message you here about delivery or pickup.</small></label>'
-      + '<fieldset><legend>How do you want it?</legend><div class="ck-two">'
+      + '<label data-full>WhatsApp number<input type="tel" name="phone" autocomplete="tel" maxlength="30" required placeholder="With country code, e.g. +234" value="' + esc(me.phone) + '"><small>We message you here about delivery or pickup.</small></label>'
+      + '<fieldset data-full><legend>How do you want it?</legend><div class="ck-two">'
       + '<label class="ck-opt"><input type="radio" name="delivery" value="delivery"' + (me.delivery !== 'pickup' ? ' checked' : '') + '> Delivery</label>'
       + '<label class="ck-opt"><input type="radio" name="delivery" value="pickup"' + (me.delivery === 'pickup' ? ' checked' : '') + '> Pickup</label>'
       + '</div><small>Delivery isn’t included in this price. <b>In Abuja</b>, we use local delivery apps: we check the fee on the app, and that’s what you pay. <b>Elsewhere in Nigeria</b>, we send it with our delivery partners and charge what they charge. We’ll message you on WhatsApp with the fee before we send it, or to arrange pickup.</small></fieldset>'
       + '<label data-address>Delivery address<textarea name="address" autocomplete="street-address" maxlength="300">' + esc(me.address) + '</textarea></label>'
+      + '<p class="ck-skip" data-skipped hidden>After you pay, message us on WhatsApp at +234 705 777 6753 (or reply to your receipt email) with your order number, and we’ll sort out delivery or pickup with you.</p>'
       + '<label>Note for us (optional)<textarea name="note" maxlength="300" placeholder="Anything we should know?"></textarea></label>'
       + '<p class="ck-err" role="alert" hidden></p>'
       + '<button class="ck-go" type="submit">Pay ' + esc(o.total) + '</button>'
@@ -66,8 +70,17 @@
       + '<button class="ck-x" type="button" data-close>Cancel</button>'
       + '</form>');
     var form = d.querySelector('form'), err = d.querySelector('.ck-err'), go = d.querySelector('.ck-go');
-    function syncAddress() { d.querySelector('[data-address]').hidden = form.elements.delivery.value === 'pickup'; }
+    // Skip: only the email is sent (Flutterwave needs one for the receipt); the buyer sorts out delivery on WhatsApp after paying.
+    var skip = false;
+    function syncAddress() {
+      Array.prototype.forEach.call(d.querySelectorAll('[data-full]'), function (el) { el.hidden = skip; });
+      d.querySelector('[data-address]').hidden = skip || form.elements.delivery.value === 'pickup';
+      d.querySelector('[data-skipped]').hidden = !skip;
+      d.querySelector('[data-skip-text]').textContent = skip ? 'Just your email, then pay.' : 'In a hurry? Only your email is needed.';
+      d.querySelector('[data-skip]').textContent = skip ? 'Add my details instead' : 'Skip the rest';
+    }
     syncAddress();
+    d.querySelector('[data-skip]').addEventListener('click', function () { skip = !skip; err.hidden = true; syncAddress(); form.elements.email.focus(); });
     form.addEventListener('change', syncAddress);
     d.querySelector('[data-close]').addEventListener('click', function () { d.close(); });
     form.addEventListener('submit', function (e) {
@@ -75,10 +88,12 @@
       err.hidden = true;
       var body = Object.assign({}, o.order, {
         region: typeof region === 'function' ? region() : 'ng',
-        name: form.elements.name.value, email: form.elements.email.value, phone: form.elements.phone.value,
-        delivery: form.elements.delivery.value, address: form.elements.address.value, note: form.elements.note.value
+        email: form.elements.email.value, note: form.elements.note.value
+      }, skip ? { skip: true } : {
+        name: form.elements.name.value, phone: form.elements.phone.value,
+        delivery: form.elements.delivery.value, address: form.elements.address.value
       });
-      try { localStorage.setItem(SAVED, JSON.stringify({ name: body.name, email: body.email, phone: body.phone, delivery: body.delivery, address: body.address })); } catch (x) {}
+      try { localStorage.setItem(SAVED, JSON.stringify(skip ? Object.assign(saved(), { email: body.email }) : { name: body.name, email: body.email, phone: body.phone, delivery: body.delivery, address: body.address })); } catch (x) {}
       go.disabled = true; go.textContent = 'Opening the payment page…';
       fetch('/api/orders/create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
@@ -117,7 +132,9 @@
         window.dispatchEvent(new Event('orderpaid'));
         box.innerHTML = '<h2 class="disp">Thank you!</h2>'
           + '<div class="ck-sum"><span>Order ' + esc(res.number) + '<br><small>' + res.items.map(esc).join('<br>') + '</small></span><b>' + esc(res.total) + '</b></div>'
-          + '<p>Your payment went through. We’ve emailed a receipt to ' + esc(res.email) + ' and we’ll message you on WhatsApp at ' + esc(res.phone) + ' about ' + (/^Pickup/.test(res.delivery) ? 'pickup' : 'delivery') + '.</p>'
+          + (res.phone
+            ? '<p>Your payment went through. We’ve emailed a receipt to ' + esc(res.email) + ' and we’ll message you on WhatsApp at ' + esc(res.phone) + ' about ' + (/^Pickup/.test(res.delivery) ? 'pickup' : 'delivery') + '.</p>'
+            : '<p>Your payment went through. We’ve emailed a receipt to ' + esc(res.email) + '. Now <a href="https://wa.me/' + (typeof WHATSAPP_NUMBER === 'string' ? WHATSAPP_NUMBER : '2347057776753') + '?text=' + encodeURIComponent('Hi Show and Tell! I just paid for order ' + res.number + '.') + '" target="_blank" rel="noopener">message us on WhatsApp</a> with your order number, ' + esc(res.number) + ', and we’ll sort out delivery or pickup.</p>')
           + '<button class="ck-go" type="button" data-close>Keep browsing</button>';
       } else {
         var why = res.reason === 'cancelled' ? 'The payment was cancelled, so nothing was charged.'

@@ -26,7 +26,7 @@ export default async (req) => {
     const pay = await startPayment({
       txRef: o.txRef, amount: o.total, currency: o.currency,
       redirectUrl: origin + returnPath(o.items[0]) + 'paid=' + encodeURIComponent(o.id),
-      email: o.customer.email, name: o.customer.name,
+      email: o.customer.email, name: o.customer.name || undefined,
       title: 'Show and Tell Co', description: o.items.map((i) => (i.type === 'card' ? 'Card: ' + i.title : i.title + (i.qty > 1 ? ' x' + i.qty : ''))).join(', ')
     });
     return json({ pay, id: o.id });

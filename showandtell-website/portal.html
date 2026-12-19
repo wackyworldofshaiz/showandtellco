@@ -557,8 +557,8 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
           + '<h3>' + esc(o.number || 'Not paid') + (paid ? '' : '<span class="tag is-unpaid">Not paid</span>') + (o.done ? '<span class="tag">Done</span>' : '') + '</h3>'
           + '<span class="amt">' + sym + Number(o.total).toLocaleString('en-GB') + '</span>'
           + '<p style="grid-column:1/-1">' + o.items.map(esc).join('<br>') + (o.links || []).map(function (u) { return '<br><a href="' + esc(u) + '" target="_blank" rel="noopener">See the tote layout</a>'; }).join('') + '</p>'
-          + '<p style="grid-column:1/-1"><b>' + esc(o.name) + '</b> · ' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(o.phone) + '</a>' : '') + ' · ' + esc(o.email) + '</p>'
-          + '<p style="grid-column:1/-1">' + (o.delivery && o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery to: ' + esc(o.delivery && o.delivery.address)) + (o.note ? '<br>Note: ' + esc(o.note) : '') + '<br><small>' + esc(when) + '</small></p>'
+          + '<p style="grid-column:1/-1"><b>' + esc(o.name || 'No name (skipped the details)') + '</b> · ' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(o.phone) + '</a>' : '') + ' · ' + esc(o.email) + '</p>'
+          + '<p style="grid-column:1/-1">' + (o.delivery && o.delivery.method === 'pickup' ? 'Pickup' : o.delivery && o.delivery.method === 'later' ? 'Delivery or pickup: they’ll message you on WhatsApp with the order number' : 'Delivery to: ' + esc(o.delivery && o.delivery.address)) + (o.note ? '<br>Note: ' + esc(o.note) : '') + '<br><small>' + esc(when) + '</small></p>'
           + (paid ? '<label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>' : '')
           + '</article>';
       }).join('');
