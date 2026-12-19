@@ -9,7 +9,7 @@
 
   function tile(it) {
     var shape = it.group === 'Cards' ? 'is-card' : (it.group === 'Designs' ? 'is-design' : 'is-blank');
-    var kind = it.group === 'Totes and tees' ? it.cat : it.kind; // Story kits show 'Story kit · N left'
+    var kind = it.group === 'Tote bags' ? it.cat : it.kind; // Story kits show 'Story kit · N left'
     var badges = badgesOf(it.id);
     return '<li><a class="ptile" href="' + esc(it.href) + '">'
       + '<span class="ptile-img ' + shape + (it.bg ? ' has-bg" style="background:' + esc(it.bg) : '') + '">'
