@@ -326,11 +326,28 @@ var NOTEBOOK = {
   priceKey: 'notebook'
 };
 
+// ---------- Earrings ----------
+// One product: a set of 3 pairs. The designs vary, so buyers pay first and we tell them on WhatsApp
+// which designs are available. Product page: earrings.html. Price: earrings in prices.js.
+var EARRINGS = {
+  id: 'earrings',
+  name: 'Earrings, set of 3',
+  tagline: 'Bright, bold and a little bit silly. Three pairs in every set.',
+  desc: 'Playful statement earrings in bright colours: flowers, mushrooms, rainbows, hearts, hoops and more. Every set comes with 3 pairs. The designs vary and change often: pay for your set, and we’ll message you on WhatsApp with the designs we have so you can pick your 3.',
+  img: 'images/earrings/earrings-wall.webp',
+  gallery: [
+    { src: 'images/earrings/earrings-wall.webp', alt: 'Rows of bright earrings: daisies, smiley faces, spotted mushrooms, rainbows, cow-print hearts, striped hoops and strawberries' }
+  ],
+  facts: ['3 pairs in a set', 'Bright colours'],
+  bg: '#EDEAF4',
+  priceKey: 'earrings'
+};
+
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
 // cards as 'card-01', designs as 'p24', blanks as 'classic', 'pocket' or 'tee',
 // Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
-// sticker packs as 'stickers-lagos-life', notebooks as 'notebook'.
+// sticker packs as 'stickers-lagos-life', notebooks as 'notebook', earrings as 'earrings'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
 // 'all-cards' and 'all-designs' add every card or design.
 // 'bestsellers' and 'new-arrivals' also decide the BESTSELLER and NEW badges:
@@ -497,7 +514,7 @@ var COLLECTIONS = {
     intro: 'Everything we make, in one place.',
     colour: '#F4F0FF',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'classic', 'pocket', 'tee', 'all-cards', 'all-designs']
+    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'classic', 'pocket', 'tee', 'all-cards', 'all-designs']
   }
 };
 
@@ -562,6 +579,10 @@ function catalogItem(id) {
     if (!sp) return null;
     return { id: id, group: 'Stationery', kind: 'Sticker pack · 10 stickers', name: sp.name, img: sp.img, fit: 'contain',
       href: 'stickers.html#packs', price: priceFor('stickerPack'), from: false, cat: 'Sticker pack' };
+  }
+  if (id === 'earrings') {
+    return { id: id, group: 'Accessories', kind: 'Earrings · 3 pairs', name: EARRINGS.name, img: EARRINGS.img, fit: 'cover', bg: EARRINGS.bg,
+      href: 'earrings.html', price: priceFor(EARRINGS.priceKey), from: false, cat: 'Earrings' };
   }
   if (id === 'notebook') {
     return { id: id, group: 'Stationery', kind: 'Notebook · designs vary', name: NOTEBOOK.name, img: NOTEBOOK.img, fit: 'cover', bg: NOTEBOOK.bg,
