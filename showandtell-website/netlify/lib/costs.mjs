@@ -22,7 +22,8 @@ export const COST_ITEMS = [
   { key: 'puzzle', label: 'Puzzle set' },
   { key: 'card', label: 'Printed card' },
   { key: 'kraftEnvelope', label: 'Kraft envelope (extra)' },
-  { key: 'giftWrap', label: 'Gift wrapping, per gift' }
+  { key: 'giftWrap', label: 'Gift wrapping, per gift' },
+  { key: 'digitalCard', label: 'Digital card' }
 ];
 
 export async function getCosts(s) {
@@ -54,7 +55,11 @@ export function orderCost(o, costs, blanks) {
   };
   for (const i of o.items || []) {
     const qty = i.qty || 1;
-    if (o.manual) { const key = guessKey(i.title, blanks); add(key, qty, i.title); continue; }
+    if (o.manual) {
+      if (typeof i.unitCost === 'number') { cost += i.unitCost * qty; continue; } // cost typed in on the order
+      add(guessKey(i.title, blanks), qty, i.title);
+      continue;
+    }
     switch (i.type) {
       case 'notebook': add('notebook', qty, 'Slim notebook'); break;
       case 'pins': add('pin', qty, 'Enamel pin'); break;
@@ -80,11 +85,20 @@ export function orderCost(o, costs, blanks) {
 // For orders added by hand: works out the product from its name, e.g. "Tote: Jean bag" or "Sticker pack: Lagos Life".
 export function guessKey(title, blanks) {
   const t = String(title || '').toLowerCase();
+  const zip = /\bzip\b/.test(t) && !/no zip|without zip|no-zip/.test(t);
   const bags = (blanks || []).slice().sort((a, b) => b.name.length - a.name.length);
   for (const b of bags) {
-    const n = b.name.toLowerCase();
-    if (t.includes(n) || (b.priceKey === 'logoTote' && /show and tell tote|logo tote/.test(t))) return /\bzip\b/.test(t) && !/no zip|without zip/.test(t) && b.zipPriceKey ? b.zipPriceKey : b.priceKey;
+    if (t.includes(b.name.toLowerCase())) return zip && b.zipPriceKey ? b.zipPriceKey : b.priceKey;
   }
+  // Shorter ways of writing the bag names, e.g. "white and blue tote" or "tote show and tell large".
+  if (/white (and|&) blue/.test(t)) return 'whiteBlueBag';
+  if (/hobo/.test(t)) return 'jeanHoboBag';
+  if (/\bjean|denim/.test(t) && /bag|tote/.test(t)) return 'jeanBag';
+  if (/show ?and ?tell|show ?& ?tell|logo/.test(t) && /bag|tote/.test(t)) return zip ? 'logoToteZip' : 'logoTote';
+  if (/\b(xl|extra[ -]?large)\b/.test(t) && /bag|tote/.test(t)) return 'blackXlTote';
+  if (/white canvas|white (bag|tote)/.test(t)) return 'whiteCanvasBag';
+  if (/black canvas|black (bag|tote)/.test(t)) return 'blackCanvasBag';
+  if (/digital card|e-?card/.test(t)) return 'digitalCard';
   if (/sticker pack|stickers pack/.test(t)) return 'stickerPack';
   if (/sticker/.test(t)) return 'sticker';
   if (/sketch ?book/.test(t)) return 'sketchbook';
