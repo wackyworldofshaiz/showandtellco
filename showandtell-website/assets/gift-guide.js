@@ -9,7 +9,6 @@
   var PER_PAGE = 4;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function priceLabel(it) { return it.price == null ? '[PRICE]' : (it.from ? 'from ' : '') + money(it.price); }
 
   function tile(it) {
     var cover = it.fit === 'cover' && it.group !== 'Cards', badges = badgesOf(it.id); // cards sit whole on the tile, like the homepage
@@ -19,7 +18,7 @@
       + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
       + '<span class="gg-kind">' + esc(it.kind) + '</span>'
       + '<span class="gg-name">' + esc(it.name) + '</span>'
-      + '<span class="gg-price">' + esc(priceLabel(it)) + '</span>'
+      + '<span class="gg-price">' + tilePrice(it) + '</span>'
       + '</a></li>';
   }
 

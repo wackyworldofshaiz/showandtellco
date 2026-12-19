@@ -13,7 +13,6 @@
   var state = { sort: 'featured', q: '', picked: {}, closed: {}, railOpen: false };
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function priceLabel(it) { return it.price == null ? '[PRICE]' : (it.from ? 'from ' : '') + money(it.price); }
 
   function tile(it) {
     var cover = it.fit === 'cover';
@@ -25,7 +24,7 @@
       + '</span>'
       + '<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5D1AFA">' + esc(it.kind) + '</span>'
       + '<span style="font-size: 17px; font-weight: 700; line-height: 1.3">' + esc(it.name) + '</span>'
-      + '<span style="font-size: 16px; color: #3B2E6B">' + esc(priceLabel(it)) + '</span>'
+      + '<span style="font-size: 16px; color: #3B2E6B">' + tilePrice(it) + '</span>'
       + '</a></li>';
   }
   function grid(items) {

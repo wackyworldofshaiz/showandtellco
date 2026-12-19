@@ -583,7 +583,7 @@ function catalogItem(id) {
     var k = STORY_KITS.find(function (x) { return 'kit-' + x.id === id; });
     if (!k) return null;
     return { id: id, group: 'Story kits', kind: kitLeft(k) ? 'Story kit · ' + kitLeft(k) + ' left' : 'Story kit · sold out', name: k.name, img: k.img, fit: 'contain',
-      href: 'story-kit.html?kit=' + k.id, price: priceFor(k.priceKey), from: false, cat: 'Story kit' };
+      href: 'story-kit.html?kit=' + k.id, price: priceFor(k.priceKey), priceKey: k.priceKey, from: false, cat: 'Story kit' };
   }
   if (id.indexOf('invite-') === 0) {
     var v = INVITATIONS.find(function (x) { return 'invite-' + x.id === id; });
@@ -601,7 +601,7 @@ function catalogItem(id) {
     var sp = STICKER_PACKS.find(function (x) { return 'stickers-' + x.id === id; });
     if (!sp) return null;
     return { id: id, group: 'Stationery', kind: 'Sticker pack · 10 stickers', name: sp.name, img: sp.img, fit: 'contain',
-      href: 'stickers.html#packs', price: priceFor('stickerPack'), from: false, cat: 'Sticker pack' };
+      href: 'stickers.html#packs', price: priceFor('stickerPack'), priceKey: 'stickerPack', from: false, cat: 'Sticker pack' };
   }
   if (id === 'pin') {
     return { id: id, group: 'Accessories', kind: 'Enamel pin · designs vary', name: PIN.name, img: PIN.img, fit: 'cover', bg: PIN.bg,

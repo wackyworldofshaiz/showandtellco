@@ -116,3 +116,9 @@ img { max-width: 100%; }
   .st-hero-inner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 40px 20px 36px; }
   .st-hero p { font-size: 17px; }
 }
+
+/* Sale prices (SALE in assets/prices.js): old price crossed out, then the new one */
+.was-price { text-decoration: line-through; opacity: .55; font-weight: 400; margin-right: 2px; }
+.sale-price { color: #B3122E; }
+.kitfeat-price .sale-price { color: inherit; }
+.sale-tag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: #B3122E; color: #FFFFFF; font-size: 12px; font-weight: 500; letter-spacing: .02em; line-height: 1.4; white-space: nowrap; }
