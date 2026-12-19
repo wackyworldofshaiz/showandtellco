@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, stickers: true, patches: true, storyKits: true, totes: true };
+var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, earrings: true, stickers: true, patches: true, storyKits: true, totes: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------
@@ -59,7 +59,8 @@ var NAV = [
     // ?type= opens the designs page already filtered to that type.
     { label: 'Prints', href: 'patches.html?type=print' },
     { label: 'Patches', href: 'patches.html?type=patch' },
-    { label: 'Pins', href: 'pins.html' }    // coming soon: back to patches.html?type=pin once PATCHES has pins
+    { label: 'Pins', href: 'pins.html' },
+    { label: 'Earrings', href: 'earrings.html' }    // coming soon: back to patches.html?type=pin once PATCHES has pins
   ] },
   { page: 'games', label: 'Games', href: 'games.html' },
   { page: 'story-kits', label: 'Story Kits', href: 'story-kit.html' },

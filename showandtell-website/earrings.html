@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earrings · Show and Tell Co</title>
+<meta name="description" content="Bright, playful earrings from Show and Tell Co: 3 pairs in a set. Designs vary.">
+<link rel="canonical" href="https://showandtellco.shop/earrings.html">
+<!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
+     If the domain ever changes, change https://showandtellco.shop here on every page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Show and Tell Co">
+<meta property="og:title" content="Earrings · Show and Tell Co">
+<meta property="og:description" content="Bright, playful earrings from Show and Tell Co: 3 pairs in a set. Designs vary.">
+<meta property="og:url" content="https://showandtellco.shop/earrings.html">
+<meta property="og:image" content="https://showandtellco.shop/images/earrings/earrings-wall.webp">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1298">
+<meta property="og:image:alt" content="Rows of bright earrings: flowers, mushrooms, rainbows, hearts and hoops">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<style>
+/* Earrings product page, built like the notebook page (notebook.html).
+   Uses the homepage fonts, buttons and footer (assets/home.css). */
+.pz-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+.pz-crumb { padding: 20px 0 0; font-size: 14px; color: #6B6B68; }
+.home .pz-crumb a { color: #6B6B68; }
+.pz-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; padding: 24px 0 80px; align-items: start; }
+
+.pz-gallery { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+.pz-photo { aspect-ratio: 1 / 1; background: #EDE5D6; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pz-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pz-photo.is-scene img { padding: 0 4%; }
+/* A photo with its own backdrop: bg sets the frame to the photo's background colour, fill crops the photo to fill the frame. */
+.pz-photo.has-bg img { padding: 0; }
+.pz-photo.is-fill img { padding: 0; object-fit: cover; }
+.pz-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.pz-thumb { flex: 0 1 84px; min-width: 0; aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 4px; background: #EDE5D6; cursor: pointer; overflow: hidden; }
+.pz-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pz-thumb[aria-pressed="true"] { border-color: #5D1AFA; }
+
+.pz-info { display: flex; flex-direction: column; gap: 18px; }
+.pz-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pz-new { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #1A0B45; color: #F6F1E7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pz-title { margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 0.95; color: #1A0B45; }
+.pz-title .script { display: block; margin-top: -0.05em; font-size: 1.05em; line-height: 0.9; color: #5D1AFA; }
+.pz-tagline { margin: 0; font-size: 20px; line-height: 1.45; }
+.pz-price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.pz-price { font-size: 26px; font-weight: 500; color: #1A0B45; }
+.pz-left { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pz-left.is-out { background: #1A0B45; color: #F6F1E7; }
+.pz-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pz-facts li { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1.5px solid #CFC6F2; border-radius: 999px; font-size: 13px; font-weight: 500; color: #1A0B45; }
+.pz-field { display: flex; flex-direction: column; gap: 10px; }
+.pz-qty { display: inline-flex; align-items: center; border: 1.5px solid #CFC6F2; border-radius: 10px; align-self: flex-start; }
+.pz-qty button { width: 52px; height: 52px; border: 0; background: none; color: #1A0B45; font: inherit; font-size: 22px; cursor: pointer; }
+.pz-qty button:disabled { color: #C9C4D9; cursor: not-allowed; }
+.pz-qty output { min-width: 40px; text-align: center; font-size: 18px; font-weight: 600; color: #1A0B45; }
+.pz-hint { margin: 0; font-size: 14px; color: #6B6B68; }
+.pz-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
+.pz-check input { width: 20px; height: 20px; accent-color: #5D1AFA; }
+.pz-total { margin: 0; font-size: 16px; }
+.pz-order { width: 100%; }
+.home .pz-order { background: #1A0B45; color: #F6F1E7; }
+.home .pz-order:hover { background: #5D1AFA; color: #FFFFFF; }
+.home .pz-order[aria-disabled="true"] { background: #E6E6E3; color: #6B6B68; pointer-events: none; }
+
+.pz-acc { margin-top: 8px; border-top: 1px solid #E6E6E3; }
+.pz-acc details { border-bottom: 1px solid #E6E6E3; }
+.pz-acc summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1A0B45; }
+.pz-acc summary::-webkit-details-marker { display: none; }
+.pz-acc summary::after { content: '+'; font-size: 22px; font-weight: 300; letter-spacing: 0; }
+.pz-acc details[open] summary::after { content: '−'; }
+.pz-acc-body { padding: 0 0 22px; font-size: 16px; line-height: 1.6; }
+.pz-acc-body p { margin: 0 0 12px; }
+.pz-acc-body p:last-child { margin-bottom: 0; }
+.pz-spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.pz-spec dt { font-weight: 500; color: #1A0B45; }
+.pz-spec dd { margin: 0; }
+
+/* More */
+.pz-more { padding: 80px 0 96px; }
+.pz-more .lockup { margin-bottom: 28px; }
+.pz-more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 900px) {
+  .pz-wrap { padding: 0 16px; }
+  .pz-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
+  .pz-gallery { position: static; }
+  .pz-thumbs { flex-wrap: nowrap; gap: 8px; }
+  .pz-thumb { flex: 1 1 0; }
+  .pz-tagline { font-size: 18px; }
+  .pz-more { padding: 56px 0 64px; }
+  .pz-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body class="home">
+<header><div id="site-header" data-page="designs"></div></header>
+<script src="assets/header.js"></script>
+
+<main id="earrings">
+<noscript><p style="padding: 16px">Please turn on JavaScript to see this product.</p></noscript>
+</main>
+
+<footer class="home-footer" id="site-footer"></footer>
+<script src="assets/footer.js"></script>
+
+<script src="assets/prices.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/checkout.js"></script>
+<script>
+// ---------- Your settings ----------
+// The WhatsApp number is WHATSAPP_NUMBER in assets/header.js. The price is earrings in assets/prices.js.
+// Text and photos live in EARRINGS in assets/catalog.js.
+// Products under "You might also like".
+var ALSO_LIKE = ['notebook', 'p19:patch', 'stickers-lagos-life', 'card-11'];
+var MAX_QTY = 5;
+// ---------- End of settings ----------
+
+(function () {
+  var root = document.getElementById('earrings');
+  var nb = EARRINGS;
+  var state = { photo: 0, qty: 1, gift: false };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function isNew() { return badgesOf('earrings').indexOf('New') >= 0; }
+
+  function orderLink() {
+    var price = priceFor(nb.priceKey);
+    var lines = ["Hi Show and Tell! I'd like to order earrings:",
+      '- ' + state.qty + (state.qty === 1 ? ' set' : ' sets') + ' of 3 pairs',
+      '- Total: ' + (price == null ? '[TOTAL]' : money(price * state.qty)),
+      '- Which designs do you have?'];
+    if (state.gift) lines.push('- It’s a gift, please add a gift note.');
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
+  }
+
+  function tile(it) {
+    var badges = badgesOf(it.id);
+    var shape = it.group === 'Cards' ? 'is-card' : (it.group === 'Designs' ? 'is-design' : 'is-blank');
+    return '<li><a class="ptile" href="' + esc(it.href) + '">'
+      + '<span class="ptile-img ' + shape + (it.bg ? ' has-bg" style="background:' + esc(it.bg) : '') + '">'
+      + (badges.length ? '<span class="ptile-badge">' + esc(badges.join(' | ')) + '</span>' : '')
+      + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
+      + '<span class="ptile-info"><span class="ptile-text"><span class="ptile-kind">' + esc(it.kind) + '</span>'
+      + '<span class="ptile-name">' + esc(it.name) + '</span></span>'
+      + '<span class="ptile-price">' + esc(it.price == null ? '[PRICE]' : money(it.price)) + '</span></span>'
+      + '</a></li>';
+  }
+
+  function render() {
+    var wasOpen = Array.prototype.map.call(root.querySelectorAll('.pz-acc details'), function (d) { return d.open; });
+    var price = priceFor(nb.priceKey);
+    var photo = nb.gallery[state.photo] || nb.gallery[0];
+    var more = catalogItems(ALSO_LIKE).slice(0, 4);
+
+    root.innerHTML =
+      '<div class="pz-wrap">'
+      + '<nav class="pz-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="patches.html">Accessories</a> / <span aria-current="page">' + esc(nb.name) + '</span></nav>'
+      + '<div class="pz-main">'
+      +   '<div class="pz-gallery">'
+      +     '<div class="pz-photo"><img src="' + esc(imgAt(photo.src, 1200)) + '" alt="' + esc(photo.alt) + '"></div>'
+      +     (nb.gallery.length > 1 ? '<div class="pz-thumbs" role="group" aria-label="Photos">'
+      +       nb.gallery.map(function (g, i) { return '<button type="button" class="pz-thumb" data-photo="' + i + '" aria-pressed="' + (i === state.photo) + '" aria-label="Photo ' + (i + 1) + ' of ' + nb.gallery.length + '"><img src="' + esc(imgAt(g.src, 240)) + '" alt=""></button>'; }).join('')
+      +     '</div>' : '')
+      +   '</div>'
+      +   '<div class="pz-info">'
+      +     '<div class="pz-tags"><span class="label">Earrings</span>' + (isNew() ? '<span class="pz-new">New</span>' : '') + '</div>'
+      +     '<h1 class="wide pz-title">Earrings<span class="script">set of 3</span></h1>'
+      +     '<p class="pz-tagline">' + esc(nb.tagline) + '</p>'
+      +     '<div class="pz-price-row"><span class="pz-price">' + esc(money(price)) + '</span><span class="pz-left">3 pairs · designs vary</span></div>'
+      +     '<ul class="pz-facts">' + nb.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
+      +     '<p class="pz-hint">The designs change often, so you pick yours after paying: we message you on WhatsApp with the designs we have.</p>'
+      +     '<div class="pz-field"><span class="label" id="qty-label">Sets</span>'
+      +       '<div class="pz-qty" role="group" aria-labelledby="qty-label">'
+      +         '<button type="button" data-qty="-1" aria-label="One fewer"' + (state.qty <= 1 ? ' disabled' : '') + '>−</button>'
+      +         '<output aria-live="polite">' + state.qty + '</output>'
+      +         '<button type="button" data-qty="1" aria-label="One more"' + (state.qty >= MAX_QTY ? ' disabled' : '') + '>+</button>'
+      +       '</div>'
+      +     '</div>'
+      +     '<label class="pz-check"><input type="checkbox" data-gift' + (state.gift ? ' checked' : '') + '> It’s a gift (we’ll add a gift note)</label>'
+      +     '<p class="pz-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
+      +     (!isOpen('earrings')
+              ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'
+              : price == null
+                ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
+                : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
+                + '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
+      +     '<div class="pz-acc">'
+      +       '<details open><summary>Description</summary><div class="pz-acc-body"><p>' + esc(nb.desc) + '</p></div></details>'
+      +       '<details><summary>Picking your design</summary><div class="pz-acc-body"><p>After you pay, we message you on WhatsApp with photos of the designs we have right now. Pick 3 pairs for each set, and we get them ready.</p></div></details>'
+      +       '<details><summary>Delivery and orders</summary><div class="pz-acc-body"><p>Delivery and pickup are both available, and delivery is paid separately.</p><p><strong>In Abuja</strong>, we deliver with local delivery apps. We check the fee on the app, and that’s exactly what you pay. <strong>Elsewhere in Nigeria</strong>, we send it with our delivery partners and charge what they charge. We message you on WhatsApp with the fee before we send it.</p></div></details>'
+      +     '</div>'
+      +   '</div>'
+      + '</div></div>'
+
+      + '<section class="pz-more" aria-labelledby="more-h"><div class="pz-wrap">'
+      +   '<h2 id="more-h" class="lockup"><span class="script">You might</span><span class="wide">also like</span></h2>'
+      +   '<ul class="pz-more-grid">' + more.map(tile).join('') + '</ul>'
+      + '</div></section>';
+    if (wasOpen.length) Array.prototype.forEach.call(root.querySelectorAll('.pz-acc details'), function (d, i) { d.open = !!wasOpen[i]; });
+  }
+
+  root.addEventListener('click', function (e) {
+    var b;
+    if (e.target.closest('[data-buy]')) {
+      openCheckout({
+        order: { item: 'earrings', qty: state.qty, gift: state.gift },
+        title: 'Earrings, set of 3 pairs',
+        sub: (state.qty === 1 ? '1 set' : state.qty + ' sets') + ', designs picked with us on WhatsApp' + (state.gift ? ', with a gift note' : ''),
+        total: money(priceFor(nb.priceKey) * state.qty)
+      });
+      return;
+    }
+    if ((b = e.target.closest('[data-photo]'))) { state.photo = +b.getAttribute('data-photo'); render(); return; }
+    if ((b = e.target.closest('[data-qty]'))) {
+      state.qty = Math.min(MAX_QTY, Math.max(1, state.qty + +b.getAttribute('data-qty')));
+      render(); focusSel('[data-qty="' + b.getAttribute('data-qty') + '"]'); return;
+    }
+  });
+  root.addEventListener('change', function (e) {
+    if (e.target.matches('[data-gift]')) { state.gift = e.target.checked; render(); focusSel('[data-gift]'); }
+  });
+  function focusSel(sel) { var el = root.querySelector(sel); if (el && !el.disabled) el.focus(); }
+  window.addEventListener('regionchange', render);
+  render();
+})();
+</script>
+<script src="assets/menu.js"></script>
+</body>
+</html>

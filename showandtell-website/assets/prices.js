@@ -19,6 +19,7 @@ var PRICES = {
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     notebook: 4500,       // each slim notebook (notebook.html)
+    earrings: 3000,       // a set of 3 pairs of earrings (earrings.html)
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
@@ -38,6 +39,7 @@ var PRICES = {
     digitalInvitation: null,
     sketchbook: 5,
     notebook: null,
+    earrings: null,
     digitalCard: 2
   }
 };

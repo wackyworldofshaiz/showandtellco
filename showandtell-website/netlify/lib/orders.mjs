@@ -1,6 +1,6 @@
 // Shop orders paid online with Flutterwave, one product per order: a printed card (cards.html),
 // sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html),
-// Story Kits (story-kit.html), notebooks (notebook.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
+// Story Kits (story-kit.html), notebooks (notebook.html), earrings (earrings.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
 // the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
@@ -70,6 +70,7 @@ export function returnPath(i) {
   if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
   if (i.type === 'stickers') return '/stickers.html?';
   if (i.type === 'notebook') return '/notebook.html?';
+  if (i.type === 'earrings') return '/earrings.html?';
   if (i.type === 'tote') return '/build-your-tote.html?';
   return '/cards.html?';
 }
@@ -88,6 +89,17 @@ async function pickItem(input, origin, prices) {
     const gift = !!input.gift;
     return { item: { type: 'notebook', id: 'notebook', title: 'Slim notebook', qty, gift, unit, price: unit * qty,
       detail: qty + (qty === 1 ? ' notebook' : ' notebooks') + ', design to pick on WhatsApp' + (gift ? ', gift note' : '') } };
+  }
+
+  if (input.item === 'earrings') {
+    const unit = prices.earrings;
+    const bad = priced(unit, 'Earrings');
+    if (bad) return bad;
+    const qty = qtyOf();
+    if (!qty || qty > 5) return { error: 'Please pick how many sets you’d like.' };
+    const gift = !!input.gift;
+    return { item: { type: 'earrings', id: 'earrings', title: 'Earrings, set of 3 pairs', qty, gift, unit, price: unit * qty,
+      detail: qty + (qty === 1 ? ' set' : ' sets') + ', designs to pick on WhatsApp' + (gift ? ', gift note' : '') } };
   }
 
   if (input.item === 'tote') {
