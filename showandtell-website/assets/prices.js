@@ -6,6 +6,10 @@ var PRICES = {
     card: 3500,           // each card
     cardBulk: null,       // price per card at 5 or 10, e.g. { 5: 3250, 10: 3100 }. null = every card is the normal card price. 10 cards is the most per order
     kraftEnvelope: 500,   // added to each card when someone picks a kraft envelope instead of the free white one
+    giftWrap: 1000,       // gift wrapping service, per gift (gift-wrapping.html)
+    giftWrapPaper: 500,   // added for wrapping paper (Christmas or Show and Tell), per gift
+    giftWrapRibbon: 100,  // added for a ribbon, per gift
+    giftWrapBag: 2500,    // added for a custom paper bag, per gift
     cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows [PRICE] until you set it
     classicTote: 10000,
     premiumTote: 20000,
@@ -26,6 +30,10 @@ var PRICES = {
     card: 6,
     cardBulk: { 5: 5.5, 10: 5.25 },
     kraftEnvelope: null,
+    giftWrap: null,
+    giftWrapPaper: null,
+    giftWrapRibbon: null,
+    giftWrapBag: null,
     cardA4Extra: null,
     classicTote: 10,
     premiumTote: 40,

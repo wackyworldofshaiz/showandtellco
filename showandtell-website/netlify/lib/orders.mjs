@@ -67,6 +67,7 @@ export function returnPath(i) {
   const e = encodeURIComponent;
   if (i.type === 'sketchbook') return '/sketchbook.html?book=' + e(i.id) + '&';
   if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
+  if (i.type === 'giftwrap') return '/gift-wrapping.html?';
   if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
   if (i.type === 'stickers') return '/stickers.html?';
   if (i.type === 'notebook') return '/notebook.html?';
@@ -145,6 +146,29 @@ async function pickItem(input, origin, prices) {
     if (!qty) return { error: 'Please pick how many you’d like.' };
     return priced(unit, 'Sticker packs') || { item: { type: 'stickers', id: pack.id, title: pack.name, qty, unit, price: unit * qty,
       detail: qty === 1 ? '1 pack' : qty + ' packs' } };
+  }
+
+  if (input.item === 'giftwrap') {
+    const base = prices.giftWrap;
+    const bad = priced(base, 'Gift wrapping options');
+    if (bad) return bad;
+    const PAPERS = { none: null, christmas: 'Christmas paper', showandtell: 'Show and Tell paper' };
+    const paper = clean(input.paper, 20);
+    if (!(paper in PAPERS)) return { error: 'Please pick a wrapping paper.', field: 'paper' };
+    const ribbon = !!input.ribbon, bag = !!input.bag;
+    const extras = [[paper !== 'none', 'giftWrapPaper'], [ribbon, 'giftWrapRibbon'], [bag, 'giftWrapBag']];
+    let unit = base;
+    for (const [on, key] of extras) {
+      if (!on) continue;
+      if (typeof prices[key] !== 'number' || prices[key] < 0) return { error: 'That option isn’t available here yet. Please order on WhatsApp for now.' };
+      unit += prices[key];
+    }
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many gifts to wrap.' };
+    const parts = [PAPERS[paper] || 'no wrapping paper', ribbon ? 'ribbon' : null, bag ? 'custom paper bag' : null].filter(Boolean);
+    return { item: { type: 'giftwrap', id: 'giftwrap', title: 'Gift wrapping', qty, paper, ribbon, bag, unit, price: unit * qty,
+      notes: clean(input.wrapNote, 300),
+      detail: qty + (qty === 1 ? ' gift' : ' gifts') + ': ' + parts.join(', ') } };
   }
 
   if (input.item === 'patch') {

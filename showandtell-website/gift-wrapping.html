@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift wrapping · Show and Tell Co</title>
+<meta name="description" content="Gift wrapping by Show and Tell Co: Christmas or Show and Tell paper, ribbons and custom paper bags.">
+<link rel="canonical" href="https://showandtellco.shop/gift-wrapping.html">
+<!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
+     If the domain ever changes, change https://showandtellco.shop here on every page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Show and Tell Co">
+<meta property="og:title" content="Gift wrapping · Show and Tell Co">
+<meta property="og:description" content="Gift wrapping by Show and Tell Co: Christmas or Show and Tell paper, ribbons and custom paper bags.">
+<meta property="og:url" content="https://showandtellco.shop/gift-wrapping.html">
+<meta property="og:image" content="https://showandtellco.shop/images/share/share-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Show and Tell Co: pun cards, patched totes and patches on violet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<style>
+/* Gift wrapping page, built like the notebook page (notebook.html). The options and prices are below.
+   Uses the homepage fonts, buttons and footer (assets/home.css). */
+.pz-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+.pz-crumb { padding: 20px 0 0; font-size: 14px; color: #6B6B68; }
+.home .pz-crumb a { color: #6B6B68; }
+.pz-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; padding: 24px 0 80px; align-items: start; }
+
+.pz-gallery { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+.pz-photo { aspect-ratio: 1 / 1; background: #EDE5D6; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pz-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pz-photo.is-scene img { padding: 0 4%; }
+/* A photo with its own backdrop: bg sets the frame to the photo's background colour, fill crops the photo to fill the frame. */
+.pz-photo.has-bg img { padding: 0; }
+.pz-photo.is-fill img { padding: 0; object-fit: cover; }
+.pz-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.pz-thumb { flex: 0 1 84px; min-width: 0; aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 4px; background: #EDE5D6; cursor: pointer; overflow: hidden; }
+.pz-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pz-thumb[aria-pressed="true"] { border-color: #5D1AFA; }
+
+.pz-info { display: flex; flex-direction: column; gap: 18px; }
+.pz-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pz-new { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #1A0B45; color: #F6F1E7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pz-title { margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 0.95; color: #1A0B45; }
+.pz-title .script { display: block; margin-top: -0.05em; font-size: 1.05em; line-height: 0.9; color: #5D1AFA; }
+.pz-tagline { margin: 0; font-size: 20px; line-height: 1.45; }
+.pz-price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.pz-price { font-size: 26px; font-weight: 500; color: #1A0B45; }
+.pz-left { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pz-left.is-out { background: #1A0B45; color: #F6F1E7; }
+.pz-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pz-facts li { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1.5px solid #CFC6F2; border-radius: 999px; font-size: 13px; font-weight: 500; color: #1A0B45; }
+.pz-field { display: flex; flex-direction: column; gap: 10px; }
+.pz-qty { display: inline-flex; align-items: center; border: 1.5px solid #CFC6F2; border-radius: 10px; align-self: flex-start; }
+.pz-qty button { width: 52px; height: 52px; border: 0; background: none; color: #1A0B45; font: inherit; font-size: 22px; cursor: pointer; }
+.pz-qty button:disabled { color: #C9C4D9; cursor: not-allowed; }
+.pz-qty output { min-width: 40px; text-align: center; font-size: 18px; font-weight: 600; color: #1A0B45; }
+.pz-hint { margin: 0; font-size: 14px; color: #6B6B68; }
+.pz-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
+.pz-check input { width: 20px; height: 20px; accent-color: #5D1AFA; }
+.pz-total { margin: 0; font-size: 16px; }
+.pz-order { width: 100%; }
+.home .pz-order { background: #1A0B45; color: #F6F1E7; }
+.home .pz-order:hover { background: #5D1AFA; color: #FFFFFF; }
+.home .pz-order[aria-disabled="true"] { background: #E6E6E3; color: #6B6B68; pointer-events: none; }
+
+.pz-acc { margin-top: 8px; border-top: 1px solid #E6E6E3; }
+.pz-acc details { border-bottom: 1px solid #E6E6E3; }
+.pz-acc summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1A0B45; }
+.pz-acc summary::-webkit-details-marker { display: none; }
+.pz-acc summary::after { content: '+'; font-size: 22px; font-weight: 300; letter-spacing: 0; }
+.pz-acc details[open] summary::after { content: '−'; }
+.pz-acc-body { padding: 0 0 22px; font-size: 16px; line-height: 1.6; }
+.pz-acc-body p { margin: 0 0 12px; }
+.pz-acc-body p:last-child { margin-bottom: 0; }
+.pz-spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.pz-spec dt { font-weight: 500; color: #1A0B45; }
+.pz-spec dd { margin: 0; }
+
+/* More */
+.pz-more { padding: 80px 0 96px; }
+.pz-more .lockup { margin-bottom: 28px; }
+.pz-more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 900px) {
+  .pz-wrap { padding: 0 16px; }
+  .pz-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
+  .pz-gallery { position: static; }
+  .pz-thumbs { flex-wrap: nowrap; gap: 8px; }
+  .pz-thumb { flex: 1 1 0; }
+  .pz-tagline { font-size: 18px; }
+  .pz-more { padding: 56px 0 64px; }
+  .pz-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Gift wrapping */
+.gw-art { aspect-ratio: 1 / 1; border-radius: 4px; background: #5D1AFA; display: flex; align-items: center; justify-content: center; }
+.gw-art svg { width: 62%; height: auto; }
+.gw-opts { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.gw-opts legend { padding: 0; margin-bottom: 10px; }
+.gw-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 16px; border: 1.5px solid #CFC6F2; border-radius: 12px; cursor: pointer; font-size: 16px; color: #1A0B45; }
+.gw-opt:has(input:checked) { border-color: #5D1AFA; background: #F4F0FF; }
+.gw-opt > span { display: flex; align-items: center; gap: 12px; }
+.gw-opt input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #5D1AFA; }
+.gw-opt small { display: block; font-size: 13px; color: #6B6B68; }
+.gw-opt b { font-weight: 600; white-space: nowrap; }
+.gw-note { width: 100%; box-sizing: border-box; min-height: 84px; padding: 12px 14px; border: 1.5px solid #CFC6F2; border-radius: 12px; font: inherit; color: #1A0B45; resize: vertical; }
+.gw-note:focus { outline: none; border-color: #5D1AFA; }
+</style>
+</head>
+<body class="home">
+<header><div id="site-header" data-page="holiday-gift-guide"></div></header>
+<script src="assets/header.js"></script>
+
+<main id="giftwrap">
+<noscript><p style="padding: 16px">Please turn on JavaScript to see this product.</p></noscript>
+</main>
+
+<footer class="home-footer" id="site-footer"></footer>
+<script src="assets/footer.js"></script>
+
+<script src="assets/prices.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/checkout.js"></script>
+<script>
+// ---------- Your settings ----------
+// The WhatsApp number is WHATSAPP_NUMBER in assets/header.js.
+// Prices are in assets/prices.js: giftWrap (the service, per gift), giftWrapPaper, giftWrapRibbon, giftWrapBag.
+var PAPERS = [
+  { id: 'none', name: 'No wrapping paper', note: 'Just the wrapping service' },
+  { id: 'christmas', name: 'Christmas paper', note: 'Festive paper for the holidays' },
+  { id: 'showandtell', name: 'Show and Tell paper', note: 'Our own printed paper' }
+];
+var MAX_GIFTS = 10;
+// Products under "Gifts to wrap".
+var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
+// ---------- End of settings ----------
+
+(function () {
+  var root = document.getElementById('giftwrap');
+  var state = { paper: 'christmas', ribbon: true, bag: false, qty: 1, note: '' };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function p(key) { return priceFor(key); }
+  function unit() {
+    var parts = [p('giftWrap'), state.paper !== 'none' ? p('giftWrapPaper') : 0, state.ribbon ? p('giftWrapRibbon') : 0, state.bag ? p('giftWrapBag') : 0];
+    return parts.some(function (n) { return n == null; }) ? null : parts.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function plus(key) { var n = p(key); return n == null ? '[PRICE]' : '+' + money(n); }
+  function paperName() { return PAPERS.find(function (x) { return x.id === state.paper; }).name; }
+  function summary() {
+    return [state.paper === 'none' ? 'no wrapping paper' : paperName().toLowerCase().replace('show and tell', 'Show and Tell'), state.ribbon ? 'ribbon' : null, state.bag ? 'custom paper bag' : null].filter(Boolean).join(', ');
+  }
+  function orderLink() {
+    var u = unit();
+    var lines = ["Hi Show and Tell! I'd like gift wrapping:",
+      '- ' + state.qty + (state.qty === 1 ? ' gift' : ' gifts') + ': ' + summary(),
+      '- Total: ' + (u == null ? '[TOTAL]' : money(u * state.qty))];
+    if (state.note.trim()) lines.push('- What to wrap: ' + state.note.trim());
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
+  }
+
+  function tile(it) {
+    var shape = it.group === 'Cards' ? 'is-card' : (it.group === 'Designs' ? 'is-design' : 'is-blank');
+    return '<li><a class="ptile" href="' + esc(it.href) + '">'
+      + '<span class="ptile-img ' + shape + (it.bg ? ' has-bg" style="background:' + esc(it.bg) : '') + '">'
+      + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
+      + '<span class="ptile-info"><span class="ptile-text"><span class="ptile-kind">' + esc(it.kind) + '</span>'
+      + '<span class="ptile-name">' + esc(it.name) + '</span></span>'
+      + '<span class="ptile-price">' + esc(it.price == null ? '[PRICE]' : money(it.price)) + '</span></span>'
+      + '</a></li>';
+  }
+
+  // A simple wrapped present, drawn here, until there's a photo of the real wrapping.
+  var GIFT = '<svg viewBox="0 0 200 200" aria-hidden="true">'
+    + '<rect x="30" y="80" width="140" height="100" rx="6" fill="#E4EE3F"/>'
+    + '<rect x="22" y="58" width="156" height="32" rx="6" fill="#FFE3F2"/>'
+    + '<rect x="90" y="58" width="20" height="122" fill="#1A0B45"/>'
+    + '<path d="M100 58 C 70 20, 40 40, 62 58 Z" fill="#FF8FCF"/><path d="M100 58 C 130 20, 160 40, 138 58 Z" fill="#FF8FCF"/>'
+    + '<circle cx="100" cy="58" r="9" fill="#1A0B45"/>'
+    + '<circle cx="55" cy="130" r="5" fill="#5D1AFA"/><circle cx="145" cy="115" r="5" fill="#5D1AFA"/><circle cx="140" cy="160" r="5" fill="#5D1AFA"/><circle cx="60" cy="165" r="5" fill="#5D1AFA"/>'
+    + '</svg>';
+
+  function render() {
+    var wasOpen = Array.prototype.map.call(root.querySelectorAll('.pz-acc details'), function (d) { return d.open; });
+    var u = unit();
+    var total = u == null ? null : u * state.qty;
+    var more = catalogItems(ALSO_LIKE).slice(0, 4);
+
+    root.innerHTML =
+      '<div class="pz-wrap">'
+      + '<nav class="pz-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="holiday-gift-guide.html">Holiday Gift Guide</a> / <span aria-current="page">Gift wrapping</span></nav>'
+      + '<div class="pz-main">'
+      +   '<div class="pz-gallery"><div class="gw-art">' + GIFT + '</div></div>'
+      +   '<div class="pz-info">'
+      +     '<div class="pz-tags"><span class="label">Holiday Gift Guide</span></div>'
+      +     '<h1 class="wide pz-title">Gift<span class="script">wrapping</span></h1>'
+      +     '<p class="pz-tagline">Let us wrap it for you. Pick your paper, add a ribbon or a custom paper bag, and we’ll make it look like you tried really hard.</p>'
+      +     '<div class="pz-price-row"><span class="pz-price">' + esc(money(p('giftWrap'))) + '</span><span class="pz-left">per gift</span></div>'
+      +     '<p class="pz-hint">The wrapping service is ' + esc(money(p('giftWrap'))) + ' per gift. Add the extras you want below.</p>'
+
+      +     '<fieldset class="gw-opts"><legend class="label">Wrapping paper</legend>'
+      +       PAPERS.map(function (x) {
+                return '<label class="gw-opt"><span><input type="radio" name="gw-paper" value="' + x.id + '" data-paper' + (x.id === state.paper ? ' checked' : '') + '>'
+                  + '<span>' + esc(x.name) + '<small>' + esc(x.note) + '</small></span></span>'
+                  + '<b>' + (x.id === 'none' ? 'Included' : esc(plus('giftWrapPaper'))) + '</b></label>';
+              }).join('')
+      +     '</fieldset>'
+
+      +     '<fieldset class="gw-opts"><legend class="label">Extras</legend>'
+      +       '<label class="gw-opt"><span><input type="checkbox" data-extra="ribbon"' + (state.ribbon ? ' checked' : '') + '><span>Ribbon<small>Tied in a bow</small></span></span><b>' + esc(plus('giftWrapRibbon')) + '</b></label>'
+      +       '<label class="gw-opt"><span><input type="checkbox" data-extra="bag"' + (state.bag ? ' checked' : '') + '><span>Custom paper bag<small>A paper gift bag to carry it in</small></span></span><b>' + esc(plus('giftWrapBag')) + '</b></label>'
+      +     '</fieldset>'
+
+      +     '<div class="pz-field"><span class="label" id="qty-label">How many gifts?</span>'
+      +       '<div class="pz-qty" role="group" aria-labelledby="qty-label">'
+      +         '<button type="button" data-qty="-1" aria-label="One fewer"' + (state.qty <= 1 ? ' disabled' : '') + '>−</button>'
+      +         '<output aria-live="polite">' + state.qty + '</output>'
+      +         '<button type="button" data-qty="1" aria-label="One more"' + (state.qty >= MAX_GIFTS ? ' disabled' : '') + '>+</button>'
+      +       '</div>'
+      +       '<p class="pz-hint">Every gift gets the same paper and extras. For a mix, order them separately.</p>'
+      +     '</div>'
+
+      +     '<div class="pz-field"><label class="label" for="gw-note">What are we wrapping? (optional)</label>'
+      +       '<textarea id="gw-note" class="gw-note" maxlength="300" data-note placeholder="Something you’re buying from us, or a gift you’re bringing to us. Sizes help too.">' + esc(state.note) + '</textarea></div>'
+
+      +     '<p class="pz-total">Total: <strong data-total>' + esc(total == null ? '[TOTAL]' : money(total)) + '</strong>'
+      +       (state.qty > 1 && u != null ? ' (' + esc(money(u)) + ' a gift)' : '') + '</p>'
+      +     (!isOpen('giftWrap')
+              ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'
+              : total == null
+                ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener" data-wa>Order on WhatsApp</a>'
+                : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(total)) + '</button>'
+                + '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener" data-wa>order on WhatsApp</a>.</p>')
+      +     '<div class="pz-acc">'
+      +       '<details open><summary>How it works</summary><div class="pz-acc-body"><p>Buying a gift from us? Add wrapping and we’ll wrap it before it goes out. Bringing your own gift? Tell us what it is, and we’ll arrange the drop-off with you.</p><p>After you pay, we message you on WhatsApp to confirm what we’re wrapping and when it’s ready.</p></div></details>'
+      +       '<details><summary>Delivery and pickup</summary><div class="pz-acc-body"><p>Delivery and pickup are both available, and delivery is paid separately.</p><p><strong>In Abuja</strong>, we deliver with local delivery apps. We check the fee on the app, and that’s exactly what you pay. <strong>Elsewhere in Nigeria</strong>, we send it with our delivery partners and charge what they charge. We message you on WhatsApp with the fee before we send it.</p></div></details>'
+      +     '</div>'
+      +   '</div>'
+      + '</div></div>'
+
+      + '<section class="pz-more" aria-labelledby="more-h"><div class="pz-wrap">'
+      +   '<h2 id="more-h" class="lockup"><span class="script">Gifts</span><span class="wide">to wrap</span></h2>'
+      +   '<ul class="pz-more-grid">' + more.map(tile).join('') + '</ul>'
+      + '</div></section>';
+    if (wasOpen.length) Array.prototype.forEach.call(root.querySelectorAll('.pz-acc details'), function (d, i) { d.open = !!wasOpen[i]; });
+  }
+
+  root.addEventListener('click', function (e) {
+    var b;
+    if (e.target.closest('[data-buy]')) {
+      openCheckout({
+        order: { item: 'giftwrap', paper: state.paper, ribbon: state.ribbon, bag: state.bag, qty: state.qty, wrapNote: state.note },
+        title: 'Gift wrapping',
+        sub: (state.qty === 1 ? '1 gift' : state.qty + ' gifts') + ': ' + summary(),
+        total: money(unit() * state.qty)
+      });
+      return;
+    }
+    if ((b = e.target.closest('[data-qty]'))) {
+      state.qty = Math.min(MAX_GIFTS, Math.max(1, state.qty + +b.getAttribute('data-qty')));
+      render();
+      var q = root.querySelector('[data-qty="' + b.getAttribute('data-qty') + '"]');
+      if (q && !q.disabled) q.focus();
+    }
+  });
+  root.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches('[data-paper]')) {
+      state.paper = t.value; render();
+      var r = root.querySelector('[data-paper][value="' + state.paper + '"]'); if (r) r.focus();
+    } else if (t.matches('[data-extra]')) {
+      var k = t.getAttribute('data-extra');
+      state[k] = t.checked; render();
+      var c = root.querySelector('[data-extra="' + k + '"]'); if (c) c.focus();
+    }
+  });
+  // Typing in the note doesn't redraw the page (so the cursor stays put); it only updates the WhatsApp link.
+  root.addEventListener('input', function (e) {
+    if (e.target.matches('[data-note]')) {
+      state.note = e.target.value;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-wa]'), function (a) { a.href = orderLink(); });
+    }
+  });
+  window.addEventListener('regionchange', render);
+  render();
+})();
+</script>
+<script src="assets/menu.js"></script>
+</body>
+</html>
