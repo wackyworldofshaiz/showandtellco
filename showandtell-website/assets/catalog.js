@@ -112,8 +112,11 @@ var PATCHES = [
 var BLANKS = [
   { id: 'jean', name: 'Jean bag', kind: 'Tote', size: 'Large', priceKey: 'jeanBag', img: 'images/totes/jean-bag.webp' },
   { id: 'white-canvas', name: 'White canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteCanvasBag', img: 'images/totes/white-canvas-bag.webp' },
-  { id: 'black-canvas', name: 'Black canvas bag', kind: 'Tote', size: 'Small', priceKey: 'blackCanvasBag', img: 'images/totes/black-canvas-bag.jpg' },
-  { id: 'white-blue', name: 'White and blue canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteBlueBag', img: 'images/totes/white-blue-canvas-bag.jpg' }
+  { id: 'black-canvas', name: 'Black canvas bag', kind: 'Tote', size: 'Small', priceKey: 'blackCanvasBag', img: 'images/totes/black-canvas-bag.webp' },
+  { id: 'white-blue', name: 'White and blue canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteBlueBag', img: 'images/totes/white-blue-canvas-bag.jpg' },
+  // zipPriceKey: the bag also comes with a zip, at that price.
+  { id: 'logo-black', name: 'Show and Tell tote, black', kind: 'Tote', priceKey: 'logoTote', zipPriceKey: 'logoToteZip', img: 'images/totes/logo-tote-black.webp' },
+  { id: 'logo-blue', name: 'Show and Tell tote, blue', kind: 'Tote', priceKey: 'logoTote', zipPriceKey: 'logoToteZip', img: 'images/totes/logo-tote-blue.webp' }
 ];
 
 // ---------- Story Kits (limited stock) ----------
@@ -346,7 +349,7 @@ var EARRINGS = {
 
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
-// cards as 'card-01', designs as 'p24', bags as 'jean', 'white-canvas', 'black-canvas' or 'white-blue',
+// cards as 'card-01', designs as 'p24', bags as 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'logo-black' or 'logo-blue',
 // Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
 // sticker packs as 'stickers-lagos-life', notebooks as 'notebook', earrings as 'earrings'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
@@ -515,7 +518,7 @@ var COLLECTIONS = {
     intro: 'Everything we make, in one place.',
     colour: '#F4F0FF',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'all-cards', 'all-designs']
+    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'logo-black', 'logo-blue', 'all-cards', 'all-designs']
   }
 };
 

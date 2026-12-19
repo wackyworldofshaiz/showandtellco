@@ -108,7 +108,9 @@ async function pickItem(input, origin, prices) {
     const blank = blanks.find((b) => b.id === clean(input.style, 20));
     if (!blank) return { error: 'Please pick a tote first.' };
     if (blank.kind !== 'Tote') return { error: 'T-shirts can’t be bought online yet. Please order on WhatsApp for now.' };
-    const base = prices[blank.priceKey];
+    // Some bags also come with a zip (zipPriceKey in BLANKS), at their own price.
+    const zip = !!(input.zip && blank.zipPriceKey);
+    const base = prices[zip ? blank.zipPriceKey : blank.priceKey];
     const bad = priced(base, 'Totes');
     if (bad) return bad;
     const list = Array.isArray(input.designs) ? input.designs : [];
@@ -130,9 +132,9 @@ async function pickItem(input, origin, prices) {
       placed.push({ pid: d.id, name: d.name, type, price: p, side: x.side === 'back' ? 'back' : 'front',
         x: num(x.x, 0, 100), y: num(x.y, 0, 100), s: num(x.s, 0, 4), r: num(x.r, -360, 360) });
     }
-    const view = Buffer.from(JSON.stringify({ st: blank.id, d: placed.map((q) => [q.pid, q.type, q.x, q.y, q.s, q.r, q.side === 'back' ? 1 : 0]) })).toString('base64url');
+    const view = Buffer.from(JSON.stringify({ st: blank.id, z: zip ? 1 : 0, d: placed.map((q) => [q.pid, q.type, q.x, q.y, q.s, q.r, q.side === 'back' ? 1 : 0]) })).toString('base64url');
     const names = placed.map((q) => q.name + ' (' + q.type + ')');
-    return { item: { type: 'tote', id: blank.id, title: blank.name, qty: 1, designs: placed, notes: clean(input.notes, 300), price: sum,
+    return { item: { type: 'tote', id: blank.id, title: blank.name + (zip ? ', with zip' : ''), zip, qty: 1, designs: placed, notes: clean(input.notes, 300), price: sum,
       layoutUrl: origin + '/build-your-tote.html?view=' + view,
       detail: placed.length ? placed.length + (placed.length === 1 ? ' design: ' : ' designs: ') + names.join(', ') : 'no designs' } };
   }
