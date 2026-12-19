@@ -332,6 +332,23 @@ var NOTEBOOK = {
   priceKey: 'notebook'
 };
 
+// ---------- Pins ----------
+// One product: an enamel pin. The designs vary, so buyers pay first and we tell them on WhatsApp
+// which designs are available. Product page: pin.html, listed on pins.html. Price: pin in prices.js.
+var PIN = {
+  id: 'pin',
+  name: 'Enamel pin',
+  tagline: 'Little bits of joy for your bag, jacket or lanyard.',
+  desc: 'Colourful enamel pins with a metal finish and a pin back. The designs vary and change often: pay for your pins, and we’ll message you on WhatsApp with the designs we have so you can pick yours.',
+  img: 'images/pins/pins-group.webp',
+  gallery: [
+    { src: 'images/pins/pins-group.webp', alt: 'Six colourful enamel pins with fun slogans and little characters' }
+  ],
+  facts: ['Sold one by one', 'Up to 10 per order'],
+  bg: '#F4F3F1',
+  priceKey: 'pin'
+};
+
 // ---------- Earrings ----------
 // One product: a set of 3 pairs. The designs vary, so buyers pay first and we tell them on WhatsApp
 // which designs are available. Product page: earrings.html. Price: earrings in prices.js.
@@ -353,7 +370,7 @@ var EARRINGS = {
 // Each menu page shows the products listed here. Refer to products by id:
 // cards as 'card-01', designs as 'p24', bags as 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'jean-hobo', 'black-xl', 'logo-black' or 'logo-blue',
 // Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
-// sticker packs as 'stickers-lagos-life', notebooks as 'notebook', earrings as 'earrings'.
+// sticker packs as 'stickers-lagos-life', notebooks as 'notebook', earrings as 'earrings', pins as 'pin'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
 // 'all-cards' and 'all-designs' add every card or design.
 // 'bestsellers' and 'new-arrivals' also decide the BESTSELLER and NEW badges:
@@ -456,9 +473,9 @@ var COLLECTIONS = {
   'pins': {
     title: 'Pins',
     kicker: 'Show and Tell',
-    intro: 'Enamel pins of our favourite designs, with a locking back. Clip them on, swap them around.',
+    intro: 'Colourful enamel pins, sold one by one. Pin them on, swap them around.',
     colour: '#FFE3F2',
-    items: [],                         // empty, so the page shows Coming soon
+    items: ['pin'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first pins are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
     fallback: ['p19', 'p05', 'card-11', 'white-canvas']
@@ -508,7 +525,7 @@ var COLLECTIONS = {
   'collectibles': {
     title: 'Collectibles',
     kicker: 'Collect them all',           // the script line above the title in the banner
-    intro: 'Collect the set: embroidered patches and sticker-style prints, with pins on the way. Swap them, stack them, start a collection.',
+    intro: 'Collect the set: embroidered patches, sticker-style prints and enamel pins. Swap them, stack them, start a collection.',
     colour: '#EFE9FF',
     byCategory: true,
     filters: true,
@@ -520,7 +537,7 @@ var COLLECTIONS = {
     intro: 'Everything we make, in one place.',
     colour: '#F4F0FF',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'jean-hobo', 'black-xl', 'logo-black', 'logo-blue', 'all-cards', 'all-designs']
+    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'pin', 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'jean-hobo', 'black-xl', 'logo-black', 'logo-blue', 'all-cards', 'all-designs']
   }
 };
 
@@ -585,6 +602,10 @@ function catalogItem(id) {
     if (!sp) return null;
     return { id: id, group: 'Stationery', kind: 'Sticker pack · 10 stickers', name: sp.name, img: sp.img, fit: 'contain',
       href: 'stickers.html#packs', price: priceFor('stickerPack'), from: false, cat: 'Sticker pack' };
+  }
+  if (id === 'pin') {
+    return { id: id, group: 'Accessories', kind: 'Enamel pin · designs vary', name: PIN.name, img: PIN.img, fit: 'cover', bg: PIN.bg,
+      href: 'pin.html', price: priceFor(PIN.priceKey), from: false, cat: 'Pins' };
   }
   if (id === 'earrings') {
     return { id: id, group: 'Accessories', kind: 'Earrings · 3 pairs', name: EARRINGS.name, img: EARRINGS.img, fit: 'cover', bg: EARRINGS.bg,

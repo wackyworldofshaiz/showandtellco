@@ -21,7 +21,7 @@ var PRICES = {
     logoToteZip: 15000,   // Show and Tell tote (black or blue), with zip
     print: 500,
     patch: 3500,
-    pin: 6500,
+    pin: 3500,            // one enamel pin (pin.html), also a pin added to a tote
     storyKit: 30000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
     stickerPack: 12000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it

@@ -1,6 +1,6 @@
 // Shop orders paid online with Flutterwave, one product per order: a printed card (cards.html),
 // sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html),
-// Story Kits (story-kit.html), notebooks (notebook.html), earrings (earrings.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
+// Story Kits (story-kit.html), notebooks (notebook.html), earrings (earrings.html), pins (pin.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
 // the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
@@ -72,6 +72,7 @@ export function returnPath(i) {
   if (i.type === 'stickers') return '/stickers.html?';
   if (i.type === 'notebook') return '/notebook.html?';
   if (i.type === 'earrings') return '/earrings.html?';
+  if (i.type === 'pins') return '/pin.html?';
   if (i.type === 'tote') return '/build-your-tote.html?';
   return '/cards.html?';
 }
@@ -90,6 +91,17 @@ async function pickItem(input, origin, prices) {
     const gift = !!input.gift;
     return { item: { type: 'notebook', id: 'notebook', title: 'Slim notebook', qty, gift, unit, price: unit * qty,
       detail: qty + (qty === 1 ? ' notebook' : ' notebooks') + ', design to pick on WhatsApp' + (gift ? ', gift note' : '') } };
+  }
+
+  if (input.item === 'pins') {
+    const unit = prices.pin;
+    const bad = priced(unit, 'Pins');
+    if (bad) return bad;
+    const qty = Math.floor(Number(input.qty));
+    if (!qty || qty < 1 || qty > 10) return { error: 'Please pick how many pins you’d like.' };
+    const gift = !!input.gift;
+    return { item: { type: 'pins', id: 'pin', title: 'Enamel pins', qty, gift, unit, price: unit * qty,
+      detail: qty + (qty === 1 ? ' pin' : ' pins') + ', designs to pick on WhatsApp' + (gift ? ', gift note' : '') } };
   }
 
   if (input.item === 'earrings') {
@@ -245,12 +257,16 @@ export async function buildOrder(input, origin) {
   if (picked.error) return picked;
   const item = picked.item;
 
-  const customer = { name: clean(input.name, 80), email: clean(input.email, 200).toLowerCase(), phone: clean(input.phone, 30) };
-  if (!customer.name) return { error: 'Please add your name.', field: 'name' };
-  if (!EMAIL_RE.test(customer.email)) return { error: 'Please check your email address.', field: 'email' };
-  if (!/^\+?[0-9 ()-]{7,20}$/.test(customer.phone)) return { error: 'Please add your WhatsApp number, with the country code.', field: 'phone' };
+  // skip: the buyer gave only an email (Flutterwave needs one) and will sort out delivery or pickup on WhatsApp.
+  const skip = !!input.skip;
+  const customer = skip
+    ? { name: '', email: clean(input.email, 200).toLowerCase(), phone: '' }
+    : { name: clean(input.name, 80), email: clean(input.email, 200).toLowerCase(), phone: clean(input.phone, 30) };
+  if (!skip && !customer.name) return { error: 'Please add your name.', field: 'name' };
+  if (!EMAIL_RE.test(customer.email)) return { error: skip ? 'Please add your email: we send your receipt there.' : 'Please check your email address.', field: 'email' };
+  if (!skip && !/^\+?[0-9 ()-]{7,20}$/.test(customer.phone)) return { error: 'Please add your WhatsApp number, with the country code.', field: 'phone' };
 
-  const method = input.delivery === 'pickup' ? 'pickup' : 'delivery';
+  const method = skip ? 'later' : input.delivery === 'pickup' ? 'pickup' : 'delivery';
   const delivery = { method, address: method === 'delivery' ? clean(input.address, 300) : '' };
   if (method === 'delivery' && delivery.address.length < 8) return { error: 'Please add the full delivery address.', field: 'address' };
 
@@ -291,7 +307,9 @@ async function nextNumber(s) {
 
 function detailOf(i) { return i.detail || (i.size + ', ' + String(i.envelopeName || '').toLowerCase()); }
 function lines(o) {
-  const d = o.delivery.method === 'pickup' ? 'Pickup (we’ll message you on WhatsApp to arrange it)' : 'Delivery to: ' + o.delivery.address;
+  const d = o.delivery.method === 'pickup' ? 'Pickup (we’ll message you on WhatsApp to arrange it)'
+    : o.delivery.method === 'later' ? 'Delivery or pickup: to sort out on WhatsApp (details skipped at checkout)'
+    : 'Delivery to: ' + o.delivery.address;
   return {
     items: o.items.map((i) => i.title + ' (' + detailOf(i) + ') · ' + money(i.price, o.currency)),
     delivery: d
@@ -305,7 +323,8 @@ function emailHtml(title, intro, o, extra) {
     + '<h1 style="margin:0 0 12px;font-size:24px">' + esc(title) + '</h1><p style="margin:0 0 18px">' + intro + '</p>'
     + '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">'
     + row('Order', esc(o.number)) + row('Order details', l.items.map(esc).join('<br>')) + row('Paid', esc(money(o.total, o.currency)))
-    + row(o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery', esc(o.delivery.method === 'pickup' ? 'We’ll message you on WhatsApp to arrange it' : o.delivery.address))
+    + row(o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery', esc(o.delivery.method === 'pickup' ? 'We’ll message you on WhatsApp to arrange it'
+      : o.delivery.method === 'later' ? 'To sort out on WhatsApp: send us your order number' : o.delivery.address))
     + o.items.filter((i) => i.layoutUrl).map((i) => row('Layout', '<a href="' + esc(i.layoutUrl) + '" style="color:#5D1AFA">See the ' + esc(i.title.toLowerCase()) + ' design</a>')).join('')
     + o.items.filter((i) => i.notes).map((i) => row('Notes', esc(i.notes))).join('')
     + (o.note ? row('Note', esc(o.note)) : '') + (extra || '')
@@ -316,18 +335,23 @@ function customerEmail(o) {
   return {
     to: o.customer.email, replyTo: env('ORDERS_EMAIL'),
     subject: 'Your Show and Tell order ' + o.number,
-    html: emailHtml('Thank you, ' + o.customer.name.split(' ')[0] + '!', 'We’ve got your order and payment. We’ll message you on WhatsApp at ' + esc(o.customer.phone) + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it. In Abuja it’s the fee on the delivery app; elsewhere in Nigeria, what our delivery partner charges.'), o),
-    text: 'Thank you! Order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\nWe’ll message you on WhatsApp at ' + o.customer.phone + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it.')
+    html: emailHtml('Thank you' + (o.customer.name ? ', ' + o.customer.name.split(' ')[0] : '') + '!', o.delivery.method === 'later'
+      ? 'We’ve got your order and payment. Please message us on WhatsApp at +234 705 777 6753, or reply to this email, with your order number ' + esc(o.number) + ' and tell us whether you’d like delivery or pickup. Delivery is paid separately.'
+      : 'We’ve got your order and payment. We’ll message you on WhatsApp at ' + esc(o.customer.phone) + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it. In Abuja it’s the fee on the delivery app; elsewhere in Nigeria, what our delivery partner charges.'), o),
+    text: 'Thank you! Order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\n' + (o.delivery.method === 'later'
+      ? 'Please message us on WhatsApp at +234 705 777 6753, or reply to this email, with your order number to arrange delivery or pickup.'
+      : 'We’ll message you on WhatsApp at ' + o.customer.phone + (o.delivery.method === 'pickup' ? ' to arrange pickup.' : ' with the delivery fee before we send it.'))
   };
 }
 function shopEmail(o) {
   const l = lines(o);
-  const extra = '<tr><td style="padding:6px 0;color:#6B6B68">Customer</td><td style="padding:6px 0">' + esc(o.customer.name) + '<br>' + esc(o.customer.email) + '<br>WhatsApp ' + esc(o.customer.phone) + '</td></tr>';
+  const who = 'Skipped the details: only an email. They should message you on WhatsApp with the order number; you can also reply to this email.';
+  const extra = '<tr><td style="padding:6px 0;color:#6B6B68">Customer</td><td style="padding:6px 0">' + (o.delivery.method === 'later' ? esc(o.customer.email) + '<br>' + esc(who) : esc(o.customer.name) + '<br>' + esc(o.customer.email) + '<br>WhatsApp ' + esc(o.customer.phone)) + '</td></tr>';
   return {
     to: env('ORDERS_EMAIL'), replyTo: o.customer.email,
     subject: 'New order ' + o.number + ': ' + o.items.map((i) => i.title).join(', '),
     html: emailHtml('New paid order', 'Paid online with Flutterwave' + (o.paid && o.paid.id ? ' (transaction ' + esc(o.paid.id) + ')' : '') + '.', o, extra),
-    text: 'New paid order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\n' + o.customer.name + ', ' + o.customer.email + ', WhatsApp ' + o.customer.phone + (o.note ? '\nNote: ' + o.note : '')
+    text: 'New paid order ' + o.number + '\n' + l.items.join('\n') + '\nPaid: ' + money(o.total, o.currency) + '\n' + l.delivery + '\n' + (o.delivery.method === 'later' ? o.customer.email + ' (skipped the details; they should message you on WhatsApp)' : o.customer.name + ', ' + o.customer.email + ', WhatsApp ' + o.customer.phone) + (o.note ? '\nNote: ' + o.note : '')
   };
 }
 
