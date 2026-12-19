@@ -164,15 +164,18 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-oform .pt-ototal { margin: 4px 0 0 !important; font-size: 17px; color: #1A0B45; }
 .pt-ord-edit { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid #CFC6F2; background: #FFF; color: #3B2E6B; cursor: pointer; }
 .pt-ord-edit:hover { border-color: #5D1AFA; color: #5D1AFA; }
-.pt-stats.is-profit { padding-top: 0; margin-bottom: 8px; }
-.pt-stats.is-profit .pt-stat:first-child { background: #E4EE3F; color: #1A0B45; }
 .pt-stat .neg { color: #B3122E; }
 .pt-profit-note { margin: 0 0 16px !important; font-size: 14px; color: #7A4A00; }
 .pt-row.has-cost { grid-template-columns: minmax(0, 1fr) 64px 110px 110px 40px; }
 .pt-cost-hint { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6B6B68; }
 @media (max-width: 760px) { .pt-row.has-cost { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) 36px; } .pt-row.has-cost [data-k=product] { grid-column: 1 / -1; } .pt-row-head.has-cost { display: none; } }
-.pt-stats.is-net { padding-top: 0; margin-bottom: 8px; }
-.pt-stats.is-net .pt-stat:first-child { background: #5D1AFA; color: #FFFFFF; }
+.pt-period { padding-top: 22px; }
+.pt-period .pt-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.pt-period .pt-seg span { white-space: nowrap; padding: 0 16px; }
+.pt-period + .pt-stats { padding-top: 14px; }
+.pt-stat.is-profit { background: #E4EE3F; color: #1A0B45; }
+.pt-stat.is-net { background: #5D1AFA; color: #FFFFFF; }
+.pt-stat.is-net .neg { color: #FFD3DB; }
 .pt-ex-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto auto; align-items: center; gap: 6px 14px; padding: 12px 0; border-top: 1px solid #EEEAF6; font-size: 15px; color: #1A0B45; }
 .pt-ex-row small { display: block; font-size: 13px; color: #6B6B68; }
 .pt-ex-row .amt { font-weight: 700; text-align: right; white-space: nowrap; }
@@ -341,9 +344,15 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     </div>
 
     <div id="pt-tool-orders" hidden>
+      <div class="pt-period" role="group" aria-label="Show">
+        <div class="pt-seg">
+          <label><input type="radio" name="ord-period" value="today"><span>Today</span></label>
+          <label><input type="radio" name="ord-period" value="week"><span>This week</span></label>
+          <label><input type="radio" name="ord-period" value="month" checked><span>This month</span></label>
+          <label><input type="radio" name="ord-period" value="all"><span>All time</span></label>
+        </div>
+      </div>
       <div class="pt-stats" id="ord-stats" aria-live="polite"></div>
-      <div class="pt-stats is-profit" id="ord-profit" aria-live="polite"></div>
-      <div class="pt-stats is-net" id="ord-net" aria-live="polite"></div>
       <p class="pt-profit-note" id="ord-profit-note" hidden></p>
       <div class="pt-ord-bar"><button type="button" class="pt-ord-add" id="ord-add-open">+ Add an order</button><button type="button" class="pt-ord-add" id="ex-add-open">+ Add an expense</button><button type="button" class="pt-ord-edit" id="ex-list-open">Expenses</button><button type="button" class="pt-ord-edit" id="ord-costs-open">Cost prices</button></div>
       <form class="pt-oform" id="ex-form" hidden novalidate>
@@ -661,12 +670,41 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       COST_ITEMS = d.costItems || [];
       EXPENSES = d.expenses || [];
       if (d.expenseTypes && !$('ex-type').options.length) $('ex-type').innerHTML = d.expenseTypes.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
-      exDrawList();
-      showStats(d.stats);
-      $('ord-tools').hidden = !d.orders.some(function (o) { return o.status !== 'paid'; });
-      if (!d.orders.length) { $('ord-list').innerHTML = '<p>No online orders yet.</p>'; return; }
       ORDERS = {}; d.orders.forEach(function (o) { ORDERS[o.id] = o; });
-      $('ord-list').innerHTML = d.orders.map(function (o) {
+      LAST = d;
+      drawOrders();
+    });
+  }
+  // The period picked above the cards: today, this week (from Monday), this month or all time, in Lagos days.
+  var LAST = null, PERIOD = 'month';
+  try { PERIOD = localStorage.getItem('stc-portal-period') || 'month'; } catch (e) {}
+  if (!/^(today|week|month|all)$/.test(PERIOD)) PERIOD = 'month';
+  document.querySelector('input[name=ord-period][value=' + PERIOD + ']').checked = true;
+  var PERIOD_WORDS = { today: 'today', week: 'this week', month: 'this month', all: 'all time' };
+  function inPeriod(day) { // day: 'YYYY-MM-DD' in Lagos
+    var t = todayLagos();
+    if (PERIOD === 'all') return true;
+    if (PERIOD === 'today') return day === t;
+    if (PERIOD === 'month') return day.slice(0, 7) === t.slice(0, 7);
+    var n = new Date(t + 'T00:00:00Z'), mon = new Date(n.getTime() - ((n.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);
+    return day >= mon && day <= t;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=ord-period]'), function (r) {
+    r.addEventListener('change', function () {
+      PERIOD = this.value;
+      try { localStorage.setItem('stc-portal-period', PERIOD); } catch (e) {}
+      drawOrders();
+    });
+  });
+  function drawOrders() {
+    var d = LAST;
+    if (!d) return;
+    exDrawList();
+    showStats(d.stats);
+    var list = d.orders.filter(function (o) { return inPeriod(lagosDay(o.paidAt || o.createdAt)); });
+    $('ord-tools').hidden = !list.some(function (o) { return o.status !== 'paid'; });
+    if (!list.length) { $('ord-list').innerHTML = '<p>' + (d.orders.length ? 'No orders ' + PERIOD_WORDS[PERIOD] + '.' : 'No online orders yet.') + '</p>'; return; }
+      $('ord-list').innerHTML = list.map(function (o) {
         var paid = o.status === 'paid';
         var when = new Date(o.paidAt || o.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         var sym = o.currency === 'EUR' ? '€' : '₦';
@@ -684,31 +722,25 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
             : '<button type="button" class="pt-ord-del" data-del="' + esc(o.id) + '">Delete this order</button>')
           + '</article>';
       }).join('');
-    });
   }
   // The Naira totals (paid orders only; Lagos days, weeks from Monday).
   function naira(n) { return '₦' + Number(n || 0).toLocaleString('en-GB', { maximumFractionDigits: 0 }); }
   function showStats(st) {
-    if (!st) { $('ord-stats').innerHTML = ''; return; }
-    function card(label, x) { return '<div class="pt-stat"><span class="lbl">' + label + '</span><b>' + naira(x.total) + '</b><small>' + x.count + (x.count === 1 ? ' order' : ' orders') + '</small></div>'; }
-    $('ord-stats').innerHTML = card('Today', st.today) + card('This week', st.week) + card('This month', st.month) + card('All time', st.all);
-    // Profit: sales minus the cost prices of what was sold.
-    function pcard(label, x) {
-      return '<div class="pt-stat"><span class="lbl">Profit ' + label + '</span><b' + (x.profit < 0 ? ' class="neg"' : '') + '>' + (x.profit < 0 ? '−' : '') + naira(Math.abs(x.profit || 0)) + '</b>'
-        + '<small>' + naira(x.total) + ' sales − ' + naira(x.cost) + ' costs</small></div>';
+    if (!st || !st[PERIOD]) { $('ord-stats').innerHTML = ''; return; }
+    var x = st[PERIOD], w = PERIOD_WORDS[PERIOD];
+    var exN = EXPENSES.filter(function (e) { return inPeriod(e.date); }).length;
+    function signed(n) { return (n < 0 ? '−' : '') + naira(Math.abs(n || 0)); }
+    function card(cls, label, value, neg, small) {
+      return '<div class="pt-stat' + (cls ? ' ' + cls : '') + '"><span class="lbl">' + label + '</span><b' + (neg ? ' class="neg"' : '') + '>' + value + '</b><small>' + small + '</small></div>';
     }
-    $('ord-profit').innerHTML = st.all.profit == null ? '' : pcard('today', st.today) + pcard('this week', st.week) + pcard('this month', st.month) + pcard('all time', st.all);
-    var miss = st.all.missing || 0;
+    $('ord-stats').innerHTML = card('', 'Sales ' + w, naira(x.total), false, x.count + (x.count === 1 ? ' order' : ' orders'))
+      + card('is-profit', 'Profit ' + w, signed(x.profit), x.profit < 0, naira(x.total) + ' sales − ' + naira(x.cost) + ' costs')
+      + card('', 'Expenses ' + w, naira(x.expenses), false, exN + (exN === 1 ? ' expense' : ' expenses'))
+      + card('is-net', 'Net profit ' + w, signed(x.net), x.net < 0, signed(x.profit) + ' profit − ' + naira(x.expenses) + ' expenses');
+    var miss = x.missing || 0;
     $('ord-profit-note').hidden = !miss;
     $('ord-profit-note').textContent = miss ? miss + (miss === 1 ? ' order has' : ' orders have') + ' products with no cost price yet, so their profit is too high: '
       + (st.missingNames || []).join(', ') + '. Add them in Cost prices, or press Edit on those orders and fill in Cost each.' : '';
-    // Net profit: profit minus expenses.
-    function ncard(label, x) {
-      var n = x.net || 0;
-      return '<div class="pt-stat"><span class="lbl">Net profit ' + label + '</span><b' + (n < 0 ? ' class="neg"' : '') + '>' + (n < 0 ? '−' : '') + naira(Math.abs(n)) + '</b>'
-        + '<small>' + (x.profit < 0 ? '−' : '') + naira(Math.abs(x.profit || 0)) + ' profit − ' + naira(x.expenses) + ' expenses</small></div>';
-    }
-    $('ord-net').innerHTML = st.all.net == null ? '' : ncard('today', st.today) + ncard('this week', st.week) + ncard('this month', st.month) + ncard('all time', st.all);
   }
 
   // ---------- Expenses ----------
@@ -716,11 +748,12 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   function exFmtDate(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function exHideAll() { $('ex-form').hidden = true; $('ex-list').hidden = true; $('ord-add').hidden = true; $('ord-costs').hidden = true; }
   function exDrawList() {
-    var month = todayLagos().slice(0, 7), mt = 0;
-    EXPENSES.forEach(function (e) { if (e.date.slice(0, 7) === month) mt += e.amount; });
-    $('ex-list-open').textContent = 'Expenses' + (EXPENSES.length ? ' (' + EXPENSES.length + ')' : '');
-    $('ex-sum').textContent = EXPENSES.length ? 'This month: ' + naira(mt) + '. Newest first.' : 'No expenses yet. Press “+ Add an expense” to add one.';
-    $('ex-rows').innerHTML = EXPENSES.map(function (e) {
+    var shown = EXPENSES.filter(function (e) { return inPeriod(e.date); }), mt = 0;
+    shown.forEach(function (e) { mt += e.amount; });
+    $('ex-list-open').textContent = 'Expenses' + (shown.length ? ' (' + shown.length + ')' : '');
+    var w = PERIOD_WORDS[PERIOD];
+    $('ex-sum').textContent = shown.length ? w.charAt(0).toUpperCase() + w.slice(1) + ': ' + naira(mt) + '. Newest first.' : EXPENSES.length ? 'No expenses ' + w + '.' : 'No expenses yet. Press “+ Add an expense” to add one.';
+    $('ex-rows').innerHTML = shown.map(function (e) {
       return '<div class="pt-ex-row"><span>' + esc(exFmtDate(e.date)) + '</span><span>' + esc(e.what) + '<small>' + esc(e.type) + (e.note ? ' · ' + esc(e.note) : '') + '</small></span>'
         + '<span class="amt">' + naira(e.amount) + '</span>'
         + '<span class="btns"><button type="button" class="pt-ord-edit" data-ex-edit="' + esc(e.id) + '">Edit</button><button type="button" class="pt-ord-del" data-ex-del="' + esc(e.id) + '">Delete</button></span></div>';
