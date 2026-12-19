@@ -284,7 +284,58 @@ function summary(o) {
   return { id: o.id, number: o.number || null, status: o.status, name: o.customer.name, phone: o.customer.phone, email: o.customer.email,
     items: o.items.map((i) => i.title + ' · ' + detailOf(i) + (i.notes ? ' · Notes: ' + i.notes : '')),
     links: o.items.filter((i) => i.layoutUrl).map((i) => i.layoutUrl), total: o.total, currency: o.currency, delivery: o.delivery,
-    note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done };
+    note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done,
+    manual: !!o.manual, via: o.paid && o.paid.via ? o.paid.via : null };
+}
+
+// ---------- Orders added by hand in the portal (paid by transfer, cash, POS...) ----------
+const PAID_VIA = ['Bank transfer', 'Cash', 'POS', 'Flutterwave', 'Other'];
+export async function addManualOrder(s, input) {
+  const name = clean(input.name, 80);
+  const items = String(input.items == null ? '' : input.items).split('\n').map((l) => clean(l, 200)).filter(Boolean).slice(0, 20);
+  const total = Math.round(Number(input.total) * 100) / 100;
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : null;
+  const paidAt = day ? new Date(day + 'T12:00:00+01:00') : new Date();
+  if (!name) return { error: 'Please add the customer’s name.', field: 'name' };
+  if (!items.length) return { error: 'Please say what they bought.', field: 'items' };
+  if (!(total > 0) || total > 100000000) return { error: 'Please add the amount paid, in naira.', field: 'total' };
+  if (isNaN(paidAt) || paidAt.getTime() > Date.now() + 864e5) return { error: 'Please check the date.', field: 'date' };
+  const email = clean(input.email, 200).toLowerCase();
+  if (email && !EMAIL_RE.test(email)) return { error: 'Please check the email address, or leave it empty.', field: 'email' };
+  const method = input.delivery === 'delivery' ? 'delivery' : input.delivery === 'pickup' ? 'pickup' : 'handed';
+  const o = {
+    id: newId(14), number: await nextNumber(s), status: 'paid', manual: true, region: 'ng', currency: 'NGN',
+    items: items.map((t) => ({ title: t, detail: 'added by hand', price: null })), total,
+    customer: { name, email, phone: clean(input.phone, 30) },
+    delivery: { method, address: method === 'delivery' ? clean(input.address, 300) : '' },
+    note: clean(input.note, 300),
+    createdAt: new Date().toISOString(),
+    paid: { by: 'manual', via: PAID_VIA.includes(input.via) ? input.via : 'Other', at: paidAt.toISOString(), addedBy: clean(input.addedBy, 40) },
+    done: !!input.done, doneAt: input.done ? new Date().toISOString() : null
+  };
+  await s.setJSON('order/' + o.id, o);
+  await saveIndex(s, o);
+  return { order: o };
+}
+
+// Naira totals of paid orders, for the cards at the top of the portal's Orders. Days are Lagos days.
+export function orderStats(list) {
+  const lagos = (t) => new Date(t + 3600e3); // UTC+1, no daylight saving
+  const now = lagos(Date.now());
+  const today = now.toISOString().slice(0, 10), month = today.slice(0, 7);
+  const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (now.getUTCDay() + 6) % 7)).toISOString().slice(0, 10);
+  const out = { today: { total: 0, count: 0 }, week: { total: 0, count: 0 }, month: { total: 0, count: 0 }, all: { total: 0, count: 0 }, unpaid: 0 };
+  for (const o of list) {
+    if (o.currency !== 'NGN') continue;
+    if (o.status !== 'paid') { out.unpaid++; continue; }
+    const d = lagos(Date.parse(o.paidAt || o.createdAt)).toISOString().slice(0, 10);
+    const add = (k) => { out[k].total += Number(o.total) || 0; out[k].count++; };
+    add('all');
+    if (d.slice(0, 7) === month) add('month');
+    if (d >= monday) add('week');
+    if (d === today) add('today');
+  }
+  return out;
 }
 export async function saveIndex(s, o) {
   const list = (await s.get(INDEX, { type: 'json' })) || [];
