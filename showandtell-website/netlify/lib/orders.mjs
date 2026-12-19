@@ -286,7 +286,7 @@ function summary(o) {
     links: o.items.filter((i) => i.layoutUrl).map((i) => i.layoutUrl), total: o.total, currency: o.currency, delivery: o.delivery,
     note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done,
     manual: !!o.manual, via: o.paid && o.paid.via ? o.paid.via : null, edited: !!(o.edits && o.edits.length),
-    lines: o.manual ? o.items.map((i) => ({ product: i.title, qty: i.qty || 1, price: i.unit != null ? i.unit : i.price })) : undefined };
+    lines: o.manual ? o.items.map((i) => ({ product: i.title, qty: i.qty || 1, price: i.unit != null ? i.unit : i.price, cost: i.unitCost ?? null })) : undefined };
 }
 
 // ---------- Orders added by hand in the portal (paid by transfer, cash, POS...) ----------
@@ -312,7 +312,10 @@ function handFields(input, withItems) {
     const qty = Number(l.qty), blank = l.price === '' || l.price == null, price = Math.round(Number(l.price) * 100) / 100;
     if (!Number.isInteger(qty) || qty < 1 || qty > 999) return { error: 'Please check how many of “' + product + '”.', field: 'lines' };
     if (blank || !(price >= 0) || price > 100000000) return { error: 'Please add a price for “' + product + '”.', field: 'lines' };
-    lines.push({ product, qty, price });
+    // cost: what one costs you (optional). Empty uses the cost prices list in the portal.
+    const noCost = l.cost === '' || l.cost == null, cost = Math.round(Number(l.cost) * 100) / 100;
+    if (!noCost && !(cost >= 0 && cost <= 100000000)) return { error: 'Please check the cost of “' + product + '”.', field: 'lines' };
+    lines.push({ product, qty, price, cost: noCost ? null : cost });
   }
   if (!lines.length) return { error: 'Please add what they bought.', field: 'lines' };
   const total = Math.round(lines.reduce((t, l) => t + l.qty * l.price, 0) * 100) / 100;
@@ -320,7 +323,7 @@ function handFields(input, withItems) {
   const day = /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : null;
   const paidAt = day ? new Date(day + 'T12:00:00+01:00') : new Date();
   if (isNaN(paidAt) || paidAt.getTime() > Date.now() + 864e5) return { error: 'Please check the date.', field: 'date' };
-  f.items = lines.map((l) => ({ title: l.product, qty: l.qty, price: l.qty * l.price, unit: l.price, detail: l.qty + ' × ' + naira(l.price) }));
+  f.items = lines.map((l) => ({ title: l.product, qty: l.qty, price: l.qty * l.price, unit: l.price, unitCost: l.cost, detail: l.qty + ' × ' + naira(l.price) }));
   f.total = total;
   f.via = PAID_VIA.includes(input.via) ? input.via : 'Other';
   f.paidAt = paidAt.toISOString();
