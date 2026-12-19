@@ -134,6 +134,11 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-ord .amt { font-size: 18px; font-weight: 700; text-align: right; }
 .pt-ord .tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #E4EE3F; font-size: 12px; font-weight: 700; vertical-align: middle; }
 .pt-ord .tag.is-unpaid { background: #EEE; color: #6B6B68; }
+.pt-ord-tools { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pt-ord-tools small { color: #6B6B68; }
+.pt-ord-clear, .pt-ord-del { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid #B3122E; background: #FFF; color: #B3122E; cursor: pointer; }
+.pt-ord-clear:hover, .pt-ord-del:hover { background: #B3122E; color: #FFF; }
+.pt-ord-del { grid-column: 1/-1; justify-self: start; }
 .pt-ord label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; cursor: pointer; }
 .pt-ord input { width: 20px; height: 20px; accent-color: #5D1AFA; }
 .pt-ord a { color: #5D1AFA; font-weight: 700; }
@@ -292,6 +297,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 
     <div id="pt-tool-orders" hidden>
       <p class="pt-error" id="ord-error" role="alert"></p>
+      <p class="pt-ord-tools" id="ord-tools" hidden><button type="button" class="pt-ord-clear" id="ord-clear">Delete all “Not paid” orders</button> <small>Test orders and payments nobody finished. Paid orders are never deleted, and nor are orders from the last hour.</small></p>
       <div class="pt-ord-list" id="ord-list" aria-live="polite"></div>
     </div>
 
@@ -547,6 +553,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     $('ord-list').innerHTML = '<p>Loading…</p>';
     api('/api/portal/orders').then(function (d) {
       if (!d.orders) { $('ord-error').textContent = d.message || 'The orders couldn’t be loaded.'; $('ord-list').innerHTML = ''; return; }
+      $('ord-tools').hidden = !d.orders.some(function (o) { return o.status !== 'paid'; });
       if (!d.orders.length) { $('ord-list').innerHTML = '<p>No online orders yet.</p>'; return; }
       $('ord-list').innerHTML = d.orders.map(function (o) {
         var paid = o.status === 'paid';
@@ -559,11 +566,27 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
           + '<p style="grid-column:1/-1">' + o.items.map(esc).join('<br>') + (o.links || []).map(function (u) { return '<br><a href="' + esc(u) + '" target="_blank" rel="noopener">See the tote layout</a>'; }).join('') + '</p>'
           + '<p style="grid-column:1/-1"><b>' + esc(o.name || 'No name (skipped the details)') + '</b> · ' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(o.phone) + '</a>' : '') + ' · ' + esc(o.email) + '</p>'
           + '<p style="grid-column:1/-1">' + (o.delivery && o.delivery.method === 'pickup' ? 'Pickup' : o.delivery && o.delivery.method === 'later' ? 'Delivery or pickup: they’ll message you on WhatsApp with the order number' : 'Delivery to: ' + esc(o.delivery && o.delivery.address)) + (o.note ? '<br>Note: ' + esc(o.note) : '') + '<br><small>' + esc(when) + '</small></p>'
-          + (paid ? '<label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>' : '')
+          + (paid ? '<label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>' : '<button type="button" class="pt-ord-del" data-del="' + esc(o.id) + '">Delete this order</button>')
           + '</article>';
       }).join('');
     });
   }
+  function deleteUnpaid(id, btn) {
+    if (!confirm(id ? 'Delete this unpaid order? This can’t be undone.' : 'Delete every “Not paid” order? Paid orders stay. This can’t be undone.')) return;
+    btn.disabled = true;
+    $('ord-error').textContent = '';
+    api('/api/portal/orders', { method: 'POST', body: id ? { action: 'delete-unpaid', id: id } : { action: 'delete-unpaid' } }).then(function (d) {
+      btn.disabled = false;
+      if (!d.ok) { $('ord-error').textContent = 'That didn’t work. Please try again.'; return; }
+      if (!d.deleted) { $('ord-error').textContent = 'Nothing was deleted. Orders from the last hour are kept, in case the customer is still paying.'; return; }
+      loadOrders();
+    });
+  }
+  $('ord-clear').addEventListener('click', function () { deleteUnpaid(null, this); });
+  $('ord-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del]');
+    if (b) deleteUnpaid(b.getAttribute('data-del'), b);
+  });
   $('ord-list').addEventListener('change', function (e) {
     var id = e.target.getAttribute('data-done');
     if (!id) return;
