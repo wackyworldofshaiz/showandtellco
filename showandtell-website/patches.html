@@ -194,7 +194,8 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ soldAlone }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
-<a href="{{ waLink }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-size: 17px; font-weight: 700; text-decoration: none">Buy the {{ typeWord }} only · {{ totalShort }}</a>
+<button type="button" onClick="{{ buy }}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Buy the {{ typeWord }} only · {{ totalShort }}</button>
+<p style="margin: 0; font-size: 14px; text-align: center; color: #3B2E6B">Pay securely with Flutterwave. Or <a href="{{ waLink }}" target="_blank" rel="noopener" style="color: #5D1AFA; font-weight: 700">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>
 </sc-if>
 <sc-if value="{{ shopClosed }}" hint-placeholder-val="{{ true }}">
 <span aria-disabled="true" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #E6E6E3; color: #6B6B68; font-size: 17px; font-weight: 700; cursor: not-allowed">{{ soonLabel }}</span>
@@ -288,6 +289,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <script src="assets/menu.js"></script>
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/checkout.js"></script>
 <script>
 // ---------- Your settings ----------
 // The WhatsApp number is WHATSAPP_NUMBER in assets/header.js.
@@ -469,6 +471,8 @@ class Component extends DCLogic {
       };
     });
 
+    // Patches can be paid for online (OPEN_NOW in assets/header.js). Pins wait for SHOP_OPEN or OPEN_NOW.pins.
+    var canBuy = type === 'patch' ? isOpen('patches') && total != null : isOpen('pins');
     var orderMsg = "Hi Show and Tell! I'd like to buy " + st.qty + ' x the ' + p0.name + ' ' + word + ' on its own'
       + (total != null ? ' (' + money(total) + ')' : '') + '.' + regionNote();
 
@@ -495,7 +499,15 @@ class Component extends DCLogic {
       totalShort: total == null ? '[TOTAL]' : money(total),
       qtyName: plural(type, st.qty),
       addHint: 'In the builder, pick a tote or tee, choose Add as: ' + TYPES[type].label + ', and find ' + p0.name + ' under ' + p0.cat + '.',
-      shopOpen: SHOP_OPEN, shopClosed: !SHOP_OPEN, soonLabel: SOON_LABEL,
+      shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,
+      buy: function () {
+        // Pins aren't paid for online yet: they go to WhatsApp.
+        if (type !== 'patch') { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg), '_blank', 'noopener'); return; }
+        openCheckout({
+          order: { item: 'patch', design: p0.id, qty: st.qty },
+          title: p0.name + ' patch', sub: plural(type, st.qty), total: money(total)
+        });
+      },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg),
       toList: function () { self.setState({ mode: 'list' }); },
       toCat: function () { self.setState({ mode: 'list', picked: { type: [], cat: [p0.cat] }, q: '' }); },

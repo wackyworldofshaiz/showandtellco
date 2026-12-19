@@ -1,5 +1,6 @@
-// Shop orders paid online with Flutterwave: one printed card per order (cards.html), or sketchbooks
-// (sketchbook.html, up to what's left in stock).
+// Shop orders paid online with Flutterwave, one product per order: a printed card (cards.html),
+// sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html) or
+// Story Kits (story-kit.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
 // the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
@@ -54,16 +55,78 @@ export async function soldCounts(s) {
   return out;
 }
 
+// The stock entry an item counts against, for things made in limited numbers.
+function stockKey(i) {
+  if (i.type === 'sketchbook') return 'sketchbook-' + i.id;
+  if (i.type === 'storykit') return 'storykit-' + i.id + '-' + i.size;
+  return null;
+}
+
+// The page the buyer comes back to after paying.
+export function returnPath(i) {
+  const e = encodeURIComponent;
+  if (i.type === 'sketchbook') return '/sketchbook.html?book=' + e(i.id) + '&';
+  if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
+  if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
+  if (i.type === 'stickers') return '/stickers.html?';
+  return '/cards.html?';
+}
+
 // The item being bought, checked against the catalogue, with its price from prices.js.
 async function pickItem(input, origin, prices) {
+  const qtyOf = () => { const q = Math.floor(Number(input.qty)); return q >= 1 && q <= 10 ? q : 0; };
+  const priced = (unit, what) => (typeof unit === 'number' && unit > 0 ? null : { error: what + ' don’t have a price here yet. Please order on WhatsApp for now.' });
+
+  if (input.item === 'stickers') {
+    const packs = await loadList(origin, 'STICKER_PACKS');
+    const pack = packs.find((x) => x.id === clean(input.pack, 60));
+    if (!pack) return { error: 'That sticker pack wasn’t found. Please pick it again.' };
+    const unit = prices.stickerPack;
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
+    return priced(unit, 'Sticker packs') || { item: { type: 'stickers', id: pack.id, title: pack.name, qty, unit, price: unit * qty,
+      detail: qty === 1 ? '1 pack' : qty + ' packs' } };
+  }
+
+  if (input.item === 'patch') {
+    const designs = await loadList(origin, 'PATCHES');
+    const d = designs.find((x) => x.id === clean(input.design, 20));
+    if (!d || (d.types || ['print', 'patch']).indexOf('patch') < 0) return { error: 'That patch wasn’t found. Please pick it again.' };
+    const own = d.prices && d.prices[input.region === 'eu' ? 'eu' : 'ng'];
+    const unit = own && own.patch != null ? own.patch : prices.patch;
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
+    return priced(unit, 'Patches') || { item: { type: 'patch', id: d.id, title: d.name + ' patch', qty, unit, price: unit * qty,
+      detail: qty === 1 ? '1 patch' : qty + ' patches' } };
+  }
+
+  if (input.item === 'storykit') {
+    const kits = await loadList(origin, 'STORY_KITS');
+    const kit = kits.find((x) => x.id === clean(input.kit, 60));
+    if (!kit) return { error: 'That Story Kit wasn’t found. Please pick it again.' };
+    const size = clean(input.size, 6);
+    if (!(size in (kit.stock || {}))) return { error: 'Please pick a size.', field: 'size' };
+    const unit = prices[kit.priceKey || 'storyKit'];
+    const bad = priced(unit, 'Story Kits');
+    if (bad) return bad;
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
+    const left = Math.max(0, (kit.stock[size] || 0) - ((await soldCounts(store()))['storykit-' + kit.id + '-' + size] || 0));
+    if (left === 0) return { error: 'Sorry, size ' + size + ' has sold out.' };
+    if (qty > left) return { error: 'Sorry, there ' + (left === 1 ? 'is only 1' : 'are only ' + left) + ' left in size ' + size + '. Please pick fewer.' };
+    const gift = !!input.gift;
+    return { item: { type: 'storykit', id: kit.id, size, title: 'Story Kit: ' + kit.name, qty, gift, unit, price: unit * qty,
+      detail: 'size ' + size + ', ' + qty + (qty === 1 ? ' kit' : ' kits') + (gift ? ', gift note' : '') } };
+  }
+
   if (input.item === 'sketchbook') {
     const books = await loadList(origin, 'SKETCHBOOKS');
     const sb = books.find((b) => b.id === clean(input.book, 60));
     if (!sb) return { error: 'That sketchbook wasn’t found. Please pick it again.' };
     const unit = prices[sb.priceKey || 'sketchbook'];
     if (typeof unit !== 'number' || unit <= 0) return { error: 'Sketchbooks don’t have a price here yet. Please order on WhatsApp for now.' };
-    const qty = Math.floor(Number(input.qty));
-    if (!(qty >= 1 && qty <= 10)) return { error: 'Please pick how many you’d like.' };
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
     const left = Math.max(0, (sb.stock || 0) - ((await soldCounts(store()))['sketchbook-' + sb.id] || 0));
     if (left === 0) return { error: 'Sorry, this sketchbook has sold out.' };
     if (qty > left) return { error: 'Sorry, there ' + (left === 1 ? 'is only 1' : 'are only ' + left) + ' left. Please pick fewer.' };
@@ -195,7 +258,10 @@ export async function finishOrderPayment(id, transactionId) {
   o.status = 'paid';
   o.paid = { by: 'flutterwave', ...check.tx };
   o.number = await nextNumber(s);
-  for (const i of o.items) if (i.type === 'sketchbook') await s.set('sold/sketchbook-' + i.id + '/' + o.id, String(i.qty));
+  for (const i of o.items) {
+    const key = stockKey(i);
+    if (key) await s.set('sold/' + key + '/' + o.id, String(i.qty));
+  }
   await s.setJSON('order/' + id, o);
   await saveIndex(s, o);
   const sent = await sendEmail(customerEmail(o));

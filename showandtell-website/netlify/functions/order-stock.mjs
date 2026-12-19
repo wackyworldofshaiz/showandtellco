@@ -1,5 +1,5 @@
-// GET /api/orders/stock — how many of each limited item (sketchbooks) have been paid for online,
-// so sketchbook.html can show what's really left. See soldCounts in netlify/lib/orders.mjs.
+// GET /api/orders/stock — how many of each limited item (sketchbooks, Story Kit sizes) have been paid
+// for online, so sketchbook.html and story-kit.html can show what's really left. See soldCounts in netlify/lib/orders.mjs.
 import { store, soldCounts, json } from '../lib/orders.mjs';
 
 export default async () => {

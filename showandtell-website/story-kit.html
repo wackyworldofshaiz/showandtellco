@@ -112,13 +112,15 @@
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/checkout.js"></script>
 <script>
 // ---------- Your settings ----------
 // The WhatsApp number is WHATSAPP_NUMBER in assets/header.js.
 // Chest width of each tee, measured flat across (cm). Shown in the size guide.
 var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
 // ---------- End of settings ----------
-// Stock and the kit's text live in STORY_KITS in assets/catalog.js.
+// Stock and the kit's text live in STORY_KITS in assets/catalog.js. Kits paid for online are taken off each
+// size's stock automatically (netlify/functions/order-stock.mjs); for ones sold on WhatsApp or in person, lower stock there.
 
 (function () {
   var root = document.getElementById('kit');
@@ -132,6 +134,17 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
     qty: 1,
     gift: false
   };
+
+  var MADE = Object.assign({}, kit.stock);
+  function loadSold() {
+    fetch('/api/orders/stock', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (res) {
+        if (!res || !res.sold) return;
+        Object.keys(MADE).forEach(function (sz) { kit.stock[sz] = Math.max(0, MADE[sz] - (res.sold['storykit-' + kit.id + '-' + sz] || 0)); });
+        if (!(kit.stock[state.size] > 0)) state.size = sizes.find(function (sz) { return kit.stock[sz] > 0; }) || null;
+        render();
+      }).catch(function () {});
+  }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function left() { return kitLeft(kit); }
@@ -194,9 +207,11 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
       +     (soldOut
               ? '<a class="btn kit-order" aria-disabled="true">Sold out</a><p class="kit-total">This edition has sold out. Follow <a href="https://www.instagram.com/showandtell.co/">@showandtell.co</a> to hear about the next scene first.</p>'
               : '<p class="kit-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
-      +         (SHOP_OPEN
-                  ? '<a class="btn kit-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
-                  +   '<p class="kit-hint">Your order opens in WhatsApp, already written. We reply to confirm your size and delivery.</p>'
+      +         (isOpen('storyKits')
+                  ? (price == null
+                      ? '<a class="btn kit-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
+                      : '<button type="button" class="btn kit-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
+                      +   '<p class="kit-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>')
                   : '<a class="btn kit-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'))
       +   '</div>'
       + '</div></div>'
@@ -231,6 +246,15 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
 
   root.addEventListener('click', function (e) {
     var b;
+    if (e.target.closest('[data-buy]')) {
+      openCheckout({
+        order: { item: 'storykit', kit: kit.id, size: state.size, qty: state.qty, gift: state.gift },
+        title: 'Story Kit: ' + kit.name,
+        sub: 'Size ' + state.size + ', ' + (state.qty === 1 ? '1 kit' : state.qty + ' kits') + (state.gift ? ', with a gift note' : ''),
+        total: money(priceFor(kit.priceKey) * state.qty)
+      });
+      return;
+    }
     if ((b = e.target.closest('[data-photo]'))) { state.photo = +b.getAttribute('data-photo'); render(); focusSel('[data-photo="' + state.photo + '"]'); return; }
     if ((b = e.target.closest('[data-size]'))) { state.size = b.getAttribute('data-size'); state.qty = 1; render(); focusSel('[data-size="' + state.size + '"]'); return; }
     if ((b = e.target.closest('[data-qty]'))) {
@@ -243,7 +267,9 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
   });
   function focusSel(sel) { var el = root.querySelector(sel); if (el && !el.disabled) el.focus(); }
   window.addEventListener('regionchange', render);
+  window.addEventListener('orderpaid', function () { setTimeout(loadSold, 3000); });
   render();
+  loadSold();
 })();
 </script>
 <script src="assets/menu.js"></script>

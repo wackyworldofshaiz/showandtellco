@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { cards: true, sketchbooks: true };
+var OPEN_NOW = { cards: true, sketchbooks: true, stickers: true, patches: true, storyKits: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------

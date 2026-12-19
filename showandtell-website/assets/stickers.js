@@ -54,9 +54,28 @@ var PACKS = [
   var orderBtn = document.querySelector('[data-order]');
   if (!tabsEl || !gridEl || !detail) return;
 
-  // While ordering is paused (SHOP_OPEN in assets/header.js), the order button says SOON_LABEL,
-  // greyed out, like every other order button on the site.
-  if (orderBtn && typeof SHOP_OPEN !== 'undefined' && !SHOP_OPEN) {
+  // While sticker packs can't be bought (OPEN_NOW / SHOP_OPEN in assets/header.js), the order button
+  // says SOON_LABEL, greyed out, like every other order button on the site. When they can, it opens the
+  // checkout (assets/checkout.js) for the pack picked in "What's inside", paid with Flutterwave.
+  var orderWa = null;
+  if (orderBtn && typeof isOpen === 'function' && isOpen('stickers') && typeof openCheckout === 'function') {
+    orderWa = document.createElement('p');
+    orderWa.className = 'sk-order-wa';
+    var box = document.createElement('div');
+    box.className = 'sk-order-buy';
+    orderBtn.parentNode.insertBefore(box, orderBtn);
+    box.appendChild(orderBtn);
+    box.appendChild(orderWa);
+    orderBtn.removeAttribute('target');
+    orderBtn.setAttribute('role', 'button');
+    orderBtn.addEventListener('click', function (e) {
+      var price = priceFor('stickerPack');
+      if (price == null) return; // no price here yet: the link goes to WhatsApp
+      e.preventDefault();
+      var pack = packById(state.pack);
+      openCheckout({ order: { item: 'stickers', pack: pack.id, qty: 1 }, title: pack.name + ' sticker pack', sub: '10 stickers + a free logo sticker', total: money(price) });
+    });
+  } else if (orderBtn && typeof isOpen === 'function' && !isOpen('stickers')) {
     var soon = document.createElement('div');
     soon.className = 'sk-soon';
     orderBtn.parentNode.replaceChild(soon, orderBtn);
@@ -112,7 +131,17 @@ var PACKS = [
 
     if (orderBtn) {
       var text = "Hi Show and Tell! I'd like to order the " + pack.name + ' sticker pack.';
-      orderBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text + regionNote());
+      var wa = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text + regionNote());
+      var price = priceFor('stickerPack');
+      if (orderWa && price != null) {
+        orderBtn.href = '#';
+        orderBtn.textContent = 'Buy the ' + pack.name + ' pack · ' + money(price);
+        orderWa.innerHTML = 'Pay securely with Flutterwave. Or <a href="' + esc(wa) + '" target="_blank" rel="noopener">order on WhatsApp</a>.';
+      } else {
+        orderBtn.href = wa;
+        orderBtn.setAttribute('target', '_blank');
+        orderBtn.textContent = 'Order on WhatsApp';
+      }
     }
   }
 

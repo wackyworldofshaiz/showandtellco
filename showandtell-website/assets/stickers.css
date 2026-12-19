@@ -99,6 +99,9 @@
 
 /* Order strip + FAQ */
 .sk-order { background:#1A0B45; color:#F6F1E7; }
+.sk-order-buy { display:flex; flex-direction:column; align-items:center; gap:10px; }
+.sk-order-wa { margin:0; font-size:14px; text-align:center; }
+.sk-order-wa a { color:inherit; font-weight:700; }
 .sk-order-inner { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:32px; padding:56px 40px; }
 .sk-order .lockup { color:#FFFFFF; }
 .sk-order .lockup .script { color:#E4EE3F; }

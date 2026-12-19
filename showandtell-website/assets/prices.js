@@ -10,12 +10,12 @@ var PRICES = {
     classicTote: 10000,
     premiumTote: 20000,
     tshirt: 15000,
-    print: 1000,
-    patch: 9500,
+    print: 500,
+    patch: 3500,
     pin: 6500,
-    storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
+    storyKit: 30000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
-    stickerPack: 8000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
+    stickerPack: 12000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
