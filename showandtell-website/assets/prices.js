@@ -11,9 +11,14 @@ var PRICES = {
     giftWrapRibbon: 100,  // added for a ribbon, per gift
     giftWrapBag: 2500,    // added for a custom paper bag, per gift
     cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows [PRICE] until you set it
-    classicTote: 10000,
-    premiumTote: 20000,
-    tshirt: 15000,
+    jeanBag: 40000,       // Jean bag, large (build-your-tote.html)
+    whiteCanvasBag: 9500, // White canvas bag, small
+    blackCanvasBag: 12000, // Black canvas bag, small
+    whiteBlueBag: 8000,   // White and blue canvas bag, small
+    jeanHoboBag: 40000,   // Jean hobo bag
+    blackXlTote: 30000,   // Black tote, XL
+    logoTote: 12000,      // Show and Tell tote (black or blue), no zip
+    logoToteZip: 15000,   // Show and Tell tote (black or blue), with zip
     print: 500,
     patch: 3500,
     pin: 6500,
@@ -35,9 +40,14 @@ var PRICES = {
     giftWrapRibbon: null,
     giftWrapBag: null,
     cardA4Extra: null,
-    classicTote: 10,
-    premiumTote: 40,
-    tshirt: 15,
+    jeanBag: null,
+    whiteCanvasBag: null,
+    blackCanvasBag: null,
+    whiteBlueBag: null,
+    jeanHoboBag: null,
+    blackXlTote: null,
+    logoTote: null,
+    logoToteZip: null,
     print: 1,
     patch: 9,
     pin: 7,

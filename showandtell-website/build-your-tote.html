@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build your tote: Show and Tell Co</title>
-<meta name="description" content="Build your own tote or tee: pick a base, add your favourite prints and patches, and we press every one on by hand. Order on WhatsApp.">
+<meta name="description" content="Build your own tote: pick a bag, add your favourite prints and patches, and we press every one on by hand.">
 <link rel="canonical" href="https://showandtellco.shop/build-your-tote.html">
 <!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
      If the domain ever changes, change https://showandtellco.shop here on every page. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Show and Tell Co">
 <meta property="og:title" content="Build your tote: Show and Tell Co">
-<meta property="og:description" content="Build your own tote or tee: pick a base, add your favourite prints and patches, and we press every one on by hand. Order on WhatsApp.">
+<meta property="og:description" content="Build your own tote: pick a bag, add your favourite prints and patches, and we press every one on by hand.">
 <meta property="og:url" content="https://showandtellco.shop/build-your-tote.html">
 <meta property="og:image" content="https://showandtellco.shop/images/share/share-totes.jpg">
 <meta property="og:image:width" content="1200">
@@ -159,7 +159,9 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <img src="{{ p.src }}" alt="" draggable="false" style="width: 100%; height: auto; display: block; pointer-events: none; filter: {{ p.shadow }}">
 </button>
 </sc-for>
+<sc-if value="{{ hasShade }}" hint-placeholder-val="{{ false }}">
 <img src="{{ bagShade }}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; pointer-events: none">
+</sc-if>
 </div>
 <p style="margin: 0; font-size: 14px; color: #3B2E6B; text-align: center">{{ hint }}</p>
 </div>
@@ -217,6 +219,16 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 </sc-for>
 </div>
 </div>
+<sc-if value="{{ hasZip }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 class="disp" style="margin: 0; font-size: 20px; font-weight: 800">Zip</h3>
+<div role="group" aria-label="Zip" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ zips }}" as="z" hint-placeholder-count="2">
+<button class="pill" type="button" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: {{ z.border }}; background: #FDFDFD; color: #1A0B45; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ z.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <button class="go" type="button" onClick="{{ toStep2 }}" style="align-self: flex-start; min-height: 50px; padding: 0 28px; border-radius: 999px; border: 0; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Next: add designs</button>
 </div>
 </sc-if>
@@ -311,7 +323,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 var MAX_DESIGNS = 10; // prints, patches and pins all count towards this
 
 // The three kinds of design. Their prices are in assets/prices.js.
-// soldAlone: whether people can buy this type on its own, without a tote or tee.
+// soldAlone: whether people can buy this type on its own, without a tote.
 var TYPES = {
   print: { label: 'Print', soldAlone: false, note: 'Full colour, pressed flat onto your bag by us.' },
   patch: { label: 'Patch', soldAlone: true,  note: 'Raised embroidery with an iron-on back.' },
@@ -324,18 +336,28 @@ var COLOURS = {
   lilac: { name: 'Lilac', body: '#D8CCFF', handle: '#BFAFF5', stitch: '#A897E8', pocket: '#CDBFFA' }
 };
 
-COLOURS.trim = { name: 'Natural with black trim', body: '#E2D9CA' };
-COLOURS.cream = { name: 'Natural', body: '#E6DAC5' };
-COLOURS.white = { name: 'White', body: '#F4F4F2' };
+COLOURS.denim = { name: 'Denim', body: '#2B3349' };
+COLOURS.canvas = { name: 'White', body: '#EFE6D2' };
+COLOURS.blackcanvas = { name: 'Black', body: '#1C1C1E' };
+COLOURS.whiteblue = { name: 'White with blue denim', body: '#F2EEE4' };
+COLOURS.hobo = { name: 'Denim', body: '#1F2D4F' };
+COLOURS.blackxl = { name: 'Black', body: '#161616' };
+COLOURS.logoblack = { name: 'Cream with black', body: '#EEE8DA' };
+COLOURS.logoblue = { name: 'Cream with blue', body: '#EEEAE0' };
 
-// Each tote is a photo (img) with a shading layer (shade) laid over the patches so folds and light show through.
+// Each tote is a photo (img). shade is optional: a shading layer laid over the patches so folds and light show through.
 // area = where patch centres can go, in % of the photo (x1 to x2 across, y1 to y2 down).
+// size is shown under the name. zipKey: the bag also comes with a zip, and that's its price with one.
+// The same bags (and prices) are in BLANKS in assets/catalog.js.
 var STYLES = [
-  { id: 'classic', name: 'Classic tote', priceKey: 'classicTote', colours: ['cream'], img: 'images/products/premium.png', shade: 'images/products/premium-shade.png', area: { x1: 26, x2: 70, y1: 50, y2: 84 } },
-  { id: 'pocket', name: 'Premium tote bag', priceKey: 'premiumTote', colours: ['trim'], img: 'images/products/classic.png', shade: 'images/products/classic-shade.png', area: { x1: 22, x2: 78, y1: 52, y2: 82 } },
-  // A product with a back view gets a Front / Back switch, and patches can go on either side.
-  { id: 'tee', name: 'T-shirt', priceKey: 'tshirt', colours: ['white'], img: 'images/products/tee-front.png', shade: 'images/products/tee-front-shade.png', area: { x1: 32, x2: 66, y1: 30, y2: 80 },
-    back: { img: 'images/products/tee-back.png', shade: 'images/products/tee-back-shade.png', area: { x1: 32, x2: 66, y1: 24, y2: 80 } } }
+  { id: 'jean', name: 'Jean bag', size: 'Large', priceKey: 'jeanBag', colours: ['denim'], img: 'images/totes/jean-bag.webp', area: { x1: 22, x2: 78, y1: 56, y2: 86 } },
+  { id: 'white-canvas', name: 'White canvas bag', size: 'Small', priceKey: 'whiteCanvasBag', colours: ['canvas'], img: 'images/totes/white-canvas-bag.webp', area: { x1: 24, x2: 76, y1: 48, y2: 88 } },
+  { id: 'black-canvas', name: 'Black canvas bag', size: 'Small', priceKey: 'blackCanvasBag', colours: ['blackcanvas'], img: 'images/totes/black-canvas-bag.webp', area: { x1: 26, x2: 74, y1: 48, y2: 90 } },
+  { id: 'white-blue', name: 'White and blue canvas bag', size: 'Small', priceKey: 'whiteBlueBag', colours: ['whiteblue'], img: 'images/totes/white-blue-canvas-bag.webp', area: { x1: 24, x2: 76, y1: 50, y2: 80 } },
+  { id: 'jean-hobo', name: 'Jean hobo bag', size: 'Medium', priceKey: 'jeanHoboBag', colours: ['hobo'], img: 'images/totes/jean-hobo-bag.webp', area: { x1: 26, x2: 74, y1: 58, y2: 88 } },
+  { id: 'black-xl', name: 'Black XL tote', size: 'XL', priceKey: 'blackXlTote', colours: ['blackxl'], img: 'images/totes/black-xl-tote.webp', area: { x1: 24, x2: 76, y1: 50, y2: 88 } },
+  { id: 'logo-black', name: 'Show and Tell tote, black', size: 'Large', priceKey: 'logoTote', zipKey: 'logoToteZip', colours: ['logoblack'], img: 'images/totes/logo-tote-black.webp', area: { x1: 26, x2: 74, y1: 48, y2: 74 } },
+  { id: 'logo-blue', name: 'Show and Tell tote, blue', size: 'Large', priceKey: 'logoTote', zipKey: 'logoToteZip', colours: ['logoblue'], img: 'images/totes/logo-tote-blue.webp', area: { x1: 24, x2: 76, y1: 48, y2: 74 } }
 ];
 
 // Positions in PRESETS and SLOTS are written for a generic bag (12-88 across, 36-92 down) and fitted to each tote's area.
@@ -351,13 +373,13 @@ function mapPos(style, x, y) {
 // Ready-made mixes. Not shown on the page at the moment (the "Start from a favourite" section was taken out);
 // they're kept here in case it comes back. x and y are % of the bag, s is size 0-4, r is rotation.
 var PRESETS = [
-  { id: 'lagos', name: 'Lagos life', style: 'classic', colour: 'natural', items: [
+  { id: 'lagos', name: 'Lagos life', style: 'white-canvas', colour: 'canvas', items: [
     { pid: 'p24', type: 'patch', x: 34, y: 48, s: 2, r: -6 }, { pid: 'p30', type: 'patch', x: 68, y: 52, s: 2, r: 6 },
     { pid: 'p28', type: 'patch', x: 36, y: 78, s: 2, r: 4 }, { pid: 'p31', type: 'patch', x: 68, y: 82, s: 2, r: -4 } ] },
-  { id: 'owambe', name: 'Owambe plate', style: 'pocket', colour: 'natural', items: [
+  { id: 'owambe', name: 'Owambe plate', style: 'jean', colour: 'denim', items: [
     { pid: 'p29', type: 'patch', x: 32, y: 50, s: 2, r: -5 }, { pid: 'p25', type: 'patch', x: 68, y: 50, s: 2, r: 6 },
     { pid: 'p28', type: 'patch', x: 36, y: 80, s: 2, r: 4 }, { pid: 'p19', type: 'patch', x: 68, y: 82, s: 2, r: -6 } ] },
-  { id: 'abuja', name: 'Abuja, with love', style: 'tee', colour: 'white', items: [
+  { id: 'abuja', name: 'Abuja, with love', style: 'white-blue', colour: 'whiteblue', items: [
     { pid: 'p20', type: 'patch', x: 32, y: 46, s: 2, r: -5 }, { pid: 'p26', type: 'patch', x: 68, y: 50, s: 2, r: 5 },
     { pid: 'p27', type: 'patch', x: 34, y: 80, s: 2, r: 6 }, { pid: 'p05', type: 'patch', x: 68, y: 82, s: 2, r: -4 } ] }
 ];
@@ -371,8 +393,10 @@ function patchInfo(pid) { return PATCHES.find(function (p) { return p.id === pid
 function itemType(it) { return it.type || 'patch'; }
 function styleInfo(id) { return STYLES.find(function (s) { return s.id === id; }) || STYLES[0]; }
 function face(style, side) { return side === 'back' && style.back ? style.back : style; }
-function totalFor(styleId, items) {
-  var base = priceFor(styleInfo(styleId).priceKey);
+// The bag's own price: with a zip when it has one and the buyer picked it.
+function basePriceFor(style, zip) { return priceFor(zip && style.zipKey ? style.zipKey : style.priceKey); }
+function totalFor(styleId, items, zip) {
+  var base = basePriceFor(styleInfo(styleId), zip);
   if (base == null) return null;
   var sum = base;
   for (var i = 0; i < items.length; i++) {
@@ -401,8 +425,8 @@ class Component extends DCLogic {
     window.addEventListener('regionchange', function () { self0.setState({}); });
     this.uid = 0;
     this.moved = false;
-    this.state = { mode: 'start', step: 1, style: 'classic', colour: 'natural', side: 'front', cat: 'All', addType: 'print', placed: [], sel: null, drag: null, hist: [], notes: '' };
-    // A link like build-your-tote.html?style=tee starts building on that blank.
+    this.state = { mode: 'start', step: 1, style: 'white-canvas', colour: 'canvas', side: 'front', cat: 'All', addType: 'print', placed: [], sel: null, drag: null, hist: [], notes: '', zip: false };
+    // A link like build-your-tote.html?style=jean starts building on that bag.
     var want = STYLES.find(function (s) { return s.id === new URLSearchParams(location.search).get('style'); });
     if (want) Object.assign(this.state, { mode: 'build', style: want.id, colour: want.colours[0] });
     // A link like build-your-tote.html?view=... (from a paid order, in the staff portal and the emails)
@@ -417,7 +441,7 @@ class Component extends DCLogic {
           var placed0 = (v.d || []).filter(function (q) { return patchInfo(q[0]); }).map(function (q) {
             return { uid: self1.nextId(), pid: q[0], type: q[1], x: q[2], y: q[3], s: q[4], r: q[5], side: q[6] ? 'back' : 'front' };
           });
-          Object.assign(this.state, { mode: 'build', step: 3, style: vs.id, colour: vs.colours[0], placed: placed0 });
+          Object.assign(this.state, { mode: 'build', step: 3, style: vs.id, colour: vs.colours[0], placed: placed0, zip: !!v.z });
         }
       }
     } catch (e) {}
@@ -476,8 +500,8 @@ class Component extends DCLogic {
 
     var blanks = STYLES.map(function (s) {
       return {
-        name: s.name, img: s.img, thumb: imgAt(s.img, 640), price: money(priceFor(s.priceKey)),
-        meta: s.colours.length + (s.colours.length === 1 ? ' colour' : ' colours') + (s.back ? ' · designs front and back' : ''),
+        name: s.name, img: s.img, thumb: imgAt(s.img, 640), price: (s.zipKey ? 'from ' : '') + money(priceFor(s.priceKey)),
+        meta: (s.size ? 'Size: ' + s.size : '') + (s.size && s.zipKey ? ' · ' : '') + (s.zipKey ? 'Without a zip, or with one for ' + money(priceFor(s.zipKey)) : '') + (s.back ? ' · designs front and back' : ''),
         use: function () { self.setState({ mode: 'build', step: 1, style: s.id, colour: s.colours[0], side: 'front', placed: [], sel: null, hist: [], notes: '' }); }
       };
     });
@@ -510,7 +534,7 @@ class Component extends DCLogic {
     var styles = STYLES.map(function (s) {
       var on = s.id === st.style;
       return {
-        name: s.name, price: money(priceFor(s.priceKey)), on: on ? 'true' : 'false',
+        name: s.name + (s.size ? ' · ' + s.size : ''), price: (s.zipKey ? 'from ' : '') + money(priceFor(s.priceKey)), on: on ? 'true' : 'false',
         border: on ? '2px solid #5D1AFA' : '2px solid #CFC6F2',
         pick: function () { self.setState({ style: s.id, side: 'front', sel: null, colour: s.colours.indexOf(st.colour) >= 0 ? st.colour : s.colours[0] }); }
       };
@@ -574,11 +598,11 @@ class Component extends DCLogic {
       var n = st.placed.filter(function (p) { return (p.side || 'front') === sd; }).length;
       return { label: (sd === 'front' ? 'Front' : 'Back') + (n ? ' (' + n + ')' : ''), on: on ? 'true' : 'false', bg: on ? '#5D1AFA' : 'transparent', fg: on ? '#FDFDFD' : '#1A0B45', pick: function () { self.setState({ side: sd, sel: null }); } };
     });
-    var total = totalLabel(totalFor(style.id, st.placed));
-    // Totes can be paid for online (OPEN_NOW.totes in assets/header.js). T-shirts wait for SHOP_OPEN.
-    var isTote = style.id !== 'tee';
-    var canBuy = isTote ? isOpen('totes') && totalFor(style.id, st.placed) != null : SHOP_OPEN;
-    var msg = "Hi Show and Tell! I'd like a " + style.name + ' in ' + c.name + ' with ' + st.placed.length
+    var zipOn = !!(style.zipKey && st.zip);
+    var total = totalLabel(totalFor(style.id, st.placed, zipOn));
+    // Totes can be paid for online (OPEN_NOW.totes in assets/header.js).
+    var canBuy = isOpen('totes') && totalFor(style.id, st.placed, zipOn) != null;
+    var msg = "Hi Show and Tell! I'd like a " + style.name + (zipOn ? ' with a zip' : '') + ' in ' + c.name + ' with ' + st.placed.length
       + (st.placed.length === 1 ? ' design: ' : ' designs: ') + (names.length ? names.join(', ') : 'none yet') + '.'
       + (st.notes.trim() ? ' Notes: ' + st.notes.trim() : '')
       + " I'll send a screenshot of my layout." + regionNote();
@@ -586,12 +610,16 @@ class Component extends DCLogic {
     return {
       isStart: st.mode === 'start', isBuild: st.mode === 'build',
       stepDots: stepDots, presets: presets, blanks: blanks,
-      c: c, bagImg: fc.img, bagShade: fc.shade, bagAlt: style.name + ', ' + c.name + (style.back ? ', ' + side : ''), hasBack: !!style.back, sides: sides, styleName: style.name, basePrice: money(priceFor(style.priceKey)),
+      c: c, bagImg: fc.img, bagShade: fc.shade || '', hasShade: !!fc.shade, bagAlt: style.name + ', ' + c.name + (style.back ? ', ' + side : ''), hasBack: !!style.back, sides: sides, styleName: style.name + (zipOn ? ', with zip' : ''), basePrice: money(basePriceFor(style, zipOn)),
+      hasZip: !!style.zipKey, zips: style.zipKey ? [false, true].map(function (z) {
+        var on = z === zipOn;
+        return { label: (z ? 'With zip' : 'No zip') + ' · ' + money(basePriceFor(style, z)), on: on ? 'true' : 'false', border: on ? '2px solid #5D1AFA' : '2px solid #CFC6F2', pick: function () { self.setState({ zip: z }); } };
+      }) : [],
       placed: placed, tabs: tabs, styles: styles, colours: colours, cats: cats, library: library, lines: lines,
       addTypes: addTypes, addNote: TYPES[addType].note, selTypes: selTypes, hasSelTypes: selTypeIds.length > 1,
       s1: st.step === 1, s2: st.step === 2, s3: st.step === 3,
       noSel: !selItem, noDup: !selItem || full, noUndo: st.hist.length === 0,
-      countLabel: st.placed.length + (st.placed.length === 1 ? ' design' : ' designs') + ' on your ' + style.name.toLowerCase(),
+      countLabel: st.placed.length + (st.placed.length === 1 ? ' design' : ' designs') + ' on this bag',
       maxLabel: st.placed.length + ' of ' + MAX_DESIGNS + ' added',
       hint: full ? 'That’s the limit. Remove a design to add another.' : (st.placed.length ? 'Drag designs to move them. Tap one to edit it.' : 'Ready for designs.'),
       total: total, notes: st.notes,
@@ -601,9 +629,9 @@ class Component extends DCLogic {
         : 'Send us your design and a screenshot. We’ll confirm the price and timing, then press every print and patch on by hand.',
       buy: function () {
         openCheckout({
-          order: { item: 'tote', style: style.id, notes: st.notes,
+          order: { item: 'tote', style: style.id, zip: zipOn, notes: st.notes,
             designs: st.placed.map(function (p) { return { pid: p.pid, type: itemType(p), side: p.side || 'front', x: p.x, y: p.y, s: p.s, r: p.r }; }) },
-          title: style.name,
+          title: style.name + (zipOn ? ', with zip' : ''),
           sub: st.placed.length + (st.placed.length === 1 ? ' design' : ' designs') + ', pressed on by us',
           total: total
         });

@@ -1,4 +1,4 @@
-// The product catalogue: every card, design and blank tote or tee, and which
+// The product catalogue: every card, design and blank tote bag, and which
 // collections (the menu pages) each one appears in. All pages read from here,
 // so a new card or design only needs adding once. Prices are in assets/prices.js.
 
@@ -110,9 +110,15 @@ var PATCHES = [
 
 // ---------- Blanks you build on ----------
 var BLANKS = [
-  { id: 'classic', name: 'Classic tote', kind: 'Tote', priceKey: 'classicTote', img: 'images/products/premium.png' },
-  { id: 'pocket', name: 'Premium tote bag', kind: 'Tote', priceKey: 'premiumTote', img: 'images/products/classic.png' },
-  { id: 'tee', name: 'T-shirt', kind: 'T-shirt', priceKey: 'tshirt', img: 'images/products/tee-front.png' }
+  { id: 'jean', name: 'Jean bag', kind: 'Tote', size: 'Large', priceKey: 'jeanBag', img: 'images/totes/jean-bag.webp' },
+  { id: 'white-canvas', name: 'White canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteCanvasBag', img: 'images/totes/white-canvas-bag.webp' },
+  { id: 'black-canvas', name: 'Black canvas bag', kind: 'Tote', size: 'Small', priceKey: 'blackCanvasBag', img: 'images/totes/black-canvas-bag.webp' },
+  { id: 'white-blue', name: 'White and blue canvas bag', kind: 'Tote', size: 'Small', priceKey: 'whiteBlueBag', img: 'images/totes/white-blue-canvas-bag.webp' },
+  { id: 'jean-hobo', name: 'Jean hobo bag', kind: 'Tote', size: 'Medium', priceKey: 'jeanHoboBag', img: 'images/totes/jean-hobo-bag.webp' },
+  { id: 'black-xl', name: 'Black XL tote', kind: 'Tote', size: 'XL', priceKey: 'blackXlTote', img: 'images/totes/black-xl-tote.webp' },
+  // zipPriceKey: the bag also comes with a zip, at that price.
+  { id: 'logo-black', name: 'Show and Tell tote, black', kind: 'Tote', size: 'Large', priceKey: 'logoTote', zipPriceKey: 'logoToteZip', img: 'images/totes/logo-tote-black.webp' },
+  { id: 'logo-blue', name: 'Show and Tell tote, blue', kind: 'Tote', size: 'Large', priceKey: 'logoTote', zipPriceKey: 'logoToteZip', img: 'images/totes/logo-tote-blue.webp' }
 ];
 
 // ---------- Story Kits (limited stock) ----------
@@ -345,7 +351,7 @@ var EARRINGS = {
 
 // ---------- Collections ----------
 // Each menu page shows the products listed here. Refer to products by id:
-// cards as 'card-01', designs as 'p24', blanks as 'classic', 'pocket' or 'tee',
+// cards as 'card-01', designs as 'p24', bags as 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'jean-hobo', 'black-xl', 'logo-black' or 'logo-blue',
 // Story Kits as 'kit-danfo-days', puzzles as 'puzzle-owambe-wahala', sketchbooks as 'sketchbook-tiny-artist',
 // sticker packs as 'stickers-lagos-life', notebooks as 'notebook', earrings as 'earrings'.
 // Add a type to show a design as one kind only, with that kind's price: 'p22:print', 'p19:patch'.
@@ -361,7 +367,7 @@ var COLLECTIONS = {
     kicker: 'Our',           // the script line above the title in the banner
     intro: 'The ones everyone keeps coming back for.',
     colour: '#F6F1E7',
-    items: ['card-05', 'classic', 'p19:patch', 'p29', 'card-04']
+    items: ['card-05', 'p19:patch', 'p29', 'card-04']
   },
   'new-arrivals': {
     title: 'New arrivals',
@@ -383,23 +389,23 @@ var COLLECTIONS = {
       { id: 'for-her', title: 'For her', bg: '#FFC9E8', fg: '#1A0B45', accent: '#5D1AFA',
         art: ['images/brand/hero-tote-patches.webp', 'images/patches/patch-chapman.webp', 'images/patches/patch-las-gidi.webp'],
         shop: 'all-products.html',
-        items: ['card-38', 'pocket', 'card-39', 'p25', 'card-36', 'puzzle-owambe-wahala', 'card-25', 'p31'] },
+        items: ['card-38', 'jean', 'card-39', 'p25', 'card-36', 'puzzle-owambe-wahala', 'card-25', 'p31'] },
       { id: 'for-him', title: 'For him', bg: '#013A27', fg: '#FDFDFD', accent: '#FEB800',
         art: ['images/puzzles/lagos-traffic-box-cutout.webp', 'images/patches/patch-suya.webp', 'images/patches/print-no-condition.webp'],
         shop: 'all-products.html',
-        items: ['puzzle-lagos-traffic', 'card-32', 'classic', 'card-41', 'card-30', 'p19', 'card-28', 'p29'] },
+        items: ['puzzle-lagos-traffic', 'card-32', 'black-canvas', 'card-41', 'card-30', 'p19', 'card-28', 'p29'] },
       { id: 'for-the-foodie', title: 'For the foodie', bg: '#E4EE3F', fg: '#1A0B45', accent: '#5D1AFA',
         art: ['images/patches/patch-jollof.webp', 'images/patches/patch-puff-puff.webp', 'images/patches/print-zobo.webp'],
         shop: 'collectibles.html',
         items: ['p42', 'card-34', 'card-42', 'p28', 'card-27', 'p43', 'card-26', 'card-15'] },
       { id: 'for-kids', title: 'For kids', bg: '#C9F0FF', fg: '#1A0B45', accent: '#5D1AFA',
-        art: ['images/products/tee-front.png', 'images/patches/print-lagos-taxi.webp', 'images/patches/print-pure-water.webp'],
+        art: ['images/totes/white-blue-canvas-bag.webp', 'images/patches/print-lagos-taxi.webp', 'images/patches/print-pure-water.webp'],
         shop: 'junior.html',
-        items: ['tee', 'kit-danfo-days', 'p28', 'p37', 'p34', 'p30', 'p32', 'p24'] },
+        items: ['white-blue', 'kit-danfo-days', 'p28', 'p37', 'p34', 'p30', 'p32', 'p24'] },
       { id: 'bestsellers', title: 'Bestsellers', bg: '#5D1AFA', fg: '#FDFDFD', accent: '#E4EE3F',
         art: ['images/patches/danfo-busy.webp', 'images/patches/wahala.webp', 'images/patches/patch-suya.webp'],
         shop: 'bestsellers.html',
-        items: ['card-05', 'classic', 'p19:patch', 'p29', 'card-04', 'puzzle-lagos-traffic', 'kit-danfo-days', 'p05'] }
+        items: ['card-05', 'p19:patch', 'p29', 'card-04', 'puzzle-lagos-traffic', 'kit-danfo-days', 'p05'] }
     ]
   },
   'junior': {
@@ -408,7 +414,7 @@ var COLLECTIONS = {
     intro: 'Bright, playful things for little ones: junior cards, patches for school bags, prints and tees, and the snacks and rides they know by heart.',
     colour: '#FFC9E8',
     filters: true,
-    items: ['card-55', 'card-54', 'card-56', 'tee', 'p28', 'p37', 'p34', 'p32', 'p30', 'p24', 'p33', 'p25']
+    items: ['card-55', 'card-54', 'card-56', 'p28', 'p37', 'p34', 'p32', 'p30', 'p24', 'p33', 'p25']
   },
   'digital-cards': {
     title: 'Digital cards',
@@ -435,7 +441,7 @@ var COLLECTIONS = {
     ],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first stickers and sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
-    fallback: ['p19', 'p05', 'card-11', 'classic']
+    fallback: ['p19', 'p05', 'card-11', 'white-canvas']
   },
   'notebooks': {
     title: 'Notebooks',
@@ -445,7 +451,7 @@ var COLLECTIONS = {
     items: ['notebook'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our notebooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
-    fallback: ['p19', 'p05', 'card-11', 'classic']
+    fallback: ['p19', 'p05', 'card-11', 'white-canvas']
   },
   'pins': {
     title: 'Pins',
@@ -455,7 +461,7 @@ var COLLECTIONS = {
     items: [],                         // empty, so the page shows Coming soon
     emptyTitle: 'Coming soon',
     emptyText: 'Our first pins are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
-    fallback: ['p19', 'p05', 'card-11', 'classic']
+    fallback: ['p19', 'p05', 'card-11', 'white-canvas']
   },
   'sketchbooks': {
     title: 'Sketchbooks',
@@ -465,7 +471,7 @@ var COLLECTIONS = {
     items: ['sketchbook-put-it-somewhere', 'sketchbook-tiny-artist', 'sketchbook-stuff-i-will-forget'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first sketchbooks are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
-    fallback: ['p19', 'p05', 'card-11', 'classic']
+    fallback: ['p19', 'p05', 'card-11', 'white-canvas']
   },
   'stickers': {
     title: 'Stickers',
@@ -474,7 +480,7 @@ var COLLECTIONS = {
     items: [],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first stickers are on the way. Follow us on Instagram to see them first. In the meantime, here are some favourites.',
-    fallback: ['p19', 'p05', 'card-11', 'classic']
+    fallback: ['p19', 'p05', 'card-11', 'white-canvas']
   },
   'digital-invitations': {
     title: 'Digital invitations',
@@ -487,7 +493,7 @@ var COLLECTIONS = {
     searchHint: 'Try wedding or birthday',
     emptyTitle: 'Coming soon',
     emptyText: 'Our first invitations are on the way. In the meantime, here are some favourites.',
-    fallback: ['card-11', 'p19', 'p05', 'classic']
+    fallback: ['card-11', 'p19', 'p05', 'white-canvas']
   },
   'games': {
     title: 'Games',
@@ -497,7 +503,7 @@ var COLLECTIONS = {
     items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic'],
     emptyTitle: 'Coming soon',
     emptyText: 'Our first games are in the works. In the meantime, here are some favourites.',
-    fallback: ['card-11', 'p19', 'p05', 'classic']
+    fallback: ['card-11', 'p19', 'p05', 'white-canvas']
   },
   'collectibles': {
     title: 'Collectibles',
@@ -514,7 +520,7 @@ var COLLECTIONS = {
     intro: 'Everything we make, in one place.',
     colour: '#F4F0FF',
     filters: true,
-    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'classic', 'pocket', 'tee', 'all-cards', 'all-designs']
+    items: ['puzzle-owambe-wahala', 'puzzle-lagos-traffic', 'kit-danfo-days', 'all-sketchbooks', 'notebook', 'earrings', 'jean', 'white-canvas', 'black-canvas', 'white-blue', 'jean-hobo', 'black-xl', 'logo-black', 'logo-blue', 'all-cards', 'all-designs']
   }
 };
 
@@ -522,7 +528,7 @@ var COLLECTIONS = {
 // The products on the homepage feature rows. Same ids as in COLLECTIONS.
 // The New arrivals row shows the first four from 'new-arrivals' above.
 var HOME = {
-  forHer: ['card-36', 'card-05', 'classic', 'card-25', 'p19:patch', 'card-39'],
+  forHer: ['card-36', 'card-05', 'white-canvas', 'card-25', 'p19:patch', 'card-39'],
   forCouples: ['card-15', 'p29', 'card-21', 'card-30', 'p41', 'card-34'],
   punCard: 'card-24' // the card in the middle of the pun cards banner
 };
@@ -608,7 +614,7 @@ function catalogItem(id) {
       price: priceOf(d, typesOf(d).indexOf('patch') >= 0 ? 'patch' : typesOf(d)[0]), from: false, cat: d.cat };
   }
   var b = BLANKS.find(function (x) { return x.id === id; });
-  if (b) return { id: id, group: 'Totes and tees', kind: b.kind + ', build your own', name: b.name, img: b.img, fit: 'contain', href: 'build-your-tote.html?style=' + b.id, price: priceFor(b.priceKey), from: true, cat: b.kind };
+  if (b) return { id: id, group: 'Tote bags', kind: (b.size ? b.size + ' tote' : b.kind) + ', build your own', name: b.name, img: b.img, fit: 'contain', href: 'build-your-tote.html?style=' + b.id, price: priceFor(b.priceKey), from: true, cat: b.kind };
   if (window.console) console.warn('catalog.js: no product with id ' + id);
   return null;
 }

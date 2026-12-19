@@ -202,9 +202,9 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 </sc-if>
 </sc-if>
 <sc-if value="{{ notSoldAlone }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 14px 18px; border-radius: 16px; background: #EFE9FF; font-size: 15px; line-height: 1.5; font-weight: 700; text-align: center">Prints are pressed on by us. Add it to a tote or tee.</p>
+<p style="margin: 0; padding: 14px 18px; border-radius: 16px; background: #EFE9FF; font-size: 15px; line-height: 1.5; font-weight: 700; text-align: center">Prints are pressed on by us. Add it to a tote.</p>
 </sc-if>
-<a href="build-your-tote.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid #1A0B45; color: #1A0B45; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">Add it to a tote or tee</a>
+<a href="build-your-tote.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid #1A0B45; color: #1A0B45; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">Add it to a tote</a>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #3B2E6B; text-align: center">{{ addHint }}</p>
 <p style="margin: 0; font-size: 14px; color: #3B2E6B; text-align: center">Ready in 3 working days · Delivery charges apply</p>
 </div>
@@ -298,7 +298,7 @@ var QTYS = [1, 2, 3, 5, 10];
 
 // Keep TYPES the same as in the tote builder.
 // The three kinds of design. Their prices are in assets/prices.js.
-// soldAlone: whether people can buy this type on its own, without a tote or tee.
+// soldAlone: whether people can buy this type on its own, without a tote.
 var TYPES = {
   print: { label: 'Print', soldAlone: false, note: 'Full colour, pressed flat onto your bag by us.' },
   patch: { label: 'Patch', soldAlone: true,  note: 'Raised embroidery with an iron-on back.' },
@@ -339,17 +339,17 @@ function startType(d, want) {
 // The banner at the top of the list. With one type ticked (from the Prints or Patches menu links,
 // or the Type filter), it names that type; otherwise it's the whole design menu.
 var HERO = {
-  all:   { kicker: 'The', title: 'Design menu', text: "Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Add them to a tote or tee and we'll press them on, or buy patches and pins on their own." },
-  print: { kicker: 'Show and Tell', title: 'Prints', text: "Our sticker-style designs in full colour. Pick your favourites and we'll press them onto a tote or tee for you." },
-  patch: { kicker: 'Show and Tell', title: 'Patches', text: "Our designs in raised embroidery with an iron-on back. Buy them on their own for a jacket, cap or bag, or add them to a tote or tee and we'll press them on." },
+  all:   { kicker: 'The', title: 'Design menu', text: "Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Add them to a tote and we'll press them on, or buy patches and pins on their own." },
+  print: { kicker: 'Show and Tell', title: 'Prints', text: "Our sticker-style designs in full colour. Pick your favourites and we'll press them onto a tote for you." },
+  patch: { kicker: 'Show and Tell', title: 'Patches', text: "Our designs in raised embroidery with an iron-on back. Buy them on their own for a jacket, cap or bag, or add them to a tote and we'll press them on." },
   pin:   { kicker: 'Show and Tell', title: 'Pins', text: 'Enamel pins with a locking back. Clip them on, swap them around.' }
 };
 
 var SPEC_TYPE = { print: 'Print: full-colour heat transfer (DTF), pressed on by us', patch: 'Embroidered patch, iron-on backing', pin: 'Enamel pin, locking back' };
 var MORE_LINE = {
-  print: "Choose it as a print and we'll press it onto one of our totes or tees for you.",
-  patch: "Buy it on its own for a jacket, cap or bag you already love, or add it to one of our totes or tees and we'll press it on for you.",
-  pin: 'Buy it on its own to clip onto a jacket, cap or bag you already love, or add it to one of our totes or tees.'
+  print: "Choose it as a print and we'll press it onto one of our totes for you.",
+  patch: "Buy it on its own for a jacket, cap or bag you already love, or add it to one of our totes and we'll press it on for you.",
+  pin: 'Buy it on its own to clip onto a jacket, cap or bag you already love, or add it to one of our totes.'
 };
 
 class Component extends DCLogic {
@@ -498,7 +498,7 @@ class Component extends DCLogic {
       totalLine: total == null || !TYPES[type].soldAlone ? '' : 'Total for ' + plural(type, st.qty) + ': ' + money(total),
       totalShort: total == null ? '[TOTAL]' : money(total),
       qtyName: plural(type, st.qty),
-      addHint: 'In the builder, pick a tote or tee, choose Add as: ' + TYPES[type].label + ', and find ' + p0.name + ' under ' + p0.cat + '.',
+      addHint: 'In the builder, pick a tote, choose Add as: ' + TYPES[type].label + ', and find ' + p0.name + ' under ' + p0.cat + '.',
       shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,
       buy: function () {
         // Pins aren't paid for online yet: they go to WhatsApp.
