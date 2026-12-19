@@ -1,8 +1,9 @@
 // The staff portal's Orders tool. Every request needs the staff code (header x-portal-code).
 // GET  /api/portal/orders                       — orders, newest first (paid ones, plus unpaid from the last 2 days)
 // POST /api/portal/orders { action:'done', id, done } — tick an order off as sent or collected (or untick it)
+// POST /api/portal/orders { action:'delete-unpaid', id? } — delete one unpaid order, or every unpaid one (never a paid one)
 import { checkCode } from '../lib/portal.mjs';
-import { store, listOrders, saveIndex, json } from '../lib/orders.mjs';
+import { store, listOrders, saveIndex, deleteUnpaid, json } from '../lib/orders.mjs';
 
 export default async (req) => {
   const wrong = await checkCode(req);
@@ -24,6 +25,11 @@ export default async (req) => {
     await s.setJSON('order/' + id, o);
     await saveIndex(s, o);
     return json({ ok: true, done: o.done });
+  }
+  if (body.action === 'delete-unpaid') {
+    const id = body.id ? String(body.id).replace(/[^A-Za-z0-9]/g, '') : null;
+    const deleted = await deleteUnpaid(s, id ? [id] : null);
+    return json({ ok: true, deleted });
   }
   return json({ error: 'unknown-action' }, 400);
 };

@@ -292,6 +292,27 @@ export async function saveIndex(s, o) {
   if (at >= 0) list[at] = summary(o); else list.unshift(summary(o));
   await s.setJSON(INDEX, list.slice(0, 1000));
 }
+// Deletes unpaid orders (tests, or payments that were never finished). A paid order is never deleted,
+// and nor is one made in the last hour, in case that customer is still on Flutterwave's page.
+// ids: the orders to delete, or null for every unpaid one. Returns how many were deleted.
+export async function deleteUnpaid(s, ids) {
+  const cutoff = Date.now() - 3600e3;
+  const list = (await s.get(INDEX, { type: 'json' })) || [];
+  const gone = new Set();
+  for (const x of list) {
+    if (x.status !== 'unpaid' || (ids && !ids.includes(x.id)) || !(Date.parse(x.createdAt) < cutoff)) continue;
+    const o = await s.get('order/' + x.id, { type: 'json' });
+    if (o && o.status !== 'unpaid') continue;
+    if (await s.get('paid/' + x.id)) continue;
+    await s.delete('order/' + x.id);
+    gone.add(x.id);
+  }
+  if (gone.size) {
+    const now = (await s.get(INDEX, { type: 'json' })) || [];
+    await s.setJSON(INDEX, now.filter((x) => !gone.has(x.id)));
+  }
+  return gone.size;
+}
 export async function listOrders(s) { return (await s.get(INDEX, { type: 'json' })) || []; }
 
 // Order numbers people can read out: ST-0001, ST-0002...
