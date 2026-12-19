@@ -1,12 +1,14 @@
 // The staff portal's Orders tool. Every request needs the staff code (header x-portal-code).
 // GET  /api/portal/orders                       — orders, newest first (paid ones, plus unpaid from the last 2 days)
+// POST /api/portal/orders { action:'costs', values:{ key: naira } } — save the cost prices (for the profit cards)
 // POST /api/portal/orders { action:'done', id, done } — tick an order off as sent or collected (or untick it)
 // POST /api/portal/orders { action:'add', name, lines:[{product,qty,price}], via, date, ... } — add a paid order by hand (transfer, cash, POS)
 // POST /api/portal/orders { action:'edit', id, ...same fields } — change an order (one paid online keeps its products and amount)
 // POST /api/portal/orders { action:'delete-manual', id } — delete an order added by hand
 // POST /api/portal/orders { action:'delete-unpaid', id? } — delete one unpaid order, or every unpaid one (never a paid one)
 import { checkCode } from '../lib/portal.mjs';
-import { store, listOrders, saveIndex, deleteUnpaid, addManualOrder, editOrder, deleteManualOrder, orderStats, json } from '../lib/orders.mjs';
+import { store, listOrders, saveIndex, deleteUnpaid, addManualOrder, editOrder, deleteManualOrder, orderStats, loadList, json } from '../lib/orders.mjs';
+import { COST_ITEMS, getCosts, saveCosts, orderCost } from '../lib/costs.mjs';
 
 export default async (req) => {
   const wrong = await checkCode(req);
@@ -17,7 +19,16 @@ export default async (req) => {
     const all = await listOrders(s);
     const list = all.filter((o) => o.status === 'paid' || Date.parse(o.createdAt) > since);
     list.sort((a, b) => Date.parse(b.paidAt || b.createdAt) - Date.parse(a.paidAt || a.createdAt));
-    return json({ orders: list.slice(0, 200), stats: orderStats(all.filter((o) => o.status === 'paid' || Date.parse(o.createdAt) > since)) });
+    // Profit: each paid naira order's cost, from its full record and the cost prices.
+    const costs = await getCosts(s);
+    const blanks = await loadList(new URL(req.url).origin, 'BLANKS').catch(() => []);
+    const paid = all.filter((o) => o.status === 'paid' && o.currency === 'NGN');
+    const full = await Promise.all(paid.map((o) => s.get('order/' + o.id, { type: 'json' }).catch(() => null)));
+    const costById = {};
+    paid.forEach((o, i) => { costById[o.id] = full[i] ? orderCost(full[i], costs, blanks) : { cost: 0, missing: ['Order ' + (o.number || o.id)] }; });
+    for (const o of list) if (costById[o.id]) { o.cost = costById[o.id].cost; o.costMissing = costById[o.id].missing; }
+    const stats = orderStats(all.filter((o) => o.status === 'paid' || Date.parse(o.createdAt) > since), (o) => costById[o.id] || { cost: 0, missing: [] });
+    return json({ orders: list.slice(0, 200), stats, costItems: COST_ITEMS.map((c) => ({ ...c, value: costs[c.key] ?? null })) });
   }
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
   const body = await req.json().catch(() => ({}));
@@ -30,6 +41,11 @@ export default async (req) => {
     await s.setJSON('order/' + id, o);
     await saveIndex(s, o);
     return json({ ok: true, done: o.done });
+  }
+  if (body.action === 'costs') {
+    const r = await saveCosts(s, body.values);
+    if (r.error) return json({ error: r.error }, 400);
+    return json({ ok: true });
   }
   if (body.action === 'add') {
     const r = await addManualOrder(s, body);
