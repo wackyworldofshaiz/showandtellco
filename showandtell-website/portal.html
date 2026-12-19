@@ -154,13 +154,18 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-ord-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 14px; }
 .pt-ord-add { font: inherit; font-size: 15px; font-weight: 600; padding: 10px 20px; border-radius: 999px; border: 0; background: #1A0B45; color: #F6F1E7; cursor: pointer; }
 .pt-ord-add:hover { background: #5D1AFA; color: #FFF; }
-.pt-add { margin: 0 0 18px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 2px solid #5D1AFA; }
-.pt-add h3 { margin: 0 0 4px; font-size: 20px; color: #1A0B45; }
-.pt-add > p { margin: 0 0 14px !important; font-size: 14px; color: #6B6B68; }
+.pt-oform { margin: 0 0 18px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 2px solid #5D1AFA; }
+.pt-oform h3 { margin: 0 0 4px; font-size: 20px; color: #1A0B45; }
+.pt-oform > p { margin: 0 0 14px !important; font-size: 14px; color: #6B6B68; }
 .pt-add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pt-add-grid .wide { grid-column: 1 / -1; }
 .pt-add-check { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #1A0B45; }
-.pt-add .pt-confirm-btns .pt-go { width: auto; padding: 0 26px; background: #1A0B45; color: #F6F1E7; border: 0; cursor: pointer; }
+.pt-oform .pt-confirm-btns .pt-go { width: auto; padding: 0 26px; background: #1A0B45; color: #F6F1E7; border: 0; cursor: pointer; }
+.pt-oform .pt-ototal { margin: 4px 0 0 !important; font-size: 17px; color: #1A0B45; }
+.pt-ord-edit { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid #CFC6F2; background: #FFF; color: #3B2E6B; cursor: pointer; }
+.pt-ord-edit:hover { border-color: #5D1AFA; color: #5D1AFA; }
+.pt-ord-btns { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
+.pt-ord-btns .pt-ord-del { grid-column: auto; }
 @media (max-width: 760px) { .pt-add-grid { grid-template-columns: 1fr; } }
 .pt-ord label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; cursor: pointer; }
 .pt-ord input { width: 20px; height: 20px; accent-color: #5D1AFA; }
@@ -321,21 +326,27 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     <div id="pt-tool-orders" hidden>
       <div class="pt-stats" id="ord-stats" aria-live="polite"></div>
       <div class="pt-ord-bar"><button type="button" class="pt-ord-add" id="ord-add-open">+ Add an order</button></div>
-      <form class="pt-add" id="ord-add" hidden novalidate>
-        <h3>Add an order by hand</h3>
-        <p>For orders paid by transfer, cash or POS, or anything missing from the list. It’s saved as paid, gets an order number and counts in the totals. No email is sent.</p>
+      <form class="pt-oform" id="ord-add" hidden novalidate>
+        <h3 id="oa-title">Add an order by hand</h3>
+        <p id="oa-intro">For orders paid by transfer, cash or POS, or anything missing from the list. It’s saved as paid, gets an order number and counts in the totals. No email is sent.</p>
         <div class="pt-add-grid">
           <div class="pt-field"><label for="oa-name">Customer name</label><input id="oa-name" name="name" type="text" maxlength="80" autocomplete="off"></div>
           <div class="pt-field"><label for="oa-phone">WhatsApp <span class="opt">(optional)</span></label><input id="oa-phone" name="phone" type="tel" maxlength="30" autocomplete="off"></div>
-          <div class="pt-field wide"><label for="oa-items">What they bought <span class="opt">(one item per line)</span></label><textarea id="oa-items" name="items" maxlength="2000" placeholder="2 × Story Kit, Danfo Days, size L&#10;Lagos Life sticker pack"></textarea></div>
-          <div class="pt-field"><label for="oa-total">Amount paid (₦)</label><input id="oa-total" name="total" type="number" min="0" step="1" inputmode="numeric" placeholder="20000"></div>
-          <div class="pt-field"><label for="oa-via">Paid by</label><select id="oa-via" name="via"><option>Bank transfer</option><option>Cash</option><option>POS</option><option>Flutterwave</option><option>Other</option></select></div>
-          <div class="pt-field"><label for="oa-date">Date paid</label><input id="oa-date" name="date" type="date"></div>
-          <div class="pt-field"><label for="oa-delivery">Delivery</label><select id="oa-delivery" name="delivery"><option value="handed">Handed over already</option><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></div>
-          <div class="pt-field wide" id="oa-address-f" hidden><label for="oa-address">Delivery address</label><input id="oa-address" name="address" type="text" maxlength="300" autocomplete="off"></div>
+          <div class="pt-field wide" data-hand>
+            <span class="pt-legend">What they bought <span class="opt">(type to pick from your products, or type anything with its price)</span></span>
+            <div class="pt-row pt-row-head" aria-hidden="true"><span>Product</span><span>Qty</span><span>Price each (₦)</span><span></span></div>
+            <div class="pt-items" id="oa-items"></div>
+            <button class="pt-add" type="button" id="oa-more">+ Add another product</button>
+            <datalist id="oa-products"></datalist>
+            <p class="pt-ototal" id="oa-total"></p>
+          </div>
+          <div class="pt-field" data-hand><label for="oa-via">Paid by</label><select id="oa-via" name="via"><option>Bank transfer</option><option>Cash</option><option>POS</option><option>Flutterwave</option><option>Other</option></select></div>
+          <div class="pt-field" data-hand><label for="oa-date">Date paid</label><input id="oa-date" name="date" type="date"></div>
+          <div class="pt-field"><label for="oa-delivery">Delivery</label><select id="oa-delivery" name="delivery"><option value="handed">Handed over already</option><option value="pickup">Pickup</option><option value="delivery">Delivery</option><option value="later">To sort out on WhatsApp</option></select></div>
+          <div class="pt-field" id="oa-address-f" hidden><label for="oa-address">Delivery address</label><input id="oa-address" name="address" type="text" maxlength="300" autocomplete="off"></div>
           <div class="pt-field"><label for="oa-email">Email <span class="opt">(optional)</span></label><input id="oa-email" name="email" type="email" maxlength="200" autocomplete="off"></div>
           <div class="pt-field"><label for="oa-note">Note <span class="opt">(optional)</span></label><input id="oa-note" name="note" type="text" maxlength="300" autocomplete="off" placeholder="e.g. transfer ref 1234"></div>
-          <label class="pt-add-check wide"><input type="checkbox" name="done" id="oa-done"> Already sent or collected</label>
+          <label class="pt-add-check wide" id="oa-done-f"><input type="checkbox" name="done" id="oa-done"> Already sent or collected</label>
         </div>
         <p class="pt-error" id="oa-error" role="alert"></p>
         <div class="pt-confirm-btns"><button class="btn pt-go" type="submit" id="oa-save">Save order</button><button class="pt-cancel" type="button" id="oa-cancel">Cancel</button></div>
@@ -601,18 +612,22 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       showStats(d.stats);
       $('ord-tools').hidden = !d.orders.some(function (o) { return o.status !== 'paid'; });
       if (!d.orders.length) { $('ord-list').innerHTML = '<p>No online orders yet.</p>'; return; }
+      ORDERS = {}; d.orders.forEach(function (o) { ORDERS[o.id] = o; });
       $('ord-list').innerHTML = d.orders.map(function (o) {
         var paid = o.status === 'paid';
         var when = new Date(o.paidAt || o.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         var sym = o.currency === 'EUR' ? '€' : '₦';
         var wa = String(o.phone || '').replace(/[^0-9]/g, '');
         return '<article class="pt-ord' + (o.done ? ' is-done' : '') + (paid ? '' : ' is-unpaid') + '">'
-          + '<h3>' + esc(o.number || 'Not paid') + (paid ? '' : '<span class="tag is-unpaid">Not paid</span>') + (o.manual ? '<span class="tag is-manual">Added by hand' + (o.via ? ' · ' + esc(o.via) : '') + '</span>' : '') + (o.done ? '<span class="tag">Done</span>' : '') + '</h3>'
+          + '<h3>' + esc(o.number || 'Not paid') + (paid ? '' : '<span class="tag is-unpaid">Not paid</span>') + (o.manual ? '<span class="tag is-manual">Added by hand' + (o.via ? ' · ' + esc(o.via) : '') + '</span>' : '') + (o.edited ? '<span class="tag is-manual">Edited</span>' : '') + (o.done ? '<span class="tag">Done</span>' : '') + '</h3>'
           + '<span class="amt">' + sym + Number(o.total).toLocaleString('en-GB') + '</span>'
           + '<p style="grid-column:1/-1">' + o.items.map(esc).join('<br>') + (o.links || []).map(function (u) { return '<br><a href="' + esc(u) + '" target="_blank" rel="noopener">See the tote layout</a>'; }).join('') + '</p>'
           + '<p style="grid-column:1/-1"><b>' + esc(o.name || 'No name (skipped the details)') + '</b>' + (wa ? ' · ' + '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(o.phone) + '</a>' : '') + (o.email ? ' · ' + esc(o.email) : '') + '</p>'
           + '<p style="grid-column:1/-1">' + (o.delivery && o.delivery.method === 'pickup' ? 'Pickup' : o.delivery && o.delivery.method === 'handed' ? 'Handed over already' : o.delivery && o.delivery.method === 'later' ? 'Delivery or pickup: they’ll message you on WhatsApp with the order number' : 'Delivery to: ' + esc(o.delivery && o.delivery.address)) + (o.note ? '<br>Note: ' + esc(o.note) : '') + '<br><small>' + esc(when) + '</small></p>'
-          + (paid ? '<label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>' : '<button type="button" class="pt-ord-del" data-del="' + esc(o.id) + '">Delete this order</button>')
+          + (paid ? '<div class="pt-ord-btns"><label><input type="checkbox" data-done="' + esc(o.id) + '"' + (o.done ? ' checked' : '') + '> Sent or collected</label>'
+              + '<button type="button" class="pt-ord-edit" data-edit="' + esc(o.id) + '">Edit</button>'
+              + (o.manual ? '<button type="button" class="pt-ord-del" data-del-manual="' + esc(o.id) + '">Delete</button>' : '') + '</div>'
+            : '<button type="button" class="pt-ord-del" data-del="' + esc(o.id) + '">Delete this order</button>')
           + '</article>';
       }).join('');
     });
@@ -625,34 +640,131 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     $('ord-stats').innerHTML = card('Today', st.today) + card('This week', st.week) + card('This month', st.month) + card('All time', st.all);
   }
 
-  // Adding an order by hand
+  // Adding an order by hand, or changing one. Orders paid online keep their products and amount.
+  var ORDERS = {}, editing = null;
   function todayLagos() { return new Date(Date.now() + 3600e3).toISOString().slice(0, 10); }
-  $('ord-add-open').addEventListener('click', function () {
-    var f = $('ord-add');
-    f.hidden = false; $('ord-added').hidden = true; $('oa-error').textContent = '';
-    if (!$('oa-date').value) $('oa-date').value = todayLagos();
-    $('oa-date').max = todayLagos();
-    $('oa-name').focus();
+  function lagosDay(iso) { return new Date(Date.parse(iso) + 3600e3).toISOString().slice(0, 10); }
+  // Products to pick from: the shop's products (with today's naira price) and anything counted in Inventory.
+  var OA_STOCK = {};
+  function oaProducts() {
+    var names = {};
+    Object.keys(PRODUCTS).forEach(function (k) { names[k] = 1; });
+    Object.keys(OA_STOCK).forEach(function (k) { names[k] = 1; });
+    $('oa-products').innerHTML = Object.keys(names).sort().map(function (k) {
+      var p = PRODUCTS[k] && PRODUCTS[k].ng, st = OA_STOCK[k];
+      var bits = [p != null ? naira(p) : '', st ? st.count + ' in stock' : ''].filter(Boolean).join(' · ');
+      return '<option value="' + esc(k) + '"' + (bits ? ' label="' + esc(bits) + '"' : '') + '>';
+    }).join('');
+  }
+  function oaLoadStock() {
+    api('/api/portal/inventory').then(function (res) { if (res.items) { OA_STOCK = res.items; oaProducts(); } });
+  }
+  function oaRow(product, qty, price) {
+    var row = document.createElement('div');
+    row.className = 'pt-row';
+    row.innerHTML = '<input type="text" list="oa-products" maxlength="120" placeholder="Start typing, or type a new item" aria-label="Product" data-k="product">'
+      + '<input type="number" min="1" step="1" inputmode="numeric" aria-label="Quantity" title="Quantity" data-k="qty" value="1">'
+      + '<input type="number" min="0" step="any" inputmode="decimal" aria-label="Price each in naira" title="Price each" data-k="price" placeholder="Price each">'
+      + '<button class="pt-x" type="button" aria-label="Remove this product">×</button><span class="line"></span>';
+    if (product) row.querySelector('[data-k=product]').value = product;
+    if (qty) row.querySelector('[data-k=qty]').value = qty;
+    if (price != null) row.querySelector('[data-k=price]').value = price;
+    $('oa-items').appendChild(row);
+    return row;
+  }
+  function oaLines() {
+    return Array.prototype.map.call($('oa-items').children, function (row) {
+      return { row: row, product: row.querySelector('[data-k=product]').value.trim(), qty: Math.floor(num(row.querySelector('[data-k=qty]').value)), price: num(row.querySelector('[data-k=price]').value) };
+    });
+  }
+  function oaTotal() {
+    var t = 0;
+    oaLines().forEach(function (l) {
+      l.row.querySelector('.line').textContent = l.product && l.qty ? l.qty + ' × ' + naira(l.price) + ' = ' + naira(l.qty * l.price) : '';
+      if (l.product) t += l.qty * l.price;
+    });
+    $('oa-total').innerHTML = 'Total: <b>' + naira(t) + '</b>';
+  }
+  $('oa-items').addEventListener('input', function (e) {
+    if (e.target.getAttribute('data-k') === 'product') {
+      var hit = PRODUCTS[e.target.value], price = e.target.parentNode.querySelector('[data-k=price]');
+      if (hit && hit.ng != null) price.value = hit.ng; // picked from the list: fill in today's price
+    }
+    oaTotal();
   });
-  $('oa-cancel').addEventListener('click', function () { $('ord-add').reset(); $('ord-add').hidden = true; $('oa-address-f').hidden = true; });
+  $('oa-items').addEventListener('click', function (e) {
+    if (!e.target.closest('.pt-x')) return;
+    e.target.closest('.pt-row').remove();
+    if (!$('oa-items').children.length) oaRow();
+    oaTotal();
+  });
+  $('oa-more').addEventListener('click', function () { oaRow().querySelector('input').focus(); });
+  function oaOpen(o) {
+    var f = $('ord-add'), hand = !o || o.manual;
+    editing = o ? o.id : null;
+    f.reset(); $('oa-items').innerHTML = ''; $('oa-error').textContent = ''; $('ord-added').hidden = true;
+    $('oa-title').textContent = o ? 'Edit ' + (o.number || 'this order') : 'Add an order by hand';
+    $('oa-intro').textContent = !o ? 'For orders paid by transfer, cash or POS, or anything missing from the list. It’s saved as paid, gets an order number and counts in the totals. No email is sent.'
+      : hand ? 'Change anything and save. The totals update straight away. No email is sent.'
+      : 'This order was paid online, so its products and amount stay as Flutterwave charged them. You can correct the contact details, delivery and note.';
+    $('oa-save').textContent = o ? 'Save changes' : 'Save order';
+    Array.prototype.forEach.call(f.querySelectorAll('[data-hand]'), function (el) { el.hidden = !hand; });
+    $('oa-done-f').hidden = !!o;
+    $('oa-date').max = todayLagos();
+    if (o) {
+      f.name.value = o.name || ''; f.phone.value = o.phone || ''; f.email.value = o.email || ''; f.note.value = o.note || '';
+      f.delivery.value = (o.delivery && o.delivery.method) || 'handed'; f.address.value = (o.delivery && o.delivery.address) || '';
+      if (hand) {
+        (o.lines || []).forEach(function (l) { oaRow(l.product, l.qty, l.price); });
+        f.via.value = o.via || 'Other'; f.date.value = lagosDay(o.paidAt || o.createdAt);
+      }
+    } else {
+      f.date.value = todayLagos();
+    }
+    if (!$('oa-items').children.length) oaRow();
+    $('oa-address-f').hidden = f.delivery.value !== 'delivery';
+    oaTotal();
+    f.hidden = false;
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('oa-name').focus({ preventScroll: true });
+    oaLoadStock();
+  }
+  oaProducts();
+  $('ord-add-open').addEventListener('click', function () { oaOpen(null); });
+  $('oa-cancel').addEventListener('click', function () { $('ord-add').hidden = true; editing = null; });
   $('oa-delivery').addEventListener('change', function () { $('oa-address-f').hidden = this.value !== 'delivery'; });
   $('ord-add').addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = this, btn = $('oa-save');
-    var body = { action: 'add', name: f.name.value, phone: f.phone.value, items: f.items.value, total: f.total.value, via: f.via.value,
-      date: f.date.value, delivery: f.delivery.value, address: f.address.value, email: f.email.value, note: f.note.value, done: f.done.checked };
+    var f = this, btn = $('oa-save'), label = btn.textContent;
+    var body = { action: editing ? 'edit' : 'add', id: editing || undefined, name: f.name.value, phone: f.phone.value,
+      lines: oaLines().filter(function (l) { return l.product; }).map(function (l) { var raw = l.row.querySelector('[data-k=price]').value.trim(); return { product: l.product, qty: l.qty, price: raw === '' ? null : l.price }; }),
+      via: f.via.value, date: f.date.value, delivery: f.delivery.value, address: f.address.value, email: f.email.value, note: f.note.value, done: f.done.checked };
     try { body.addedBy = localStorage.getItem('stc-portal-name') || ''; } catch (err) {}
     btn.disabled = true; btn.textContent = 'Saving…'; $('oa-error').textContent = '';
     api('/api/portal/orders', { method: 'POST', body: body }).then(function (d) {
-      btn.disabled = false; btn.textContent = 'Save order';
+      btn.disabled = false; btn.textContent = label;
       if (!d.ok) {
         $('oa-error').textContent = d.error || 'That didn’t save. Please try again.';
-        var bad = d.field && f.elements[d.field]; if (bad) bad.focus();
+        var bad = d.field === 'lines' ? $('oa-items').querySelector('input') : d.field && f.elements[d.field]; if (bad) bad.focus();
         return;
       }
-      f.reset(); f.hidden = true; $('oa-address-f').hidden = true;
-      $('ord-added').textContent = 'Saved as ' + d.number + '.';
+      $('ord-added').textContent = (editing ? 'Saved the changes to ' : 'Saved as ') + d.number + '.';
+      f.hidden = true; editing = null;
       $('ord-added').hidden = false;
+      loadOrders();
+    });
+  });
+  $('ord-list').addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-edit]');
+    if (ed && ORDERS[ed.getAttribute('data-edit')]) { oaOpen(ORDERS[ed.getAttribute('data-edit')]); return; }
+    var del = e.target.closest('[data-del-manual]');
+    if (!del) return;
+    var o = ORDERS[del.getAttribute('data-del-manual')];
+    if (!confirm('Delete ' + ((o && o.number) || 'this order') + '? It comes off the totals. This can’t be undone.')) return;
+    del.disabled = true;
+    api('/api/portal/orders', { method: 'POST', body: { action: 'delete-manual', id: del.getAttribute('data-del-manual') } }).then(function (d) {
+      del.disabled = false;
+      if (!d.ok) { $('ord-error').textContent = 'That didn’t work. Please try again.'; return; }
       loadOrders();
     });
   });

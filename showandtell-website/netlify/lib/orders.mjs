@@ -285,37 +285,88 @@ function summary(o) {
     items: o.items.map((i) => i.title + ' · ' + detailOf(i) + (i.notes ? ' · Notes: ' + i.notes : '')),
     links: o.items.filter((i) => i.layoutUrl).map((i) => i.layoutUrl), total: o.total, currency: o.currency, delivery: o.delivery,
     note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done,
-    manual: !!o.manual, via: o.paid && o.paid.via ? o.paid.via : null };
+    manual: !!o.manual, via: o.paid && o.paid.via ? o.paid.via : null, edited: !!(o.edits && o.edits.length),
+    lines: o.manual ? o.items.map((i) => ({ product: i.title, qty: i.qty || 1, price: i.unit != null ? i.unit : i.price })) : undefined };
 }
 
 // ---------- Orders added by hand in the portal (paid by transfer, cash, POS...) ----------
 const PAID_VIA = ['Bank transfer', 'Cash', 'POS', 'Flutterwave', 'Other'];
-export async function addManualOrder(s, input) {
+const naira = (n) => '₦' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+// Checks the contact and delivery details (any order) and, for orders added by hand, the products,
+// amounts, how and when it was paid. lines: [{ product, qty, price }], from the inventory list or typed in.
+function handFields(input, withItems) {
+  const f = {};
   const name = clean(input.name, 80);
-  const items = String(input.items == null ? '' : input.items).split('\n').map((l) => clean(l, 200)).filter(Boolean).slice(0, 20);
-  const total = Math.round(Number(input.total) * 100) / 100;
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : null;
-  const paidAt = day ? new Date(day + 'T12:00:00+01:00') : new Date();
   if (!name) return { error: 'Please add the customer’s name.', field: 'name' };
-  if (!items.length) return { error: 'Please say what they bought.', field: 'items' };
-  if (!(total > 0) || total > 100000000) return { error: 'Please add the amount paid, in naira.', field: 'total' };
-  if (isNaN(paidAt) || paidAt.getTime() > Date.now() + 864e5) return { error: 'Please check the date.', field: 'date' };
   const email = clean(input.email, 200).toLowerCase();
   if (email && !EMAIL_RE.test(email)) return { error: 'Please check the email address, or leave it empty.', field: 'email' };
-  const method = input.delivery === 'delivery' ? 'delivery' : input.delivery === 'pickup' ? 'pickup' : 'handed';
+  f.customer = { name, email, phone: clean(input.phone, 30) };
+  const method = ['delivery', 'pickup', 'handed', 'later'].includes(input.delivery) ? input.delivery : 'handed';
+  f.delivery = { method, address: method === 'delivery' ? clean(input.address, 300) : '' };
+  f.note = clean(input.note, 300);
+  if (!withItems) return { fields: f };
+  const lines = [];
+  for (const l of Array.isArray(input.lines) ? input.lines.slice(0, 30) : []) {
+    const product = clean(l && l.product, 120);
+    if (!product) continue;
+    const qty = Number(l.qty), blank = l.price === '' || l.price == null, price = Math.round(Number(l.price) * 100) / 100;
+    if (!Number.isInteger(qty) || qty < 1 || qty > 999) return { error: 'Please check how many of “' + product + '”.', field: 'lines' };
+    if (blank || !(price >= 0) || price > 100000000) return { error: 'Please add a price for “' + product + '”.', field: 'lines' };
+    lines.push({ product, qty, price });
+  }
+  if (!lines.length) return { error: 'Please add what they bought.', field: 'lines' };
+  const total = Math.round(lines.reduce((t, l) => t + l.qty * l.price, 0) * 100) / 100;
+  if (!(total > 0)) return { error: 'The total is ₦0. Please check the prices.', field: 'lines' };
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : null;
+  const paidAt = day ? new Date(day + 'T12:00:00+01:00') : new Date();
+  if (isNaN(paidAt) || paidAt.getTime() > Date.now() + 864e5) return { error: 'Please check the date.', field: 'date' };
+  f.items = lines.map((l) => ({ title: l.product, qty: l.qty, price: l.qty * l.price, unit: l.price, detail: l.qty + ' × ' + naira(l.price) }));
+  f.total = total;
+  f.via = PAID_VIA.includes(input.via) ? input.via : 'Other';
+  f.paidAt = paidAt.toISOString();
+  return { fields: f };
+}
+export async function addManualOrder(s, input) {
+  const r = handFields(input, true);
+  if (r.error) return r;
+  const f = r.fields;
   const o = {
     id: newId(14), number: await nextNumber(s), status: 'paid', manual: true, region: 'ng', currency: 'NGN',
-    items: items.map((t) => ({ title: t, detail: 'added by hand', price: null })), total,
-    customer: { name, email, phone: clean(input.phone, 30) },
-    delivery: { method, address: method === 'delivery' ? clean(input.address, 300) : '' },
-    note: clean(input.note, 300),
+    items: f.items, total: f.total, customer: f.customer, delivery: f.delivery, note: f.note,
     createdAt: new Date().toISOString(),
-    paid: { by: 'manual', via: PAID_VIA.includes(input.via) ? input.via : 'Other', at: paidAt.toISOString(), addedBy: clean(input.addedBy, 40) },
+    paid: { by: 'manual', via: f.via, at: f.paidAt, addedBy: clean(input.addedBy, 40) },
     done: !!input.done, doneAt: input.done ? new Date().toISOString() : null
   };
   await s.setJSON('order/' + o.id, o);
   await saveIndex(s, o);
   return { order: o };
+}
+// Changes an order. One added by hand can change everything; one paid online keeps its products and amount
+// (that's what Flutterwave charged), but the contact details, delivery and note can be corrected.
+export async function editOrder(s, id, input) {
+  const o = await s.get('order/' + id, { type: 'json' });
+  if (!o) return { error: 'That order wasn’t found.' };
+  const r = handFields(input, !!o.manual);
+  if (r.error) return r;
+  const f = r.fields;
+  o.customer = f.customer; o.delivery = f.delivery; o.note = f.note;
+  if (o.manual) {
+    o.items = f.items; o.total = f.total;
+    o.paid = { ...o.paid, via: f.via, at: f.paidAt };
+  }
+  o.edits = (o.edits || []).concat({ at: new Date().toISOString(), by: clean(input.addedBy, 40) }).slice(-20);
+  await s.setJSON('order/' + o.id, o);
+  await saveIndex(s, o);
+  return { order: o };
+}
+// Deletes an order added by hand (a duplicate or a mistake). Orders paid online can't be deleted.
+export async function deleteManualOrder(s, id) {
+  const o = await s.get('order/' + id, { type: 'json' });
+  if (!o || !o.manual) return false;
+  await s.delete('order/' + id);
+  const list = (await s.get(INDEX, { type: 'json' })) || [];
+  await s.setJSON(INDEX, list.filter((x) => x.id !== id));
+  return true;
 }
 
 // Naira totals of paid orders, for the cards at the top of the portal's Orders. Days are Lagos days.

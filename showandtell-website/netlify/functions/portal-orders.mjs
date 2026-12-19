@@ -1,10 +1,12 @@
 // The staff portal's Orders tool. Every request needs the staff code (header x-portal-code).
 // GET  /api/portal/orders                       — orders, newest first (paid ones, plus unpaid from the last 2 days)
 // POST /api/portal/orders { action:'done', id, done } — tick an order off as sent or collected (or untick it)
-// POST /api/portal/orders { action:'add', name, items, total, via, date, ... } — add a paid order by hand (transfer, cash, POS)
+// POST /api/portal/orders { action:'add', name, lines:[{product,qty,price}], via, date, ... } — add a paid order by hand (transfer, cash, POS)
+// POST /api/portal/orders { action:'edit', id, ...same fields } — change an order (one paid online keeps its products and amount)
+// POST /api/portal/orders { action:'delete-manual', id } — delete an order added by hand
 // POST /api/portal/orders { action:'delete-unpaid', id? } — delete one unpaid order, or every unpaid one (never a paid one)
 import { checkCode } from '../lib/portal.mjs';
-import { store, listOrders, saveIndex, deleteUnpaid, addManualOrder, orderStats, json } from '../lib/orders.mjs';
+import { store, listOrders, saveIndex, deleteUnpaid, addManualOrder, editOrder, deleteManualOrder, orderStats, json } from '../lib/orders.mjs';
 
 export default async (req) => {
   const wrong = await checkCode(req);
@@ -33,6 +35,16 @@ export default async (req) => {
     const r = await addManualOrder(s, body);
     if (r.error) return json({ error: r.error, field: r.field }, 400);
     return json({ ok: true, number: r.order.number });
+  }
+  if (body.action === 'edit') {
+    const id = String(body.id || '').replace(/[^A-Za-z0-9]/g, '');
+    const r = await editOrder(s, id, body);
+    if (r.error) return json({ error: r.error, field: r.field }, 400);
+    return json({ ok: true, number: r.order.number });
+  }
+  if (body.action === 'delete-manual') {
+    const id = String(body.id || '').replace(/[^A-Za-z0-9]/g, '');
+    return json({ ok: await deleteManualOrder(s, id) });
   }
   if (body.action === 'delete-unpaid') {
     const id = body.id ? String(body.id).replace(/[^A-Za-z0-9]/g, '') : null;
