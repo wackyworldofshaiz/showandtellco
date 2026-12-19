@@ -27,6 +27,10 @@ var HELP_WHATSAPP = WHATSAPP_NUMBER; // older name, kept so nothing breaks
 // shows SOON_LABEL, greyed out. Set it to true to turn ordering back on.
 var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
+// Products that are open for ordering already, while SHOP_OPEN is still false.
+// Junior cards stay Available soon (see cards.html).
+var OPEN_NOW = { cards: true, sketchbooks: true, notebooks: true, stickers: true, patches: true, storyKits: true, totes: true };
+function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------
 // imgAt('images/cards/card-07.jpg', 600) gives a copy of the image 600 px wide, made by Netlify's
@@ -42,7 +46,8 @@ function imgAt(src, width) {
 var NAV = [
   { page: 'stationery', label: 'Stationery', href: 'stationery.html', children: [
     { label: 'Stickers', href: 'stickers.html' },
-    { label: 'Sketchbooks', href: 'sketchbooks.html' }
+    { label: 'Sketchbooks', href: 'sketchbooks.html' },
+    { label: 'Notebooks', href: 'notebooks.html' }
   ] },
   { page: 'cards', label: 'Cards', href: 'cards.html', children: [
     { label: 'Physical cards', href: 'cards.html' },
@@ -67,7 +72,8 @@ var NAV = [
     { label: 'For kids', href: 'holiday-gift-guide.html#for-kids' },
     { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' }
   ] },
-  { page: 'all-products', label: 'All products', href: 'all-products.html' }
+  { page: 'all-products', label: 'All products', href: 'all-products.html' },
+  { page: 'play', label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
   // About us and FAQ are in the footer.
 ];
 

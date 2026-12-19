@@ -101,6 +101,20 @@ Senders pay on Flutterwave's own secure page (card, bank transfer, USSD and so o
 - Whichever arrives first sends the card; the other sees it's done, so the card never sends twice. Shared payment code is in `lib/pay.mjs`.
 - If someone cancels or the payment fails, they're back at step 4 with their card as they left it.
 
+## Printed cards: buying online
+
+On `cards.html` each card has **Buy now**. It opens a short form (name, email, WhatsApp number, delivery or pickup, address), then sends the buyer to Flutterwave's payment page, the same Flutterwave set-up as digital cards (see **Paying with Flutterwave** above). One card per order for now. Junior cards still say **Available soon**.
+
+- **Price:** `card` plus `kraftEnvelope` if they pick a kraft envelope, both in `assets/prices.js`. The server works the price out itself, so nobody can change what they pay. Delivery isn't included: you message the buyer on WhatsApp with the delivery fee, or to arrange pickup.
+- **When it's paid,** the order gets a number (ST-0001, ST-0002…), the buyer gets a confirmation email, and it shows in the staff portal under **Orders**, where you tick it off once it's sent or collected.
+- **To get an email for each new order,** add `ORDERS_EMAIL` in Netlify (Site configuration › Environment variables) with the address to send them to, then redeploy. Emails go through Resend, like the digital cards.
+- **Sketchbooks** work the same way on `sketchbook.html`: **Buy now**, up to what's left, with the gift note option. Each sketchbook paid for online is taken off its `stock` automatically (the page shows what's really left, and nobody can pay for more than that). If you sell one on WhatsApp or in person, lower its `stock` in `SKETCHBOOKS` in `assets/catalog.js`.
+- **Sticker packs, patches and Story Kits** work the same way too: **Buy** on `stickers.html` (one pack at a time, the pack picked in "What's inside"), on each patch in `patches.html` (1 to 10), and on `story-kit.html` (a size, a quantity and the gift note option). Story Kit stock counts down by itself per size, like sketchbooks. Prints aren't sold on their own, so they're still only bought with a tote or tee; pins stay "Available soon".
+- **Notebooks** (`notebook.html`, listed on `notebooks.html` and the Stationery page): one product, `NOTEBOOK` in `assets/catalog.js`, priced `notebook` in `assets/prices.js`. The designs vary, so buyers pay first and you message them on WhatsApp with the designs you have.
+- **Totes** (`build-your-tote.html`): **Buy now** on the last step pays for the tote plus every print and patch on it. The order saves the layout: the staff portal and the order emails have a **See the tote layout** link that opens the builder with each design where the customer put it. T-shirts in the builder still say **Available soon**.
+- **Which products can be bought:** `OPEN_NOW` in `assets/header.js` (cards, sketchbooks, notebooks, stickers, patches, Story Kits and totes). Everything else still says **Available soon** until `SHOP_OPEN` is `true`.
+- **Code:** `assets/checkout.js` (the form and the "Thank you" screen), `netlify/lib/orders.mjs`, `netlify/functions/order-create.mjs`, `order-confirm.mjs`, `order-stock.mjs` and `portal-orders.mjs`. The Flutterwave webhook (`pay-flutterwave.mjs`) handles both digital cards and orders.
+
 ## Digital invitations
 
 Invitations sent by link, starting with **Luxe Wedding**.
@@ -170,7 +184,7 @@ To use your own domain (for example showandtell.co), add it under **Settings ›
 
 **Ordering on or off.** `SHOP_OPEN` at the top of `assets/header.js` turns every order button on or off. While it's `false`, the buttons on cards, designs, totes, Story Kits and puzzles say "Available soon" (greyed out, `SOON_LABEL`). Set it to `true` after the pop-up to start taking orders again.
 
-**Prices to check.** Every price in `assets/prices.js` has a placeholder so the site shows real numbers. Confirmed so far: classic tote ₦10,000 / €10, premium tote bag ₦20,000 / €40, T-shirt ₦15,000 / €15, patch ₦5,000, print ₦1,000 and card ₦3,500; replace the rest with your own. A price set to `null` shows as [PRICE], and totals that include it show [TOTAL].
+**Prices to check.** Every price in `assets/prices.js` has a placeholder so the site shows real numbers. Confirmed so far: classic tote ₦10,000 / €10, premium tote bag ₦20,000 / €40, T-shirt ₦15,000 / €15, patch ₦3,500, print ₦500 and card ₦3,500; replace the rest with your own. A price set to `null` shows as [PRICE], and totals that include it show [TOTAL].
 
 **Text placeholders in square brackets:**
 - Design menu: the size of each type

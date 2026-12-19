@@ -375,8 +375,10 @@
 <script>
 // ---------- Your pop-up ----------
 // Change these for each pop-up. Anything in [square brackets] is a placeholder to replace.
-// taken: how many spots are already confirmed. Update it as people sign up (see the Forms tab
-// in Netlify). When taken reaches spots, the page switches to a waitlist automatically.
+// Spots left go down by themselves: each sign-up from this page is counted (see
+// netlify/functions/submission-created.mjs). taken is for extra spots you confirm another way,
+// such as on WhatsApp; it's added to the sign-ups. When all spots are taken, the page switches
+// to a waitlist automatically. A new date starts a new count.
 var POPUP = {
   city: 'Abuja',
   date: 'Saturday 19 December',
@@ -390,35 +392,52 @@ var POPUP = {
 
 (function () {
   var spots = Math.max(1, POPUP.spots | 0);
-  var taken = Math.min(spots, Math.max(0, POPUP.taken | 0));
-  var left = spots - taken;
-  var full = left === 0;
+  var extra = Math.max(0, POPUP.taken | 0);
+  var full = false, left = spots;
   function all(key) { return document.querySelectorAll('[data-pb="' + key + '"]'); }
   function one(key) { return document.querySelector('[data-pb="' + key + '"]'); }
   function set(key, text) { all(key).forEach(function (el) { el.textContent = text; }); }
 
   set('city', POPUP.city); set('date', POPUP.date); set('time', POPUP.time); set('venue', POPUP.venue); set('entry', POPUP.entry);
-  set('spots', spots); set('left', left);
-  set('ticket-label', 'Ticket: Show and Tell pop-up shop and live patch bar in ' + POPUP.city + ', ' + POPUP.date + ', ' + POPUP.time + ', at ' + POPUP.venue + '. ' + left + ' of ' + spots + ' patch bar spots left.');
-  one('event-field').value = 'Patch bar ' + POPUP.city + ', ' + POPUP.date;
+  var eventName = 'Patch bar ' + POPUP.city + ', ' + POPUP.date;
+  one('event-field').value = eventName;
 
-  var dots = '';
-  for (var i = 0; i < spots; i++) dots += '<li' + (i < taken ? ' class="is-taken"' : '') + '></li>';
-  one('dots').innerHTML = dots;
+  // Draws the count, the dots and the form for a number of taken spots.
+  function render(taken) {
+    taken = Math.min(spots, Math.max(0, taken));
+    left = spots - taken;
+    full = left === 0;
+    set('spots', spots); set('left', left);
+    set('ticket-label', 'Ticket: Show and Tell pop-up shop and live patch bar in ' + POPUP.city + ', ' + POPUP.date + ', ' + POPUP.time + ', at ' + POPUP.venue + '. ' + left + ' of ' + spots + ' patch bar spots left.');
+    var dots = '';
+    for (var i = 0; i < spots; i++) dots += '<li' + (i < taken ? ' class="is-taken"' : '') + '></li>';
+    one('dots').innerHTML = dots;
+    // No booking more spots than are left.
+    document.querySelectorAll('input[name="spots"]').forEach(function (r) {
+      r.disabled = !full && +r.value > left;
+      if (r.disabled && r.checked) { r.checked = false; document.querySelector('input[name="spots"][value="1"]').checked = true; }
+    });
 
-  if (full) {
-    set('left-note', 'Patch bar fully booked: join the waitlist');
-    set('cta', 'Join the waitlist');
-    set('meter-note', 'All patch bar spots are taken. The shop is still open to everyone, and you can join the waitlist for the patch bar.');
-    set('form-sticker', 'Fully booked');
-    one('form-title').innerHTML = '<span class="script">Join</span><span class="wide">the waitlist</span>';
-    set('form-intro', 'All ' + spots + ' patch bar spots are taken, but the shop is open to everyone. Leave your details and we’ll message you if a patch bar spot opens.');
-    set('submit', 'Join the waitlist');
-    one('list-field').value = 'waitlist';
-  } else {
-    set('left-note', left === spots ? spots + ' patch bar spots, first come first served' : 'Only ' + left + ' patch bar spots left');
-    if (left <= 10) set('form-sticker', 'Only ' + left + ' left!');
+    if (full) {
+      set('left-note', 'Patch bar fully booked: join the waitlist');
+      set('cta', 'Join the waitlist');
+      set('meter-note', 'All patch bar spots are taken. The shop is still open to everyone, and you can join the waitlist for the patch bar.');
+      set('form-sticker', 'Fully booked');
+      one('form-title').innerHTML = '<span class="script">Join</span><span class="wide">the waitlist</span>';
+      set('form-intro', 'All ' + spots + ' patch bar spots are taken, but the shop is open to everyone. Leave your details and we’ll message you if a patch bar spot opens.');
+      set('submit', 'Join the waitlist');
+      one('list-field').value = 'waitlist';
+    } else {
+      set('left-note', left === spots ? spots + ' patch bar spots, first come first served' : 'Only ' + left + ' patch bar spots left');
+      if (left <= 10) set('form-sticker', 'Only ' + left + ' left!');
+    }
   }
+  var signedUp = 0;
+  render(extra);
+  fetch('/api/popup/spots?event=' + encodeURIComponent(eventName), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && typeof d.taken === 'number') { signedUp = d.taken; render(extra + signedUp); } })
+    .catch(function () {});
 
   // Send the sign-up to Netlify Forms without leaving the page.
   // Without JavaScript the form still posts, and Netlify shows its own thank-you page.
@@ -429,8 +448,10 @@ var POPUP = {
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
+        var wasFull = full;
+        if (!full) { var picked = form.querySelector('input[name="spots"]:checked'); signedUp += picked ? +picked.value : 1; render(extra + signedUp); }
         form.hidden = true;
-        if (full) {
+        if (wasFull) {
           one('done-title').innerHTML = '<span class="script">You’re</span>on the waitlist';
           set('done-text', 'We’ll message you if a spot opens. Follow us for the next pop-up date.');
         }

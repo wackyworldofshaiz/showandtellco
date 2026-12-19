@@ -4,24 +4,27 @@
 var PRICES = {
   ng: {
     card: 3500,           // each card
-    cardBulk: { 5: 3250, 10: 3100 }, // price per card at that quantity (null = the normal card price). 10 cards is the most per order
+    cardBulk: null,       // price per card at 5 or 10, e.g. { 5: 3250, 10: 3100 }. null = every card is the normal card price. 10 cards is the most per order
+    kraftEnvelope: 500,   // added to each card when someone picks a kraft envelope instead of the free white one
     cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows [PRICE] until you set it
     classicTote: 10000,
     premiumTote: 20000,
     tshirt: 15000,
-    print: 1000,
-    patch: 5000,
+    print: 500,
+    patch: 3500,
     pin: 6500,
-    storyKit: 35000,      // Story Kit: printed tee + iron-on pieces
+    storyKit: 30000,      // Story Kit: printed tee + iron-on pieces
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
-    stickerPack: null,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
+    stickerPack: 12000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
+    notebook: 4500,       // each slim notebook (notebook.html)
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
     card: 6,
     cardBulk: { 5: 5.5, 10: 5.25 },
+    kraftEnvelope: null,
     cardA4Extra: null,
     classicTote: 10,
     premiumTote: 40,
@@ -31,9 +34,10 @@ var PRICES = {
     pin: 7,
     storyKit: 35,
     puzzle: 35,
-    stickerPack: null,
+    stickerPack: 5,
     digitalInvitation: null,
-    sketchbook: null,
+    sketchbook: 5,
+    notebook: null,
     digitalCard: 2
   }
 };

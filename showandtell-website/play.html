@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play (prototype): Show and Tell Co</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Jost:wght@300..600&family=Pinyon+Script&display=swap">
+<style>
+/* Layout idea: one cream page, ink header, three views switched by tabs; game surfaces sit on ink or white panels. */
+:root{--violet:#5D1AFA;--lime:#E4EE3F;--ink:#1A0B45;--plum:#4A3F6B;--pink:#FF8FCF;--cream:#F6F1E7;--cream-deep:#EDE5D6;--lilac:#EFE9FF;--white:#FFFFFF;--line:#DDD3C0;
+--display:'Archivo','Arial Black',Arial,sans-serif;--body:'Jost','Helvetica Neue',Arial,sans-serif;--script:'Pinyon Script','Brush Script MT',cursive;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:var(--white);font-family:var(--display);font-stretch:112%;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:var(--white)}
+.btn.lime{background:var(--lime);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);white-space:nowrap}
+.pill.free{background:var(--lime)}.pill.member{background:var(--ink);color:var(--white)}
+.script{font-family:var(--script);text-transform:none;font-weight:400;font-size:1.45em;line-height:.8}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--white)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-stretch:118%;font-size:17px;letter-spacing:.02em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo .script{color:var(--lime);font-size:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;color:var(--white);text-decoration:none;font-weight:500;font-size:15px}
+.tabs a[aria-current="page"]{background:var(--lime);color:var(--ink)}
+.as{display:flex;align-items:center;gap:8px;font-size:13px}
+.seg{display:inline-flex;border:1.5px solid var(--white);border-radius:999px;overflow:hidden}
+.seg button{min-height:36px;padding:4px 14px;border:0;background:transparent;color:var(--white);font-size:13px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+.proto{background:var(--lime);font-size:13.5px;text-align:center;padding:6px 16px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.9 5.6 4.4 9.1 10 10-5.6.9-9.1 4.4-10 10C9.100 14.400 5.600 10.900 0 10 5.600 9.100 9.100 5.600 10 0z" fill="#E4EE3F"/></svg>Show and Tell <span class="script">Play</span></a>
+    <nav class="tabs" aria-label="Play">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#puzzles" data-tab="puzzles">Puzzles</a>
+      <a href="#stop" data-tab="stop">Stop!</a>
+      <a href="story-kit-playground.html">Story Kits</a>
+      <a href="index.html">← Shop</a>
+    </nav>
+    <div class="as"><span id="asLabel">Viewing as</span>
+      <span class="seg" role="group" aria-labelledby="asLabel">
+        <button type="button" id="asVisitor" aria-pressed="false">Visitor</button>
+        <button type="button" id="asMember" aria-pressed="true">Member</button>
+      </span>
+    </div>
+  </div>
+</header>
+<div class="proto">We're testing this. Nothing is charged and there is no sign-in yet: the Visitor and Member switch above shows both sides. Tell us what you think.</div>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{padding:44px 0 28px;display:grid;gap:14px;max-width:820px}
+.hero h1{font-size:clamp(34px,6vw,64px)}
+.hero h1 .script{color:var(--violet)}
+.hero p{font-size:19px;font-weight:300;max-width:60ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding-bottom:28px}
+.tile{display:flex;flex-direction:column;gap:12px;border-radius:14px;padding:22px;text-decoration:none;color:inherit;border:2px solid var(--ink);min-height:250px}
+.tile h2{font-size:26px}
+.tile p{font-size:16px}
+.tile .go{margin-top:auto;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.tile.t1{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.tile.t2{background:var(--pink)}.tile.t3{background:var(--lime)}
+.tile .pills{display:flex;flex-wrap:wrap;gap:6px}
+.pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding-bottom:56px}
+.pass > div{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pass h3{font-size:17px}
+.pass ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.pass .price{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:30px}
+</style>
+<main>
+<section data-view="home" class="wrap">
+  <div class="hero">
+    <h1>One membership, everything you can <span class="script">play</span></h1>
+    <p>Build a Story Kit scene, do the jigsaws and play Stop! with your people. New scenes, puzzles and twist decks join the library, and the membership stays the same.</p>
+  </div>
+  <div class="tiles">
+    <a class="tile t1" href="story-kit-playground.html">
+      <div class="pills"><span class="pill free">Free</span></div>
+      <h2>Story Kits</h2>
+      <p>Drag the 16 Danfo Days pieces onto the scene and build your story before you press it.</p>
+      <span class="go">Build your scene →</span>
+    </a>
+    <a class="tile t2" href="#puzzles">
+      <div class="pills"><span class="pill free">1 free</span><span class="pill member">3 for members</span></div>
+      <h2>Puzzles</h2>
+      <p>Owambe Wahala and Lagos Traffic Chronicles as online jigsaws, 120 pieces each, like the boxed sets.</p>
+      <span class="go">Start a puzzle →</span>
+    </a>
+    <a class="tile t3" href="#stop">
+      <div class="pills"><span class="pill free">Daily round free</span><span class="pill member">Party mode</span></div>
+      <h2>Stop!</h2>
+      <p>Name, Place, Animal, Food, Thing. This screen deals the letter and the twist, keeps time and adds up the scores.</p>
+      <span class="go">Play Stop! →</span>
+    </a>
+  </div>
+  <div class="pass">
+    <div><h3>Free for everyone</h3><ul><li>One puzzle: Owambe Wahala, The Party</li><li>The Stop! daily round</li><li>The Danfo Days Story Kit playground</li></ul></div>
+    <div><h3>With the membership</h3><ul><li>Every puzzle, with new ones as they launch</li><li>Stop! party mode for 3 to 8 players. One member hosts, guests need nothing.</li><li>Every Story Kit scene</li></ul></div>
+    <div><h3>Membership</h3><div class="price">[PRICE] <span style="font-size:15px;font-weight:500;font-stretch:100%;text-transform:none;font-family:var(--body)">a month</span></div><p style="font-size:15px">The price isn't set yet. In this prototype, the Member switch at the top unlocks everything.</p></div>
+  </div>
+</section>
+
+<!-- ============ PUZZLES ============ -->
+<style>
+.vhead{padding:32px 0 18px;display:flex;flex-direction:column;gap:8px}
+.vhead h1{font-size:clamp(28px,4.4vw,44px)}
+.vhead p{max-width:62ch;font-weight:300}
+.sizes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:16px}
+.sizes button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--white);font-weight:500}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;padding-bottom:56px}
+.pcard{display:flex;flex-direction:column;text-align:left;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--white)}
+.pcard img{display:block;width:100%;aspect-ratio:1600/1115;object-fit:cover}
+.pcard .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.pcard .set{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}
+.pcard h2{font-size:20px}
+.pcard .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:14px;color:var(--plum)}
+.pcard.locked img{filter:saturate(.25) brightness(.9)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 0 12px}
+.bar h2{font-size:18px;margin-right:auto}
+.bar .stat{font-variant-numeric:tabular-nums;font-weight:500;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.bar .btn{min-height:40px;padding:6px 14px;font-size:12.5px}
+.bar .btn[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.stage{position:relative;background:var(--ink);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.stage canvas{display:block;width:100%}
+.done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(26,11,69,.6)}
+.done > div{background:var(--lime);border:2px solid var(--ink);border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:440px;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--ink)}
+.done h2{font-size:30px}
+.done .acts{display:flex;flex-wrap:wrap;gap:8px}
+.tip{font-size:14.5px;color:var(--plum);padding-bottom:48px}
+</style>
+<section data-view="puzzles" class="wrap" hidden>
+  <div id="pzPick">
+    <div class="vhead">
+      <h1>Puzzles</h1>
+      <p>Pick a picture: every puzzle is 120 pieces. Drag each piece to its place on the board and it clicks in. Your progress is kept on this device.</p>
+    </div>
+    <div class="sizes" role="group" aria-label="Number of pieces" id="pzSizes"></div>
+    <div class="pgrid" id="pzGrid"></div>
+  </div>
+  <div id="pzPlay" hidden>
+    <div class="bar">
+      <button type="button" class="btn" id="pzBack">← All puzzles</button>
+      <h2 id="pzTitle"></h2>
+      <span class="stat" id="pzCount" aria-live="polite"></span>
+      <span class="stat" id="pzTime"></span>
+      <button type="button" class="btn" id="pzGhost" aria-pressed="true">Picture guide</button>
+      <button type="button" class="btn" id="pzEdges" aria-pressed="false">Edges only</button>
+      <button type="button" class="btn" id="pzReset">Start again</button>
+    </div>
+    <div class="stage" id="pzStage">
+      <canvas id="pzCanvas" aria-label="Jigsaw puzzle board. Drag pieces onto the board with a mouse or finger."></canvas>
+      <div class="done" id="pzDone" hidden><div>
+        <h2>Finished!</h2>
+        <p id="pzDoneText"></p>
+        <div class="acts"><button type="button" class="btn primary" id="pzNext"></button><button type="button" class="btn" id="pzOther">Pick another</button></div>
+      </div></div>
+    </div>
+    <p class="tip">Picture guide shows a faint copy of the picture on the board. Edges only hides the middle pieces while you build the frame.</p>
+  </div>
+</section>
+
+<!-- ============ STOP ============ -->
+<style>
+.modes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px}
+.modes button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--white);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.panel{background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
+.panel h2{font-size:22px}
+.panel .sub{color:var(--plum);font-size:15.5px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.names label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--plum)}
+.names input,.ans input{min-height:44px;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font:inherit;background:var(--cream);color:var(--ink);width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cards{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:stretch}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border-radius:18px;border:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:210px;background:var(--cream)}
+.card.letter{align-items:center;justify-content:center;background:var(--violet);color:var(--white)}
+.card.letter.gold{background:var(--lime);color:var(--ink)}
+.card.letter .big{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:120px;line-height:.9}
+.card.back{align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,var(--violet) 0 14px,#6B30FF 14px 28px);color:var(--lime)}
+.card.back span{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:22px;text-transform:uppercase}
+.card.twist h3{font-size:28px}
+.card.twist p{font-size:17px}
+.kind{align-self:flex-start}
+.kind.Region{background:var(--violet);color:var(--white);border-color:var(--violet)}
+.kind.Theme{background:var(--lime)}
+.kind.Rule{background:var(--ink);color:var(--white)}
+.kind.Table{background:#CFC6F2}
+.clock{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:56px;font-variant-numeric:tabular-nums;line-height:1}
+.stopbtn{min-height:96px;border-radius:18px;border:2px solid var(--ink);background:var(--pink);font-family:var(--display);font-weight:900;font-stretch:125%;font-size:44px;text-transform:uppercase;box-shadow:6px 6px 0 var(--ink);padding:10px 40px}
+.stopbtn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.playrow{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--white)}
+.chips button[aria-pressed="true"]{background:var(--lime)}
+.scorewrap{overflow-x:auto}
+table.score{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:560px}
+table.score th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);text-align:center;padding:0 4px}
+table.score th:first-child,table.score td:first-child{text-align:left}
+table.score td{text-align:center;padding:0 4px;font-variant-numeric:tabular-nums}
+table.score td.nm{font-weight:500}
+.cell{width:52px;height:46px;border-radius:10px;border:1.5px solid var(--ink);background:var(--white);font-family:var(--display);font-weight:800;font-size:17px}
+.cell.v10{background:var(--violet);color:var(--white);border-color:var(--violet)}
+.cell.v5{background:var(--lilac)}
+.cell.v0{color:#8A82A6}
+td.tot{font-family:var(--display);font-weight:800;font-size:20px}
+.board{display:flex;flex-wrap:wrap;gap:8px}
+.board span{background:var(--lilac);border-radius:999px;padding:5px 12px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.board span b{font-weight:600}
+.board span.lead{background:var(--lime)}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ans label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
+.review{display:flex;flex-direction:column;gap:8px}
+.review .r{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.review .r .c{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);display:block}
+.review .r .a{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.share{white-space:pre-wrap;background:var(--cream);border:1.5px dashed var(--ink);border-radius:10px;padding:12px 14px;font-size:16px;margin:0;font-family:var(--body)}
+.rules{font-size:15px;color:var(--plum);padding-bottom:56px;max-width:70ch}
+</style>
+<section data-view="stop" class="wrap" hidden>
+  <div class="vhead">
+    <h1>Stop!</h1>
+    <p>Name, Place, Animal, Food, Thing. Flip a letter and a twist, fill in all five, and the first to finish shouts STOP!</p>
+  </div>
+  <div class="modes" role="group" aria-label="Game mode">
+    <button type="button" id="mParty" aria-pressed="true">Party mode <span class="pill member">Members</span></button>
+    <button type="button" id="mDaily" aria-pressed="false">Daily round <span class="pill free">Free</span></button>
+  </div>
+  <div id="party"></div>
+  <div id="daily" hidden></div>
+  <p class="rules" id="stopRules"><b>Scoring.</b> 10 if only you wrote it, 5 if someone else wrote it too, 0 if blank or voted out. All five score: +5 full house. Gold letters (Q U V X Y Z) double the round. Arguments go to a table vote, and ties go to the writer.</p>
+</section>
+</main>
+
+<!-- ============ JOIN DIALOG ============ -->
+<style>
+dialog{border:2px solid var(--ink);border-radius:18px;padding:26px;max-width:440px;width:calc(100% - 32px);background:var(--white);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(26,11,69,.55)}
+dialog h2{font-size:26px;margin-bottom:10px}
+dialog p{margin-bottom:14px}
+</style>
+<dialog id="join" aria-labelledby="joinT">
+  <h2 id="joinT">This one is for members</h2>
+  <p id="joinWhat"></p>
+  <p style="font-size:15px;color:var(--plum)">On the real site this is where someone signs in or joins for [PRICE] a month. Nothing is charged in this prototype.</p>
+  <div class="acts"><button type="button" class="btn primary" id="joinYes">Preview as a member</button><button type="button" class="btn" id="joinNo">Not now</button></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+           set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+           del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function shuffle(a,r){r=r||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+
+/* ---------- member switch + routing ---------- */
+var member=store.get('st-play:member',true);
+function setMember(v){member=!!v;store.set('st-play:member',member);
+  $('#asVisitor').setAttribute('aria-pressed',String(!member));$('#asMember').setAttribute('aria-pressed',String(member));
+  renderPicker();renderStop();}
+$('#asVisitor').onclick=function(){setMember(false)};$('#asMember').onclick=function(){setMember(true)};
+var joinDlg=$('#join'),joinThen=null;
+function askJoin(what,then){$('#joinWhat').textContent=what;joinThen=then||null;if(joinDlg.showModal)joinDlg.showModal();else joinDlg.setAttribute('open','')}
+$('#joinNo').onclick=function(){joinDlg.close()};
+$('#joinYes').onclick=function(){joinDlg.close();setMember(true);if(joinThen)joinThen()};
+
+var VIEWS=['home','puzzles','stop'];
+function route(){var v=(location.hash||'').replace('#','');if(VIEWS.indexOf(v)<0)v='home';
+  $$('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==v});
+  $$('.tabs a[data-tab]').forEach(function(a){if(a.getAttribute('data-tab')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='puzzles'&&G)requestAnimationFrame(layout);
+  window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* =====================================================================
+   PUZZLES
+   ===================================================================== */
+var PUZZLES=[
+ {id:'owambe-party',set:'Owambe Wahala',name:'The Party',src:'images/puzzles/owambe-party.webp',free:true},
+ {id:'owambe-wahala',set:'Owambe Wahala',name:'The Wahala',src:'images/puzzles/owambe-wahala.webp'},
+ {id:'lagos-go-slow',set:'Lagos Traffic Chronicles',name:'The Go-Slow',src:'images/puzzles/lagos-go-slow.webp'},
+ {id:'lagos-night-feast',set:'Lagos Traffic Chronicles',name:'The Night Feast',src:'images/puzzles/lagos-night-feast.webp'}];
+// Every puzzle is 120 pieces (12 across, 10 down), like the boxed sets. Add sizes here to offer a choice again.
+var SIZES=[{n:120,c:12,r:10,label:'120 pieces'}];
+var pickN=SIZES[0].n;
+function pzKey(id,n){return 'st-play:pz:'+id+':'+n}
+
+function renderPicker(){
+  $('#pzSizes').hidden=SIZES.length<2;
+  $('#pzSizes').innerHTML=SIZES.map(function(s){return '<button type="button" data-n="'+s.n+'" aria-pressed="'+(s.n===pickN)+'">'+s.label+'</button>'}).join('');
+  $('#pzGrid').innerHTML=PUZZLES.map(function(p){
+    var locked=!p.free&&!member,sv=store.get(pzKey(p.id,pickN),null),st='Not started';
+    if(sv){var placed=sv.p.filter(function(q){return q[2]}).length;st=sv.done?'Finished in '+mmss(sv.e):placed+' of '+pickN+' placed'}
+    return '<button type="button" class="pcard'+(locked?' locked':'')+'" data-p="'+p.id+'">'+
+      '<img src="'+p.src+'" alt="'+esc(p.set+', '+p.name)+' puzzle picture" loading="lazy">'+
+      '<span class="meta"><span class="set">'+esc(p.set)+'</span><h2>'+esc(p.name)+'</h2>'+
+      '<span class="row"><span>'+st+'</span>'+(p.free?'<span class="pill free">Free</span>':'<span class="pill member">'+(locked?'Members only':'Members')+'</span>')+'</span></span></button>'}).join('');
+}
+$('#pzSizes').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(!b)return;pickN=+b.getAttribute('data-n');store.set('st-play:pz:size',pickN);renderPicker()});
+$('#pzGrid').addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b)return;var p=PUZZLES.filter(function(x){return x.id===b.getAttribute('data-p')})[0];
+  if(!p.free&&!member){askJoin(p.set+', '+p.name+' is part of the membership. The Party is free for everyone.',function(){openPuzzle(p,pickN)});return}
+  openPuzzle(p,pickN)});
+
+var G=null,BW=1000,cv=$('#pzCanvas'),hitCtx=document.createElement('canvas').getContext('2d'),clockT=null,rz=null;
+
+function openPuzzle(p,n){
+  var s=SIZES.filter(function(x){return x.n===n})[0];
+  $('#pzPick').hidden=true;$('#pzPlay').hidden=false;$('#pzDone').hidden=true;
+  $('#pzTitle').textContent=p.set+': '+p.name;
+  G={p:p,s:s,img:new Image(),pieces:[],order:[],ghost:true,edges:false,e:0,done:false,drag:null,ready:false,mode:null};
+  $('#pzGhost').setAttribute('aria-pressed','true');$('#pzEdges').setAttribute('aria-pressed','false');
+  G.img.onload=function(){initPieces();layout();G.ready=true;updateStats();if(G.done)showDone()};
+  G.img.src=p.src;
+  clearInterval(clockT);clockT=setInterval(function(){if(G&&G.ready&&!G.done&&!document.hidden&&!$('[data-view="puzzles"]').hidden){G.e++;$('#pzTime').textContent=mmss(G.e);if(G.e%10===0)save()}},1000);
+  window.scrollTo(0,0);
+}
+function closePuzzle(){if(G&&G.ready)save();clearInterval(clockT);G=null;$('#pzPlay').hidden=true;$('#pzPick').hidden=false;renderPicker()}
+$('#pzBack').onclick=closePuzzle;$('#pzOther').onclick=closePuzzle;
+
+function edge(P,ax,ay,bx,by,s){
+  if(!s){P.lineTo(bx,by);return}
+  var dx=bx-ax,dy=by-ay,nx=dy*s,ny=-dx*s;
+  function pt(u,v){return [ax+dx*u+nx*v,ay+dy*u+ny*v]}
+  function L(u,v){var q=pt(u,v);P.lineTo(q[0],q[1])}
+  function B(a,b,c,d,e,f){var p1=pt(a,b),p2=pt(c,d),p3=pt(e,f);P.bezierCurveTo(p1[0],p1[1],p2[0],p2[1],p3[0],p3[1])}
+  L(.36,0);B(.44,0,.40,.10,.36,.13);B(.28,.19,.34,.30,.50,.30);B(.66,.30,.72,.19,.64,.13);B(.60,.10,.56,0,.64,0);L(1,0);
+}
+function initPieces(){
+  var s=G.s,r=rng(hash(G.p.id+':'+s.n)),R,C;
+  G.BH=BW*G.img.naturalHeight/G.img.naturalWidth;G.cw=BW/s.c;G.ch=G.BH/s.r;G.m=Math.max(G.cw,G.ch)*.33;
+  G.hT=[];G.vT=[];
+  for(R=0;R<s.r;R++){G.hT.push([]);G.vT.push([]);for(C=0;C<s.c;C++){G.hT[R].push(r()<.5?1:-1);G.vT[R].push(r()<.5?1:-1)}}
+  for(R=0;R<s.r;R++)for(C=0;C<s.c;C++){
+    var w=G.cw,h=G.ch,P=new Path2D();P.moveTo(0,0);
+    edge(P,0,0,w,0,R===0?0:-G.hT[R-1][C]);
+    edge(P,w,0,w,h,C===s.c-1?0:G.vT[R][C]);
+    edge(P,w,h,0,h,R===s.r-1?0:G.hT[R][C]);
+    edge(P,0,h,0,0,C===0?0:-G.vT[R][C-1]);
+    P.closePath();
+    G.pieces.push({c:C,r:R,path:P,x:0,y:0,locked:false,edge:R===0||C===0||R===s.r-1||C===s.c-1,sprite:null});
+  }
+  G.order=G.pieces.map(function(_,i){return i});
+  var sv=store.get(pzKey(G.p.id,s.n),null);
+  if(sv&&sv.p&&sv.p.length===G.pieces.length){G.saved=sv;G.e=sv.e||0;G.done=!!sv.done}
+}
+function zones(){
+  var g=G;
+  if(g.mode==='wide')return [[10,10,420,g.SH-20],[g.SW-430,10,420,g.SH-20],[g.bx,g.by+g.BH+40,BW,g.SH-(g.by+g.BH+40)-10]];
+  return [[10,g.by+g.BH+40,g.SW-20,g.SH-(g.by+g.BH+40)-10]];
+}
+function scatter(pc){
+  var z=zones(),tot=0,i,pick;z.forEach(function(q){tot+=q[2]*q[3]});pick=Math.random()*tot;
+  for(i=0;i<z.length;i++){pick-=z[i][2]*z[i][3];if(pick<=0)break}
+  var q=z[Math.min(i,z.length-1)];
+  pc.x=q[0]+Math.random()*Math.max(1,q[2]-G.cw);pc.y=q[1]+Math.random()*Math.max(1,q[3]-G.ch);
+}
+function home(pc){return [G.bx+pc.c*G.cw,G.by+pc.r*G.ch]}
+function layout(){
+  if(!G||!G.img.naturalWidth)return;
+  var wCss=$('#pzStage').clientWidth;if(!wCss)return;
+  var mode=wCss>=760?'wide':'tall',first=G.mode===null,changed=G.mode!==mode;
+  G.mode=mode;
+  if(mode==='wide'){G.SW=1900;G.bx=450;G.by=40;G.SH=G.by+G.BH+330}
+  else{G.SW=1060;G.bx=30;G.by=30;G.SH=G.by+G.BH+40+Math.round(G.BH*1.75)}
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.style.aspectRatio=G.SW+' / '+G.SH;
+  cv.width=Math.round(wCss*dpr);cv.height=Math.round(wCss*dpr*G.SH/G.SW);
+  G.k=cv.width/G.SW;G.dpr=dpr;G.ctx=cv.getContext('2d');
+  if(first&&G.saved&&G.saved.mode===mode){G.pieces.forEach(function(pc,i){var q=G.saved.p[i];pc.x=q[0];pc.y=q[1];pc.locked=!!q[2];if(pc.locked){var h=home(pc);pc.x=h[0];pc.y=h[1]}})}
+  else if(first||changed){G.pieces.forEach(function(pc,i){if(first&&G.saved)pc.locked=!!G.saved.p[i][2];if(pc.locked){var h=home(pc);pc.x=h[0];pc.y=h[1]}else scatter(pc)})}
+  if(first||changed)G.order.sort(function(a,b){return (G.pieces[a].locked?0:1)-(G.pieces[b].locked?0:1)});
+  sprites();draw();
+}
+function sprites(){
+  var k=G.k,m=G.m;
+  G.pieces.forEach(function(pc){
+    var c=document.createElement('canvas');c.width=Math.ceil((G.cw+2*m)*k);c.height=Math.ceil((G.ch+2*m)*k);
+    var x=c.getContext('2d');x.setTransform(k,0,0,k,m*k,m*k);
+    x.save();x.clip(pc.path);x.drawImage(G.img,-pc.c*G.cw,-pc.r*G.ch,BW,G.BH);x.restore();
+    x.lineWidth=1.4*G.dpr/k;x.strokeStyle='rgba(26,11,69,.6)';x.stroke(pc.path);
+    pc.sprite=c;
+  });
+}
+var raf=0;
+function draw(){
+  if(!G||!G.ctx)return;var c=G.ctx,k=G.k,m=G.m;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(k,0,0,k,0,0);
+  c.fillStyle='#2A1A63';c.fillRect(G.bx-8,G.by-8,BW+16,G.BH+16);
+  c.fillStyle='#F6F1E7';c.fillRect(G.bx,G.by,BW,G.BH);
+  if(G.ghost){c.globalAlpha=.2;c.drawImage(G.img,G.bx,G.by,BW,G.BH);c.globalAlpha=1}
+  var dragPc=G.drag?G.drag.pc:null;
+  G.order.forEach(function(i){
+    var pc=G.pieces[i];
+    if(G.edges&&!pc.locked&&!pc.edge&&pc!==dragPc)return;
+    if(pc===dragPc){c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14*G.dpr;c.shadowOffsetY=6*G.dpr}
+    c.drawImage(pc.sprite,pc.x-m,pc.y-m,G.cw+2*m,G.ch+2*m);
+    if(pc===dragPc)c.restore();
+  });
+}
+function reqDraw(){if(!raf)raf=requestAnimationFrame(function(){raf=0;draw()})}
+function toWorld(cx,cy){var r=cv.getBoundingClientRect();return [(cx-r.left)/r.width*G.SW,(cy-r.top)/r.height*G.SH]}
+function hitPiece(wx,wy){
+  for(var i=G.order.length-1;i>=0;i--){var pc=G.pieces[G.order[i]];
+    if(pc.locked)continue;if(G.edges&&!pc.edge)continue;
+    var lx=wx-pc.x,ly=wy-pc.y;if(lx<-G.m||ly<-G.m||lx>G.cw+G.m||ly>G.ch+G.m)continue;
+    if(hitCtx.isPointInPath(pc.path,lx,ly))return pc}
+  return null}
+cv.addEventListener('touchstart',function(e){if(!G||!G.ready||G.done)return;var t=e.changedTouches[0],w=toWorld(t.clientX,t.clientY);if(hitPiece(w[0],w[1]))e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',function(e){
+  if(!G||!G.ready||G.done||G.drag)return;var w=toWorld(e.clientX,e.clientY),pc=hitPiece(w[0],w[1]);if(!pc)return;
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  G.drag={pc:pc,dx:w[0]-pc.x,dy:w[1]-pc.y,id:e.pointerId};
+  var idx=G.pieces.indexOf(pc);G.order.splice(G.order.indexOf(idx),1);G.order.push(idx);cv.style.cursor='grabbing';reqDraw()});
+cv.addEventListener('pointermove',function(e){
+  if(!G)return;
+  if(!G.drag){if(e.pointerType==='mouse'&&G.ready&&!G.done){var w0=toWorld(e.clientX,e.clientY);cv.style.cursor=hitPiece(w0[0],w0[1])?'grab':'default'}return}
+  if(e.pointerId!==G.drag.id)return;var w=toWorld(e.clientX,e.clientY),pc=G.drag.pc;
+  pc.x=Math.min(G.SW-G.cw*.6,Math.max(-G.cw*.4,w[0]-G.drag.dx));pc.y=Math.min(G.SH-G.ch*.6,Math.max(-G.ch*.4,w[1]-G.drag.dy));reqDraw()});
+function drop(e){
+  if(!G||!G.drag||e.pointerId!==G.drag.id)return;var pc=G.drag.pc,h=home(pc);G.drag=null;cv.style.cursor='default';
+  if(Math.hypot(pc.x-h[0],pc.y-h[1])<Math.min(G.cw,G.ch)*.33){pc.x=h[0];pc.y=h[1];pc.locked=true;
+    var idx=G.pieces.indexOf(pc);G.order.splice(G.order.indexOf(idx),1);G.order.unshift(idx);
+    if(G.pieces.every(function(q){return q.locked})){G.done=true;showDone()}}
+  updateStats();save();reqDraw()}
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+function updateStats(){var n=G.pieces.filter(function(q){return q.locked}).length;$('#pzCount').textContent=n+' of '+G.s.n+' placed';$('#pzTime').textContent=mmss(G.e)}
+function save(){if(!G||!G.pieces.length||!G.mode)return;store.set(pzKey(G.p.id,G.s.n),{mode:G.mode,e:G.e,done:G.done,p:G.pieces.map(function(q){return [Math.round(q.x),Math.round(q.y),q.locked?1:0]})})}
+function showDone(){
+  $('#pzDoneText').textContent=G.p.name+', '+G.s.n+' pieces, in '+mmss(G.e)+'.';
+  var i=SIZES.indexOf(G.s),nx=SIZES[i+1],b=$('#pzNext');
+  if(nx){b.textContent='Try '+nx.n+' pieces';b.onclick=function(){var p=G.p;pickN=nx.n;store.set('st-play:pz:size',pickN);openPuzzle(p,nx.n)}}
+  else{b.textContent='Do it again';b.onclick=resetPuzzle}
+  $('#pzDone').hidden=false}
+function resetPuzzle(){if(!G)return;var p=G.p,n=G.s.n;store.del(pzKey(p.id,n));openPuzzle(p,n)}
+$('#pzReset').onclick=resetPuzzle;
+$('#pzGhost').onclick=function(){if(!G)return;G.ghost=!G.ghost;this.setAttribute('aria-pressed',String(G.ghost));reqDraw()};
+$('#pzEdges').onclick=function(){if(!G)return;G.edges=!G.edges;this.setAttribute('aria-pressed',String(G.edges));reqDraw()};
+if(window.ResizeObserver){new ResizeObserver(function(){clearTimeout(rz);rz=setTimeout(function(){if(G&&G.ready&&!G.drag){var w=$('#pzStage').clientWidth;if(w&&Math.abs(w*G.dpr-cv.width)>2)layout()}},160)}).observe($('#pzStage'))}
+window.addEventListener('pagehide',function(){if(G&&G.ready)save()});
+
+/* =====================================================================
+   STOP!
+   ===================================================================== */
+var GOLD='QUVXYZ',CATS=['Name','Place','Animal','Food','Thing'];
+var TWISTS=[
+ ['Region','Africa','Every answer must be native to Africa: born, found or first made there.'],
+ ['Region','Europe','Every answer must be native to Europe: born, found or first made there.'],
+ ['Region','Asia','Every answer must be native to Asia: born, found or first made there.'],
+ ['Region','The Americas','North, Central or South America, or the Caribbean.'],
+ ['Region','Home Turf','Everything from the country you live in now.'],
+ ['Region','Been There','Only places, food and things you’ve met in person. Honour system.'],
+ ['Theme','Movies & TV','Characters, settings, props: every answer must appear on screen.'],
+ ['Theme','The Office','Everything must exist in working life. Colleagues count as Names.'],
+ ['Theme','Music','Artists, venues, songs, album covers: if it’s music, it counts.'],
+ ['Theme','Sport','Players, stadiums, mascots, half-time snacks.'],
+ ['Theme','Wedding Season','Ceremonies, receptions and whatever happens after midnight.'],
+ ['Theme','Holiday Mode','Things you’d meet on a trip abroad.'],
+ ['Theme','Childhood','Answers from when you were under 12.'],
+ ['Theme','Old Times','Every answer must be at least 100 years old.'],
+ ['Rule','Back to Front','Answers must END with the letter instead.'],
+ ['Rule','Two Words','Every answer is exactly two words.'],
+ ['Rule','Go Long','Seven letters or more, every answer.'],
+ ['Rule','Bilingual','Answer in any language except the one you’re playing in.'],
+ ['Rule','No Sharing','Shared answers score zero this round. Be original.'],
+ ['Rule','Close to Home','Your Name must be someone you actually know.'],
+ ['Table','Your Call','The player on your left invents this round’s twist.'],
+ ['Table','Speed Round','60 seconds on the clock. Nobody calls STOP.'],
+ ['Table','Free for All','Everyone draws a twist of their own this round.'],
+ ['Table','Swap Sheets','Pass sheets left before scoring. Judge your neighbour.']];
+function tw(i){var t=TWISTS[i];return {kind:t[0],title:t[1],text:t[2]}}
+function twistCard(i,small){var t=tw(i);return '<div class="card twist"'+(small?' style="min-height:0;padding:12px 14px"':'')+'><span class="pill kind '+t.kind+'">'+t.kind+'</span><h3'+(small?' style="font-size:18px"':'')+'>'+esc(t.title)+'</h3><p'+(small?' style="font-size:15px"':'')+'>'+esc(t.text)+'</p></div>'}
+function letterCard(L){var g=GOLD.indexOf(L)>=0;return '<div class="card letter'+(g?' gold':'')+'"><span class="big">'+L+'</span>'+(g?'<span class="pill">Gold letter ×2</span>':'')+'</div>'}
+function backCard(t){return '<div class="card back"><span>'+t+'</span></div>'}
+var SOLO=[];TWISTS.forEach(function(t,i){if(t[0]!=='Table'&&t[1]!=='No Sharing')SOLO.push(i)});
+
+var stopMode=store.get('st-play:stop:mode','party');
+$('#mParty').onclick=function(){stopMode='party';store.set('st-play:stop:mode',stopMode);renderStop()};
+$('#mDaily').onclick=function(){stopMode='daily';store.set('st-play:stop:mode',stopMode);renderStop()};
+function renderStop(){
+  $('#mParty').setAttribute('aria-pressed',String(stopMode==='party'));$('#mDaily').setAttribute('aria-pressed',String(stopMode==='daily'));
+  $('#party').hidden=stopMode!=='party';$('#daily').hidden=stopMode!=='daily';
+  if(stopMode==='party')renderParty();else renderDaily();
+}
+
+/* ---------- party mode ---------- */
+var PK='st-play:stop:party',S=store.get(PK,null),setupNames=store.get('st-play:stop:names',['Player 1','Player 2','Player 3']),tick=null;
+function saveS(){store.set(PK,S)}
+function drawLetter(){if(!S.letters.length)S.letters=shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));return S.letters.pop()}
+function drawTwist(){if(!S.twists.length)S.twists=shuffle(TWISTS.map(function(_,i){return i}));return S.twists.pop()}
+function newRound(){S.cur={phase:'draw',flipped:false,letter:drawLetter(),twist:drawTwist(),own:null,started:0,secs:0,scores:S.players.map(function(){return [0,0,0,0,0]}),redrawFor:-1};saveS()}
+function ownTwists(){var pool=shuffle(SOLO.slice());S.cur.own=S.players.map(function(_,i){return pool[i%pool.length]})}
+function rowTotal(sc,letter){var sum=sc.reduce(function(a,b){return a+b},0);if(sc.every(function(v){return v>0}))sum+=5;if(GOLD.indexOf(letter)>=0)sum*=2;return sum}
+function boardHtml(){var max=Math.max.apply(null,S.totals);return '<div class="board" aria-label="Scores so far">'+S.players.map(function(p,i){return '<span class="'+(max>0&&S.totals[i]===max?'lead':'')+'">'+esc(p.name)+' <b>'+S.totals[i]+'</b></span>'}).join('')+'</div>'}
+
+function renderParty(){
+  clearInterval(tick);var el=$('#party');
+  if(!member){el.innerHTML='<div class="panel"><h2>Party mode is for members</h2><p class="sub">One member hosts on a laptop, tablet or a shared screen on a video call. Everyone else just needs paper and a pen. The daily round is free for everyone.</p><div class="acts"><button type="button" class="btn primary" data-act="join">See how to join</button><button type="button" class="btn" data-act="todaily">Play the daily round</button></div></div>';return}
+  if(!S){
+    el.innerHTML='<div class="panel"><h2>Who’s playing?</h2><p class="sub">3 to 8 players, 8 rounds, about 30 minutes. Everyone writes on their own paper. This screen deals the cards and keeps the score.</p>'+
+      '<div class="names">'+setupNames.map(function(n,i){return '<label for="pn'+i+'">Player '+(i+1)+'<input id="pn'+i+'" data-name="'+i+'" maxlength="16" autocomplete="off" value="'+esc(n)+'"></label>'}).join('')+'</div>'+
+      '<div class="acts"><button type="button" class="btn" data-act="addp"'+(setupNames.length>=8?' disabled':'')+'>Add a player</button><button type="button" class="btn" data-act="remp"'+(setupNames.length<=3?' disabled':'')+'>Remove one</button><button type="button" class="btn primary" data-act="begin">Deal round 1</button></div></div>';
+    return}
+  var c=S.cur,head='<div class="acts" style="justify-content:space-between"><h2>Round '+S.round+' of '+S.rounds+'</h2><button type="button" class="btn" data-act="quit" style="min-height:40px;font-size:12.5px">End this game</button></div>'+boardHtml();
+  if(S.over){
+    var rank=S.players.map(function(p,i){return {n:p.name,t:S.totals[i]}}).sort(function(a,b){return b.t-a.t}),top=rank[0].t,winners=rank.filter(function(r){return r.t===top}).map(function(r){return r.n});
+    el.innerHTML='<div class="panel" style="background:var(--lime)"><h2 style="font-size:34px">'+esc(winners.join(' and '))+' '+(winners.length>1?'win':'wins')+'!</h2><p>Final scores after '+S.rounds+' rounds.</p><div class="board">'+rank.map(function(r){return '<span style="background:var(--white)">'+esc(r.n)+' <b>'+r.t+'</b></span>'}).join('')+'</div><div class="acts"><button type="button" class="btn primary" data-act="again">Play again, same players</button><button type="button" class="btn" data-act="quit">Change players</button></div></div>';return}
+  if(c.phase==='draw'){
+    var tokens=S.players.map(function(p,i){return p.redraw?'<button type="button" data-redraw="'+i+'" aria-pressed="'+(c.redrawFor===i)+'">'+esc(p.name)+'</button>':''}).join('');
+    el.innerHTML='<div class="panel">'+head+
+      '<div class="cards">'+(c.flipped?letterCard(c.letter)+twistCard(c.twist):backCard('Letter')+backCard('Twist'))+'</div>'+
+      (c.flipped?'<div class="acts"><button type="button" class="btn primary" data-act="go">Pens ready? Start writing</button></div>'+
+        (tokens?'<div><p class="sub" style="margin-bottom:8px"><b>Redraw.</b> One token each per game. Pick who is spending theirs, then swap the letter or the twist for the whole table.</p><div class="chips">'+tokens+'</div>'+(c.redrawFor>=0?'<div class="acts" style="margin-top:10px"><button type="button" class="btn" data-act="swapL">Swap the letter</button><button type="button" class="btn" data-act="swapT">Swap the twist</button></div>':'')+'</div>':'<p class="sub">All Redraw tokens are spent.</p>')
+        :'<div class="acts"><button type="button" class="btn primary" data-act="flip">Flip the cards</button></div>')+'</div>';
+    return}
+  if(c.phase==='play'){
+    var speed=tw(c.twist).title==='Speed Round',own='';
+    if(c.own)own='<div><p class="sub" style="margin-bottom:8px">Free for All: each player has their own twist.</p><div class="names">'+S.players.map(function(p,i){return '<div><p style="font-weight:500;margin-bottom:4px">'+esc(p.name)+'</p>'+twistCard(c.own[i],true)+'</div>'}).join('')+'</div></div>';
+    el.innerHTML='<div class="panel">'+head+'<div class="cards">'+letterCard(c.letter)+twistCard(c.twist)+'</div>'+own+
+      '<div class="playrow"><div><p class="sub">'+(speed?'Time left':'Time')+'</p><div class="clock" id="clock" role="timer">0:00</div></div>'+
+      (speed?'<button type="button" class="btn" data-act="stop">End the round early</button>':'<button type="button" class="stopbtn" data-act="stop">Stop!</button>')+'</div>'+
+      '<p class="sub">'+(speed?'Nobody calls STOP this round. Pens down when the clock hits zero.':'First to finish all five shouts STOP! and someone taps the button. Pens down: finish the word you’re on, nothing more.')+'</p></div>';
+    var upd=function(){var t=(Date.now()-c.started)/1000,ck=$('#clock');if(!ck){clearInterval(tick);return}
+      if(speed){var left=60-t;ck.textContent=mmss(Math.ceil(left));if(left<=0){endPlay()}}else ck.textContent=mmss(t)};
+    upd();tick=setInterval(upd,250);return}
+  if(c.phase==='score'){
+    var noShare=tw(c.twist).title==='No Sharing',gold=GOLD.indexOf(c.letter)>=0;
+    el.innerHTML='<div class="panel">'+head+
+      '<p><b>Letter '+c.letter+'</b>, twist <b>'+esc(tw(c.twist).title)+'</b>'+(c.secs?', stopped at '+mmss(c.secs):'')+'. Read answers aloud, then tap each box: '+(noShare?'10 for an answer nobody else wrote, 0 for shared or blank.':'once for 10 (only you), twice for 5 (shared), again for 0.')+(gold?' Gold letter: totals are doubled.':'')+'</p>'+
+      '<div class="scorewrap"><table class="score"><thead><tr><th scope="col">Player</th>'+CATS.map(function(k){return '<th scope="col">'+k+'</th>'}).join('')+'<th scope="col">Round</th></tr></thead><tbody>'+
+      S.players.map(function(p,i){var sc=c.scores[i];return '<tr><td class="nm">'+esc(p.name)+'</td>'+sc.map(function(v,j){return '<td><button type="button" class="cell v'+v+'" data-cell="'+i+','+j+'" aria-label="'+esc(p.name)+', '+CATS[j]+': '+v+' points">'+v+'</button></td>'}).join('')+'<td class="tot">'+rowTotal(sc,c.letter)+(sc.every(function(v){return v>0})?'<span class="pill free" style="margin-left:6px;vertical-align:middle">Full house</span>':'')+'</td></tr>'}).join('')+
+      '</tbody></table></div><div class="acts"><button type="button" class="btn primary" data-act="next">'+(S.round>=S.rounds?'See the final scores':'Bank scores, deal round '+(S.round+1))+'</button></div></div>';
+  }
+}
+function endPlay(){clearInterval(tick);var c=S.cur;c.secs=Math.min(3599,Math.round((Date.now()-c.started)/1000));c.phase='score';saveS();renderParty()}
+$('#party').addEventListener('input',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-name');if(i!=null){setupNames[+i]=e.target.value;store.set('st-play:stop:names',setupNames)}});
+$('#party').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var act=b.getAttribute('data-act'),c=S&&S.cur;
+  if(b.hasAttribute('data-redraw')){var i=+b.getAttribute('data-redraw');c.redrawFor=c.redrawFor===i?-1:i;saveS();renderParty();return}
+  if(b.hasAttribute('data-cell')){var q=b.getAttribute('data-cell').split(','),noShare=tw(c.twist).title==='No Sharing',v=c.scores[+q[0]][+q[1]];
+    c.scores[+q[0]][+q[1]]=v===0?10:(v===10&&!noShare?5:0);saveS();renderParty();var again=$('[data-cell="'+q.join(',')+'"]');if(again)again.focus();return}
+  if(act==='join'){askJoin('Stop! party mode is part of the membership. One member hosts and everyone else plays free.');return}
+  if(act==='todaily'){stopMode='daily';store.set('st-play:stop:mode',stopMode);renderStop();return}
+  if(act==='addp'&&setupNames.length<8){setupNames.push('Player '+(setupNames.length+1))}
+  else if(act==='remp'&&setupNames.length>3){setupNames.pop()}
+  else if(act==='begin'||act==='again'){
+    var names=(act==='again'?S.players.map(function(p){return p.name}):setupNames).map(function(n,i){return (n||'').trim()||'Player '+(i+1)});
+    S={players:names.map(function(n){return {name:n,redraw:true}}),totals:names.map(function(){return 0}),round:1,rounds:8,letters:[],twists:[],over:false,cur:null};newRound()}
+  else if(act==='flip'){c.flipped=true}
+  else if(act==='swapL'||act==='swapT'){if(c.redrawFor<0||!S.players[c.redrawFor].redraw)return;S.players[c.redrawFor].redraw=false;c.redrawFor=-1;if(act==='swapL')c.letter=drawLetter();else c.twist=drawTwist()}
+  else if(act==='go'){c.phase='play';c.started=Date.now();c.own=null;if(tw(c.twist).title==='Free for All')ownTwists()}
+  else if(act==='stop'){endPlay();return}
+  else if(act==='next'){c.scores.forEach(function(sc,i){S.totals[i]+=rowTotal(sc,c.letter)});if(S.round>=S.rounds){S.over=true}else{S.round++;newRound()}}
+  else if(act==='quit'){S=null;store.del(PK);renderParty();return}
+  else return;
+  store.set('st-play:stop:names',setupNames);if(S)saveS();renderParty();
+});
+
+/* ---------- daily round ---------- */
+function dayNumber(){var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(2026,11,1);return Math.round((a-b)/864e5)+1}
+function dailyDeal(day){var r=rng(day*7919+13);r();return {letter:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(r()*26)],twist:SOLO[Math.floor(r()*SOLO.length)]}}
+var D=null,dTick=null;   /* D: {day,practice,letter,twist,phase:'intro'|'play'|'review'|'done',started,answers,ok,score} */
+function dKey(day){return 'st-play:stop:daily:'+day}
+function startDaily(practice){var day=dayNumber(),deal=practice?{letter:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random()*26)],twist:SOLO[Math.floor(Math.random()*SOLO.length)]}:dailyDeal(day);
+  D={day:day,practice:!!practice,letter:deal.letter,twist:deal.twist,phase:'play',started:Date.now(),answers:['','','','',''],ok:[false,false,false,false,false],score:0};renderDaily()}
+function fits(a,L,twist){a=a.trim().toUpperCase();if(!a)return false;return tw(twist).title==='Back to Front'?a.charAt(a.length-1)===L:a.charAt(0)===L}
+function dScore(){var n=D.ok.filter(Boolean).length,s=n*10+(n===5?5:0);if(GOLD.indexOf(D.letter)>=0)s*=2;return s}
+function dMax(){return GOLD.indexOf(D.letter)>=0?110:55}
+function shareText(){return 'STOP! Daily #'+D.day+'\nLetter '+D.letter+' · Twist: '+tw(D.twist).title+'\n'+D.ok.map(function(o){return o?'🟪':'⬜'}).join('')+' '+D.score+'/'+dMax()+'\nshowandtellco.shop'}
+function renderDaily(){
+  clearInterval(dTick);var el=$('#daily'),day=dayNumber();
+  if(!D){var sv=store.get(dKey(day),null);if(sv){D=sv;D.phase='done'}}
+  if(!D||D.phase==='intro'){
+    el.innerHTML='<div class="panel"><div class="acts" style="justify-content:space-between"><h2>Daily round #'+day+'</h2><span class="pill free">Free</span></div><p class="sub">Everyone gets the same letter and twist today. You have 60 seconds for all five. The cards stay face down until you start, so no head starts.</p><div class="cards">'+backCard('Letter')+backCard('Twist')+'</div><div class="acts"><button type="button" class="btn primary" data-act="dstart">Flip and start the clock</button></div></div>';return}
+  var top='<div class="acts" style="justify-content:space-between"><h2>'+(D.practice?'Practice round':'Daily round #'+D.day)+'</h2>'+(D.practice?'<span class="pill">Doesn’t count</span>':'<span class="pill free">Free</span>')+'</div><div class="cards">'+letterCard(D.letter)+twistCard(D.twist)+'</div>';
+  if(D.phase==='play'){
+    el.innerHTML='<div class="panel">'+top+'<div class="playrow"><div><p class="sub">Time left</p><div class="clock" id="dclock" role="timer">1:00</div></div><button type="button" class="stopbtn" data-act="dstop">Stop!</button></div>'+
+      '<div class="ans">'+CATS.map(function(k,i){return '<label for="da'+i+'">'+k+'<input id="da'+i+'" data-ans="'+i+'" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>'}).join('')+'</div></div>';
+    var f=$('#da0');if(f)f.focus({preventScroll:true});
+    var upd=function(){var left=60-(Date.now()-D.started)/1000,ck=$('#dclock');if(!ck){clearInterval(dTick);return}ck.textContent=mmss(Math.ceil(left));if(left<=0)dStop()};
+    upd();dTick=setInterval(upd,250);return}
+  if(D.phase==='review'){
+    el.innerHTML='<div class="panel">'+top+'<p><b>Be your own table.</b> Tick the answers that really count for letter '+D.letter+' and the twist. Ones that fit the letter are ticked already.</p><div class="review">'+
+      CATS.map(function(k,i){var a=D.answers[i].trim();return '<div class="r"><div><span class="c">'+k+'</span><span class="a">'+(a?esc(a):'<span style="color:#8A82A6">blank</span>')+'</span></div>'+(a?'<button type="button" class="btn'+(D.ok[i]?' lime':'')+'" data-ok="'+i+'" aria-pressed="'+D.ok[i]+'" style="min-height:40px;font-size:12.5px">'+(D.ok[i]?'Counts: 10':'Doesn’t count')+'</button>':'<span class="pill">0</span>')+'</div>'}).join('')+
+      '</div><div class="acts"><button type="button" class="btn primary" data-act="dbank">Lock in my score</button></div></div>';return}
+  el.innerHTML='<div class="panel">'+top+'<div class="playrow"><div><p class="sub">Your score</p><div class="clock">'+D.score+'<span style="font-size:24px"> / '+dMax()+'</span></div></div>'+(D.ok.every(Boolean)?'<span class="pill free" style="font-size:14px;padding:6px 14px">Full house +5</span>':'')+'</div>'+
+    '<div class="review">'+CATS.map(function(k,i){var a=(D.answers[i]||'').trim();return '<div class="r"><div><span class="c">'+k+'</span><span class="a">'+(a?esc(a):'<span style="color:#8A82A6">blank</span>')+'</span></div><span class="pill'+(D.ok[i]?' free':'')+'">'+(D.ok[i]?'10':'0')+'</span></div>'}).join('')+'</div>'+
+    (D.practice?'':'<pre class="share" id="shareText">'+esc(shareText())+'</pre>')+
+    '<div class="acts">'+(D.practice?'':'<button type="button" class="btn primary" data-act="dcopy">Copy my result</button>')+'<button type="button" class="btn" data-act="dpractice">Play a practice round</button>'+(D.practice?'<button type="button" class="btn" data-act="dtoday">Back to today’s round</button>':'')+'</div>'+
+    (D.practice?'':'<p class="sub">A new letter and twist arrive at midnight. Paste your result to a friend and see who did better.</p>')+'</div>';
+}
+function dStop(){clearInterval(dTick);$$('#daily [data-ans]').forEach(function(inp){D.answers[+inp.getAttribute('data-ans')]=inp.value});D.ok=D.answers.map(function(a){return fits(a,D.letter,D.twist)});D.phase='review';renderDaily()}
+$('#daily').addEventListener('input',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-ans');if(i!=null&&D)D.answers[+i]=e.target.value});
+$('#daily').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-ans')){var n=$('#da'+(+e.target.getAttribute('data-ans')+1));if(n)n.focus();else dStop()}});
+$('#daily').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var act=b.getAttribute('data-act');
+  if(b.hasAttribute('data-ok')){var i=+b.getAttribute('data-ok');D.ok[i]=!D.ok[i];renderDaily();return}
+  if(act==='dstart')startDaily(false);
+  else if(act==='dpractice')startDaily(true);
+  else if(act==='dtoday'){D=null;renderDaily()}
+  else if(act==='dstop')dStop();
+  else if(act==='dbank'){D.score=dScore();D.phase='done';if(!D.practice)store.set(dKey(D.day),D);renderDaily()}
+  else if(act==='dcopy'){var t=shareText(),done=function(ok){b.textContent=ok?'Copied':'Select the text above to copy'};
+    try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(_){done(false)}}
+});
+
+/* ---------- boot ---------- */
+setMember(member);route();
+})();
+</script>
+</body>
+</html>
