@@ -171,6 +171,13 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-row.has-cost { grid-template-columns: minmax(0, 1fr) 64px 110px 110px 40px; }
 .pt-cost-hint { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #6B6B68; }
 @media (max-width: 760px) { .pt-row.has-cost { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) 36px; } .pt-row.has-cost [data-k=product] { grid-column: 1 / -1; } .pt-row-head.has-cost { display: none; } }
+.pt-stats.is-net { padding-top: 0; margin-bottom: 8px; }
+.pt-stats.is-net .pt-stat:first-child { background: #5D1AFA; color: #FFFFFF; }
+.pt-ex-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto auto; align-items: center; gap: 6px 14px; padding: 12px 0; border-top: 1px solid #EEEAF6; font-size: 15px; color: #1A0B45; }
+.pt-ex-row small { display: block; font-size: 13px; color: #6B6B68; }
+.pt-ex-row .amt { font-weight: 700; text-align: right; white-space: nowrap; }
+.pt-ex-row .btns { display: flex; gap: 8px; }
+@media (max-width: 760px) { .pt-ex-row { grid-template-columns: minmax(0, 1fr) auto; } .pt-ex-row .btns { grid-column: 1 / -1; } }
 .pt-cost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
 @media (max-width: 760px) { .pt-cost-grid { grid-template-columns: 1fr 1fr; } }
 .pt-ord .profit { grid-column: 1/-1; font-size: 13px; color: #6B6B68; }
@@ -336,8 +343,28 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     <div id="pt-tool-orders" hidden>
       <div class="pt-stats" id="ord-stats" aria-live="polite"></div>
       <div class="pt-stats is-profit" id="ord-profit" aria-live="polite"></div>
+      <div class="pt-stats is-net" id="ord-net" aria-live="polite"></div>
       <p class="pt-profit-note" id="ord-profit-note" hidden></p>
-      <div class="pt-ord-bar"><button type="button" class="pt-ord-add" id="ord-add-open">+ Add an order</button><button type="button" class="pt-ord-edit" id="ord-costs-open">Cost prices</button></div>
+      <div class="pt-ord-bar"><button type="button" class="pt-ord-add" id="ord-add-open">+ Add an order</button><button type="button" class="pt-ord-add" id="ex-add-open">+ Add an expense</button><button type="button" class="pt-ord-edit" id="ex-list-open">Expenses</button><button type="button" class="pt-ord-edit" id="ord-costs-open">Cost prices</button></div>
+      <form class="pt-oform" id="ex-form" hidden novalidate>
+        <h3 id="ex-title">Add an expense</h3>
+        <p>Money spent running the business, like delivery, packaging, adverts, rent or fees. It comes off the profit. Don’t add what the products themselves cost: that comes off already through Cost prices.</p>
+        <div class="pt-add-grid">
+          <div class="pt-field"><label for="ex-what">What was it for?</label><input id="ex-what" name="what" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Dispatch rider to Wuse"></div>
+          <div class="pt-field"><label for="ex-amount">Amount (₦)</label><input id="ex-amount" name="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="3000"></div>
+          <div class="pt-field"><label for="ex-type">Type</label><select id="ex-type" name="type"></select></div>
+          <div class="pt-field"><label for="ex-date">Date</label><input id="ex-date" name="date" type="date"></div>
+          <div class="pt-field wide"><label for="ex-note">Note <span class="opt">(optional)</span></label><input id="ex-note" name="note" type="text" maxlength="200" autocomplete="off"></div>
+        </div>
+        <p class="pt-error" id="ex-error" role="alert"></p>
+        <div class="pt-confirm-btns"><button class="btn pt-go" type="submit" id="ex-save">Save expense</button><button class="pt-cancel" type="button" id="ex-cancel">Cancel</button></div>
+      </form>
+      <section class="pt-oform" id="ex-list" hidden>
+        <h3>Expenses</h3>
+        <p id="ex-sum"></p>
+        <div id="ex-rows"></div>
+        <div class="pt-confirm-btns"><button class="pt-cancel" type="button" id="ex-list-close">Close</button></div>
+      </section>
       <form class="pt-oform" id="ord-costs" hidden novalidate>
         <h3>Cost prices</h3>
         <p>What each product costs you, in naira. The profit cards take these off each sale. They’re kept private: only the portal can see them. Leave a box empty if you don’t know it yet.</p>
@@ -632,6 +659,9 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     api('/api/portal/orders').then(function (d) {
       if (!d.orders) { $('ord-error').textContent = d.message || 'The orders couldn’t be loaded.'; $('ord-list').innerHTML = ''; return; }
       COST_ITEMS = d.costItems || [];
+      EXPENSES = d.expenses || [];
+      if (d.expenseTypes && !$('ex-type').options.length) $('ex-type').innerHTML = d.expenseTypes.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
+      exDrawList();
       showStats(d.stats);
       $('ord-tools').hidden = !d.orders.some(function (o) { return o.status !== 'paid'; });
       if (!d.orders.length) { $('ord-list').innerHTML = '<p>No online orders yet.</p>'; return; }
@@ -672,7 +702,75 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     $('ord-profit-note').hidden = !miss;
     $('ord-profit-note').textContent = miss ? miss + (miss === 1 ? ' order has' : ' orders have') + ' products with no cost price yet, so their profit is too high: '
       + (st.missingNames || []).join(', ') + '. Add them in Cost prices, or press Edit on those orders and fill in Cost each.' : '';
+    // Net profit: profit minus expenses.
+    function ncard(label, x) {
+      var n = x.net || 0;
+      return '<div class="pt-stat"><span class="lbl">Net profit ' + label + '</span><b' + (n < 0 ? ' class="neg"' : '') + '>' + (n < 0 ? '−' : '') + naira(Math.abs(n)) + '</b>'
+        + '<small>' + (x.profit < 0 ? '−' : '') + naira(Math.abs(x.profit || 0)) + ' profit − ' + naira(x.expenses) + ' expenses</small></div>';
+    }
+    $('ord-net').innerHTML = st.all.net == null ? '' : ncard('today', st.today) + ncard('this week', st.week) + ncard('this month', st.month) + ncard('all time', st.all);
   }
+
+  // ---------- Expenses ----------
+  var EXPENSES = [], exEditing = null;
+  function exFmtDate(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function exHideAll() { $('ex-form').hidden = true; $('ex-list').hidden = true; $('ord-add').hidden = true; $('ord-costs').hidden = true; }
+  function exDrawList() {
+    var month = todayLagos().slice(0, 7), mt = 0;
+    EXPENSES.forEach(function (e) { if (e.date.slice(0, 7) === month) mt += e.amount; });
+    $('ex-list-open').textContent = 'Expenses' + (EXPENSES.length ? ' (' + EXPENSES.length + ')' : '');
+    $('ex-sum').textContent = EXPENSES.length ? 'This month: ' + naira(mt) + '. Newest first.' : 'No expenses yet. Press “+ Add an expense” to add one.';
+    $('ex-rows').innerHTML = EXPENSES.map(function (e) {
+      return '<div class="pt-ex-row"><span>' + esc(exFmtDate(e.date)) + '</span><span>' + esc(e.what) + '<small>' + esc(e.type) + (e.note ? ' · ' + esc(e.note) : '') + '</small></span>'
+        + '<span class="amt">' + naira(e.amount) + '</span>'
+        + '<span class="btns"><button type="button" class="pt-ord-edit" data-ex-edit="' + esc(e.id) + '">Edit</button><button type="button" class="pt-ord-del" data-ex-del="' + esc(e.id) + '">Delete</button></span></div>';
+    }).join('');
+  }
+  function exOpen(e) {
+    exHideAll();
+    var f = $('ex-form');
+    f.reset(); $('ex-error').textContent = ''; $('ord-added').hidden = true;
+    exEditing = e ? e.id : null;
+    $('ex-title').textContent = e ? 'Edit expense' : 'Add an expense';
+    $('ex-save').textContent = e ? 'Save changes' : 'Save expense';
+    $('ex-date').max = todayLagos();
+    f.what.value = e ? e.what : ''; f.amount.value = e ? e.amount : ''; f.type.value = e ? e.type : f.type.options[0].value;
+    f.date.value = e ? e.date : todayLagos(); f.note.value = e ? (e.note || '') : '';
+    f.hidden = false; f.scrollIntoView({ block: 'start', behavior: 'smooth' }); $('ex-what').focus({ preventScroll: true });
+  }
+  $('ex-add-open').addEventListener('click', function () { exOpen(null); });
+  $('ex-cancel').addEventListener('click', function () { $('ex-form').hidden = true; exEditing = null; });
+  $('ex-list-open').addEventListener('click', function () { exHideAll(); exDrawList(); $('ex-list').hidden = false; $('ex-list').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  $('ex-list-close').addEventListener('click', function () { $('ex-list').hidden = true; });
+  $('ex-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = this, btn = $('ex-save'), label = btn.textContent, wasEditing = !!exEditing;
+    var body = { action: 'expense', id: exEditing || undefined, what: f.what.value, amount: f.amount.value, type: f.type.value, date: f.date.value, note: f.note.value };
+    try { body.by = localStorage.getItem('stc-portal-name') || ''; } catch (err) {}
+    btn.disabled = true; btn.textContent = 'Saving…'; $('ex-error').textContent = '';
+    api('/api/portal/orders', { method: 'POST', body: body }).then(function (d) {
+      btn.disabled = false; btn.textContent = label;
+      if (!d.ok) { $('ex-error').textContent = d.error || 'That didn’t save. Please try again.'; var bad = d.field && f.elements[d.field]; if (bad) bad.focus(); return; }
+      f.hidden = true; exEditing = null;
+      $('ord-added').textContent = wasEditing ? 'Saved the changes to the expense.' : 'Saved the expense. It’s taken off the net profit.';
+      $('ord-added').hidden = false;
+      loadOrders();
+    });
+  });
+  $('ex-rows').addEventListener('click', function (ev) {
+    var ed = ev.target.closest('[data-ex-edit]'), del = ev.target.closest('[data-ex-del]');
+    var find = function (id) { return EXPENSES.filter(function (x) { return x.id === id; })[0]; };
+    if (ed) { var e = find(ed.getAttribute('data-ex-edit')); if (e) exOpen(e); return; }
+    if (!del) return;
+    var x = find(del.getAttribute('data-ex-del'));
+    if (!confirm('Delete the expense “' + (x ? x.what : '') + '”' + (x ? ' (' + naira(x.amount) + ')' : '') + '? This can’t be undone.')) return;
+    del.disabled = true;
+    api('/api/portal/orders', { method: 'POST', body: { action: 'expense-delete', id: del.getAttribute('data-ex-del') } }).then(function (d) {
+      del.disabled = false;
+      if (!d.ok) { $('ord-error').textContent = 'That didn’t work. Please try again.'; return; }
+      loadOrders();
+    });
+  });
 
   // Cost prices (kept on the server, not in the public code)
   var COST_ITEMS = [];
@@ -682,7 +780,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     }).join('');
   }
   $('ord-costs-open').addEventListener('click', function () {
-    ocDraw(); $('oc-error').textContent = ''; $('ord-add').hidden = true;
+    ocDraw(); $('oc-error').textContent = ''; exHideAll();
     $('ord-costs').hidden = false; $('ord-costs').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   $('oc-cancel').addEventListener('click', function () { $('ord-costs').hidden = true; });
@@ -764,7 +862,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   function oaOpen(o) {
     var f = $('ord-add'), hand = !o || o.manual;
     editing = o ? o.id : null;
-    $('ord-costs').hidden = true;
+    exHideAll();
     f.reset(); $('oa-items').innerHTML = ''; $('oa-error').textContent = ''; $('ord-added').hidden = true;
     $('oa-title').textContent = o ? 'Edit ' + (o.number || 'this order') : 'Add an order by hand';
     $('oa-intro').textContent = !o ? 'For orders paid by transfer, cash or POS, or anything missing from the list. It’s saved as paid, gets an order number and counts in the totals. No email is sent.'
