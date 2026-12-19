@@ -1,7 +1,8 @@
-// Checkout for things paid online with Flutterwave. For now: printed cards (cards.html).
-// openCardCheckout({ no, title, envelope, envelopeName, total }) opens a small form for the buyer's details,
-// then sends them to Flutterwave's payment page. When they come back (cards.html?paid=<order id>),
-// this checks the payment with the site (netlify/functions/order-confirm.mjs) and shows the result.
+// Checkout for things paid online with Flutterwave: printed cards (cards.html) and sketchbooks (sketchbook.html).
+// openCheckout({ order, title, sub, total }) opens a small form for the buyer's details, then sends them to
+// Flutterwave's payment page. order is what the server needs to know: { card, envelope } for a card, or
+// { item: 'sketchbook', book, qty, gift } for sketchbooks. When they come back (?paid=<order id>), this
+// checks the payment with the site (netlify/functions/order-confirm.mjs) and shows the result.
 (function () {
   var css = ''
     + '.ck{border:0;padding:0;border-radius:20px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);color:#1A0B45;background:#FDFDFD;box-shadow:0 30px 80px rgba(26,11,69,.35);font-family:\'DM Sans\',Helvetica,Arial,sans-serif;font-size:16px}'
@@ -44,12 +45,12 @@
   var SAVED = 'stc-checkout-details';
   function saved() { try { return JSON.parse(localStorage.getItem(SAVED)) || {}; } catch (e) { return {}; } }
 
-  window.openCardCheckout = function (o) {
+  window.openCheckout = function (o) {
     var me = saved();
     var d = dialog(
       '<form novalidate>'
       + '<h2 class="disp">Your details</h2>'
-      + '<div class="ck-sum"><span>' + esc(o.title) + '<br><small>' + esc(o.envelopeName) + '</small></span><b>' + esc(o.total) + '</b></div>'
+      + '<div class="ck-sum"><span>' + esc(o.title) + '<br><small>' + esc(o.sub) + '</small></span><b>' + esc(o.total) + '</b></div>'
       + '<label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" required value="' + esc(me.name) + '"></label>'
       + '<label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required value="' + esc(me.email) + '"><small>We email your receipt here.</small></label>'
       + '<label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" maxlength="30" required placeholder="With country code, e.g. +234" value="' + esc(me.phone) + '"><small>We message you here about delivery or pickup.</small></label>'
@@ -72,11 +73,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       err.hidden = true;
-      var body = {
-        card: o.no, envelope: o.envelope, region: typeof region === 'function' ? region() : 'ng',
+      var body = Object.assign({}, o.order, {
+        region: typeof region === 'function' ? region() : 'ng',
         name: form.elements.name.value, email: form.elements.email.value, phone: form.elements.phone.value,
         delivery: form.elements.delivery.value, address: form.elements.address.value, note: form.elements.note.value
-      };
+      });
       try { localStorage.setItem(SAVED, JSON.stringify({ name: body.name, email: body.email, phone: body.phone, delivery: body.delivery, address: body.address })); } catch (x) {}
       go.disabled = true; go.textContent = 'Opening the payment page…';
       fetch('/api/orders/create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
@@ -94,11 +95,18 @@
     });
   };
 
-  // Back from Flutterwave: cards.html?paid=<order id>&status=...&transaction_id=...
+  // Kept so older pages still work.
+  window.openCardCheckout = function (c) {
+    window.openCheckout({ order: { card: c.no, envelope: c.envelope }, title: c.title, sub: c.envelopeName, total: c.total });
+  };
+
+  // Back from Flutterwave: ?paid=<order id>&status=...&transaction_id=... (other settings, like ?book=, stay).
   var q = new URLSearchParams(location.search);
   var id = q.get('paid');
-  if (!id || !/\/cards\.html$|\/cards$/.test(location.pathname)) return;
-  history.replaceState(null, '', location.pathname);
+  if (!id) return;
+  var keep = new URLSearchParams(location.search);
+  ['paid', 'status', 'tx_ref', 'transaction_id'].forEach(function (k) { keep.delete(k); });
+  history.replaceState(null, '', location.pathname + (keep.toString() ? '?' + keep : ''));
   var d = dialog('<div class="ck-msg"><h2 class="disp">Checking your payment…</h2><p>One moment.</p></div>');
   var box = d.querySelector('.ck-msg');
   fetch('/api/orders/confirm', { method: 'POST', headers: { 'content-type': 'application/json' },
@@ -106,6 +114,7 @@
     .then(function (r) { return r.json(); })
     .then(function (res) {
       if (res.paid) {
+        window.dispatchEvent(new Event('orderpaid'));
         box.innerHTML = '<h2 class="disp">Thank you!</h2>'
           + '<div class="ck-sum"><span>Order ' + esc(res.number) + '<br><small>' + res.items.map(esc).join('<br>') + '</small></span><b>' + esc(res.total) + '</b></div>'
           + '<p>Your payment went through. We’ve emailed a receipt to ' + esc(res.email) + ' and we’ll message you on WhatsApp at ' + esc(res.phone) + ' about ' + (/^Pickup/.test(res.delivery) ? 'pickup' : 'delivery') + '.</p>'
@@ -114,8 +123,8 @@
         var why = res.reason === 'cancelled' ? 'The payment was cancelled, so nothing was charged.'
           : res.reason === 'pending' ? 'Your payment is still being processed. If it goes through, we’ll email you a receipt.'
           : 'The payment didn’t go through, so nothing was charged.';
-        box.innerHTML = '<h2 class="disp">Not paid yet</h2><p>' + why + ' You can pick your card again and try once more, or order on WhatsApp.</p>'
-          + '<button class="ck-go" type="button" data-close>Back to the cards</button>';
+        box.innerHTML = '<h2 class="disp">Not paid yet</h2><p>' + why + ' You can try once more, or order on WhatsApp.</p>'
+          + '<button class="ck-go" type="button" data-close>OK</button>';
       }
     })
     .catch(function () {

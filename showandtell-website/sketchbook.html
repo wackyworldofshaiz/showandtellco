@@ -115,13 +115,15 @@
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/checkout.js"></script>
 <script>
 // ---------- Your settings ----------
 // The WhatsApp number is WHATSAPP_NUMBER in assets/header.js.
 // Products under "You might also like", after the other sketchbooks.
 var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
 // ---------- End of settings ----------
-// Stock, text and photos live in SKETCHBOOKS in assets/catalog.js.
+// Stock, text and photos live in SKETCHBOOKS in assets/catalog.js. Sketchbooks paid for online are taken off
+// the stock automatically (netlify/functions/order-stock.mjs); for ones sold on WhatsApp or in person, lower stock there.
 
 (function () {
   var root = document.getElementById('sketchbook');
@@ -129,6 +131,12 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
   try { want = new URLSearchParams(location.search).get('book'); } catch (e) {}
   var sb = SKETCHBOOKS.find(function (p) { return p.id === want; }) || SKETCHBOOKS[0];
   var state = { photo: 0, qty: 1, gift: false };
+  var SOLD = {};
+  function stockLeft() { return Math.max(0, (sb.stock || 0) - (SOLD['sketchbook-' + sb.id] || 0)); }
+  function loadSold() {
+    fetch('/api/orders/stock', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (res) { if (res && res.sold) { SOLD = res.sold; render(); } }).catch(function () {});
+  }
   document.title = sb.name + ': sketchbook · Show and Tell Co';
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -165,7 +173,7 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
   function render() {
     var wasOpen = Array.prototype.map.call(root.querySelectorAll('.pz-acc details'), function (d) { return d.open; });
     var price = priceFor(sb.priceKey);
-    var n = Math.max(0, sb.stock || 0);
+    var n = stockLeft();
     var soldOut = n === 0;
     if (state.qty > n) state.qty = Math.max(1, n);
     var photo = sb.gallery[state.photo] || sb.gallery[0];
@@ -202,13 +210,15 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
       +     (soldOut
               ? '<a class="btn pz-order" aria-disabled="true">Sold out</a><p class="pz-total">This sketchbook has sold out. Follow <a href="https://www.instagram.com/showandtell.co/">@showandtell.co</a> to hear when it’s back.</p>'
               : '<p class="pz-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
-      +         (SHOP_OPEN
-                  ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
-                  +   '<p class="pz-hint">Your order opens in WhatsApp, already written. We reply to confirm delivery or pickup.</p>'
+      +         (isOpen('sketchbooks')
+                  ? (price == null
+                      ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
+                      : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
+                      +   '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
                   : '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'))
       +     '<div class="pz-acc">'
       +       '<details open><summary>Description</summary><div class="pz-acc-body"><p>' + esc(sb.desc) + '</p></div></details>'
-      +       '<details><summary>Delivery and orders</summary><div class="pz-acc-body"><p>Order on WhatsApp and we’ll confirm delivery or pickup. Delivery charges apply.</p><p>We made only 5 of each sketchbook, so we reserve yours as soon as you message us.</p></div></details>'
+      +       '<details><summary>Delivery and orders</summary><div class="pz-acc-body"><p>Delivery and pickup are both available, and delivery is paid separately.</p><p><strong>In Abuja</strong>, we deliver with local delivery apps. We check the fee on the app, and that’s exactly what you pay. <strong>Elsewhere in Nigeria</strong>, we send it with our delivery partners and charge what they charge. We message you on WhatsApp with the fee before we send it.</p><p>We made only 5 of each sketchbook, so yours is reserved as soon as you pay.</p></div></details>'
       +     '</div>'
       +   '</div>'
       + '</div></div>'
@@ -223,8 +233,18 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
   root.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('[data-photo]'))) { state.photo = +b.getAttribute('data-photo'); render(); focusSel('[data-photo="' + state.photo + '"]'); return; }
+    if (e.target.closest('[data-buy]')) {
+      var price = priceFor(sb.priceKey);
+      openCheckout({
+        order: { item: 'sketchbook', book: sb.id, qty: state.qty, gift: state.gift },
+        title: sb.name + ' sketchbook',
+        sub: (state.qty === 1 ? '1 copy' : state.qty + ' copies') + (state.gift ? ', with a gift note' : ''),
+        total: money(price * state.qty)
+      });
+      return;
+    }
     if ((b = e.target.closest('[data-qty]'))) {
-      state.qty = Math.min(Math.max(0, sb.stock || 0), Math.max(1, state.qty + +b.getAttribute('data-qty')));
+      state.qty = Math.min(stockLeft(), Math.max(1, state.qty + +b.getAttribute('data-qty')));
       render(); focusSel('[data-qty="' + b.getAttribute('data-qty') + '"]'); return;
     }
   });
@@ -233,7 +253,9 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
   });
   function focusSel(sel) { var el = root.querySelector(sel); if (el && !el.disabled) el.focus(); }
   window.addEventListener('regionchange', render);
+  window.addEventListener('orderpaid', function () { setTimeout(loadSold, 3000); });
   render();
+  loadSold();
 })();
 </script>
 <script src="assets/menu.js"></script>

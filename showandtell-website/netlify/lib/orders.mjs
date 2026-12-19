@@ -1,4 +1,5 @@
-// Shop orders paid online with Flutterwave. For now: one printed card per order (cards.html).
+// Shop orders paid online with Flutterwave: one printed card per order (cards.html), or sketchbooks
+// (sketchbook.html, up to what's left in stock).
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
 // the customer gets a confirmation email, the shop gets one at ORDERS_EMAIL, and it shows in the
@@ -29,15 +30,61 @@ export function money(n, currency) {
   return (SYMBOL[currency] || '') + Number(n).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: 2 });
 }
 
-// The cards list (CARDS) from the site's own assets/catalog.js, so names and Junior cards match the shop.
-async function loadCards(origin) {
+// A list (CARDS, SKETCHBOOKS) from the site's own assets/catalog.js, so names, Junior cards and stock match the shop.
+async function loadList(origin, name) {
   const res = await fetch(origin + '/assets/catalog.js', { cache: 'no-store' });
   if (!res.ok) throw new Error('Could not read the catalogue.');
   const js = await res.text();
-  const start = js.indexOf('var CARDS = [');
+  const head = 'var ' + name + ' = [';
+  const start = js.indexOf(head);
   const end = js.indexOf('\n];', start);
   if (start < 0 || end < 0) throw new Error('Could not read the catalogue.');
-  return vm.runInNewContext('(' + js.slice(start + 'var CARDS ='.length, end + 2) + ')', Object.create(null), { timeout: 50 });
+  return vm.runInNewContext('(' + js.slice(start + head.length - 1, end + 2) + ')', Object.create(null), { timeout: 50 });
+}
+
+// How many of each limited item have been paid for online: { 'sketchbook-<id>': n }.
+// One entry per paid order ("sold/<item>/<order id>"), so two payments at once can't lose a count.
+export async function soldCounts(s) {
+  const out = {};
+  const { blobs } = await s.list({ prefix: 'sold/' });
+  for (const b of blobs) {
+    const key = b.key.split('/')[1];
+    out[key] = (out[key] || 0) + (Number(await s.get(b.key)) || 0);
+  }
+  return out;
+}
+
+// The item being bought, checked against the catalogue, with its price from prices.js.
+async function pickItem(input, origin, prices) {
+  if (input.item === 'sketchbook') {
+    const books = await loadList(origin, 'SKETCHBOOKS');
+    const sb = books.find((b) => b.id === clean(input.book, 60));
+    if (!sb) return { error: 'That sketchbook wasn’t found. Please pick it again.' };
+    const unit = prices[sb.priceKey || 'sketchbook'];
+    if (typeof unit !== 'number' || unit <= 0) return { error: 'Sketchbooks don’t have a price here yet. Please order on WhatsApp for now.' };
+    const qty = Math.floor(Number(input.qty));
+    if (!(qty >= 1 && qty <= 10)) return { error: 'Please pick how many you’d like.' };
+    const left = Math.max(0, (sb.stock || 0) - ((await soldCounts(store()))['sketchbook-' + sb.id] || 0));
+    if (left === 0) return { error: 'Sorry, this sketchbook has sold out.' };
+    if (qty > left) return { error: 'Sorry, there ' + (left === 1 ? 'is only 1' : 'are only ' + left) + ' left. Please pick fewer.' };
+    const gift = !!input.gift;
+    return { item: { type: 'sketchbook', id: sb.id, title: sb.name, qty, gift, unit, price: unit * qty,
+      detail: 'sketchbook, ' + qty + (qty === 1 ? ' copy' : ' copies') + (gift ? ', gift note' : '') } };
+  }
+
+  const cards = await loadList(origin, 'CARDS');
+  const card = cards.find((c) => c.no === clean(input.card, 6));
+  if (!card) return { error: 'That card wasn’t found. Please pick it again.' };
+  const forWho = card.for || [];
+  if (forWho.indexOf('junior') >= 0 && forWho.indexOf('adults') < 0) return { error: 'Junior cards aren’t available to buy yet.' };
+  const envelope = ENVELOPES[input.envelope] ? input.envelope : 'white';
+  const base = prices.card;
+  const extra = ENVELOPES[envelope].priceKey ? prices[ENVELOPES[envelope].priceKey] : 0;
+  if (typeof base !== 'number' || base <= 0) return { error: 'Cards don’t have a price yet. Please try again soon.' };
+  if (typeof extra !== 'number' || extra < 0) return { error: 'The kraft envelope isn’t available here yet. Please pick the white one.', field: 'envelope' };
+  const size = (card.sizes || ['A5'])[0];
+  return { item: { type: 'card', no: card.no, title: card.title, size, envelope, envelopeName: ENVELOPES[envelope].name, price: base + extra,
+    detail: size + ', ' + ENVELOPES[envelope].name.toLowerCase() } };
 }
 
 // Checks the order form and works out the price on the server, from prices.js and catalog.js.
@@ -45,20 +92,10 @@ async function loadCards(origin) {
 export async function buildOrder(input, origin) {
   const region = CURRENCY[input.region] ? input.region : 'ng';
   const currency = CURRENCY[region];
-  const no = clean(input.card, 6);
-  const envelope = ENVELOPES[input.envelope] ? input.envelope : 'white';
-
-  const cards = await loadCards(origin);
-  const card = cards.find((c) => c.no === no);
-  if (!card) return { error: 'That card wasn’t found. Please pick it again.' };
-  const forWho = card.for || [];
-  if (forWho.indexOf('junior') >= 0 && forWho.indexOf('adults') < 0) return { error: 'Junior cards aren’t available to buy yet.' };
-
   const prices = (await loadPrices(origin))[region] || {};
-  const base = prices.card;
-  const extra = ENVELOPES[envelope].priceKey ? prices[ENVELOPES[envelope].priceKey] : 0;
-  if (typeof base !== 'number' || base <= 0) return { error: 'Cards don’t have a price yet. Please try again soon.' };
-  if (typeof extra !== 'number' || extra < 0) return { error: 'The kraft envelope isn’t available here yet. Please pick the white one.', field: 'envelope' };
+  const picked = await pickItem(input, origin, prices);
+  if (picked.error) return picked;
+  const item = picked.item;
 
   const customer = { name: clean(input.name, 80), email: clean(input.email, 200).toLowerCase(), phone: clean(input.phone, 30) };
   if (!customer.name) return { error: 'Please add your name.', field: 'name' };
@@ -69,7 +106,6 @@ export async function buildOrder(input, origin) {
   const delivery = { method, address: method === 'delivery' ? clean(input.address, 300) : '' };
   if (method === 'delivery' && delivery.address.length < 8) return { error: 'Please add the full delivery address.', field: 'address' };
 
-  const item = { type: 'card', no: card.no, title: card.title, size: (card.sizes || ['A5'])[0], envelope, envelopeName: ENVELOPES[envelope].name, price: base + extra };
   return {
     order: {
       id: newId(14), status: 'unpaid', region, currency,
@@ -82,7 +118,7 @@ export async function buildOrder(input, origin) {
 
 function summary(o) {
   return { id: o.id, number: o.number || null, status: o.status, name: o.customer.name, phone: o.customer.phone, email: o.customer.email,
-    items: o.items.map((i) => i.title + ' · ' + i.envelopeName), total: o.total, currency: o.currency, delivery: o.delivery,
+    items: o.items.map((i) => i.title + ' · ' + detailOf(i)), total: o.total, currency: o.currency, delivery: o.delivery,
     note: o.note, createdAt: o.createdAt, paidAt: o.paid ? o.paid.at : null, done: !!o.done };
 }
 export async function saveIndex(s, o) {
@@ -104,10 +140,11 @@ async function nextNumber(s) {
   return 'ST-' + Date.now().toString(36).toUpperCase();
 }
 
+function detailOf(i) { return i.detail || (i.size + ', ' + String(i.envelopeName || '').toLowerCase()); }
 function lines(o) {
   const d = o.delivery.method === 'pickup' ? 'Pickup (we’ll message you on WhatsApp to arrange it)' : 'Delivery to: ' + o.delivery.address;
   return {
-    items: o.items.map((i) => i.title + ' (' + i.size + ', ' + i.envelopeName.toLowerCase() + ') · ' + money(i.price, o.currency)),
+    items: o.items.map((i) => i.title + ' (' + detailOf(i) + ') · ' + money(i.price, o.currency)),
     delivery: d
   };
 }
@@ -118,7 +155,7 @@ function emailHtml(title, intro, o, extra) {
     + '<div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:18px;padding:28px">'
     + '<h1 style="margin:0 0 12px;font-size:24px">' + esc(title) + '</h1><p style="margin:0 0 18px">' + intro + '</p>'
     + '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">'
-    + row('Order', esc(o.number)) + row('Card', l.items.map(esc).join('<br>')) + row('Paid', esc(money(o.total, o.currency)))
+    + row('Order', esc(o.number)) + row('Order details', l.items.map(esc).join('<br>')) + row('Paid', esc(money(o.total, o.currency)))
     + row(o.delivery.method === 'pickup' ? 'Pickup' : 'Delivery', esc(o.delivery.method === 'pickup' ? 'We’ll message you on WhatsApp to arrange it' : o.delivery.address))
     + (o.note ? row('Note', esc(o.note)) : '') + (extra || '')
     + '</table></div><p style="max-width:520px;margin:16px auto 0;font-size:13px;color:#6B6B68">Show and Tell Co · Everyday joy, printed to keep</p></body></html>';
@@ -158,6 +195,7 @@ export async function finishOrderPayment(id, transactionId) {
   o.status = 'paid';
   o.paid = { by: 'flutterwave', ...check.tx };
   o.number = await nextNumber(s);
+  for (const i of o.items) if (i.type === 'sketchbook') await s.set('sold/sketchbook-' + i.id + '/' + o.id, String(i.qty));
   await s.setJSON('order/' + id, o);
   await saveIndex(s, o);
   const sent = await sendEmail(customerEmail(o));

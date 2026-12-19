@@ -1,4 +1,4 @@
-// POST /api/orders/create — a printed card bought on cards.html. Checks the form, works out the price
+// POST /api/orders/create — a printed card (cards.html) or sketchbooks (sketchbook.html). Checks the form, works out the price
 // on the server (assets/prices.js and assets/catalog.js), saves the order as "unpaid" and sends back
 // a link to Flutterwave's payment page. See netlify/lib/orders.mjs.
 import { store, buildOrder, saveIndex, json } from '../lib/orders.mjs';
@@ -25,9 +25,9 @@ export default async (req) => {
   try {
     const pay = await startPayment({
       txRef: o.txRef, amount: o.total, currency: o.currency,
-      redirectUrl: origin + '/cards.html?paid=' + encodeURIComponent(o.id),
+      redirectUrl: origin + (o.items[0].type === 'sketchbook' ? '/sketchbook.html?book=' + encodeURIComponent(o.items[0].id) + '&' : '/cards.html?') + 'paid=' + encodeURIComponent(o.id),
       email: o.customer.email, name: o.customer.name,
-      title: 'Show and Tell Co', description: o.items.map((i) => 'Card: ' + i.title).join(', ')
+      title: 'Show and Tell Co', description: o.items.map((i) => (i.type === 'sketchbook' ? 'Sketchbook: ' + i.title + (i.qty > 1 ? ' x' + i.qty : '') : 'Card: ' + i.title)).join(', ')
     });
     return json({ pay, id: o.id });
   } catch (e) {

@@ -108,7 +108,9 @@ On `cards.html` each card has **Buy now**. It opens a short form (name, email, W
 - **Price:** `card` plus `kraftEnvelope` if they pick a kraft envelope, both in `assets/prices.js`. The server works the price out itself, so nobody can change what they pay. Delivery isn't included: you message the buyer on WhatsApp with the delivery fee, or to arrange pickup.
 - **When it's paid,** the order gets a number (ST-0001, ST-0002…), the buyer gets a confirmation email, and it shows in the staff portal under **Orders**, where you tick it off once it's sent or collected.
 - **To get an email for each new order,** add `ORDERS_EMAIL` in Netlify (Site configuration › Environment variables) with the address to send them to, then redeploy. Emails go through Resend, like the digital cards.
-- **Code:** `assets/checkout.js` (the form and the "Thank you" screen), `netlify/lib/orders.mjs`, `netlify/functions/order-create.mjs`, `order-confirm.mjs` and `portal-orders.mjs`. The Flutterwave webhook (`pay-flutterwave.mjs`) handles both digital cards and orders.
+- **Sketchbooks** work the same way on `sketchbook.html`: **Buy now**, up to what's left, with the gift note option. Each sketchbook paid for online is taken off its `stock` automatically (the page shows what's really left, and nobody can pay for more than that). If you sell one on WhatsApp or in person, lower its `stock` in `SKETCHBOOKS` in `assets/catalog.js`.
+- **Which products can be bought:** `OPEN_NOW` in `assets/header.js` (for now cards and sketchbooks). Everything else still says **Available soon** until `SHOP_OPEN` is `true`.
+- **Code:** `assets/checkout.js` (the form and the "Thank you" screen), `netlify/lib/orders.mjs`, `netlify/functions/order-create.mjs`, `order-confirm.mjs`, `order-stock.mjs` and `portal-orders.mjs`. The Flutterwave webhook (`pay-flutterwave.mjs`) handles both digital cards and orders.
 
 ## Digital invitations
 
