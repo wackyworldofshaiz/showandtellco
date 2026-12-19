@@ -15,6 +15,8 @@ var PRICES = {
     whiteCanvasBag: 9500, // White canvas bag, small
     blackCanvasBag: 12000, // Black canvas bag, small
     whiteBlueBag: 8000,   // White and blue canvas bag, small
+    jeanHoboBag: 40000,   // Jean hobo bag
+    blackXlTote: 30000,   // Black tote, XL
     logoTote: 12000,      // Show and Tell tote (black or blue), no zip
     logoToteZip: 15000,   // Show and Tell tote (black or blue), with zip
     print: 500,
@@ -42,6 +44,8 @@ var PRICES = {
     whiteCanvasBag: null,
     blackCanvasBag: null,
     whiteBlueBag: null,
+    jeanHoboBag: null,
+    blackXlTote: null,
     logoTote: null,
     logoToteZip: null,
     print: 1,
