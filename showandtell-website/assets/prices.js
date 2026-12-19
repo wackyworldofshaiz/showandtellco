@@ -22,9 +22,9 @@ var PRICES = {
     print: 500,
     patch: 3500,
     pin: 3500,            // one enamel pin (pin.html), also a pin added to a tote
-    storyKit: 30000,      // Story Kit: printed tee + iron-on pieces
+    storyKit: 20000,      // Story Kit: printed tee + iron-on pieces. Christmas price (normally 30000, see SALE below)
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
-    stickerPack: 12000,    // Sticker pack: 10 die-cut stickers + a free logo sticker. null shows [PRICE] until you set it
+    stickerPack: 9500,    // Sticker pack: 10 die-cut stickers + a free logo sticker. Christmas price (normally 12000, see SALE below)
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     notebook: 4500,       // each slim notebook (notebook.html)
@@ -63,6 +63,18 @@ var PRICES = {
 };
 // ---------- End of prices ----------
 
+// ---------- Sale ----------
+// The old price of anything on sale. The site shows it crossed out next to the price above, with the label.
+// To end the sale: put the normal prices back in the list above, then empty these lists ({}).
+var SALE = {
+  label: 'Christmas price',
+  was: {
+    ng: { storyKit: 30000, stickerPack: 12000 },
+    eu: {}
+  }
+};
+// ---------- End of sale ----------
+
 // Which region's prices a visitor sees. The first visit guesses from the time zone
 // (Europe/... = euros, anything else = naira), the switch in the header changes it,
 // and the browser remembers the choice. A link ending in ?region=eu or ?region=ng sets it too.
@@ -88,6 +100,27 @@ function priceFor(key) {
   var v = PRICES[currentRegion][key];
   return v == null ? null : v;
 }
+// The crossed-out old price of something on sale, or null if it isn't on sale.
+function wasFor(key) {
+  var w = SALE.was[currentRegion] || {}, v = w[key], now = priceFor(key);
+  return v != null && now != null && v > now ? v : null;
+}
+function escHtml(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// A price as HTML, with the old price crossed out when it's on sale. label: true adds "Christmas price".
+function priceHtml(key, label) {
+  var now = priceFor(key), was = wasFor(key);
+  if (was == null) return escHtml(money(now));
+  return '<s class="was-price">' + escHtml(money(was)) + '</s> <span class="sale-price">' + escHtml(money(now)) + '</span>'
+    + (label ? ' <span class="sale-tag">' + escHtml(SALE.label) + '</span>' : '');
+}
+// The price in a product tile (it from catalogItem), as HTML.
+function tilePrice(it) {
+  if (it.price == null) return '[PRICE]';
+  var txt = (it.from ? 'from ' : '') + money(it.price);
+  return it.priceKey && wasFor(it.priceKey) != null
+    ? '<s class="was-price">' + escHtml(money(wasFor(it.priceKey))) + '</s> <span class="sale-price">' + escHtml(txt) + '</span>'
+    : escHtml(txt);
+}
 function money(n) {
   if (n == null) return '[PRICE]';
   return REGIONS[currentRegion].symbol + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -100,7 +133,7 @@ function regionNote() {
   // Static pages mark prices with data-price="<key>" and fill them in here.
   function fillStatic() {
     var els = document.querySelectorAll('[data-price]');
-    for (var i = 0; i < els.length; i++) els[i].textContent = money(priceFor(els[i].getAttribute('data-price')));
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = priceHtml(els[i].getAttribute('data-price'), els[i].hasAttribute('data-sale-label'));
     var btns = document.querySelectorAll('[data-set-region]');
     for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-set-region') === currentRegion ? 'true' : 'false');
   }

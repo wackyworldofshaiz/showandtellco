@@ -17,7 +17,7 @@
       + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
       + '<span class="ptile-info"><span class="ptile-text"><span class="ptile-kind">' + esc(kind) + '</span>'
       + '<span class="ptile-name">' + esc(it.name) + '</span></span>'
-      + '<span class="ptile-price">' + esc(it.price == null ? '[PRICE]' : money(it.price)) + '</span></span>'
+      + '<span class="ptile-price">' + tilePrice(it) + '</span></span>'
       + '</a></li>';
   }
 
@@ -66,7 +66,7 @@
       box.querySelectorAll('a').forEach(function (a) { a.href = href; });
       set(box, '[data-kit-name]', k.name);
       set(box, '[data-kit-edition]', k.edition);
-      set(box, '[data-kit-price]', price == null ? '[PRICE]' : money(price));
+      var pe = box.querySelector('[data-kit-price]'); if (pe) pe.innerHTML = price == null ? '[PRICE]' : priceHtml(k.priceKey, true);
       set(box, '[data-kit-left]', n ? 'Only ' + n + ' left' : 'Sold out');
       set(box, '[data-kit-link]', n ? 'Shop the kit' : 'See the kit');
       [0, 1].forEach(function (i) { var g = k.gallery[i], img = box.querySelector('[data-kit-img="' + i + '"]'); if (g && img) { setImg(img, g.src, img.loading === 'lazy' ? 800 : 1000); if (g.alt && img.alt) img.alt = g.alt; } });

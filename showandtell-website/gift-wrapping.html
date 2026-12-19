@@ -175,7 +175,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
       + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
       + '<span class="ptile-info"><span class="ptile-text"><span class="ptile-kind">' + esc(it.kind) + '</span>'
       + '<span class="ptile-name">' + esc(it.name) + '</span></span>'
-      + '<span class="ptile-price">' + esc(it.price == null ? '[PRICE]' : money(it.price)) + '</span></span>'
+      + '<span class="ptile-price">' + tilePrice(it) + '</span></span>'
       + '</a></li>';
   }
 
