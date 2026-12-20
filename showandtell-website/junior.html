@@ -154,6 +154,20 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
 .jr-book-cta p { font-size: 16px; font-weight: 400; }
 .jr-book-cta a:not(.jr-btn) { color: #FFFFFF; }
 
+.jr-menu { background: #EFE9FF; }
+.jr-menu-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.jr-menu-head p { font-size: 17px; line-height: 1.5; font-weight: 400; color: #4A3F6B; max-width: 560px; margin-top: 12px; }
+.jr-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; }
+.jr-tab { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: none; color: #1A0B45; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.jr-tab[aria-selected="true"] { background: #1A0B45; color: #FFFFFF; }
+.jr-menu-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.jr-menu-grid li { background: #FFFFFF; border-radius: 14px; padding: 14px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.jr-menu-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+.jr-menu-grid span { font-size: 14px; line-height: 1.3; font-weight: 500; color: #1A0B45; }
+.jr-menu-count { font-size: 14px; color: #4A3F6B; font-weight: 400; }
+@media (max-width: 1000px) { .jr-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .jr-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .jr-menu-grid li { padding: 8px 6px 10px; gap: 6px; } .jr-menu-grid span { font-size: 12px; } .jr-tabs { width: 100%; } .jr-tab { flex: 1; padding: 0 10px; } }
+
 @media (max-width: 900px) { .jr-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .jr-btns .jr-btn { flex: 1 1 100%; }
@@ -201,7 +215,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
     <h2 class="jr-w jr-h2" id="how"><span class="jr-s">How</span>the patch bar works</h2>
     <div class="jr-grid">
       <div class="jr-step" style="background: #F6F1E7; transform: rotate(-1.5deg)"><p class="jr-w jr-num">01</p><h3 class="jr-w">Pick a base</h3><p>A tote or a tee in their size. Children can also bring a denim jacket or school bag from home.</p></div>
-      <div class="jr-step" style="background: #E4EE3F; transform: rotate(1deg)"><p class="jr-w jr-num">02</p><h3 class="jr-w">Choose the patches</h3><p style="color: #1A0B45">From the junior patch menu: the danfo, the jollof pot, the suya and plenty more.</p></div>
+      <div class="jr-step" style="background: #E4EE3F; transform: rotate(1deg)"><p class="jr-w jr-num">02</p><h3 class="jr-w">Choose the patches</h3><p style="color: #1A0B45">From the <a href="#menu">junior patch menu</a>: the danfo, the jollof pot, the suya and plenty more.</p></div>
       <div class="jr-step" style="background: #FF8FCF; transform: rotate(-1deg)"><p class="jr-w jr-num" style="color: #1A0B45">03</p><h3 class="jr-w">Plan the layout</h3><p style="color: #1A0B45">They move the patches around until it looks right. This is the part they love.</p></div>
       <div class="jr-step" style="background: #F6F1E7; transform: rotate(1.5deg)"><p class="jr-w jr-num">04</p><h3 class="jr-w">We press it on</h3><p>A grown-up from our team does the heat press. Once it cools, it's theirs to wear home.</p></div>
     </div>
@@ -211,6 +225,23 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
       <img src="images/junior/patch-logo.webp" alt="Show and Tell logo patch" loading="lazy" style="transform: rotate(-3deg)">
       <img src="images/junior/patch-suya.webp" alt="Suya patch" loading="lazy" style="transform: rotate(7deg)">
     </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-menu">
+  <div class="jr-in jr-col" style="gap: 28px">
+    <div class="jr-menu-head">
+      <div>
+        <h2 class="jr-w jr-h2" id="menu"><span class="jr-s">The</span>junior menu</h2>
+        <p>What the children choose from on the day: patches for their tote or tee, and the stickers that go in the favour bags.</p>
+      </div>
+      <div class="jr-tabs" role="tablist" aria-label="Junior menu">
+        <button type="button" class="jr-tab" role="tab" id="tab-patches" aria-controls="menu-list" aria-selected="true" data-menu-tab="patches">Patches</button>
+        <button type="button" class="jr-tab" role="tab" id="tab-stickers" aria-controls="menu-list" aria-selected="false" data-menu-tab="stickers">Stickers</button>
+      </div>
+    </div>
+    <ul class="jr-menu-grid" id="menu-list" role="tabpanel" aria-labelledby="tab-patches" data-menu-list></ul>
+    <p class="jr-menu-count" data-menu-count></p>
   </div>
 </section>
 
@@ -391,6 +422,42 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   var msg = "Hi Show and Tell! I'd like to book a junior patch bar.\nDate:\nPlace:\nNumber of children:\nAges:";
   Array.prototype.forEach.call(document.querySelectorAll('[data-book-wa]'), function (a) { a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg); });
   document.querySelector('[data-wa-text]').textContent = '+' + num.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+
+  // ---------- The junior menu ----------
+  // Ids of the designs children can pick. Leave a list empty to show every design of that kind.
+  // Patch ids are from PATCHES in assets/catalog.js (e.g. 'p24'); sticker ids from STICKER_LIST (e.g. 'danfo').
+  var JUNIOR_MENU = {
+    patches: [],
+    stickers: []
+  };
+  function pick(all, ids) {
+    if (!ids.length) return all;
+    return ids.map(function (id) { return all.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean);
+  }
+  var MENU = {
+    patches: pick(PATCHES.filter(function (d) { return typesOf(d).indexOf('patch') >= 0; }), JUNIOR_MENU.patches)
+      .map(function (d) { return { name: d.name, img: d.src }; }),
+    stickers: pick(STICKER_LIST, JUNIOR_MENU.stickers)
+      .map(function (d) { return { name: d.name, img: 'images/stickers/' + d.id + '.webp' }; })
+  };
+  var menuList = document.querySelector('[data-menu-list]');
+  function showMenu(kind) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-menu-tab]'), function (t) {
+      var on = t.getAttribute('data-menu-tab') === kind;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) menuList.setAttribute('aria-labelledby', t.id);
+    });
+    menuList.innerHTML = MENU[kind].map(function (d) {
+      return '<li><img src="' + esc(imgAt(d.img, 300)) + '" alt="" loading="lazy"><span>' + esc(d.name) + '</span></li>';
+    }).join('');
+    var n = MENU[kind].length;
+    document.querySelector('[data-menu-count]').textContent = n + (kind === 'patches' ? (n === 1 ? ' patch' : ' patches') : (n === 1 ? ' sticker' : ' stickers')) + ' to choose from. Designs can change with what we have in stock on the day.';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-menu-tab]');
+    if (t) showMenu(t.getAttribute('data-menu-tab'));
+  });
+  showMenu('patches');
 
   // ST Junior products (COLLECTIONS.junior in assets/catalog.js)
   var shop = document.querySelector('[data-shop]');
