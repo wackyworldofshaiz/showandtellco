@@ -111,6 +111,9 @@
 .jr-story { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
 .jr-story-pic { flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; background: #EFE9FF; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #4A3F6B; font-size: 15px; font-weight: 500; }
 .jr-story-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jr-story-video { aspect-ratio: auto; flex: 0 1 340px; background: none; }
+.jr-story-video video { width: 100%; height: auto; display: block; border-radius: 14px; }
+@media (max-width: 640px) { .jr-story-video { flex-basis: 100%; max-width: 320px; margin: 0 auto; } }
 .jr-story-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .jr-story-text .jr-lab { color: #5D1AFA; }
 .jr-story-text h2 { font-size: clamp(23px, 3vw, 34px); color: #1A0B45; line-height: 1.1; }
@@ -343,7 +346,9 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
 
 <section class="jr-sec jr-pad">
   <div class="jr-in jr-story">
-    <div class="jr-story-pic" data-story-pic>Photo from the Abuja pop-up</div>
+    <div class="jr-story-pic jr-story-video">
+      <video src="images/junior/abuja-popup.mp4" width="464" height="832" autoplay muted loop playsinline preload="metadata" aria-label="Stickers and patches laid out on the table at our Abuja pop-up"></video>
+    </div>
     <div class="jr-story-text">
       <p class="jr-lab">Tried and tested</p>
       <h2 class="jr-w">First stop: our Abuja pop-up</h2>
