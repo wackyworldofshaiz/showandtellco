@@ -40,8 +40,9 @@
 <div>
 <span class="script sk-kicker">Stick it</span>
 <h1 id="sk-title" class="wide sk-title">Sticker packs</h1>
-<p class="sk-intro">Ten die-cut stickers in every pack, plus a free Show and Tell sticker. For your laptop, water bottle, phone case and suitcase.</p>
-<div class="sk-hero-ctas"><a class="btn sk-btn-lime" href="#packs">Choose your pack</a><span class="sk-hero-note">10 stickers · <span data-price="stickerPack"></span> a pack</span></div>
+<p class="sk-intro">Ten die-cut stickers in every pack, plus a free Show and Tell sticker. Or pick your favourites one by one. For your laptop, water bottle, phone case and suitcase.</p>
+<div class="sk-hero-ctas"><a class="btn sk-btn-lime" href="#packs">Choose your pack</a><a class="btn btn-outline" href="#singles">Pick single stickers</a></div>
+<p class="sk-hero-note">10 stickers · <span data-price="stickerPack"></span> a pack<span data-singles-note>, or <span data-price="sticker"></span> a sticker</span></p>
 </div>
 <div class="sk-rail-wrap">
 <span class="sk-rail" aria-hidden="true"></span>
@@ -166,10 +167,50 @@
 <p class="sk-detail-story" data-detail-story>The yellow Lagos minibus, roof piled high with everybody’s luggage. If you know, you know.</p>
 <div class="sk-detail-in" data-detail-packs><span>In</span><span class="sk-pill">Lagos Life</span><span class="sk-pill">Japa Edition 2</span></div>
 <p class="sk-detail-note">Die-cut with a white border, about 7 to 8 cm on its longest side.</p>
+<button type="button" class="sk-detail-add" data-add-current hidden>Buy just this one · <span data-price="sticker"></span></button>
 </div>
 </div>
 </div>
 </section>
+
+<!-- 3b. Single stickers: every design on its own (drawn by assets/stickers.js from STICKER_LIST in assets/catalog.js) -->
+<section id="singles" class="sk-singles" aria-labelledby="sk-singles-title">
+<div class="sk-wrap">
+<div class="sk-sec-head">
+<h2 id="sk-singles-title" class="lockup"><span class="script">Single</span><span class="wide">stickers</span></h2>
+<p>Every design on its own<span data-singles-note>, <b data-price="sticker"></b> each</span>. Tap a sticker to see it up close, then add as many as you like.</p>
+</div>
+<ul class="sk-tabs" aria-label="Show stickers from" data-sfilters></ul>
+<ul class="sk-sgrid" data-singles></ul>
+</div>
+</section>
+
+<!-- The bar that shows what you've picked, and the close-up view -->
+<div class="sk-sbar" data-sbar hidden>
+<div class="sk-wrap sk-sbar-inner">
+<p class="sk-sbar-sum" data-sbar-sum aria-live="polite"></p>
+<div class="sk-sbar-btns">
+<button type="button" class="sk-sbar-clear" data-sclear>Clear</button>
+<a class="sk-sbar-wa" data-swa target="_blank" rel="noopener">Order on WhatsApp</a>
+<button type="button" class="btn sk-btn-lime" data-sbuy>Buy now</button>
+</div>
+</div>
+</div>
+<dialog class="sk-sdlg" data-sdlg aria-labelledby="sk-sdlg-name">
+<button type="button" class="sk-sdlg-x" data-sclose aria-label="Close">×</button>
+<div class="sk-sdlg-art" data-sdlg-art>
+<button type="button" class="sk-sdlg-nav" data-snav="-1" aria-label="Previous sticker">‹</button>
+<img src="" alt="" data-sdlg-img>
+<button type="button" class="sk-sdlg-nav" data-snav="1" aria-label="Next sticker">›</button>
+</div>
+<div class="sk-sdlg-info">
+<h3 class="wide" id="sk-sdlg-name" data-sdlg-name></h3>
+<p data-sdlg-story></p>
+<div class="sk-detail-in" data-sdlg-packs></div>
+<p class="sk-sdlg-note">Die-cut with a white border, about 7 to 8 cm on its longest side.</p>
+<div class="sk-sdlg-buy" data-sdlg-buy></div>
+</div>
+</dialog>
 
 <!-- 4. In every bag -->
 <section class="sk-box" aria-labelledby="sk-box-title">
@@ -203,6 +244,7 @@
 <details><summary>Where can I stick them?</summary><p>Laptops, water bottles, phone cases, notebooks and suitcases. Stick them on clean, dry, smooth surfaces.</p></details>
 <details><summary>Why are some stickers in two packs?</summary><p>The danfo and Las Gidi are in both Lagos Life and Japa Edition 2, because no Lagos pack is complete without them.</p></details>
 <details><summary>How much is a pack?</summary><p><span data-price="stickerPack"></span> for a pack of 10 stickers plus the free logo sticker.</p></details>
+<details><summary>Can I buy just one sticker?</summary><p>Yes. Every design is sold on its own<span data-singles-note>, for <span data-price="sticker"></span> each</span>. Pick as many as you like in Single stickers, then pay online or order on WhatsApp.</p></details>
 </div>
 </div>
 </section>

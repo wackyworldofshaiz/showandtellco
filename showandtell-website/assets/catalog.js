@@ -273,6 +273,41 @@ var STICKER_PACKS = [
   { id: 'japa-2', name: 'Japa Edition 2 sticker pack', img: 'images/stickers/card-japa-2.webp' }
 ];
 
+// ---------- Single stickers ----------
+// Every sticker design: its name and what it means. The picture is images/stickers/<id>.webp.
+// Each one is sold on its own (price: 'sticker' in assets/prices.js) and in the packs listed in PACKS (assets/stickers.js).
+// A new sticker goes here; the stickers page and the checkout pick it up from this list.
+var STICKER_LIST = [
+  { id: 'danfo', name: 'Danfo', story: 'The yellow Lagos minibus, roof piled high with everybody’s luggage. If you know, you know.' },
+  { id: 'lagos-taxi', name: 'Lagos taxi', story: 'The classic yellow cab, with a driver who knows a shortcut for every go-slow.' },
+  { id: 'okada', name: 'Okada', story: 'The motorbike taxi. Two on the back, holding on tight, somehow still on time.' },
+  { id: 'brt', name: 'BRT bus', story: 'The big blue Lagos BRT, gliding past the traffic in its own lane.' },
+  { id: 'street', name: 'Lagos Island street', story: 'A whole Lagos Island street in one sticker: danfos, umbrellas, signs and all.' },
+  { id: 'las-gidi', name: 'Las Gidi', story: 'Lagos, the way Lagosians say it.' },
+  { id: 'generator', name: 'Generator', story: 'When the light goes, the gen comes on. The soundtrack of every Nigerian evening.' },
+  { id: 'gmg', name: 'Ghana-Must-Go', story: 'The checked bag that has moved every Nigerian house, hostel and holiday.' },
+  { id: 'cowry', name: 'Cowry card', story: 'Tap in for the bus. A little piece of the Lagos commute.' },
+  { id: 'vendor', name: 'Fruit and snack seller', story: 'Oranges, groundnuts and snacks on a tray, sold right to your window.' },
+  { id: 'japa', name: 'Japa', story: 'To leave for a new life abroad. Suitcase packed, plane booked.' },
+  { id: 'lagos-stamp', name: 'Lagos stamp', story: 'Lagos as a postage stamp: the bridge, the water and the skyline.' },
+  { id: 'abuja-stamp', name: 'Abuja stamp', story: 'Abuja as a postage stamp, for home in the capital.' },
+  { id: 'zuma', name: 'Zuma Rock', story: 'The giant rock you pass on the road into Abuja. You always look.' },
+  { id: 'city-gate', name: 'Abuja City Gate', story: 'The arch that welcomes you into the capital.' },
+  { id: 'theatre', name: 'National Theatre', story: 'Lagos’s National Theatre in Iganmu, the one shaped like a cap.' },
+  { id: 'not-yelling', name: 'I’m not yelling', story: 'I’m not yelling, I’m Nigerian. Enough said.' },
+  { id: 'eko-o-ni-baje', name: 'Eko o ni baje', story: 'Yoruba for “Lagos will not spoil”. A promise and a prayer.' },
+  { id: 'no-condition', name: 'No condition is permanent', story: 'The words painted on buses all over Nigeria. Good days are coming.' },
+  { id: 'no-wahala', name: 'No wahala', story: 'No problem, no stress, we move.' },
+  { id: 'jollof', name: 'Jollof pot', story: 'Party jollof with chicken and plantain. The pot everybody gathers round.' },
+  { id: 'suya', name: 'Suya', story: 'Spicy grilled beef on a stick, with onions and tomato on the side.' },
+  { id: 'meat-pie', name: 'Meat pie', story: 'The small chops favourite. Golden, flaky and never enough.' },
+  { id: 'vhs', name: 'Nollywood VHS', story: 'Old-school Nollywood on tape, for the movie nights that ran past midnight.' },
+  { id: 'detty', name: 'Detty December', story: 'December at home: weddings, owambes and no sleep.' },
+  { id: 'money-spray', name: 'Money spray', story: 'Naira notes raining on the dance floor. Spray them well.' },
+  { id: 'wahala', name: 'Wahala', story: 'Trouble, in one word. Handle with care.' },
+  { id: 'stargirl', name: 'Stargirl', story: 'For the star of every room you walk into.' }
+];
+
 // Digital invitations. Each design has a live sample guests would see (live) and a product page:
 // digital-invitation.html?design=<id>. The gallery pictures are phone screenshots of the sample.
 var INVITATIONS = [

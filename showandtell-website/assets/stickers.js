@@ -2,37 +2,9 @@
 // the "See what's inside" buttons on each pack, and the WhatsApp order button.
 
 // ---------- Your stickers ----------
-// Each sticker's name and what it means. The picture is images/stickers/<key>.webp.
-var STICKERS = {
-  "danfo": { name: "Danfo", story: "The yellow Lagos minibus, roof piled high with everybody’s luggage. If you know, you know." },
-  "lagos-taxi": { name: "Lagos taxi", story: "The classic yellow cab, with a driver who knows a shortcut for every go-slow." },
-  "okada": { name: "Okada", story: "The motorbike taxi. Two on the back, holding on tight, somehow still on time." },
-  "brt": { name: "BRT bus", story: "The big blue Lagos BRT, gliding past the traffic in its own lane." },
-  "street": { name: "Lagos Island street", story: "A whole Lagos Island street in one sticker: danfos, umbrellas, signs and all." },
-  "las-gidi": { name: "Las Gidi", story: "Lagos, the way Lagosians say it." },
-  "generator": { name: "Generator", story: "When the light goes, the gen comes on. The soundtrack of every Nigerian evening." },
-  "gmg": { name: "Ghana-Must-Go", story: "The checked bag that has moved every Nigerian house, hostel and holiday." },
-  "cowry": { name: "Cowry card", story: "Tap in for the bus. A little piece of the Lagos commute." },
-  "vendor": { name: "Fruit and snack seller", story: "Oranges, groundnuts and snacks on a tray, sold right to your window." },
-  "japa": { name: "Japa", story: "To leave for a new life abroad. Suitcase packed, plane booked." },
-  "lagos-stamp": { name: "Lagos stamp", story: "Lagos as a postage stamp: the bridge, the water and the skyline." },
-  "abuja-stamp": { name: "Abuja stamp", story: "Abuja as a postage stamp, for home in the capital." },
-  "zuma": { name: "Zuma Rock", story: "The giant rock you pass on the road into Abuja. You always look." },
-  "city-gate": { name: "Abuja City Gate", story: "The arch that welcomes you into the capital." },
-  "theatre": { name: "National Theatre", story: "Lagos’s National Theatre in Iganmu, the one shaped like a cap." },
-  "not-yelling": { name: "I’m not yelling", story: "I’m not yelling, I’m Nigerian. Enough said." },
-  "eko-o-ni-baje": { name: "Eko o ni baje", story: "Yoruba for “Lagos will not spoil”. A promise and a prayer." },
-  "no-condition": { name: "No condition is permanent", story: "The words painted on buses all over Nigeria. Good days are coming." },
-  "no-wahala": { name: "No wahala", story: "No problem, no stress, we move." },
-  "jollof": { name: "Jollof pot", story: "Party jollof with chicken and plantain. The pot everybody gathers round." },
-  "suya": { name: "Suya", story: "Spicy grilled beef on a stick, with onions and tomato on the side." },
-  "meat-pie": { name: "Meat pie", story: "The small chops favourite. Golden, flaky and never enough." },
-  "vhs": { name: "Nollywood VHS", story: "Old-school Nollywood on tape, for the movie nights that ran past midnight." },
-  "detty": { name: "Detty December", story: "December at home: weddings, owambes and no sleep." },
-  "money-spray": { name: "Money spray", story: "Naira notes raining on the dance floor. Spray them well." },
-  "wahala": { name: "Wahala", story: "Trouble, in one word. Handle with care." },
-  "stargirl": { name: "Stargirl", story: "For the star of every room you walk into." }
-};
+// The stickers themselves (name, story) are in STICKER_LIST in assets/catalog.js.
+var STICKERS = {};
+STICKER_LIST.forEach(function (x) { STICKERS[x.id] = x; });
 
 // The packs, in the order they show on the page. items are sticker keys from STICKERS above.
 // The pack cards themselves (name, line, picture) are in stickers.html.
@@ -164,4 +136,136 @@ var PACKS = [
   });
   window.addEventListener('regionchange', draw);
   draw();
+})();
+
+// ---------- Single stickers ----------
+// Every design in STICKER_LIST, priced 'sticker' each (assets/prices.js). Tap a sticker for a close-up,
+// add as many as you like, then pay online (assets/checkout.js) or order on WhatsApp from the bar at the bottom.
+// A link like stickers.html?sticker=danfo opens that sticker's close-up.
+(function () {
+  var grid = document.querySelector('[data-singles]');
+  if (!grid || typeof STICKER_LIST === 'undefined') return;
+  var IMG = 'images/stickers/';
+  var SAVED = 'stc-sticker-picks';
+  var filtersEl = document.querySelector('[data-sfilters]');
+  var bar = document.querySelector('[data-sbar]');
+  var dlg = document.querySelector('[data-sdlg]');
+  var addCurrent = document.querySelector('[data-add-current]');
+  var picks = {};
+  try { picks = JSON.parse(localStorage.getItem(SAVED)) || {}; } catch (e) {}
+  Object.keys(picks).forEach(function (k) { if (!STICKERS[k] || !(picks[k] > 0)) delete picks[k]; });
+  var filter = 'all', viewing = null;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function price() { return priceFor('sticker'); }
+  function canBuy() { return price() != null && typeof isOpen === 'function' && isOpen('stickers') && typeof openCheckout === 'function'; }
+  function packsOf(id) { return PACKS.filter(function (p) { return p.items.indexOf(id) >= 0; }); }
+  function bgOf(id) { var p = packsOf(id)[0]; return p ? p.bg : '#F4F4F2'; }
+  function shown() {
+    if (filter === 'all') return STICKER_LIST;
+    var pack = PACKS.filter(function (p) { return p.id === filter; })[0];
+    return STICKER_LIST.filter(function (s) { return pack.items.indexOf(s.id) >= 0; });
+  }
+  function total() { return Object.keys(picks).reduce(function (t, k) { return t + picks[k]; }, 0); }
+  function save() { try { localStorage.setItem(SAVED, JSON.stringify(picks)); } catch (e) {} }
+  function setQty(id, n) {
+    n = Math.max(0, Math.min(20, n));
+    if (n) picks[id] = n; else delete picks[id];
+    save(); draw();
+  }
+  function stepper(id) {
+    var n = picks[id] || 0, name = esc(STICKERS[id].name);
+    return n
+      ? '<div class="sk-step"><button type="button" data-sminus="' + id + '" aria-label="One less ' + name + '">−</button><span>' + n + ' added</span><button type="button" data-splus="' + id + '" aria-label="One more ' + name + '">+</button></div>'
+      : '<button type="button" class="sk-sadd" data-splus="' + id + '">Add' + (price() != null ? ' · ' + esc(money(price())) : '') + '</button>';
+  }
+  function waLink() {
+    var list = Object.keys(picks).map(function (k) { return (picks[k] > 1 ? picks[k] + ' × ' : '') + STICKERS[k].name; });
+    var text = list.length ? "Hi Show and Tell! I'd like these single stickers: " + list.join(', ') + '.' : "Hi Show and Tell! I'd like to order some single stickers.";
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text + regionNote());
+  }
+
+  function draw() {
+    var p = price();
+    // Hide the "or ₦1,000 a sticker" bits while the sticker has no price in this currency.
+    document.querySelectorAll('[data-singles-note]').forEach(function (el) { el.hidden = p == null; });
+    if (addCurrent) addCurrent.hidden = p == null;
+
+    filtersEl.innerHTML = [{ id: 'all', name: 'All stickers', bg: '#FFFFFF' }].concat(PACKS).map(function (f) {
+      var on = f.id === filter;
+      return '<li><button type="button" class="sk-tab' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-sfilter="' + f.id + '">'
+        + '<span class="sk-tab-dot" style="background: ' + f.bg + '"></span>' + esc(f.name) + '</button></li>';
+    }).join('');
+
+    grid.innerHTML = shown().map(function (s) {
+      var n = picks[s.id] || 0;
+      return '<li class="sk-scard' + (n ? ' is-picked' : '') + '">'
+        + '<button type="button" class="sk-sview" data-sview="' + s.id + '" aria-label="See the ' + esc(s.name) + ' sticker up close">'
+        + '<img src="' + IMG + s.id + '.webp" alt="" loading="lazy">' + (n ? '<span class="sk-scount">' + n + '</span>' : '') + '</button>'
+        + '<div class="sk-sinfo"><span class="sk-sname">' + esc(s.name) + '</span>' + stepper(s.id) + '</div></li>';
+    }).join('');
+
+    var n = total();
+    bar.hidden = !n;
+    if (n) {
+      bar.querySelector('[data-sbar-sum]').textContent = n + (n === 1 ? ' sticker' : ' stickers') + (p != null ? ' · ' + money(p * n) : '');
+      bar.querySelector('[data-swa]').href = waLink();
+      bar.querySelector('[data-sbuy]').hidden = !canBuy();
+    }
+    if (viewing) drawDialog();
+  }
+
+  function drawDialog() {
+    var s = STICKERS[viewing];
+    dlg.querySelector('[data-sdlg-art]').style.background = bgOf(viewing);
+    var img = dlg.querySelector('[data-sdlg-img]');
+    img.src = IMG + viewing + '.webp'; img.alt = s.name + ' sticker';
+    dlg.querySelector('[data-sdlg-name]').textContent = s.name;
+    dlg.querySelector('[data-sdlg-story]').textContent = s.story;
+    dlg.querySelector('[data-sdlg-packs]').innerHTML = '<span>In</span>' + packsOf(viewing).map(function (p) { return '<span class="sk-pill">' + esc(p.name) + '</span>'; }).join('');
+    dlg.querySelector('[data-sdlg-buy]').innerHTML = (price() != null ? '<span class="sk-sdlg-price">' + esc(money(price())) + '</span>' : '<span>Ask us on WhatsApp for the price.</span>') + stepper(viewing);
+  }
+  function openView(id) {
+    if (!STICKERS[id]) return;
+    viewing = id; drawDialog();
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+  }
+  function step(d) {
+    var list = shown(), i = list.map(function (s) { return s.id; }).indexOf(viewing);
+    if (i < 0) list = STICKER_LIST, i = list.map(function (s) { return s.id; }).indexOf(viewing);
+    openView(list[(i + d + list.length) % list.length].id);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('[data-sfilter]'))) { filter = t.getAttribute('data-sfilter'); draw(); return; }
+    if ((t = e.target.closest('[data-sview]'))) { openView(t.getAttribute('data-sview')); return; }
+    if ((t = e.target.closest('[data-splus]'))) { var id = t.getAttribute('data-splus'); setQty(id, (picks[id] || 0) + 1); return; }
+    if ((t = e.target.closest('[data-sminus]'))) { var id2 = t.getAttribute('data-sminus'); setQty(id2, (picks[id2] || 0) - 1); return; }
+    if ((t = e.target.closest('[data-snav]'))) { step(Number(t.getAttribute('data-snav'))); return; }
+    if (e.target.closest('[data-sclose]') || e.target === dlg) { dlg.close(); return; }
+    if (e.target.closest('[data-sclear]')) { picks = {}; save(); draw(); return; }
+    if (e.target.closest('[data-add-current]')) {
+      // The sticker showing in "What's inside": its picture is images/stickers/<id>.webp
+      var m = /([^\/]+)\.webp$/.exec(document.querySelector('[data-detail-img]').getAttribute('src') || '');
+      if (m && STICKERS[m[1]]) { setQty(m[1], (picks[m[1]] || 0) + 1); addCurrent.textContent = 'Added. ' + total() + ' in your picks'; setTimeout(function () { addCurrent.innerHTML = 'Buy just this one · ' + esc(money(price())); }, 1600); }
+      return;
+    }
+    if (e.target.closest('[data-sbuy]')) {
+      var list = Object.keys(picks).map(function (k) { return { id: k, qty: picks[k] }; }), n = total();
+      openCheckout({ order: { item: 'single-stickers', picks: list }, title: n + (n === 1 ? ' single sticker' : ' single stickers'),
+        sub: list.map(function (x) { return (x.qty > 1 ? x.qty + ' × ' : '') + STICKERS[x.id].name; }).join(', '), total: money(price() * n) });
+    }
+  });
+  if (dlg) dlg.addEventListener('close', function () { viewing = null; });
+  document.addEventListener('keydown', function (e) {
+    if (!viewing) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+  window.addEventListener('regionchange', draw);
+  // A paid order empties the picks
+  window.addEventListener('orderpaid', function () { picks = {}; save(); draw(); });
+  draw();
+  try { var want = new URLSearchParams(location.search).get('sticker'); if (want) openView(want); } catch (e) {}
 })();
