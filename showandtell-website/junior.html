@@ -472,7 +472,13 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   // ---------- Gallery: totes and tees the children made ----------
   // Add one line per photo: { img: 'images/junior/gallery/<file>.webp', caption: 'Tote, age 7' }.
   // While the list is empty, six "photo coming soon" tiles show.
-  var JUNIOR_GALLERY = [];
+  var JUNIOR_GALLERY = [
+    { img: 'images/junior/gallery/unicorn-tote.webp', caption: 'Unicorn tote', alt: 'A child holding up a cream and pink tote with a unicorn, a bow, a flower and stars' },
+    { img: 'images/junior/gallery/sophia-lavender-tote.webp', caption: "Sophia's lavender tote", alt: 'A lavender tote with the name Sophia across the top and flower patches' },
+    { img: 'images/junior/gallery/pink-cardigan-tote-outfit.webp', caption: 'Mini tote to match the outfit', alt: 'A child in a pink cardigan holding a small cream and pink tote covered in patches' },
+    { img: 'images/junior/gallery/aqua-patchwork-tote.webp', caption: 'Aqua tote', alt: 'An aqua tote with a panda, an ice lolly, a POW! patch and more' },
+    { img: 'images/junior/gallery/pink-patchwork-tote.webp', caption: 'Pink tote', alt: 'A pink tote covered in patches: a smiley, flowers, a doughnut, a star and more' }
+  ];
   var gallery = JUNIOR_GALLERY.length ? JUNIOR_GALLERY : [
     { caption: 'A tote' }, { caption: 'A tee' }, { caption: 'A tote' },
     { caption: 'A tee' }, { caption: 'A tote' }, { caption: 'A tee' }
