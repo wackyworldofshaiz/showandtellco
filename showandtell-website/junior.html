@@ -45,6 +45,9 @@
 .jr .jr-btn-cream:hover { background: #E4EE3F; color: #1A0B45; }
 .jr .jr-btn-line { border: 2px solid #F6F1E7; color: #FFFFFF; }
 .jr .jr-btn-line:hover { background: #F6F1E7; color: #1A0B45; }
+.jr .jr-btn-dark { background: #1A0B45; color: #FFFFFF; }
+.jr .jr-btn-dark:hover { background: #5D1AFA; color: #FFFFFF; }
+.jr-shop-more { display: flex; justify-content: center; }
 .jr-tick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .jr-tick li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; font-weight: 400; }
 .jr-tick li::before { content: "\2726"; flex: none; line-height: 1.45; }
@@ -109,9 +112,9 @@
 .jr-story { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
 .jr-story-pic { flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; background: #EFE9FF; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #4A3F6B; font-size: 15px; font-weight: 500; }
 .jr-story-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.jr-story-video { aspect-ratio: auto; flex: 0 1 340px; background: none; }
+.jr-story-video { aspect-ratio: auto; flex: 1 1 480px; background: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .jr-story-video video { width: 100%; height: auto; display: block; border-radius: 14px; }
-@media (max-width: 640px) { .jr-story-video { flex-basis: 100%; max-width: 320px; margin: 0 auto; } }
+@media (max-width: 640px) { .jr-story-video { flex-basis: 100%; gap: 8px; } }
 .jr-story-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .jr-story-text .jr-lab { color: #5D1AFA; }
 .jr-story-text h2 { font-size: clamp(23px, 3vw, 34px); color: #1A0B45; line-height: 1.1; }
@@ -210,7 +213,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
 
 <section class="jr-facts jr-pad" aria-label="At a glance">
   <div class="jr-in">
-    <div class="jr-fact"><p class="jr-lab">Ages</p><p>5 to 12</p></div>
+    <div class="jr-fact"><p class="jr-lab">Ages</p><p>5 to 18</p></div>
     <div class="jr-fact"><p class="jr-lab">Group size</p><p data-group-size>8 to 30 children a session</p></div>
     <div class="jr-fact"><p class="jr-lab">Time</p><p>1 to 2 hours</p></div>
     <div class="jr-fact"><p class="jr-lab">Where</p><p>Your home, hall or school</p></div>
@@ -233,6 +236,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   <div class="jr-in jr-story">
     <div class="jr-story-pic jr-story-video">
       <video src="images/junior/abuja-popup.mp4" width="464" height="832" autoplay muted loop playsinline preload="metadata" aria-label="Stickers and patches laid out on the table at our Abuja pop-up"></video>
+      <video src="images/junior/abuja-popup-2.mp4" width="464" height="832" autoplay muted loop playsinline preload="metadata" aria-label="Children gathered round the patch bar table at our Abuja pop-up"></video>
     </div>
     <div class="jr-story-text">
       <p class="jr-lab">Tried and tested</p>
@@ -365,6 +369,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   <div class="jr-in jr-col" style="gap: 28px">
     <h2 class="jr-w jr-h2" id="shop"><span class="jr-s">Shop</span>ST Junior</h2>
     <ul class="jr-shop-grid" data-shop></ul>
+    <div class="jr-shop-more"><a class="jr-btn jr-btn-dark" href="st-junior.html">Go to S&amp;T Junior</a></div>
   </div>
 </section>
 
@@ -372,7 +377,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   <div class="jr-faq">
     <h2 class="jr-w jr-h2" id="faq"><span class="jr-s">Good</span>to know</h2>
     <div>
-      <details><summary>What ages is it for?</summary><p>Ages 5 to 12. Younger brothers and sisters can join in with a grown-up beside them.</p></details>
+      <details><summary>What ages is it for?</summary><p>Ages 5 to 18. Younger brothers and sisters can join in with a grown-up beside them.</p></details>
       <details><summary>Can children bring their own things to press?</summary><p>Yes. Cotton and denim work best: a jacket, a school bag or a plain tee. We check each item before pressing, and we may say no to fabrics that could melt.</p></details>
       <details><summary>How do we look after the patches?</summary><p>Wait 24 hours before the first wash, then wash cold and inside out. The care card says the same.</p></details>
       <details><summary>What if more children turn up on the day?</summary><p>We bring a few spare totes and patches. Extra children are charged at the same price per child.</p></details>
