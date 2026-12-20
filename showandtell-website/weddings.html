@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Show and Tell for Weddings</title>
-<meta name="description" content="Wedding planning with Show and Tell Co: digital invitations with RSVP, wedding and anniversary cards, bridal party totes and custom wedding design.">
+<meta name="description" content="The Show and Tell wedding shop: save the dates, invitations, day-of signs and menus, thank you cards and keepsakes, printed with your names, your colours and your kind of joke.">
 <link rel="canonical" href="https://showandtellco.shop/weddings.html">
 <!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
      If the domain ever changes, change https://showandtellco.shop here on every page. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Show and Tell Co">
 <meta property="og:title" content="Show and Tell for Weddings">
-<meta property="og:description" content="Wedding planning with Show and Tell Co: digital invitations with RSVP, wedding and anniversary cards, bridal party totes and custom wedding design.">
+<meta property="og:description" content="The Show and Tell wedding shop: save the dates, invitations, day-of signs and menus, thank you cards and keepsakes, printed with your names, your colours and your kind of joke.">
 <meta property="og:url" content="https://showandtellco.shop/weddings.html">
 <meta property="og:image" content="https://showandtellco.shop/images/share/share-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,394 +24,431 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/footer.css">
 <style>
-/* The Weddings page (Show and Tell for Weddings in the top bar). Products come from assets/catalog.js
-   through the lists in the script at the bottom (WD_LISTS). Everything else is written here. */
-.wd { --ink: #1A0B45; --violet: #5D1AFA; --wine: #4A0E22; --blush: #FBE3EC; --cream: #F7F1E8; --lime: #E4EE3F;
-  font-family: 'Jost', Helvetica, Arial, sans-serif; color: var(--ink); }
-.wd p { margin: 0; }
-.wd a { color: inherit; }
-.wd-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
-.wd-sec { padding: 56px 0 8px; scroll-margin-top: 70px; }
-.wd-h2 { margin: 0 0 6px; font-family: 'Archivo', Helvetica, Arial, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; }
-.wd-lead { margin: 0 0 24px !important; max-width: 640px; font-size: 17px; line-height: 1.5; color: #4A3F6B; }
-.wd-script { font-family: 'Pinyon Script', cursive; font-weight: 400; }
-.wd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 10px; background: var(--ink); color: #FFFFFF !important; font-weight: 600; font-size: 15px; text-decoration: none; }
-.wd-btn:hover { background: var(--violet); }
-.wd-btn.is-light { background: #FFFFFF; color: var(--ink) !important; border: 1.5px solid var(--ink); }
-.wd-btn.is-light:hover { background: var(--ink); color: #FFFFFF !important; }
-
-/* Breadcrumbs */
-.wd-crumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 16px 0; font-size: 14px; color: #6B6B68; }
-.wd-crumbs li + li::before { content: '›'; margin-right: 8px; }
-.wd-crumbs a { text-decoration: none; }
-.wd-crumbs a:hover { text-decoration: underline; }
-
-/* Hero: a photo panel with a cream text card on it */
-.wd-hero { position: relative; display: flex; align-items: center; min-height: 440px; border-radius: 20px; overflow: hidden; background: var(--wine); }
-.wd-hero-art { position: absolute; inset: 0 0 0 38%; display: flex; align-items: flex-end; justify-content: flex-end; gap: 0; }
-.wd-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.9; }
-.wd-hero-art::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--wine) 0%, rgba(74, 14, 34, 0) 45%); }
-.wd-hero-phones { position: relative; z-index: 2; width: min(300px, 34%); margin: 0 4% -8px 0; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35)); }
-.wd-hero-card { position: relative; z-index: 3; max-width: 440px; margin: 28px; padding: 30px 30px 28px; border-radius: 16px; background: var(--cream); display: flex; flex-direction: column; gap: 14px; }
-.wd-hero-card h1 { margin: 0; font-family: 'Archivo', Helvetica, Arial, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; }
-.wd-hero-card h1 span { display: block; font-family: 'Pinyon Script', cursive; font-stretch: normal; font-weight: 400; font-size: 0.85em; color: var(--violet); }
-.wd-hero-card p { font-size: 17px; line-height: 1.5; color: #4A3F6B; }
-.wd-hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-
-/* Jump links under the hero; they stay at the top while you scroll */
-.wd-tabs { position: sticky; top: 0; z-index: 20; margin-top: 20px; background: #FFFFFF; border-bottom: 1px solid #E6E6E3; }
-.wd-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
-.wd-tabs ul::-webkit-scrollbar { display: none; }
-.wd-tabs a { display: inline-flex; align-items: center; min-height: 52px; font-size: 15px; white-space: nowrap; text-decoration: none; color: #4A3F6B; border-bottom: 2px solid transparent; }
-.wd-tabs a:hover { color: var(--ink); }
-.wd-tabs a.is-on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
-
-/* Sliders: a row you can swipe, with arrow buttons on computers */
-.wd-slider { position: relative; }
-.wd-row { list-style: none; margin: 0; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.wd-row::-webkit-scrollbar { display: none; }
-.wd-row > li { scroll-snap-align: start; min-width: 0; }
-.wd-row.is-four { grid-auto-columns: calc((100% - 3 * 18px) / 4); }
-.wd-arrow { position: absolute; top: 38%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E6E6E3; background: #FFFFFF; box-shadow: 0 4px 14px rgba(26, 11, 69, 0.14); color: var(--ink); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.wd-arrow[data-dir="-1"] { left: -16px; }
-.wd-arrow[data-dir="1"] { right: -16px; }
-.wd-arrow[hidden] { display: none; }
-
-/* Category tiles */
-.wd-cat { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
-.wd-cat-img { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--blush); }
-.wd-cat-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
-.wd-cat-img.is-contain img { object-fit: contain; padding: 10%; box-sizing: border-box; }
-.wd-cat:hover .wd-cat-img img { transform: scale(1.04); }
-.wd-cat-name { font-size: 16px; font-weight: 600; }
-
-/* Product tiles */
-.wd-prod { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
-.wd-prod-img { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #F4F0FF; }
-.wd-prod-img img { width: 100%; height: 100%; display: block; object-fit: contain; padding: 12%; box-sizing: border-box; transition: transform 0.25s; }
-.wd-prod-img.is-cover img { object-fit: cover; padding: 0; }
-.wd-prod:hover .wd-prod-img img { transform: scale(1.04); }
-.wd-badge { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 4px 9px; border-radius: 6px; background: #B3122E; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-.wd-badge.is-new { background: var(--ink); }
-.wd-prod-kind { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--violet); }
-.wd-prod-name { font-size: 16px; font-weight: 600; line-height: 1.3; }
-.wd-prod-price { font-size: 15px; color: #3B2E6B; }
-
-/* Wedding extras */
-.wd-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 18px; }
-.wd-extra { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 16px; background: var(--cream); }
-.wd-extra-icon { width: 56px; height: 56px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: var(--violet); }
-.wd-extra h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.2; }
-.wd-extra p { font-size: 15px; line-height: 1.5; color: #4A3F6B; }
-.wd-soon { align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.wd-extra.is-help { background: var(--ink); color: #FFFFFF; }
-.wd-extra.is-help p { color: #E9E3FF; }
-.wd-extra.is-help .wd-btn { align-self: flex-start; margin-top: auto; background: var(--lime); color: var(--ink) !important; }
-.wd-extra.is-help .wd-btn:hover { background: #FFFFFF; }
-
-/* Invitation designs */
-.wd-theme { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
-.wd-theme-img { display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
-.wd-theme-img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6%; box-sizing: border-box; transition: transform 0.25s; }
-.wd-theme:hover .wd-theme-img img { transform: scale(1.04); }
-.wd-theme-name { font-size: 17px; font-weight: 600; }
-.wd-theme-note { font-size: 14px; line-height: 1.45; color: #4A3F6B; }
-.wd-theme-own { display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: var(--blush); }
-.wd-theme-own span { font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1; color: var(--wine); }
-
-/* Finishing touches: two big panels */
-.wd-touches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.wd-touch { position: relative; display: flex; align-items: flex-end; min-height: 320px; padding: 26px; border-radius: 18px; overflow: hidden; text-decoration: none; }
-.wd-touch { background: var(--wine); }
-.wd-touch + .wd-touch { background: var(--blush); }
-.wd-touch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 22px 22px 80px; box-sizing: border-box; transition: transform 0.3s; }
-.wd-touch:hover img { transform: scale(1.03); }
-.wd-touch .wd-btn { position: relative; z-index: 1; background: #FFFFFF; color: var(--ink) !important; }
-
-/* Why Show and Tell */
-.wd-why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.wd-why li { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 16px; border: 1px solid #E6E6E3; }
-.wd-why b { font-size: 18px; }
-.wd-why span { font-size: 15px; line-height: 1.5; color: #4A3F6B; }
-.wd-why .wd-why-num { font-family: 'Pinyon Script', cursive; font-size: 38px; line-height: 1; color: var(--violet); }
-
-/* Share yours */
-.wd-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 34px; border-radius: 20px; background: var(--violet); color: #FFFFFF; }
-.wd-share h2 { margin: 0; font-family: 'Archivo', Helvetica, Arial, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); }
-.wd-share h2 span { font-family: 'Pinyon Script', cursive; font-stretch: normal; font-weight: 400; font-size: 1.3em; color: var(--lime); }
-.wd-share p { max-width: 560px; margin-top: 6px !important; font-size: 16px; line-height: 1.5; color: #E9E3FF; }
-.wd-share .wd-btn { background: var(--lime); color: var(--ink) !important; }
-.wd-share .wd-btn:hover { background: #FFFFFF; }
-
-/* About text and questions */
-.wd-about { max-width: 860px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.65; color: #4A3F6B; }
-.wd-about h2 { margin: 0; font-size: 22px; color: var(--ink); }
-.wd-faq { max-width: 860px; border-top: 1px solid #E6E6E3; }
-.wd-faq details { border-bottom: 1px solid #E6E6E3; }
-.wd-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; }
-.wd-faq summary::-webkit-details-marker { display: none; }
-.wd-faq summary::after { content: '+'; font-size: 24px; font-weight: 400; }
-.wd-faq details[open] summary::after { content: '–'; }
-.wd-faq details p { padding: 0 0 20px; font-size: 16px; line-height: 1.6; color: #4A3F6B; }
-.wd-end { height: 80px; }
-
-@media (max-width: 1099px) {
-  .wd-row { grid-auto-columns: calc((100% - 2 * 16px) / 3.2); gap: 16px; }
-  .wd-row.is-four { grid-auto-columns: calc((100% - 2 * 16px) / 3); }
-  .wd-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wd-extra.is-help { grid-column: 1 / -1; }
-  .wd-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wd-arrow { display: none; }
+/* The wedding shop (Show and Tell for Weddings in the top bar). Layout from the "Wedding shop" design.
+   All the words, photos, prices and links live in WEDDING in the script at the bottom: change them there. */
+.ws { color: #1F1F1F; font-family: 'Jost', Helvetica, Arial, sans-serif; font-weight: 300; overflow-x: hidden; }
+.ws p { margin: 0; }
+.ws a { color: #1A0B45; }
+.ws a:hover { color: #5D1AFA; }
+.ws-edge { padding-left: 40px; padding-right: 40px; box-sizing: border-box; }
+.ws-in { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.ws-sec { padding-top: 64px; padding-bottom: 64px; }
+.ws-sec.is-tight { padding-top: 40px; padding-bottom: 40px; }
+.ws-wide { font-family: 'Archivo', Helvetica, Arial, sans-serif; font-weight: 800; font-stretch: 118%; font-variation-settings: "wdth" 118; text-transform: uppercase; letter-spacing: -0.01em; }
+.ws-script { font-family: 'Pinyon Script', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.ws-lockup { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; margin: 0; line-height: 1; font-size: 30px; color: #1A0B45; scroll-margin-top: 90px; }
+.ws-lockup .ws-script { font-size: 1.45em; line-height: 0.8; color: #5D1AFA; }
+.ws-g { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ws-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ws-g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ws-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.ws-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ws-tile { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: #1F1F1F !important; min-width: 0; }
+.ws-tile:hover .ws-ph img { transform: scale(1.03); }
+.ws-ph { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #F4F4F2; color: #6B6B68; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ws-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.ws-ph.is-contain { background: #F6F1E7; }
+.ws-ph.is-contain img { object-fit: contain; }
+.ws-ph.is-sq { aspect-ratio: 1 / 1; }
+.ws-ph.is-tall { aspect-ratio: 3 / 4; }
+.ws-ph.is-wide { aspect-ratio: 16 / 9; }
+.ws-ph-empty { padding: 0 12px; }
+.ws-flag { position: absolute; top: 14px; left: 16px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B68; }
+.ws-cap { flex: 1; padding: 14px 16px 18px; background: #F4F4F2; font-size: 15px; line-height: 1.2; color: #1A0B45; }
+.ws-meta { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 16px 18px; background: #F4F4F2; }
+.ws-meta > span:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ws-kind { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B68; }
+.ws-name { font-size: 15px; font-weight: 400; color: #1F1F1F; }
+.ws-price { font-size: 15px; font-weight: 400; white-space: nowrap; }
+.ws-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; text-align: center; }
+.ws .ws-btn-cream { background: #F6F1E7; color: #1A0B45; }
+.ws .ws-btn-cream:hover { background: #E4EE3F; color: #1A0B45; }
+.ws .ws-btn-outline { border: 2px solid #F6F1E7; color: #F6F1E7; }
+.ws .ws-btn-outline:hover { background: #F6F1E7; color: #1A0B45; }
+.ws .ws-btn-ink { background: #1A0B45; color: #F6F1E7; }
+.ws .ws-btn-ink:hover { background: #5D1AFA; color: #FFFFFF; }
+.ws-crumbs { padding-top: 14px; padding-bottom: 14px; font-size: 13px; color: #6B6B68; }
+.ws-crumbs a { color: #6B6B68 !important; }
+.ws-crumbs span { color: #1F1F1F; }
+.ws-hero { background: repeating-linear-gradient(90deg, #6B30FF 0 46px, #5D1AFA 46px 92px); padding-top: 64px; padding-bottom: 64px; }
+.ws-hero-in { max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+.ws-hero-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.ws-hero-kicker { font-size: 58px; line-height: 1; color: #E4EE3F; }
+.ws-hero h1 { margin: 0; font-size: clamp(38px, 5vw, 68px); line-height: 1; color: #FFFFFF; }
+.ws-hero-intro { max-width: 470px; font-size: 20px; line-height: 1.45; color: #FFFFFF; }
+.ws-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.ws-hero-pic { flex: 1 1 420px; min-width: 0; transform: rotate(2deg); }
+.ws-hero-pic .ws-ph { border-radius: 14px; box-shadow: 0 20px 40px rgba(26, 11, 69, 0.3); }
+.ws-pills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid #E6E6E3; }
+.ws .ws-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #1A0B45; color: #1A0B45; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
+.ws .ws-pill:hover { background: #E4EE3F; color: #1A0B45; }
+.ws-lead { max-width: 620px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #3A3A38; }
+.ws-extra { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; color: #1A0B45; }
+.ws-extra .ws-ph { width: 96px; border-radius: 14px; background: #FFFFFF; }
+.ws-extra h3 { margin: 0; font-size: 22px; line-height: 1.05; }
+.ws-extra p { font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ws-extra-link { margin-top: auto; color: #1A0B45 !important; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; min-height: 44px; display: inline-flex; align-items: center; }
+.ws-extra-soon { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #1A0B45; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ws-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 48px; color: #FFFFFF; border-radius: 14px; }
+.ws-detail-text { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.ws-detail h3 { margin: 0; display: flex; flex-direction: column; line-height: 0.95; }
+.ws-detail h3 .ws-script { font-size: 84px; line-height: 0.86; color: #E4EE3F; }
+.ws-detail h3 .ws-wide { font-size: clamp(26px, 2.5vw, 36px); }
+.ws-detail p { font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ws-detail-pic { flex: 1 1 200px; min-width: 0; transform: rotate(-4deg); }
+.ws-detail-pic .ws-ph { border-radius: 14px; }
+.ws-why { display: flex; flex-direction: column; gap: 10px; }
+.ws-why .ws-why-num { font-size: 34px; line-height: 1; color: #5D1AFA; }
+.ws-why h3 { margin: 0; font-size: 15px; line-height: 1.2; color: #1A0B45; }
+.ws-why p { font-size: 15px; line-height: 1.45; font-weight: 400; color: #4A3F6B; }
+.ws-review { background: repeating-linear-gradient(90deg, #F6F1E7 0 64px, #E4EE3F 64px 128px); padding-top: 64px; padding-bottom: 64px; }
+.ws-review-card { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; padding: 40px 28px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 20px 40px rgba(26, 11, 69, 0.18); }
+.ws-review-card .ws-script { font-size: 58px; line-height: 1; color: #5D1AFA; }
+.ws-quote { font-size: 20px; line-height: 1.45; font-weight: 400; color: #1A0B45; }
+.ws-who { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #6B6B68; }
+.ws-idea-cap { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 20px; background: #F4F4F2; }
+.ws-idea-cap .ws-name { font-size: 18px; font-weight: 500; }
+.ws-head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ws-head-row > a { font-size: 15px; font-weight: 500; }
+.ws-end { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.ws-made { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; padding: 40px; background: #1A0B45; color: #FFFFFF; border-radius: 14px; box-sizing: border-box; }
+.ws-made .ws-lockup { color: #FFFFFF; }
+.ws-made .ws-lockup .ws-script { color: #E4EE3F; }
+.ws-made p { font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ws-faqs { flex: 999 1 480px; min-width: 0; }
+.ws-faqs h2 { margin: 0 0 8px; font-size: 30px; line-height: 1; color: #1A0B45; scroll-margin-top: 90px; }
+.ws-faq { border-bottom: 1px solid #E6E6E3; }
+.ws-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; box-sizing: border-box; font-size: 18px; font-weight: 500; color: #1A0B45; cursor: pointer; list-style: none; }
+.ws-faq summary::-webkit-details-marker { display: none; }
+.ws-faq summary::after { content: "+"; font-size: 26px; font-weight: 300; color: #5D1AFA; }
+.ws-faq[open] summary::after { content: "\2212"; }
+.ws-faq p { padding: 0 0 22px; font-size: 16px; line-height: 1.6; font-weight: 400; color: #3A3A38; }
+.ws [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .ws-g4, .ws-g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-g3, .ws-g2 { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 700px) {
-  .wd-wrap { padding: 0 18px; }
-  .wd-hero { flex-direction: column; align-items: stretch; min-height: 0; }
-  .wd-hero-art { position: relative; inset: auto; height: 300px; }
-  .wd-hero-art::before { background: linear-gradient(0deg, var(--wine) 0%, rgba(74, 14, 34, 0) 50%); }
-  .wd-hero-phones { width: 46%; }
-  .wd-hero-card { margin: -40px 14px 14px; padding: 24px 20px; }
-  .wd-row, .wd-row.is-four { grid-auto-columns: 44%; gap: 14px; }
-  .wd-extras, .wd-touches, .wd-why { grid-template-columns: minmax(0, 1fr); }
-  .wd-touch { min-height: 240px; }
-  .wd-share { padding: 26px 22px; }
+@media (max-width: 640px) {
+  .ws-edge { padding-left: 16px; padding-right: 16px; }
+  .ws-lockup { font-size: 23px; }
+  .ws-sec { padding-top: 44px; padding-bottom: 44px; }
+  .ws-sec.is-tight { padding-top: 28px; padding-bottom: 28px; }
+  .ws-hero { padding-top: 40px; padding-bottom: 48px; }
+  .ws-hero-kicker { font-size: 46px; }
+  .ws-hero-intro { font-size: 18px; }
+  .ws-btns .ws-btn { flex: 1 1 100%; }
+  .ws-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ws-pills::-webkit-scrollbar { display: none; }
+  .ws-pill { flex: 0 0 auto; }
+  .ws-extra { padding: 24px; }
+  .ws-detail { padding: 32px 24px; }
+  .ws-detail h3 .ws-script { font-size: 68px; }
+  .ws-made { padding: 32px 24px; }
+  .ws-faqs h2 { font-size: 24px; }
+  .ws-faq summary { font-size: 16px; }
 }
 </style>
 </head>
 <body>
 <header><div id="site-header" data-page="weddings"></div></header>
 <script src="assets/header.js"></script>
-<main class="wd">
-<div class="wd-wrap">
-<nav aria-label="Breadcrumbs"><ol class="wd-crumbs"><li><a href="index.html">Home</a></li><li><a href="cards.html">Cards &amp; Invitations</a></li><li aria-current="page">Weddings</li></ol></nav>
+<main class="ws" id="wedding-shop">
 
-<section class="wd-hero" aria-labelledby="wd-title">
-<div class="wd-hero-art" aria-hidden="true">
-<img class="wd-hero-photo" src="images/invitations/luxe-black/couple-1.webp" alt="">
-<img class="wd-hero-phones" src="images/invitations/shop/luxe-wedding-tile.webp" alt="">
-</div>
-<div class="wd-hero-card">
-<h1 id="wd-title"><span>Show and Tell for</span>Weddings</h1>
-<p>Everything for the big day, the Show and Tell way: invitations your guests open on their phones, cards for the happy couple, totes for the bridal party and designs made just for you two.</p>
-<div class="wd-hero-btns">
-<a class="wd-btn" href="#invitation-designs">Digital invitations</a>
-<a class="wd-btn" href="cards.html?cat=Wedding">Wedding cards</a>
-<a class="wd-btn is-light" href="design-services.html?for=Event">Custom design</a>
-</div>
-</div>
-</section>
-</div>
+<nav aria-label="Breadcrumb" class="ws-crumbs ws-edge"><a href="index.html">Home</a> &nbsp;/&nbsp; <span>Wedding shop</span></nav>
 
-<nav class="wd-tabs" aria-label="On this page"><div class="wd-wrap"><ul>
-<li><a href="#shop-all">Shop all wedding</a></li>
-<li><a href="#bestsellers">Bestsellers</a></li>
-<li><a href="#wedding-extras">Wedding extras</a></li>
-<li><a href="#invitation-designs">Invitation designs</a></li>
-<li><a href="#new-arrivals">New arrivals</a></li>
-<li><a href="#custom-details">Custom details</a></li>
-</ul></div></nav>
-
-<div class="wd-wrap">
-<section class="wd-sec" id="shop-all" aria-labelledby="shop-all-h">
-<h2 class="wd-h2" id="shop-all-h">Shop all wedding</h2>
-<div class="wd-slider"><ul class="wd-row" data-cats></ul></div>
+<section class="ws-hero ws-edge">
+  <div class="ws-hero-in">
+    <div class="ws-hero-text">
+      <p class="ws-script ws-hero-kicker" data-t="hero.kicker"></p>
+      <h1 class="ws-wide" data-t="hero.title"></h1>
+      <p class="ws-hero-intro" data-t="hero.intro"></p>
+      <div class="ws-btns" data-hero-btns></div>
+    </div>
+    <div class="ws-hero-pic" data-hero-pic></div>
+  </div>
 </section>
 
-<section class="wd-sec" id="bestsellers" aria-labelledby="best-h">
-<h2 class="wd-h2" id="best-h">Bestsellers for the big day</h2>
-<p class="wd-lead">The ones couples and their guests keep coming back for.</p>
-<div class="wd-slider"><ul class="wd-row" data-list="bestsellers"></ul></div>
+<nav aria-label="On this page" class="ws-pills ws-edge">
+  <a href="#shop-all" class="ws-pill">Shop all wedding</a>
+  <a href="#bestsellers" class="ws-pill">Bestsellers</a>
+  <a href="#extras" class="ws-pill">Free wedding extras</a>
+  <a href="#themes" class="ws-pill" data-t="themesPill"></a>
+  <a href="#new" class="ws-pill">New arrivals</a>
+  <a href="#details" class="ws-pill">More custom details</a>
+</nav>
+
+<section class="ws-sec ws-edge"><div class="ws-in">
+  <h2 id="shop-all" class="ws-lockup"><span class="ws-script">Shop</span><span class="ws-wide">all wedding</span></h2>
+  <ul class="ws-g ws-g4" data-list="shopAll"></ul>
+</div></section>
+
+<section class="ws-sec is-tight ws-edge"><div class="ws-in">
+  <h2 id="bestsellers" class="ws-lockup"><span class="ws-script">Our</span><span class="ws-wide">bestsellers</span></h2>
+  <ul class="ws-g ws-g4" data-list="bestsellers"></ul>
+</div></section>
+
+<section class="ws-sec ws-edge"><div class="ws-in">
+  <h2 id="extras" class="ws-lockup"><span class="ws-script">Free</span><span class="ws-wide">wedding extras</span></h2>
+  <div class="ws-g ws-g3" data-extras></div>
+</div></section>
+
+<section class="ws-sec is-tight ws-edge"><div class="ws-in">
+  <h2 id="themes" class="ws-lockup"><span class="ws-script" data-t="themesYear"></span><span class="ws-wide">invite themes</span></h2>
+  <p class="ws-lead" data-t="themesIntro"></p>
+  <ul class="ws-g ws-g6" data-list="themes"></ul>
+</div></section>
+
+<section class="ws-sec is-tight ws-edge"><div class="ws-in">
+  <h2 id="new" class="ws-lockup"><span class="ws-script">New</span><span class="ws-wide">arrivals</span></h2>
+  <ul class="ws-g ws-g6" data-list="newArrivals"></ul>
+</div></section>
+
+<section class="ws-sec ws-edge"><div class="ws-in">
+  <h2 id="details" class="ws-lockup"><span class="ws-script">More</span><span class="ws-wide">custom details</span></h2>
+  <div class="ws-g ws-g2" data-details></div>
+</div></section>
+
+<section class="ws-sec ws-edge"><div class="ws-in">
+  <h2 id="why" class="ws-lockup"><span class="ws-script">Why</span><span class="ws-wide">Show and Tell</span></h2>
+  <div class="ws-g ws-g4" style="gap: 22px" data-why></div>
+</div></section>
+
+<section class="ws-review ws-edge" data-review hidden>
+  <div class="ws-review-card">
+    <p class="ws-script">Couples say</p>
+    <p class="ws-quote" data-review-quote></p>
+    <p class="ws-who" data-review-who></p>
+    <div class="ws-btns" style="justify-content: center" data-review-btns></div>
+  </div>
 </section>
 
-<section class="wd-sec" id="wedding-extras" aria-labelledby="extras-h">
-<h2 class="wd-h2" id="extras-h">Wedding extras, on us</h2>
-<p class="wd-lead">Free little tools to make planning easier. We’re building them now.</p>
-<div class="wd-extras">
-<div class="wd-extra">
-<span class="wd-extra-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg></span>
-<span class="wd-soon">Coming soon</span>
-<h3>Free QR code generator</h3>
-<p>Turn your RSVP, gift list, venue directions or wedding hashtag into a QR code you can print on cards, signs and favours.</p>
-</div>
-<div class="wd-extra">
-<span class="wd-extra-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 15.5l2-7 2.5 5 2.5-5 2 7"/></svg></span>
-<span class="wd-soon">Coming soon</span>
-<h3>Free monogram maker</h3>
-<p>Put your initials together in a monogram for your invitations, napkins, cake topper and thank-you cards.</p>
-</div>
-<div class="wd-extra is-help">
-<h3>Here to help, every step of the way</h3>
-<p>Not sure what you need? Tell us about your day and we’ll help you choose, match your colours and design anything that isn’t in the shop.</p>
-<a class="wd-btn" data-wa href="#">Chat with us on WhatsApp</a>
-</div>
-</div>
-</section>
+<section class="ws-sec ws-edge" data-ideas-sec><div class="ws-in">
+  <h2 id="ideas" class="ws-lockup"><span class="ws-script">Wedding</span><span class="ws-wide">ideas and advice</span></h2>
+  <ul class="ws-g ws-g3" data-list="ideas"></ul>
+</div></section>
 
-<section class="wd-sec" id="invitation-designs" aria-labelledby="designs-h">
-<h2 class="wd-h2" id="designs-h">Our invitation designs</h2>
-<p class="wd-lead">Digital invitations you send by link, with a countdown, directions, the order of the day and an RSVP form built in.</p>
-<div class="wd-slider"><ul class="wd-row is-four" data-themes></ul></div>
-</section>
+<section class="ws-sec is-tight ws-edge" data-social-sec><div class="ws-in">
+  <div class="ws-head-row">
+    <h2 id="social" class="ws-lockup"><span class="ws-script">Show</span><span class="ws-wide">us your day</span></h2>
+    <a href="https://www.instagram.com/showandtell.co/" target="_blank" rel="noopener">Tag @showandtell.co to be featured</a>
+  </div>
+  <ul class="ws-g ws-g6" data-social></ul>
+</div></section>
 
-<section class="wd-sec" id="new-arrivals" aria-labelledby="new-h">
-<h2 class="wd-h2" id="new-h">New for weddings</h2>
-<p class="wd-lead">Fresh cards and gifts for the couple, the bridal party and the guests.</p>
-<div class="wd-slider"><ul class="wd-row" data-list="new"></ul></div>
-</section>
+<section class="ws-sec ws-edge"><div class="ws-in">
+  <div class="ws-end">
+    <div class="ws-made">
+      <h2 id="design-services" class="ws-lockup"><span class="ws-script">Made</span><span class="ws-wide">just for you</span></h2>
+      <p data-t="made.text"></p>
+      <a class="ws-btn ws-btn-cream" data-made-btn></a>
+    </div>
+    <div class="ws-faqs">
+      <h2 id="faq" class="ws-wide">Wedding stationery questions</h2>
+      <div data-faqs></div>
+    </div>
+  </div>
+</div></section>
 
-<section class="wd-sec" id="custom-details" aria-labelledby="touch-h">
-<h2 class="wd-h2" id="touch-h">Custom finishing touches</h2>
-<p class="wd-lead">Make your day even more yours with pieces we design from scratch.</p>
-<div class="wd-touches">
-<a class="wd-touch" href="special-orders.html?occasion=Wedding"><img src="images/invitations/luxe/card-in-envelope.webp" alt="" loading="lazy"><span class="wd-btn">Custom wedding cards</span></a>
-<a class="wd-touch" href="design-services.html?service=Logo%20and%20branding&amp;for=Event"><img src="images/invitations/luxe/lilies.webp" alt="" loading="lazy"><span class="wd-btn">Wedding logos &amp; monograms</span></a>
-</div>
-</section>
-
-<section class="wd-sec" aria-labelledby="why-h">
-<h2 class="wd-h2" id="why-h">Why Show and Tell?</h2>
-<p class="wd-lead">Because your wedding should feel like the two of you.</p>
-<ul class="wd-why" style="padding: 0; margin: 0">
-<li><span class="wd-why-num">one</span><b>Made to be shared</b><span>Our invitations live on your guests’ phones, so they can open them, find the venue and RSVP in a few taps.</span></li>
-<li><span class="wd-why-num">two</span><b>Designs with a story</b><span>Hand-drawn, playful and full of the little details that make people smile.</span></li>
-<li><span class="wd-why-num">three</span><b>Made just for you</b><span>If you can’t find it in the shop, our design team can make it, from invitations to wedding logos.</span></li>
-<li><span class="wd-why-num">four</span><b>Real people to talk to</b><span>Message us on WhatsApp and the person who answers is the person who helps you.</span></li>
-</ul>
-</section>
-
-<section class="wd-sec" aria-labelledby="share-h">
-<div class="wd-share">
-<div>
-<h2 id="share-h">Made with <span>Show and Tell</span></h2>
-<p>We love seeing our invitations and cards at your celebrations. Post a photo and tag @showandtell.co for a chance to be featured.</p>
-</div>
-<a class="wd-btn" href="https://www.instagram.com/showandtell.co/" target="_blank" rel="noopener">Follow us on Instagram</a>
-</div>
-</section>
-
-<section class="wd-sec" aria-labelledby="about-h">
-<div class="wd-about">
-<h2 id="about-h">Wedding invitations, cards and design that feel like you</h2>
-<p>Whether you’ve just said yes or the big day is around the corner, Show and Tell has the pieces that bring your wedding together. Our digital invitations open on your guests’ phones with an animated envelope or photo booth, then hold everything they need on one page: the date and a live countdown, the venue with directions, the order of the day, your story, the dress code, your gift list and an RSVP form.</p>
-<p>For the couple themselves, there are our printed pun cards for weddings, engagements and anniversaries. For the bridal party, there are totes you design yourself with patches and prints. And for anything you can’t find in the shop, our Design Services team can create it with you, from custom invitations and save the dates to menus, signs and a monogram of your own.</p>
-</div>
-</section>
-
-<section class="wd-sec" aria-labelledby="faq-h">
-<h2 class="wd-h2" id="faq-h">Frequently asked questions</h2>
-<div class="wd-faq">
-<details><summary>How does a digital invitation work?</summary><p>You send it as a link, on WhatsApp, by email or anywhere else. Your guests tap it and the invitation opens on their phone, with all your wedding details on one page.</p></details>
-<details><summary>Can my guests RSVP on the invitation?</summary><p>Yes. Every digital invitation has an RSVP form built in, alongside the countdown, directions, order of the day, dress code and gift list.</p></details>
-<details><summary>Can I have an invitation designed just for us?</summary><p>Yes. Send a request through our <a href="special-orders.html?occasion=Wedding">custom cards form</a> and we’ll get back to you within a couple of days with ideas and a price.</p></details>
-<details><summary>Can you design other things for our wedding?</summary><p>Yes. Our <a href="design-services.html?for=Event">Design Services</a> cover wedding logos and monograms, menus, signs, favours, packaging and more. Tell us what you need and we’ll send ideas and a price.</p></details>
-<details><summary>What can I give the happy couple?</summary><p>Our <a href="cards.html?cat=Wedding">wedding cards</a> are a good start. Pair one with a tote you design yourself, a print or a set of patches for a gift they’ll actually use.</p></details>
-<details><summary>How do I order?</summary><p>Order online on each product page, or message us on WhatsApp and we’ll help you put it together.</p></details>
-</div>
-</section>
-<div class="wd-end"></div>
-</div>
 </main>
 
 <footer class="home-footer" id="site-footer"></footer>
 <script src="assets/footer.js"></script>
 
 <script src="assets/prices.js"></script>
-<script src="assets/catalog.js"></script>
 <script>
-// ---------- What goes in each row ----------
-// Product ids are the same as in COLLECTIONS in assets/catalog.js. Cards go by their number (card-10 is card no. 10), not the image name.
-var WD_LISTS = {
-  bestsellers: ['invite-luxe-wedding', 'card-10', 'invite-black-luxe-wedding', 'card-21', 'jean', 'card-22', 'card-15', 'earrings', 'card-20', 'logo-black'],
-  new: ['card-23', 'card-62', 'jean-hobo', 'card-37', 'pin', 'card-17', 'notebook', 'card-35']
+// ---------- The wedding shop: everything on the page ----------
+// img: a photo in images/ (e.g. 'images/weddings/napkins.webp'). Leave it '' and the tile shows "Photo coming soon".
+// href: where the tile goes. Leave it '' and it opens WhatsApp with a message about that item.
+// price: the "From" price, as text for now ('₦5,000'), or '' to leave it off.
+// fit: 'contain' shows the whole photo on a plain background instead of filling the tile (bg: '#4A0E22' picks its colour).
+var WEDDING = {
+  hero: {
+    kicker: 'Wedding shop',
+    title: 'Some vows you tell. Some you show.',
+    intro: 'Save the dates, invitations and everything for the day, printed with your names, your colours and your kind of joke.',
+    img: 'images/invitations/shop/luxe-wedding-tile.webp', fit: 'contain', bg: '#4A0E22',
+    buttons: [
+      { label: 'Shop 2027 designs', href: '#themes', style: 'cream' },
+      { label: 'See all invites', href: '#bestsellers', style: 'outline' },
+      { label: 'Get a free sample kit', href: '#extras', style: 'outline' }
+    ]
+  },
+  themesYear: '2027',
+  themesIntro: 'Six looks for the year, each one a full suite from save the date to thank you.',
+  shopAll: [
+    { name: 'Save the dates', img: '', href: '' },
+    { name: 'Invitation suites', img: '', href: '' },
+    { name: 'Ceremony and reception essentials', img: '', href: '' },
+    { name: 'Wedding signs', img: '', href: '' },
+    { name: 'Parties and showers', img: '', href: '' },
+    { name: 'Thank you cards', img: '', href: '' },
+    { name: 'Keepsakes', img: '', href: '' },
+    { name: 'Sample kit', img: '', href: '' }
+  ],
+  bestsellers: [
+    { name: 'Wedding invites', kind: 'Invitation', price: '', img: '', href: '', flag: 'Bestseller' },
+    { name: 'Save the date cards', kind: 'Card', price: '', img: '', href: '', flag: 'Bestseller' },
+    { name: 'Foam board signs', kind: 'Sign', price: '', img: '', href: '', flag: 'Bestseller' },
+    { name: 'Napkins', kind: 'Table', price: '', img: '', href: '', flag: 'Bestseller' },
+    { name: 'Itinerary cards', kind: 'Card', price: '', img: '', href: '' },
+    { name: 'Menu cards', kind: 'Table', price: '', img: '', href: '' },
+    { name: 'Bridal shower invites', kind: 'Invitation', price: '', img: '', href: '' },
+    { name: 'RSVP cards', kind: 'Card', price: '', img: '', href: '' },
+    { name: 'Thank you cards', kind: 'Card', price: '', img: '', href: '' },
+    { name: 'Enclosure cards', kind: 'Card', price: '', img: '', href: '' },
+    { name: 'Guest books', kind: 'Keepsake', price: '', img: '', href: '' },
+    { name: 'Wedding programmes', kind: 'Ceremony', price: '', img: '', href: '' }
+  ],
+  // soon: true shows "Coming soon" in place of the link.
+  extras: [
+    { name: 'Free sample kit', text: 'Feel the paper, see the print and check the colours before you order.', link: 'Order a sample kit', href: '', img: '', bg: '#F6F1E7', tilt: -1 },
+    { name: 'Free addressing', text: 'Send us your guest list and we print every name and address on the envelopes.', link: 'Add addressing', href: '', img: '', bg: '#E4EE3F', tilt: 0.8 },
+    { name: 'Free QR code', text: 'One scan takes guests to your RSVP page, gift list or directions.', link: 'Make a QR code', href: '', img: '', bg: '#FF8FCF', tilt: -0.6, soon: true }
+  ],
+  themes: [
+    { name: 'Owambe gold', img: '', href: '' },
+    { name: 'Garden party', img: '', href: '' },
+    { name: 'Old-school glamour', img: '', href: '' },
+    { name: 'Bold and graphic', img: '', href: '' },
+    { name: 'Hibiscus bloom', img: '', href: '' },
+    { name: 'Beach vows', img: '', href: '' }
+  ],
+  newArrivals: [
+    { name: 'Custom matches', kind: 'Favour', img: '', href: '', flag: 'New' },
+    { name: 'Letterpress invitations', kind: 'Invitation', img: '', href: '', flag: 'New' },
+    { name: 'Favour bags', kind: 'Favour', img: '', href: '', flag: 'New' },
+    { name: 'Wax seals', kind: 'Finishing touch', img: '', href: '', flag: 'New' },
+    { name: 'Guest books', kind: 'Keepsake', img: '', href: '', flag: 'New' },
+    { name: 'Party cups', kind: 'Party', img: '', href: '', flag: 'New' }
+  ],
+  details: [
+    { script: 'Gold', word: 'foil', text: 'Names, dates and borders pressed in gold foil that catches the light.', button: 'Shop gold foil invites', href: '', img: '', bg: '#1A0B45' },
+    { script: 'Your', word: 'monogram', text: 'Two initials, one mark, carried from the invitation to the napkins.', button: 'Shop monogram invites', href: '', img: '', bg: '#4A3F6B' }
+  ],
+  why: [
+    { title: 'Fair prices', text: 'You see the price for your quantity before you order.' },
+    { title: 'A design for every couple', text: 'Classic, bold, floral or funny, and every one comes as a matching suite.' },
+    { title: 'Real people to help', text: 'Message the team on WhatsApp for wording, colours and timings.' },
+    { title: 'Made by a small team', text: 'Designed and packed by hand in Abuja and Barcelona.' }
+  ],
+  // A real review from a couple. While quote is '', the whole section stays hidden.
+  review: {
+    quote: '',
+    who: '',
+    buttons: [
+      { label: 'Shop wedding invitations', href: '#bestsellers' },
+      { label: 'Shop RSVPs', href: '#bestsellers' }
+    ]
+  },
+  ideas: [
+    { name: 'The wedding planning guide', kind: 'Guide', img: '', href: '' },
+    { name: '2027 wedding trends', kind: 'Trends', img: '', href: '' },
+    { name: 'Find your colour palette', kind: 'Quiz', img: '', href: '' },
+    { name: 'The wedding stationery checklist', kind: 'Checklist', img: '', href: '' },
+    { name: 'Vintage invitation ideas', kind: 'Ideas', img: '', href: '' },
+    { name: 'What to write on a save the date', kind: 'Wording', img: '', href: '' }
+  ],
+  // Couples' photos from Instagram: just the image paths. While the list is empty, the section stays hidden.
+  social: [],
+  made: {
+    text: 'Have a monogram, a family crest or an idea on a napkin? Our designers can draw your suite from scratch or rework any design in the shop.',
+    button: 'Get in touch with our team',
+    href: 'design-services.html?for=Event'
+  },
+  faqs: [
+    { q: 'What counts as wedding stationery?', a: 'Everything printed for the wedding: save the dates, invitations and RSVP cards before the day, programmes, menus, signs and place cards on the day, and thank you cards after it.' },
+    { q: 'What should we write on the invitations?', a: 'Who is hosting, both your names, the date and time, the venue, the dress code and how to reply. Put directions, the gift list and the weekend plan on an enclosure card or behind a QR code.' },
+    { q: 'Do all the pieces have to match?', a: 'No, but one design family makes the whole day feel planned. Every design here comes as a suite, so the invitation, the menu and the thank you card can share a look.' },
+    { q: 'Which pieces do we really need?', a: 'An invitation and a way to reply. Save the dates help when guests are travelling, and a programme, a menu and a welcome sign cover most ceremonies and receptions.' },
+    { q: 'When should we order and send everything?', a: 'A common plan is save the dates six to eight months ahead and invitations about eight weeks ahead, earlier if guests are flying in. Order day-of pieces once the guest list is final.' },
+    { q: 'How do orders arrive?', a: 'Everything is packed by hand. Once your order is ready, we message you on WhatsApp to arrange delivery or pickup.' }
+  ]
 };
-var WD_CATS = [
-  { name: 'Digital invitations', href: '#invitation-designs', img: 'images/invitations/shop/luxe-wedding-tile.webp', contain: true, bg: '#4A0E22' },
-  { name: 'Wedding cards', href: 'cards.html?cat=Wedding', img: 'images/cards/card-12.jpg' },
-  { name: 'Anniversary cards', href: 'cards.html?cat=Anniversary', img: 'images/cards/card-15.jpg' },
-  { name: 'Thank you cards', href: 'cards.html?cat=Thank%20you%20%26%20congrats', img: 'images/cards/card-35.jpg' },
-  { name: 'Custom wedding cards', href: 'special-orders.html?occasion=Wedding', img: 'images/invitations/luxe/card-in-envelope.webp' },
-  { name: 'Bridal party totes', href: 'build-your-tote.html', img: 'images/totes/jean-bag.webp', contain: true },
-  { name: 'Earrings &amp; pins', href: 'earrings.html', img: 'images/earrings/earrings-wall.webp' },
-  { name: 'Gift wrapping', href: 'gift-wrapping.html', img: 'images/totes/logo-tote-black.webp', contain: true },
-  { name: 'Wedding design', href: 'design-services.html?for=Event', img: 'images/invitations/luxe/lilies.webp' }
-];
+// ---------- End of the wedding shop ----------
 
 (function () {
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  function prodTile(it) {
-    var sale = it.priceKey && wasFor(it.priceKey) != null, isNew = it.kind && /^New/.test(it.kind);
-    return '<li><a class="wd-prod" href="' + esc(it.href) + '">'
-      + '<span class="wd-prod-img' + (it.fit === 'cover' ? ' is-cover' : '') + '">'
-      + (sale ? '<span class="wd-badge">Sale</span>' : '')
-      + '<img src="' + esc(imgAt(it.img, 500)) + '" alt="" loading="lazy"></span>'
-      + '<span class="wd-prod-kind">' + esc(it.kind) + '</span>'
-      + '<span class="wd-prod-name">' + esc(it.name) + '</span>'
-      + '<span class="wd-prod-price">' + tilePrice(it) + '</span></a></li>';
+  var W = WEDDING;
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function get(path) { return path.split('.').reduce(function (o, k) { return o && o[k]; }, W); }
+  function wa(name) {
+    var num = typeof WHATSAPP_NUMBER === 'string' ? WHATSAPP_NUMBER : '2347057776753';
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent("Hi Show and Tell! I'd like to ask about " + name.toLowerCase() + ' for our wedding.');
   }
-  function drawLists() {
-    document.querySelectorAll('[data-list]').forEach(function (ul) {
-      ul.innerHTML = catalogItems(WD_LISTS[ul.getAttribute('data-list')] || []).map(prodTile).join('');
-    });
-    document.querySelector('[data-themes]').innerHTML = INVITATIONS.filter(function (v) { return v.occasion === 'Wedding'; }).map(function (v, i) {
-      return '<li><a class="wd-theme" href="digital-invitation.html?design=' + esc(v.id) + '">'
-        + '<span class="wd-theme-img" style="background: ' + (i % 2 ? '#1F1F1F' : '#4A0E22') + '"><img src="' + esc(v.img) + '" alt="" loading="lazy"></span>'
-        + '<span class="wd-theme-name">' + esc(v.name) + '</span>'
-        + '<span class="wd-theme-note">' + esc(v.tagline) + '</span>'
-        + '<span class="wd-prod-price">' + priceHtml(v.priceKey) + '</span></a></li>';
-    }).join('')
-      + '<li><a class="wd-theme" href="special-orders.html?occasion=Wedding&amp;format=Digital">'
-      + '<span class="wd-theme-img wd-theme-own"><span>Your own design</span></span>'
-      + '<span class="wd-theme-name">Made just for you two</span>'
-      + '<span class="wd-theme-note">Tell us your colours, story and style, and we’ll design an invitation that’s only yours.</span></a></li>';
-    sliders();
+  function link(it) {
+    var h = it.href || wa(it.name);
+    return 'href="' + esc(h) + '"' + (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '');
   }
-  document.querySelector('[data-cats]').innerHTML = WD_CATS.map(function (c) {
-    return '<li><a class="wd-cat" href="' + esc(c.href) + '"><span class="wd-cat-img' + (c.contain ? ' is-contain' : '') + '"' + (c.bg ? ' style="background: ' + c.bg + '"' : '') + '>'
-      + '<img src="' + esc(imgAt(c.img, 400)) + '" alt="" loading="lazy"></span><span class="wd-cat-name">' + c.name + '</span></a></li>';
+  function pic(it, shape) {
+    var cls = 'ws-ph' + (shape ? ' ' + shape : '') + (it.fit === 'contain' ? ' is-contain' : '');
+    var inner = it.img
+      ? '<img src="' + esc(typeof imgAt === 'function' ? imgAt(it.img, 800) : it.img) + '" alt="" loading="lazy">'
+      : '<span class="ws-ph-empty">Photo coming soon</span>';
+    return '<div class="' + cls + '"' + (it.bg && it.img ? ' style="background: ' + esc(it.bg) + '"' : '') + '>' + inner + (it.flag ? '<span class="ws-flag">' + esc(it.flag) + '</span>' : '') + '</div>';
+  }
+  function meta(it, withPrice) {
+    return '<span class="ws-meta"><span>' + (it.kind ? '<span class="ws-kind">' + esc(it.kind) + '</span>' : '')
+      + '<span class="ws-name">' + esc(it.name) + '</span></span>'
+      + (withPrice && it.price ? '<span class="ws-price">From ' + esc(it.price) + '</span>' : '') + '</span>';
+  }
+  var TILES = {
+    shopAll: function (it) { return pic(it) + '<span class="ws-cap ws-wide">' + esc(it.name) + '</span>'; },
+    bestsellers: function (it) { return pic(it, 'is-sq') + meta(it, true); },
+    themes: function (it) { return pic(it, 'is-tall') + '<span class="ws-cap ws-name" style="padding: 12px 16px 16px">' + esc(it.name) + '</span>'; },
+    newArrivals: function (it) { return pic(it, 'is-sq') + meta(it, true); },
+    ideas: function (it) { return pic(it, 'is-wide') + '<span class="ws-idea-cap"><span class="ws-kind">' + esc(it.kind) + '</span><span class="ws-name">' + esc(it.name) + '</span></span>'; }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-list]'), function (ul) {
+    var key = ul.getAttribute('data-list'), list = W[key] || [];
+    ul.innerHTML = list.map(function (it) { return '<li><a class="ws-tile" ' + link(it) + '>' + TILES[key](it) + '</a></li>'; }).join('');
+  });
+  // Ideas without a link yet are not real articles: hide the section until at least one has one.
+  if (!W.ideas.some(function (i) { return i.href; })) document.querySelector('[data-ideas-sec]').hidden = true;
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = get(el.getAttribute('data-t')) || ''; });
+  document.querySelector('[data-t="themesPill"]').textContent = W.themesYear + ' invite themes';
+
+  document.querySelector('[data-hero-btns]').innerHTML = W.hero.buttons.map(function (b) {
+    return '<a class="ws-btn ws-btn-' + esc(b.style) + '" href="' + esc(b.href) + '">' + esc(b.label) + '</a>';
+  }).join('');
+  document.querySelector('[data-hero-pic]').innerHTML = pic({ img: W.hero.img, fit: W.hero.fit, bg: W.hero.bg }).replace(' loading="lazy"', ' fetchpriority="high"');
+
+  document.querySelector('[data-extras]').innerHTML = W.extras.map(function (e) {
+    return '<div class="ws-extra" style="background: ' + esc(e.bg) + '; transform: rotate(' + Number(e.tilt || 0) + 'deg)">'
+      + pic({ img: e.img }, 'is-sq') + '<h3 class="ws-wide">' + esc(e.name) + '</h3><p>' + esc(e.text) + '</p>'
+      + (e.soon ? '<span class="ws-extra-soon">Coming soon</span>' : '<a class="ws-extra-link" ' + link({ href: e.href, name: e.name }) + '>' + esc(e.link) + '</a>')
+      + '</div>';
   }).join('');
 
-  // Arrow buttons beside each row, shown only when the row is wider than the page
-  function sliders() {
-    document.querySelectorAll('.wd-slider').forEach(function (box) {
-      var row = box.querySelector('.wd-row');
-      if (!box.querySelector('.wd-arrow')) {
-        [-1, 1].forEach(function (d) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'wd-arrow'; b.setAttribute('data-dir', d);
-          b.setAttribute('aria-label', d < 0 ? 'Scroll back' : 'Scroll forward');
-          b.textContent = d < 0 ? '‹' : '›';
-          b.addEventListener('click', function () { row.scrollBy({ left: d * row.clientWidth * 0.8, behavior: 'smooth' }); });
-          box.appendChild(b);
-        });
-        row.addEventListener('scroll', update, { passive: true });
-      }
-      function update() {
-        var a = box.querySelectorAll('.wd-arrow');
-        a[0].hidden = row.scrollLeft < 8;
-        a[1].hidden = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
-      }
-      update();
-    });
-  }
-  window.addEventListener('resize', sliders);
-  window.addEventListener('regionchange', drawLists);
-  drawLists();
+  document.querySelector('[data-details]').innerHTML = W.details.map(function (d) {
+    return '<div class="ws-detail" style="background: ' + esc(d.bg) + '"><div class="ws-detail-text">'
+      + '<h3><span class="ws-script">' + esc(d.script) + '</span><span class="ws-wide">' + esc(d.word) + '</span></h3>'
+      + '<p>' + esc(d.text) + '</p><a class="ws-btn ws-btn-cream" ' + link({ href: d.href, name: d.word + ' invitations' }) + '>' + esc(d.button) + '</a></div>'
+      + '<div class="ws-detail-pic">' + pic({ img: d.img }, 'is-sq') + '</div></div>';
+  }).join('');
 
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Show and Tell, I’m planning a wedding and would love some help.');
-    a.target = '_blank'; a.rel = 'noopener';
-  });
+  document.querySelector('[data-why]').innerHTML = W.why.map(function (w, i) {
+    return '<div class="ws-why"><p class="ws-wide ws-why-num">' + (i < 9 ? '0' : '') + (i + 1) + '</p><h3 class="ws-wide">' + esc(w.title) + '</h3><p>' + esc(w.text) + '</p></div>';
+  }).join('');
 
-  // Underline the jump link for the section you're looking at
-  var tabs = [].slice.call(document.querySelectorAll('.wd-tabs a'));
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        tabs.forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('href') === '#' + e.target.id); });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    tabs.forEach(function (t) { var s = document.querySelector(t.getAttribute('href')); if (s) io.observe(s); });
+  if (W.review.quote) {
+    document.querySelector('[data-review]').hidden = false;
+    document.querySelector('[data-review-quote]').textContent = W.review.quote;
+    document.querySelector('[data-review-who]').textContent = W.review.who;
+    document.querySelector('[data-review-btns]').innerHTML = W.review.buttons.map(function (b) {
+      return '<a class="ws-btn ws-btn-ink" href="' + esc(b.href) + '">' + esc(b.label) + '</a>';
+    }).join('');
   }
+
+  if (W.social.length) {
+    document.querySelector('[data-social]').innerHTML = W.social.map(function (src) { return '<li>' + pic({ img: src }, 'is-sq') + '</li>'; }).join('');
+  } else document.querySelector('[data-social-sec]').hidden = true;
+
+  var mb = document.querySelector('[data-made-btn]');
+  mb.textContent = W.made.button; mb.setAttribute('href', W.made.href);
+
+  document.querySelector('[data-faqs]').innerHTML = W.faqs.map(function (f) {
+    return '<details class="ws-faq"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+  }).join('');
 })();
 </script>
 <script src="assets/menu.js"></script>
