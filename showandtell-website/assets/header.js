@@ -1,5 +1,5 @@
-// The site header on every page: the scrolling announcement bar, then the
-// currency switch, logo and search on one row, and the menu underneath.
+// The site header on every page: a thin grey bar of audience links (TOP_LINKS), then the
+// currency switch, logo and search on one row, the menu underneath, and the scrolling announcements last.
 // Edit ANNOUNCEMENTS or NAV to change them everywhere. Each page has
 // <div id="site-header" data-page="..."></div> followed by this script;
 // data-page matches an item's page so it shows as the current one.
@@ -42,6 +42,13 @@ function imgAt(src, width) {
   if (!src || IMG_LOCAL || /^(https?:|data:|\/\/)/.test(src)) return src;
   return '/.netlify/images?url=' + encodeURIComponent('/' + src.replace(/^\//, '')) + '&w=' + width;
 }
+
+// The thin grey bar above everything: one link for each audience. short is the label on phones.
+var TOP_LINKS = [
+  { page: 'weddings', label: 'Show and Tell for Weddings', short: 'For Weddings', href: 'weddings.html' },
+  { page: 'corporate-gifting', label: 'Show and Tell for Business', short: 'For Business', href: 'corporate-gifting.html' },
+  { page: 'junior', label: 'Show and Tell for Kids', short: 'For Kids', href: 'junior.html' }
+];
 
 // Each item: page (matches data-page), label, href, optional children (the drop-down),
 // optional pages (more data-page values that count as this item), optional sale: true (shown in red).
@@ -125,15 +132,24 @@ var NAV = [
       + '</ul></li>';
   }).join('');
 
+  var topbar = '<nav class="top-links" aria-label="Show and Tell for"><ul>'
+    + TOP_LINKS.map(function (t) {
+      return '<li><a href="' + esc(t.href) + '"' + (t.page === current ? ' aria-current="page"' : '') + '>' + '<span class="top-long">' + esc(t.label) + '</span><span class="top-short">' + esc(t.short) + '</span>' + '</a></li>';
+    }).join('') + '</ul></nav>';
+
   host.className = 'site-bar';
-  host.innerHTML = announce
+  // Order: the grey audience bar, the logo row and menu, then the scrolling announcements.
+  host.innerHTML = topbar
     + '<div class="site-nav"><div class="nav-top">'
     + '<div class="nav-left">'
     + '<button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-links">'
     + icon('<path class="menu-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-x" d="M6 6l12 12M18 6L6 18"/>', 22) + '</button>'
     + regionSwitch('region-desktop')
     + '</div>'
-    + '<a class="nav-logo" href="index.html" aria-label="Show and Tell Co home"><img src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="299" height="42"></a>'
+    + '<a class="nav-logo" href="index.html" aria-label="Show and Tell Co home">'
+    // The wide logo on computers, the stacked one on tablets and phones (see .nav-logo in assets/site.css).
+    + '<picture><source media="(max-width: 1099px)" srcset="images/brand/logo-stacked-violet.png" width="173" height="136">'
+    + '<img src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="299" height="42"></picture></a>'
     + '<div class="nav-right">'
     + '<a class="nav-help" href="https://wa.me/' + esc(HELP_WHATSAPP) + '" target="_blank" rel="noopener" aria-label="Do you need help? Message us on WhatsApp at ' + esc(HELP_PHONE) + '">' + icon('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.4-2.6 3.9"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/>', 22)
     + '<span class="nav-help-text" aria-hidden="true"><span class="nav-help-q">Do you need help?</span><span class="nav-help-num">' + esc(HELP_PHONE) + '</span></span></a>'
@@ -143,5 +159,6 @@ var NAV = [
     + '<a class="nav-icon nav-portal" href="portal.html" aria-label="Staff portal" title="Staff portal">' + portalIcon + '</a></div>'
     + '</div>'
     + '<nav id="site-links" class="site-links" aria-label="Main"><ul>' + items + '</ul>' + regionSwitch('region-mobile')
-    + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>';
+    + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>'
+    + announce;
 })();

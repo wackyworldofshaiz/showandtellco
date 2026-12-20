@@ -531,6 +531,19 @@ var COLLECTIONS = {
     filters: true,
     items: ['all-designs']
   },
+  'weddings': {
+    // Show and Tell for Weddings (top grey bar). The custom-order banner under the products is in weddings.html.
+    title: 'Weddings',
+    kicker: 'Show and Tell for',           // the script line above the title in the banner
+    intro: 'Cards for the happy couple, digital invitations for the big day, and custom designs for everything in between.',
+    colour: '#FFC9E8',
+    sections: [
+      { id: 'invitations', title: 'Digital invitations', note: 'Send them on WhatsApp or by email, with your names, date and venue.',
+        items: ['invite-luxe-wedding', 'invite-black-luxe-wedding'] },
+      { id: 'cards', title: 'Wedding cards', note: 'For the newlyweds, the engaged and the anniversaries.',
+        items: CARDS.filter(function (c) { return c.cat === 'Wedding'; }).map(function (c) { return 'card-' + c.no; }) }
+    ]
+  },
   'sales': {
     // Fills itself: every product whose price has an old price in SALE.was (assets/prices.js).
     // Put something on sale there and it appears here; take it off and it goes.
