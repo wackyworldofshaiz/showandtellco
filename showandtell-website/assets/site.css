@@ -41,6 +41,8 @@ img { max-width: 100%; }
 .site-links a { display: inline-block; padding: 4px 0; border-bottom: 1px solid transparent; color: #1F1F1F; font-size: 14px; font-weight: 400; text-decoration: none; }
 .site-links a:hover { border-bottom-color: #1F1F1F; color: #1F1F1F; }
 .site-links a[aria-current="page"] { border-bottom-color: #5D1AFA; color: #5D1AFA; }
+.site-links .nav-sale > a, .site-links .nav-sale > a:hover, .site-links .nav-sale > a[aria-current="page"] { color: #B3122E; }
+.site-links .nav-sale > a:hover, .site-links .nav-sale > a[aria-current="page"] { border-bottom-color: #B3122E; }
 .nav-drop { position: relative; display: flex; align-items: center; gap: 2px; }
 .drop-btn { display: inline-flex; padding: 4px 2px; border: 0; background: none; color: inherit; cursor: pointer; }
 .drop-btn svg { transition: transform 0.15s; }

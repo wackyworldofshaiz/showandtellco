@@ -3,7 +3,7 @@
 // Edit ANNOUNCEMENTS or NAV to change them everywhere. Each page has
 // <div id="site-header" data-page="..."></div> followed by this script;
 // data-page matches an item's page so it shows as the current one.
-// Bestsellers and Collectibles are off the menu for now; their pages still work if linked.
+// Bestsellers, Collectibles, the Holiday Gift Guide and All products are off the menu for now; their pages still work if linked.
 
 // Prices go in as <span data-price="..."></span> and assets/prices.js fills them in NGN or EUR.
 var ANNOUNCEMENTS = [
@@ -43,39 +43,48 @@ function imgAt(src, width) {
   return '/.netlify/images?url=' + encodeURIComponent('/' + src.replace(/^\//, '')) + '&w=' + width;
 }
 
+// Each item: page (matches data-page), label, href, optional children (the drop-down),
+// optional pages (more data-page values that count as this item), optional sale: true (shown in red).
+// The Holiday Gift Guide is off the menu for now; holiday-gift-guide.html still works if linked.
+// All products is off the bar too: the search icon opens it.
 var NAV = [
-  { page: 'stationery', label: 'Stationery', href: 'stationery.html', children: [
-    { label: 'Stickers', href: 'stickers.html' },
-    { label: 'Sketchbooks', href: 'sketchbooks.html' },
-    { label: 'Notebooks', href: 'notebooks.html' }
-  ] },
-  { page: 'cards', label: 'Cards', href: 'cards.html', children: [
+  { page: 'sales', label: 'Sales', href: 'sales.html', sale: true },
+  { page: 'cards', label: 'Cards & Invitations', href: 'cards.html', children: [
     { label: 'Physical cards', href: 'cards.html' },
     { label: 'Digital cards', href: 'send-a-card.html' },
     { label: 'Digital invitations', href: 'digital-invitations.html' }
   ] },
-  { page: 'totes', label: 'Tote bags', href: 'build-your-tote.html' },
-  { page: 'designs', label: 'Accessories', href: 'patches.html', children: [
+  { page: 'stationery', label: 'Stationery & Stickers', href: 'stationery.html', children: [
+    { label: 'Stickers', href: 'stickers.html' },
+    { label: 'Sketchbooks', href: 'sketchbooks.html' },
+    { label: 'Notebooks', href: 'notebooks.html' }
+  ] },
+  { page: 'totes', pages: ['story-kits'], label: 'Totes & Story Kits', href: 'build-your-tote.html', children: [
+    { label: 'Build your tote', href: 'build-your-tote.html' },
+    { label: 'Story Kits', href: 'story-kit.html' }
+  ] },
+  { page: 'designs', label: 'Prints, Patches & Pins', href: 'patches.html', children: [
     // ?type= opens the designs page already filtered to that type.
     { label: 'Prints', href: 'patches.html?type=print' },
     { label: 'Patches', href: 'patches.html?type=patch' },
     { label: 'Pins', href: 'pins.html' },
-    { label: 'Earrings', href: 'earrings.html' }    // coming soon: back to patches.html?type=pin once PATCHES has pins
+    { label: 'Earrings', href: 'earrings.html' }
   ] },
-  { page: 'games', label: 'Games', href: 'games.html' },
-  { page: 'story-kits', label: 'Story Kits', href: 'story-kit.html' },
+  { page: 'games', pages: ['play'], label: 'Games & Puzzles', href: 'games.html', children: [
+    { label: 'Puzzles', href: 'puzzle.html' },
+    { label: 'All games', href: 'games.html' },
+    { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
+  ] },
   { page: 'junior', label: 'ST Junior', href: 'junior.html' },
-  { page: 'holiday-gift-guide', label: 'Holiday Gift Guide', href: 'holiday-gift-guide.html', children: [
-    // These match the sections in COLLECTIONS in assets/catalog.js.
-    { label: 'For her', href: 'holiday-gift-guide.html#for-her' },
-    { label: 'For him', href: 'holiday-gift-guide.html#for-him' },
-    { label: 'For the foodie', href: 'holiday-gift-guide.html#for-the-foodie' },
-    { label: 'For kids', href: 'holiday-gift-guide.html#for-kids' },
-    { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' },
-    { label: 'Gift wrapping', href: 'gift-wrapping.html' }
+  { page: 'gifting', pages: ['corporate-gifting', 'popup'], label: 'Gifting & Pop-ups', href: 'corporate-gifting.html', children: [
+    { label: 'Gift wrapping', href: 'gift-wrapping.html' },
+    { label: 'Corporate gifting', href: 'corporate-gifting.html' },
+    { label: 'Pop-up spots', href: 'popup.html' }
   ] },
-  { page: 'all-products', label: 'All products', href: 'all-products.html' },
-  { page: 'play', label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html', children: [
+    { label: 'Custom design', href: 'design-services.html' },
+    { label: 'Custom cards & invitations', href: 'special-orders.html' }
+  ] }
   // About us and FAQ are in the footer.
 ];
 
@@ -103,11 +112,13 @@ var NAV = [
     + '</div></div>';
 
   var items = NAV.map(function (n, i) {
-    var cur = n.page === current ? ' aria-current="page"' : '';
+    var on = n.page === current || (n.pages || []).indexOf(current) >= 0;
+    var cur = on ? ' aria-current="page"' : '';
     var link = '<a href="' + esc(n.href) + '"' + cur + '>' + esc(n.label) + '</a>';
-    if (!n.children) return '<li>' + link + '</li>';
+    var liCls = n.sale ? ' class="nav-sale"' : '';
+    if (!n.children) return '<li' + liCls + '>' + link + '</li>';
     var panelId = 'nav-drop-' + i;
-    return '<li class="nav-drop">' + link
+    return '<li class="nav-drop' + (n.sale ? ' nav-sale' : '') + '">' + link
       + '<button type="button" class="drop-btn" aria-expanded="false" aria-controls="' + panelId + '" aria-label="' + esc(n.label) + ' sections">' + chevron + '</button>'
       + '<ul class="drop-panel" id="' + panelId + '">'
       + n.children.map(function (c) { return '<li><a href="' + esc(c.href) + '">' + esc(c.label) + '</a></li>'; }).join('')

@@ -531,6 +531,18 @@ var COLLECTIONS = {
     filters: true,
     items: ['all-designs']
   },
+  'sales': {
+    // Fills itself: every product whose price has an old price in SALE.was (assets/prices.js).
+    // Put something on sale there and it appears here; take it off and it goes.
+    title: 'Sales',
+    kicker: 'Shop the',           // the script line above the title in the banner
+    intro: 'Everything on sale right now, while it lasts.',
+    colour: '#FFC9E8',
+    onSale: true,
+    emptyTitle: 'No sales right now',
+    emptyText: 'Nothing is on sale at the moment. Check back soon, or have a look at what’s new.',
+    fallback: ['kit-danfo-days', 'puzzle-lagos-traffic', 'card-47', 'p31']
+  },
   'all-products': {
     title: 'All products',
     kicker: 'Shop',           // the script line above the title in the banner
