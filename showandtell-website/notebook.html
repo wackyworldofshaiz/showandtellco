@@ -192,8 +192,8 @@ var MAX_QTY = 10;
               ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'
               : price == null
                 ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
-                : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
-                + '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
+                : '<button type="button" class="btn pz-order" data-buy>Add to cart · ' + esc(money(price * state.qty)) + '</button>'
+                + '<p class="pz-hint">Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
       +     '<div class="pz-acc">'
       +       '<details open><summary>Description</summary><div class="pz-acc-body"><p>' + esc(nb.desc) + '</p></div></details>'
       +       '<details><summary>Picking your design</summary><div class="pz-acc-body"><p>After you pay, we message you on WhatsApp with photos of the designs we have right now. Reply with the ones you like, and we get them ready.</p><p>Buying more than one? You can pick a different design for each.</p></div></details>'
@@ -216,7 +216,7 @@ var MAX_QTY = 10;
         order: { item: 'notebook', qty: state.qty, gift: state.gift },
         title: 'Slim notebook',
         sub: (state.qty === 1 ? '1 notebook' : state.qty + ' notebooks') + ', design picked with us on WhatsApp' + (state.gift ? ', with a gift note' : ''),
-        total: money(priceFor(nb.priceKey) * state.qty)
+        total: money(priceFor(nb.priceKey) * state.qty), img: nb.gallery[0].src
       });
       return;
     }

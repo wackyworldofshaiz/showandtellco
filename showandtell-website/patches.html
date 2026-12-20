@@ -194,8 +194,8 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ soldAlone }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ buy }}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Buy the {{ typeWord }} only · {{ totalShort }}</button>
-<p style="margin: 0; font-size: 14px; text-align: center; color: #3B2E6B">Pay securely with Flutterwave. Or <a href="{{ waLink }}" target="_blank" rel="noopener" style="color: #5D1AFA; font-weight: 700">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>
+<button type="button" onClick="{{ buy }}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Add the {{ typeWord }} to cart · {{ totalShort }}</button>
+<p style="margin: 0; font-size: 14px; text-align: center; color: #3B2E6B">Add it, keep shopping, then pay for everything at once. Or <a href="{{ waLink }}" target="_blank" rel="noopener" style="color: #5D1AFA; font-weight: 700">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>
 </sc-if>
 <sc-if value="{{ shopClosed }}" hint-placeholder-val="{{ true }}">
 <span aria-disabled="true" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #E6E6E3; color: #6B6B68; font-size: 17px; font-weight: 700; cursor: not-allowed">{{ soonLabel }}</span>
@@ -505,7 +505,7 @@ class Component extends DCLogic {
         if (type !== 'patch') { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg), '_blank', 'noopener'); return; }
         openCheckout({
           order: { item: 'patch', design: p0.id, qty: st.qty },
-          title: p0.name + ' patch', sub: plural(type, st.qty), total: money(total)
+          title: p0.name + ' patch', sub: plural(type, st.qty), total: money(total), img: p0.src || p0.img
         });
       },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg),

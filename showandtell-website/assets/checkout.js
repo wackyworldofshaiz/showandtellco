@@ -1,9 +1,12 @@
-// Checkout for things paid online with Flutterwave: printed cards (cards.html) and sketchbooks (sketchbook.html).
-// openCheckout({ order, title, sub, total }) opens a small form for the buyer's details, then sends them to
-// Flutterwave's payment page. order is what the server needs to know: { card, envelope } for a card, or
+// Checkout for things paid online with Flutterwave. Loaded on every page (assets/header.js adds it).
+// openDetails({ order, title, sub, total }) opens a small form for the buyer's details, then sends them to
+// Flutterwave's payment page. The cart (assets/cart.js) calls it with order = { items: [...], returnTo }.
+// The product pages call openCheckout(...), which the cart turns into "add to cart". order is what the server needs to know: { card, envelope } for a card, or
 // { item: 'sketchbook', book, qty, gift } for sketchbooks. When they come back (?paid=<order id>), this
 // checks the payment with the site (netlify/functions/order-confirm.mjs) and shows the result.
 (function () {
+  if (window.__stcCheckout) return; // loaded twice on pages that also list it themselves
+  window.__stcCheckout = true;
   var css = ''
     + '.ck{border:0;padding:0;border-radius:20px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);color:#1A0B45;background:#FDFDFD;box-shadow:0 30px 80px rgba(26,11,69,.35);font-family:\'DM Sans\',Helvetica,Arial,sans-serif;font-size:16px}'
     + '.ck::backdrop{background:rgba(26,11,69,.55)}'
@@ -47,7 +50,7 @@
   var SAVED = 'stc-checkout-details';
   function saved() { try { return JSON.parse(localStorage.getItem(SAVED)) || {}; } catch (e) { return {}; } }
 
-  window.openCheckout = function (o) {
+  window.openDetails = function (o) {
     var me = saved();
     var d = dialog(
       '<form novalidate>'
@@ -110,9 +113,11 @@
     });
   };
 
+  // Without the cart, a buy button pays straight away.
+  if (!window.openCheckout) window.openCheckout = window.openDetails;
   // Kept so older pages still work.
   window.openCardCheckout = function (c) {
-    window.openCheckout({ order: { card: c.no, envelope: c.envelope }, title: c.title, sub: c.envelopeName, total: c.total });
+    window.openCheckout({ order: { card: c.no, envelope: c.envelope }, title: c.title, sub: c.envelopeName, total: c.total, img: c.img });
   };
 
   // Back from Flutterwave: ?paid=<order id>&status=...&transaction_id=... (other settings, like ?book=, stay).

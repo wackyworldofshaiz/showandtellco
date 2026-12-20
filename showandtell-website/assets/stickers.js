@@ -45,7 +45,7 @@ var PACKS = [
       if (price == null) return; // no price here yet: the link goes to WhatsApp
       e.preventDefault();
       var pack = packById(state.pack);
-      openCheckout({ order: { item: 'stickers', pack: pack.id, qty: 1 }, title: pack.name + ' sticker pack', sub: '10 stickers + a free logo sticker', total: money(price) });
+      openCheckout({ order: { item: 'stickers', pack: pack.id, qty: 1 }, title: pack.name + ' sticker pack', sub: '10 stickers + a free logo sticker', total: money(price), img: 'images/stickers/card-' + pack.id + '.webp' });
     });
   } else if (orderBtn && typeof isOpen === 'function' && !isOpen('stickers')) {
     var soon = document.createElement('div');
@@ -107,8 +107,8 @@ var PACKS = [
       var price = priceFor('stickerPack');
       if (orderWa && price != null) {
         orderBtn.href = '#';
-        orderBtn.textContent = 'Buy the ' + pack.name + ' pack · ' + money(price);
-        orderWa.innerHTML = 'Pay securely with Flutterwave. Or <a href="' + esc(wa) + '" target="_blank" rel="noopener">order on WhatsApp</a>.';
+        orderBtn.textContent = 'Add the ' + pack.name + ' pack to cart · ' + money(price);
+        orderWa.innerHTML = 'Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(wa) + '" target="_blank" rel="noopener">order on WhatsApp</a>.';
       } else {
         orderBtn.href = wa;
         orderBtn.setAttribute('target', '_blank');
@@ -248,13 +248,15 @@ var PACKS = [
     if (e.target.closest('[data-add-current]')) {
       // The sticker showing in "What's inside": its picture is images/stickers/<id>.webp
       var m = /([^\/]+)\.webp$/.exec(document.querySelector('[data-detail-img]').getAttribute('src') || '');
-      if (m && STICKERS[m[1]]) { setQty(m[1], (picks[m[1]] || 0) + 1); addCurrent.textContent = 'Added. ' + total() + ' in your picks'; setTimeout(function () { addCurrent.innerHTML = 'Buy just this one · ' + esc(money(price())); }, 1600); }
+      if (m && STICKERS[m[1]]) { setQty(m[1], (picks[m[1]] || 0) + 1); addCurrent.textContent = 'Added. ' + total() + ' in your picks'; setTimeout(function () { addCurrent.innerHTML = 'Add just this one · ' + esc(money(price())); }, 1600); }
       return;
     }
     if (e.target.closest('[data-sbuy]')) {
       var list = Object.keys(picks).map(function (k) { return { id: k, qty: picks[k] }; }), n = total();
-      openCheckout({ order: { item: 'single-stickers', picks: list }, title: n + (n === 1 ? ' single sticker' : ' single stickers'),
-        sub: list.map(function (x) { return (x.qty > 1 ? x.qty + ' × ' : '') + STICKERS[x.id].name; }).join(', '), total: money(price() * n) });
+      // Into the cart as one line (assets/cart.js); the picks start again for the next lot.
+      var added = openCheckout({ order: { item: 'single-stickers', picks: list.map(function (x) { return { id: x.id, qty: x.qty, name: STICKERS[x.id].name }; }) }, title: 'Single stickers',
+        sub: list.map(function (x) { return (x.qty > 1 ? x.qty + ' × ' : '') + STICKERS[x.id].name; }).join(', '), total: money(price() * n), img: IMG + list[0].id + '.webp', href: 'stickers.html#singles' });
+      if (added !== false && typeof addToCart === 'function') { picks = {}; save(); draw(); }
     }
   });
   if (dlg) dlg.addEventListener('close', function () { viewing = null; });

@@ -1,4 +1,4 @@
-// POST /api/orders/create — one product from the shop (a card, sketchbooks, sticker packs, patches or a Story Kit). Checks the form, works out the price
+// POST /api/orders/create — one product from the shop, or a whole cart ({ items: [...] }), (a card, sketchbooks, sticker packs, patches or a Story Kit). Checks the form, works out the price
 // on the server (assets/prices.js and assets/catalog.js), saves the order as "unpaid" and sends back
 // a link to Flutterwave's payment page. See netlify/lib/orders.mjs.
 import { store, buildOrder, saveIndex, returnPath, json } from '../lib/orders.mjs';
@@ -14,7 +14,7 @@ export default async (req) => {
   let built;
   try { built = await buildOrder(input, origin); }
   catch (e) { console.log('Order check failed: ' + e.message); return json({ error: 'Something went wrong. Please try again in a minute.' }, 502); }
-  if (built.error) return json({ error: built.error, field: built.field }, 400);
+  if (built.error) return json({ error: built.error, field: built.field, index: built.index }, 400);
 
   const o = built.order;
   o.txRef = 'order-' + o.id;
@@ -25,7 +25,7 @@ export default async (req) => {
   try {
     const pay = await startPayment({
       txRef: o.txRef, amount: o.total, currency: o.currency,
-      redirectUrl: origin + returnPath(o.items[0]) + 'paid=' + encodeURIComponent(o.id),
+      redirectUrl: origin + backTo(input, o) + 'paid=' + encodeURIComponent(o.id),
       email: o.customer.email, name: o.customer.name || undefined,
       title: 'Show and Tell Co', description: o.items.map((i) => (i.type === 'card' ? 'Card: ' + i.title : i.title + (i.qty > 1 ? ' x' + i.qty : ''))).join(', ')
     });
@@ -35,5 +35,13 @@ export default async (req) => {
     return json({ error: 'We couldn’t open the payment page just now. Please try again in a minute.' }, 502);
   }
 };
+
+// After paying, the buyer comes back to the page they checked out from (a cart can be paid from any page),
+// or to the product's own page.
+function backTo(input, o) {
+  const page = typeof input.returnTo === 'string' ? input.returnTo : '';
+  if (/^\/([a-z0-9-]+\.html)?$/.test(page)) return page + '?';
+  return returnPath(o.items[0]);
+}
 
 export const config = { path: '/api/orders/create' };

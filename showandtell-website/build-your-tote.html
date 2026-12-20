@@ -287,7 +287,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{ orderText }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-if value="{{ shopOpen }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ buy }}" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Buy now · {{ total }}</button>
+<button type="button" onClick="{{ buy }}" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #5D1AFA; color: #FDFDFD; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Add to cart · {{ total }}</button>
 </sc-if>
 <sc-if value="{{ shopClosed }}" hint-placeholder-val="{{ true }}">
 <span aria-disabled="true" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #E6E6E3; color: #6B6B68; font-size: 16px; font-weight: 700; cursor: not-allowed">{{ soonLabel }}</span>
@@ -625,7 +625,7 @@ class Component extends DCLogic {
       total: total, notes: st.notes,
       shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,
       orderText: canBuy
-        ? 'Pay online and we’ll press every print and patch on by hand. Ready in 3 working days. Delivery is paid separately: we message you on WhatsApp with the fee.'
+        ? 'Add it to your cart and pay online, and we’ll press every print and patch on by hand. Ready in 3 working days. Delivery is paid separately: we message you on WhatsApp with the fee.'
         : 'Send us your design and a screenshot. We’ll confirm the price and timing, then press every print and patch on by hand.',
       buy: function () {
         openCheckout({
@@ -633,7 +633,7 @@ class Component extends DCLogic {
             designs: st.placed.map(function (p) { return { pid: p.pid, type: itemType(p), side: p.side || 'front', x: p.x, y: p.y, s: p.s, r: p.r }; }) },
           title: style.name + (zipOn ? ', with zip' : ''),
           sub: st.placed.length + (st.placed.length === 1 ? ' design' : ' designs') + ', pressed on by us',
-          total: total
+          total: total, img: fc.img
         });
       },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg),
