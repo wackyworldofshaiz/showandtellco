@@ -213,8 +213,8 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
       +         (isOpen('sketchbooks')
                   ? (price == null
                       ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
-                      : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
-                      +   '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
+                      : '<button type="button" class="btn pz-order" data-buy>Add to cart · ' + esc(money(price * state.qty)) + '</button>'
+                      +   '<p class="pz-hint">Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
                   : '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'))
       +     '<div class="pz-acc">'
       +       '<details open><summary>Description</summary><div class="pz-acc-body"><p>' + esc(sb.desc) + '</p></div></details>'
@@ -239,7 +239,7 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
         order: { item: 'sketchbook', book: sb.id, qty: state.qty, gift: state.gift },
         title: sb.name + ' sketchbook',
         sub: (state.qty === 1 ? '1 copy' : state.qty + ' copies') + (state.gift ? ', with a gift note' : ''),
-        total: money(price * state.qty)
+        total: money(price * state.qty), img: sb.gallery[0].src
       });
       return;
     }

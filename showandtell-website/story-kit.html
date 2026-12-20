@@ -210,8 +210,8 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
       +         (isOpen('storyKits')
                   ? (price == null
                       ? '<a class="btn kit-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
-                      : '<button type="button" class="btn kit-order" data-buy>Buy now · ' + esc(money(price * state.qty)) + '</button>'
-                      +   '<p class="kit-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>')
+                      : '<button type="button" class="btn kit-order" data-buy>Add to cart · ' + esc(money(price * state.qty)) + '</button>'
+                      +   '<p class="kit-hint">Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>. Delivery is paid separately: we message you on WhatsApp with the fee.</p>')
                   : '<a class="btn kit-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'))
       +   '</div>'
       + '</div></div>'
@@ -251,7 +251,7 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
         order: { item: 'storykit', kit: kit.id, size: state.size, qty: state.qty, gift: state.gift },
         title: 'Story Kit: ' + kit.name,
         sub: 'Size ' + state.size + ', ' + (state.qty === 1 ? '1 kit' : state.qty + ' kits') + (state.gift ? ', with a gift note' : ''),
-        total: money(priceFor(kit.priceKey) * state.qty)
+        total: money(priceFor(kit.priceKey) * state.qty), img: kit.img
       });
       return;
     }

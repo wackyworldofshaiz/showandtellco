@@ -238,8 +238,8 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
               ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'
               : total == null
                 ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener" data-wa>Order on WhatsApp</a>'
-                : '<button type="button" class="btn pz-order" data-buy>Buy now · ' + esc(money(total)) + '</button>'
-                + '<p class="pz-hint">Pay securely with Flutterwave. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener" data-wa>order on WhatsApp</a>.</p>')
+                : '<button type="button" class="btn pz-order" data-buy>Add to cart · ' + esc(money(total)) + '</button>'
+                + '<p class="pz-hint">Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener" data-wa>order on WhatsApp</a>.</p>')
       +     '<div class="pz-acc">'
       +       '<details open><summary>How it works</summary><div class="pz-acc-body"><p>Buying a gift from us? Add wrapping and we’ll wrap it before it goes out. Bringing your own gift? Tell us what it is, and we’ll arrange the drop-off with you.</p><p>After you pay, we message you on WhatsApp to confirm what we’re wrapping and when it’s ready.</p></div></details>'
       +       '<details><summary>Delivery and pickup</summary><div class="pz-acc-body"><p>Delivery and pickup are both available, and delivery is paid separately.</p><p><strong>In Abuja</strong>, we deliver with local delivery apps. We check the fee on the app, and that’s exactly what you pay. <strong>Elsewhere in Nigeria</strong>, we send it with our delivery partners and charge what they charge. We message you on WhatsApp with the fee before we send it.</p></div></details>'
@@ -261,7 +261,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
         order: { item: 'giftwrap', paper: state.paper, ribbon: state.ribbon, bag: state.bag, qty: state.qty, wrapNote: state.note },
         title: 'Gift wrapping',
         sub: (state.qty === 1 ? '1 gift' : state.qty + ' gifts') + ': ' + summary(),
-        total: money(unit() * state.qty)
+        total: money(unit() * state.qty), img: 'images/brand/logo-stacked-violet.png'
       });
       return;
     }

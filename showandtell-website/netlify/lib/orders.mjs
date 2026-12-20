@@ -266,8 +266,76 @@ async function pickItem(input, origin, prices) {
   if (typeof base !== 'number' || base <= 0) return { error: 'Cards don’t have a price yet. Please try again soon.' };
   if (typeof extra !== 'number' || extra < 0) return { error: 'The kraft envelope isn’t available here yet. Please pick the white one.', field: 'envelope' };
   const size = (card.sizes || ['A5'])[0];
-  return { item: { type: 'card', no: card.no, title: card.title, size, envelope, envelopeName: ENVELOPES[envelope].name, price: base + extra,
-    detail: size + ', ' + ENVELOPES[envelope].name.toLowerCase() } };
+  // One card unless qty is given (the cart can ask for more than one of the same card).
+  const qty = input.qty == null ? 1 : qtyOf();
+  if (!qty) return { error: 'Please pick how many cards you’d like.' };
+  // cardBulk in prices.js: a lower price per card at exactly that many, e.g. { 5: 5.5, 10: 5.25 }, as on cards.html.
+  const bulk = prices.cardBulk && typeof prices.cardBulk === 'object' ? prices.cardBulk[qty] : null;
+  const unit = (typeof bulk === 'number' && bulk > 0 ? bulk : base) + extra;
+  return { item: { type: 'card', no: card.no, title: card.title, size, envelope, envelopeName: ENVELOPES[envelope].name, qty, unit, price: unit * qty,
+    detail: size + ', ' + ENVELOPES[envelope].name.toLowerCase() + (qty > 1 ? ', ' + qty + ' cards' : '') } };
+}
+
+// ---------- The cart ----------
+// The same product twice (same options, any quantity) counts as one line, so stock and the 10-per-line limit are checked together.
+const MAX_CART = 20;
+function sameKey(x) {
+  if (x.item === 'single-stickers') return 'single-stickers';
+  const c = Object.assign({}, x); delete c.qty; delete c.key; delete c.region;
+  return JSON.stringify(c, Object.keys(c).sort());
+}
+function mergeCart(list) {
+  const out = [];
+  for (const raw of list.slice(0, 60)) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const x = Object.assign({}, raw);
+    delete x.items; // no carts inside carts
+    const had = out.find((y) => sameKey(y) === sameKey(x));
+    if (had && x.item === 'single-stickers') had.picks = (had.picks || []).concat(x.picks || []);
+    else if (had && x.item !== 'tote') had.qty = (Number(had.qty) || 1) + (Number(x.qty) || 1); // a tote is one of a kind: two stay two lines
+    else out.push(x);
+  }
+  return out;
+}
+// Every product in the cart, priced like a single buy. { items } or { error, index }.
+async function pickCart(list, region, origin, prices) {
+  const entries = mergeCart(list);
+  if (!entries.length) return { error: 'Your cart is empty.' };
+  if (entries.length > MAX_CART) return { error: 'That’s more than ' + MAX_CART + ' different things. Please split it into two orders.' };
+  const items = [];
+  for (let n = 0; n < entries.length; n++) {
+    const got = await pickItem(Object.assign({}, entries[n], { region }), origin, prices);
+    if (got.error) return { error: got.error, index: n };
+    items.push(got.item);
+  }
+  // Limited items (sketchbooks, Story Kit sizes) in more than one line, e.g. one as a gift: check the stock for them together.
+  const groups = {};
+  items.forEach((i, n) => { const k = stockKey(i); if (k) (groups[k] = groups[k] || []).push(n); });
+  for (const k of Object.keys(groups)) {
+    if (groups[k].length < 2) continue;
+    const qty = groups[k].reduce((t, n) => t + items[n].qty, 0);
+    const got = await pickItem(Object.assign({}, entries[groups[k][0]], { region, qty: Math.min(qty, 10) }), origin, prices);
+    if (got.error) return { error: got.error, index: groups[k][0] };
+    if (qty > 10) return { error: 'That’s more than 10 of ' + items[groups[k][0]].title + '. Please pick fewer.', index: groups[k][0] };
+  }
+  return { items };
+}
+// What the cart costs, line by line, without saving anything (the cart drawer asks for this).
+// Each line is priced on its own, so one problem (sold out, no price in euros) doesn't hide the rest.
+export async function quoteCart(input, origin) {
+  const region = CURRENCY[input.region] ? input.region : 'ng';
+  const currency = CURRENCY[region];
+  const prices = (await loadPrices(origin))[region] || {};
+  const list = Array.isArray(input.items) ? input.items.slice(0, 60) : [];
+  const lines = [];
+  for (const x of list) {
+    const got = x && typeof x === 'object' ? await pickItem(Object.assign({}, x, { region }), origin, prices) : { error: 'Something went wrong with this item.' };
+    lines.push(got.error ? { ok: false, error: got.error }
+      : { ok: true, title: got.item.title, detail: detailOf(got.item), qty: got.item.qty || 1, price: got.item.price, priceText: money(got.item.price, currency) });
+  }
+  const total = Math.round(lines.reduce((t, l) => t + (l.ok ? l.price : 0), 0) * 100) / 100;
+  const whole = mergeCart(list).length > 0 ? await pickCart(list, region, origin, prices) : { error: 'Your cart is empty.' };
+  return { currency, lines, total, totalText: money(total, currency), ok: !whole.error && lines.every((l) => l.ok), error: whole.error || null, index: whole.index ?? null };
 }
 
 // Checks the order form and works out the price on the server, from prices.js and catalog.js.
@@ -276,9 +344,11 @@ export async function buildOrder(input, origin) {
   const region = CURRENCY[input.region] ? input.region : 'ng';
   const currency = CURRENCY[region];
   const prices = (await loadPrices(origin))[region] || {};
-  const picked = await pickItem(input, origin, prices);
+  // One product (the older buy buttons) or a whole cart: input.items, each like the one-product input.
+  const many = Array.isArray(input.items);
+  const picked = many ? await pickCart(input.items, region, origin, prices) : await pickItem(input, origin, prices);
   if (picked.error) return picked;
-  const item = picked.item;
+  const items = many ? picked.items : [picked.item];
 
   // skip: the buyer gave only an email (Flutterwave needs one) and will sort out delivery or pickup on WhatsApp.
   const skip = !!input.skip;
@@ -296,7 +366,7 @@ export async function buildOrder(input, origin) {
   return {
     order: {
       id: newId(14), status: 'unpaid', region, currency,
-      items: [item], total: item.price,
+      items, total: Math.round(items.reduce((t, i) => t + i.price, 0) * 100) / 100,
       customer, delivery, note: clean(input.note, 300),
       createdAt: new Date().toISOString()
     }

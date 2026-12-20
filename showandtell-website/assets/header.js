@@ -154,6 +154,8 @@ var NAV = [
     + '<a class="nav-help" href="https://wa.me/' + esc(HELP_WHATSAPP) + '" target="_blank" rel="noopener" aria-label="Do you need help? Message us on WhatsApp at ' + esc(HELP_PHONE) + '">' + icon('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.4-2.6 3.9"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/>', 22)
     + '<span class="nav-help-text" aria-hidden="true"><span class="nav-help-q">Do you need help?</span><span class="nav-help-num">' + esc(HELP_PHONE) + '</span></span></a>'
     + '<a class="nav-icon" href="all-products.html#search" aria-label="Search products">' + icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>', 21) + '</a>'
+    // The cart (assets/cart.js): a bag with the number of things in it
+    + '<button type="button" class="nav-icon nav-cart" data-cart-open aria-label="Cart">' + icon('<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>', 22) + '<span class="nav-cart-count" data-cart-count hidden>0</span></button>'
     // The staff portal (portal.html): an arched doorway. Staff sign in there with the code.
     // On smaller screens it moves into the hamburger menu instead (.nav-portal-menu below).
     + '<a class="nav-icon nav-portal" href="portal.html" aria-label="Staff portal" title="Staff portal">' + portalIcon + '</a></div>'
@@ -161,4 +163,11 @@ var NAV = [
     + '<nav id="site-links" class="site-links" aria-label="Main"><ul>' + items + '</ul>' + regionSwitch('region-mobile')
     + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>'
     + announce;
+
+  // The cart and the checkout, on every page. Pages that list checkout.js themselves still work: it only runs once.
+  ['assets/checkout.js', 'assets/cart.js'].forEach(function (src) {
+    var sc = document.createElement('script');
+    sc.src = src; sc.async = false;
+    document.head.appendChild(sc);
+  });
 })();
