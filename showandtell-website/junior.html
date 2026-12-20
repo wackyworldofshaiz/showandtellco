@@ -154,6 +154,25 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
 .jr-book-cta p { font-size: 16px; font-weight: 400; }
 .jr-book-cta a:not(.jr-btn) { color: #FFFFFF; }
 
+.jr-menu { background: #EFE9FF; }
+.jr-gallery-intro { font-size: 17px; line-height: 1.5; font-weight: 400; color: #4A3F6B; max-width: 560px; margin-top: 12px; }
+.jr-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.jr-gallery-grid li { margin: 0; }
+.jr-gallery-grid figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.jr-gallery-grid img, .jr-gallery-soon { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 18px; background: #F4F4F2; }
+.jr-gallery-soon { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #4A3F6B; font-size: 14px; border: 2px dashed #CFC6EE; }
+.jr-gallery-grid figcaption { font-size: 14px; color: #1A0B45; font-weight: 500; }
+@media (max-width: 640px) { .jr-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.jr-menu-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.jr-menu-head p { font-size: 17px; line-height: 1.5; font-weight: 400; color: #4A3F6B; max-width: 560px; margin-top: 12px; }
+.jr-menu-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.jr-menu-grid li { background: #FFFFFF; border-radius: 14px; padding: 14px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.jr-menu-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+.jr-menu-grid span { font-size: 14px; line-height: 1.3; font-weight: 500; color: #1A0B45; }
+.jr-menu-count { font-size: 14px; color: #4A3F6B; font-weight: 400; }
+@media (max-width: 1000px) { .jr-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .jr-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .jr-menu-grid li { padding: 8px 6px 10px; gap: 6px; } .jr-menu-grid span { font-size: 12px; } }
+
 @media (max-width: 900px) { .jr-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .jr-btns .jr-btn { flex: 1 1 100%; }
@@ -181,7 +200,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
       </div>
     </div>
     <div class="jr-hero-pic">
-      <img src="images/junior/patched-tote.webp" alt="A canvas tote covered in Show and Tell patches" width="440" height="440" fetchpriority="high">
+      <img src="images/junior/patched-tote.webp" alt="A pink tote covered in patches: a smiley, flowers, a cupcake, a star and more" width="440" height="587" fetchpriority="high">
       <div class="jr-w jr-sticker" aria-hidden="true">I made<br>this one!</div>
     </div>
   </div>
@@ -201,7 +220,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
     <h2 class="jr-w jr-h2" id="how"><span class="jr-s">How</span>the patch bar works</h2>
     <div class="jr-grid">
       <div class="jr-step" style="background: #F6F1E7; transform: rotate(-1.5deg)"><p class="jr-w jr-num">01</p><h3 class="jr-w">Pick a base</h3><p>A tote or a tee in their size. Children can also bring a denim jacket or school bag from home.</p></div>
-      <div class="jr-step" style="background: #E4EE3F; transform: rotate(1deg)"><p class="jr-w jr-num">02</p><h3 class="jr-w">Choose the patches</h3><p style="color: #1A0B45">From the junior patch menu: the danfo, the jollof pot, the suya and plenty more.</p></div>
+      <div class="jr-step" style="background: #E4EE3F; transform: rotate(1deg)"><p class="jr-w jr-num">02</p><h3 class="jr-w">Choose the patches</h3><p style="color: #1A0B45">From the <a href="#menu">junior patch menu</a>: the danfo, the jollof pot, the suya and plenty more.</p></div>
       <div class="jr-step" style="background: #FF8FCF; transform: rotate(-1deg)"><p class="jr-w jr-num" style="color: #1A0B45">03</p><h3 class="jr-w">Plan the layout</h3><p style="color: #1A0B45">They move the patches around until it looks right. This is the part they love.</p></div>
       <div class="jr-step" style="background: #F6F1E7; transform: rotate(1.5deg)"><p class="jr-w jr-num">04</p><h3 class="jr-w">We press it on</h3><p>A grown-up from our team does the heat press. Once it cools, it's theirs to wear home.</p></div>
     </div>
@@ -249,6 +268,29 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-menu">
+  <div class="jr-in jr-col" style="gap: 28px">
+    <div class="jr-menu-head">
+      <div>
+        <h2 class="jr-w jr-h2" id="menu"><span class="jr-s">The</span>junior menu</h2>
+        <p>The stickers the children choose from on the day.</p>
+      </div>
+    </div>
+    <ul class="jr-menu-grid" id="menu-list" aria-labelledby="menu" data-menu-list></ul>
+    <p class="jr-menu-count" data-menu-count></p>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-gallery">
+  <div class="jr-in jr-col" style="gap: 28px">
+    <div>
+      <h2 class="jr-w jr-h2" id="gallery"><span class="jr-s">Made</span>by little hands</h2>
+      <p class="jr-gallery-intro">Totes and tees the children designed themselves, finished at the table and taken home the same day.</p>
+    </div>
+    <ul class="jr-gallery-grid" data-gallery></ul>
   </div>
 </section>
 
@@ -391,6 +433,58 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   var msg = "Hi Show and Tell! I'd like to book a junior patch bar.\nDate:\nPlace:\nNumber of children:\nAges:";
   Array.prototype.forEach.call(document.querySelectorAll('[data-book-wa]'), function (a) { a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg); });
   document.querySelector('[data-wa-text]').textContent = '+' + num.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+
+  // ---------- The junior menu ----------
+  // Ids of the designs children can pick. Leave a list empty to show every design of that kind.
+  // Sticker ids from STICKER_LIST (e.g. 'danfo'); only used if JUNIOR_STICKERS is empty.
+  var JUNIOR_MENU = {
+    stickers: []
+  };
+  // The print stickers made for juniors. Image: images/stickers/junior/<id>.webp (background already cut out).
+  // While this list has designs, the menu shows these instead of STICKER_LIST.
+  var JUNIOR_STICKERS = [
+    { id: 'totally-adorable-elephant', name: 'Totally Adorable' },
+    { id: 'meow-cats', name: 'Meow' },
+    { id: 'good-vibes-pup', name: 'Good Vibes Only' },
+    { id: 'minnie', name: 'Minnie' },
+    { id: 'daisy-duck', name: 'Daisy Duck' },
+    { id: 'stitch', name: 'Stitch' },
+    { id: 'super-mario', name: 'Super Mario' },
+    { id: 'tom-and-jerry', name: 'Tom and Jerry' },
+    { id: 'hey-arnold', name: 'Hey Arnold!' },
+    { id: 'reggie-rocket', name: 'Reggie' },
+    { id: 'reggie-sipping', name: 'Reggie, sipping' },
+    { id: 'dexter-and-dee-dee', name: 'Dexter and Dee Dee' },
+    { id: 'sailor-moon-tea', name: 'Sailor Moon tea time' },
+    { id: 'lizzie-mcguire', name: 'Lizzie' },
+    { id: 'home-alone', name: 'Home Alone' }
+  ];
+  function pick(all, ids) {
+    if (!ids.length) return all;
+    return ids.map(function (id) { return all.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean);
+  }
+  var menu = JUNIOR_STICKERS.length
+    ? JUNIOR_STICKERS.map(function (d) { return { name: d.name, img: 'images/stickers/junior/' + d.id + '.webp' }; })
+    : pick(STICKER_LIST, JUNIOR_MENU.stickers).map(function (d) { return { name: d.name, img: 'images/stickers/' + d.id + '.webp' }; });
+  document.querySelector('[data-menu-list]').innerHTML = menu.map(function (d) {
+    return '<li><img src="' + esc(imgAt(d.img, 300)) + '" alt="" loading="lazy"><span>' + esc(d.name) + '</span></li>';
+  }).join('');
+  document.querySelector('[data-menu-count]').textContent = menu.length + (menu.length === 1 ? ' sticker' : ' stickers') + ' to choose from. Designs can change with what we have in stock on the day.';
+
+  // ---------- Gallery: totes and tees the children made ----------
+  // Add one line per photo: { img: 'images/junior/gallery/<file>.webp', caption: 'Tote, age 7' }.
+  // While the list is empty, six "photo coming soon" tiles show.
+  var JUNIOR_GALLERY = [];
+  var gallery = JUNIOR_GALLERY.length ? JUNIOR_GALLERY : [
+    { caption: 'A tote' }, { caption: 'A tee' }, { caption: 'A tote' },
+    { caption: 'A tee' }, { caption: 'A tote' }, { caption: 'A tee' }
+  ];
+  document.querySelector('[data-gallery]').innerHTML = gallery.map(function (d) {
+    var pic = d.img
+      ? '<img src="' + esc(imgAt(d.img, 600)) + '" alt="' + esc(d.alt || d.caption || 'Made at the junior table') + '" loading="lazy">'
+      : '<div class="jr-gallery-soon">Photo coming soon</div>';
+    return '<li><figure>' + pic + (d.caption ? '<figcaption>' + esc(d.caption) + '</figcaption>' : '') + '</figure></li>';
+  }).join('');
 
   // ST Junior products (COLLECTIONS.junior in assets/catalog.js)
   var shop = document.querySelector('[data-shop]');
