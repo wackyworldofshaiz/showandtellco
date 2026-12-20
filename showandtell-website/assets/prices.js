@@ -25,6 +25,7 @@ var PRICES = {
     storyKit: 20000,      // Story Kit: printed tee + iron-on pieces. Christmas price (normally 30000, see SALE below)
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
     stickerPack: 9500,    // Sticker pack: 10 die-cut stickers + a free logo sticker. Christmas price (normally 12000, see SALE below)
+    sticker: 1000,        // one single sticker, any design (stickers.html, Single stickers)
     digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     notebook: 4500,       // each slim notebook (notebook.html)
@@ -54,6 +55,7 @@ var PRICES = {
     storyKit: 35,
     puzzle: 35,
     stickerPack: 5,
+    sticker: null,
     digitalInvitation: null,
     sketchbook: 5,
     notebook: null,

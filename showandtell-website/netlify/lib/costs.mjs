@@ -65,6 +65,7 @@ export function orderCost(o, costs, blanks) {
       case 'pins': add('pin', qty, 'Enamel pin'); break;
       case 'earrings': add('earrings', qty, 'Earrings'); break;
       case 'stickers': add('stickerPack', qty, 'Sticker pack'); break;
+      case 'sticker': add('sticker', qty, 'Sticker, single'); break;
       case 'patch': add('patch', qty, 'Patch'); break;
       case 'storykit': add('storyKit', qty, 'Story Kit'); break;
       case 'sketchbook': add('sketchbook', qty, 'Sketchbook'); break;

@@ -69,7 +69,7 @@ export function returnPath(i) {
   if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
   if (i.type === 'giftwrap') return '/gift-wrapping.html?';
   if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
-  if (i.type === 'stickers') return '/stickers.html?';
+  if (i.type === 'stickers' || i.type === 'sticker') return '/stickers.html?';
   if (i.type === 'notebook') return '/notebook.html?';
   if (i.type === 'earrings') return '/earrings.html?';
   if (i.type === 'pins') return '/pin.html?';
@@ -160,6 +160,29 @@ async function pickItem(input, origin, prices) {
     if (!qty) return { error: 'Please pick how many you’d like.' };
     return priced(unit, 'Sticker packs') || { item: { type: 'stickers', id: pack.id, title: pack.name, qty, unit, price: unit * qty,
       detail: qty === 1 ? '1 pack' : qty + ' packs' } };
+  }
+
+  // Single stickers (stickers.html): any mix of designs, priced 'sticker' each. picks: [{ id, qty }].
+  if (input.item === 'single-stickers') {
+    const unit = prices.sticker;
+    const bad = priced(unit, 'Single stickers');
+    if (bad) return bad;
+    const all = await loadList(origin, 'STICKER_LIST');
+    const picks = Array.isArray(input.picks) ? input.picks.slice(0, 40) : [];
+    const chosen = [];
+    let qty = 0;
+    for (const x of picks) {
+      const st = all.find((y) => y.id === clean(x && x.id, 40));
+      const n = Math.floor(Number(x && x.qty));
+      if (!st || !(n >= 1 && n <= 20)) return { error: 'One of your stickers wasn’t found. Please pick it again.' };
+      const had = chosen.find((c) => c.id === st.id);
+      if (had) had.qty += n; else chosen.push({ id: st.id, name: st.name, qty: n });
+      qty += n;
+    }
+    if (!qty) return { error: 'Please pick at least one sticker.' };
+    if (qty > 50) return { error: 'That’s more than 50 stickers. For big orders, please message us on WhatsApp.' };
+    return { item: { type: 'sticker', id: 'single-stickers', title: 'Single stickers', qty, unit, price: unit * qty, stickers: chosen,
+      detail: chosen.map((c) => (c.qty > 1 ? c.qty + ' × ' : '') + c.name).join(', ') } };
   }
 
   if (input.item === 'giftwrap') {
