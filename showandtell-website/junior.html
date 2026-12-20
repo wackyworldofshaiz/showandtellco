@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ST Junior: Show and Tell Co</title>
-<meta name="description" content="Bright, playful Show and Tell things for little ones: junior cards, patches, prints and tees.">
+<title>Junior patch bar: Show and Tell for Kids</title>
+<meta name="description" content="Junior patch bar: a making table for children's birthdays, school fun days and holiday clubs in Abuja. Each child designs a tote or tee with patches, and our team presses them on.">
 <link rel="canonical" href="https://showandtellco.shop/junior.html">
 <!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
      If the domain ever changes, change https://showandtellco.shop here on every page. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Show and Tell Co">
-<meta property="og:title" content="ST Junior: Show and Tell Co">
-<meta property="og:description" content="Bright, playful Show and Tell things for little ones: junior cards, patches, prints and tees.">
+<meta property="og:title" content="Junior patch bar: Show and Tell for Kids">
+<meta property="og:description" content="Junior patch bar: a making table for children's birthdays, school fun days and holiday clubs in Abuja. Each child designs a tote or tee with patches, and our team presses them on.">
 <meta property="og:url" content="https://showandtellco.shop/junior.html">
 <meta property="og:image" content="https://showandtellco.shop/images/share/share-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,25 +20,340 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<style>
-body{margin:0;background:#FDFDFD;font-family:'DM Sans',Helvetica,Arial,sans-serif;color:#1A0B45}
-.disp{font-family:'Fraunces',Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
-.product-tile:hover span:first-child img{transform:scale(1.04)}
-.product-tile img{transition:transform 0.2s}
-</style>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/filters.css">
 <link rel="stylesheet" href="assets/footer.css">
+<style>
+/* Show and Tell for Kids: the junior patch bar package, then the ST Junior products.
+   Layout from the "Junior patch bar package" design. Prices are in assets/prices.js (patchBar...);
+   the products at the bottom are COLLECTIONS.junior in assets/catalog.js. */
+.jr { color: #1F1F1F; font-family: 'Jost', Helvetica, Arial, sans-serif; font-weight: 300; overflow: hidden; background: #FFFFFF; }
+.jr p { margin: 0; }
+.jr a { color: #1A0B45; }
+.jr a:hover { color: #5D1AFA; }
+.jr-pad { padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); }
+.jr-sec { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
+.jr-in { max-width: 1200px; margin: 0 auto; }
+.jr-col { display: flex; flex-direction: column; gap: 36px; }
+.jr-w { font-family: 'Archivo', Helvetica, Arial, sans-serif; font-weight: 800; font-stretch: 118%; font-variation-settings: "wdth" 118; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; margin: 0; }
+.jr-s { font-family: 'Pinyon Script', cursive; font-weight: 400; font-stretch: normal; font-variation-settings: normal; text-transform: none; letter-spacing: 0; line-height: .8; }
+.jr-h2 { font-size: clamp(23px, 3vw, 34px); color: #1A0B45; scroll-margin-top: 90px; }
+.jr-h2 .jr-s { color: #5D1AFA; font-size: 1.45em; margin-right: .2em; }
+.jr-lab { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.jr .jr-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box; text-align: center; }
+.jr .jr-btn-cream { background: #F6F1E7; color: #1A0B45; }
+.jr .jr-btn-cream:hover { background: #E4EE3F; color: #1A0B45; }
+.jr .jr-btn-line { border: 2px solid #F6F1E7; color: #FFFFFF; }
+.jr .jr-btn-line:hover { background: #F6F1E7; color: #1A0B45; }
+.jr-tick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.jr-tick li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; font-weight: 400; }
+.jr-tick li::before { content: "\2726"; flex: none; line-height: 1.45; }
+.jr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+
+.jr-hero { background: repeating-linear-gradient(90deg, #5D1AFA 0 46px, #6B30FF 46px 92px); color: #FFFFFF; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
+.jr-hero-in { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+.jr-hero-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.jr-chip { background: #EFE9FF; color: #1A0B45; border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.jr-hero h1 { font-size: clamp(44px, 7vw, 96px); color: #FFFFFF; }
+.jr-hero h1 .jr-s { display: block; color: #E4EE3F; font-size: 1.1em; margin-bottom: .05em; padding-left: .12em; }
+.jr-hero-intro { font-size: 19px; line-height: 1.5; max-width: 520px; font-weight: 400; }
+.jr-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.jr-hero-pic { flex: 1 1 380px; min-width: 0; position: relative; display: flex; justify-content: center; }
+.jr-hero-pic img { width: min(100%, 440px); height: auto; transform: rotate(5deg); filter: drop-shadow(0 20px 40px rgba(26, 11, 69, 0.35)); }
+.jr-sticker { position: absolute; left: 0; bottom: 8%; background: #FF8FCF; color: #1A0B45; border-radius: 18px; padding: 16px 20px; font-size: clamp(16px, 2vw, 24px); line-height: 1.05; transform: rotate(-8deg); box-shadow: 0 10px 0 rgba(26, 11, 69, 0.18); }
+
+.jr-facts { border-bottom: 1px solid #E6E6E3; }
+.jr-facts .jr-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.jr-fact { padding: 26px 16px; display: flex; flex-direction: column; gap: 6px; }
+.jr-fact .jr-lab { color: #6B6B68; }
+.jr-fact p + p { font-size: 20px; font-weight: 500; color: #1A0B45; }
+
+.jr-step { border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.jr-step .jr-num { font-size: 34px; color: #5D1AFA; }
+.jr-step h3 { font-size: 16px; color: #1A0B45; line-height: 1.2; }
+.jr-step p:last-child { font-size: 16px; line-height: 1.5; color: #4A3F6B; font-weight: 400; }
+.jr-patches { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 48px); }
+.jr-patches img { width: clamp(84px, 11vw, 140px); height: auto; filter: drop-shadow(0 8px 14px rgba(26, 11, 69, 0.18)); }
+
+.jr-pack { background: #F4F4F2; }
+.jr-pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.jr-card { background: #FFFFFF; border-radius: 14px; padding: 30px; display: flex; flex-direction: column; gap: 22px; }
+.jr-card .jr-lab { color: #5D1AFA; }
+.jr-card .jr-tick li { font-size: 16px; color: #1A0B45; }
+.jr-card .jr-tick li::before { color: #5D1AFA; }
+.jr-card.is-ink { background: #1A0B45; color: #FFFFFF; }
+.jr-card.is-ink .jr-lab { color: #E4EE3F; }
+.jr-card.is-ink .jr-tick li { color: #FFFFFF; }
+.jr-card.is-ink .jr-tick li::before { color: #E4EE3F; }
+.jr-bases { display: flex; gap: 18px; align-items: flex-end; margin-top: auto; }
+.jr-bases img { width: 120px; height: auto; }
+
+.jr-tier { position: relative; border: 1.5px solid #E6E6E3; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; }
+.jr-tier.is-pick { border: 2px solid #5D1AFA; box-shadow: 0 20px 40px rgba(26, 11, 69, 0.12); }
+.jr-tag { align-self: flex-start; background: #F6F1E7; color: #1A0B45; border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.jr-tier.is-pick .jr-tag { background: #5D1AFA; color: #FFFFFF; }
+.jr-tier h3 { font-size: 26px; color: #1A0B45; }
+.jr-tier > p { font-size: 16px; line-height: 1.5; font-weight: 400; color: #4A3F6B; }
+.jr-tier .jr-tick li { font-size: 16px; color: #1A0B45; }
+.jr-tier .jr-tick li::before { color: #5D1AFA; }
+.jr-price { margin-top: auto !important; padding-top: 16px; border-top: 1px solid #E6E6E3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.jr-price b { font-family: 'Archivo', Helvetica, Arial, sans-serif; font-weight: 800; font-stretch: 118%; font-size: 26px; color: #1A0B45; }
+.jr-price span { font-size: 14px; color: #6B6B68; font-weight: 400; }
+.jr-small { font-size: 14px; line-height: 1.5; color: #6B6B68; font-weight: 400; }
+
+.jr-safe { background: #1A0B45; color: #FFFFFF; border-radius: 14px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.jr-safe h2 { font-size: clamp(28px, 4vw, 52px); }
+.jr-safe h2 .jr-s { display: block; color: #E4EE3F; font-size: 1.45em; margin-top: .25em; }
+.jr-safe-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.jr-safe-text p { font-size: 18px; line-height: 1.5; max-width: 440px; }
+.jr-safe .jr-tick { flex: 1 1 360px; min-width: 0; color: #F6F1E7; }
+
+.jr-story { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.jr-story-pic { flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; background: #EFE9FF; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #4A3F6B; font-size: 15px; font-weight: 500; }
+.jr-story-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jr-story-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.jr-story-text .jr-lab { color: #5D1AFA; }
+.jr-story-text h2 { font-size: clamp(23px, 3vw, 34px); color: #1A0B45; line-height: 1.1; }
+.jr-story-text p:last-child { font-size: 18px; line-height: 1.55; font-weight: 400; max-width: 480px; }
+
+.jr-extras { background: repeating-linear-gradient(90deg, #F6F1E7 0 46px, #E4EE3F 46px 92px); }
+.jr-extras h2 { align-self: flex-start; background: #1A0B45; color: #FFFFFF; border-radius: 14px; padding: 16px 24px; font-size: clamp(24px, 4vw, 48px); }
+.jr-extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+.jr-extra { background: #FFFFFF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1F1F1F !important; }
+.jr-extra h3 { font-size: 15px; color: #1A0B45; line-height: 1.2; }
+.jr-extra p { font-size: 16px; line-height: 1.5; font-weight: 400; }
+a.jr-extra:hover h3 { color: #5D1AFA; }
+
+.jr-shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.jr-prod { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: #1F1F1F !important; }
+.jr-prod-img { aspect-ratio: 1 / 1; background: #F4F4F2; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.jr-prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.jr-prod-img.is-contain img { object-fit: contain; padding: 10%; box-sizing: border-box; }
+.jr-prod:hover .jr-prod-img img { transform: scale(1.04); }
+.jr-prod-meta { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 16px 18px; background: #F4F4F2; }
+.jr-prod-meta > span:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.jr-prod-kind { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6B6B68; }
+.jr-prod-name { font-size: 15px; font-weight: 400; }
+.jr-prod-price { font-size: 15px; font-weight: 400; white-space: nowrap; }
+
+.jr-faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.jr-faq details { border-bottom: 1px solid #E6E6E3; }
+.jr-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 500; color: #1A0B45; min-height: 44px; box-sizing: border-box; list-style: none; }
+.jr-faq summary::-webkit-details-marker { display: none; }
+.jr-faq summary::after { content: "+"; font-size: 26px; font-weight: 300; color: #5D1AFA; }
+.jr-faq details[open] summary::after { content: "\2212"; }
+.jr-faq details p { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #3A3A38; font-weight: 400; max-width: 720px; }
+
+.jr-book { background: #5D1AFA; color: #FFFFFF; scroll-margin-top: 70px; }
+.jr-book .jr-in { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+.jr-book-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.jr-book h2 { font-size: clamp(30px, 4.6vw, 60px); }
+.jr-book h2 .jr-s { display: block; color: #E4EE3F; font-size: 1.45em; margin-bottom: .1em; }
+.jr-book-text p { font-size: 19px; line-height: 1.45; max-width: 480px; }
+.jr-book-cta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.jr-book-cta p { font-size: 16px; font-weight: 400; }
+.jr-book-cta a:not(.jr-btn) { color: #FFFFFF; }
+
+@media (max-width: 900px) { .jr-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .jr-btns .jr-btn { flex: 1 1 100%; }
+  .jr-fact { padding: 18px 4px; }
+  .jr-fact p + p { font-size: 18px; }
+  .jr-bases img { width: 96px; }
+  .jr-sticker { left: 4px; bottom: 4%; }
+}
+</style>
 </head>
 <body>
-<header style="background: #5D1AFA; color: #FDFDFD"><div id="site-header" data-page="junior"></div></header>
+<header><div id="site-header" data-page="junior"></div></header>
 <script src="assets/header.js"></script>
+<main class="jr">
 
-<main id="collection" data-collection="junior">
-<noscript><p style="padding: 16px">Please turn on JavaScript to see these products.</p></noscript>
+<section class="jr-hero jr-pad">
+  <div class="jr-in jr-hero-in">
+    <div class="jr-hero-text">
+      <span class="jr-chip">Show and Tell Junior</span>
+      <h1 class="jr-w"><span class="jr-s">Junior</span>Patch bar</h1>
+      <p class="jr-hero-intro">A making table for children. Each child picks a tote or tee, chooses their patches, and our team presses them on while they watch. Everyone goes home with something they designed.</p>
+      <div class="jr-btns">
+        <a class="jr-btn jr-btn-cream" href="#book">Book a patch bar</a>
+        <a class="jr-btn jr-btn-line" href="#package">See what's included</a>
+      </div>
+    </div>
+    <div class="jr-hero-pic">
+      <img src="images/junior/patched-tote.webp" alt="A canvas tote covered in Show and Tell patches" width="440" height="440" fetchpriority="high">
+      <div class="jr-w jr-sticker" aria-hidden="true">I made<br>this one!</div>
+    </div>
+  </div>
+</section>
+
+<section class="jr-facts jr-pad" aria-label="At a glance">
+  <div class="jr-in">
+    <div class="jr-fact"><p class="jr-lab">Ages</p><p>5 to 12</p></div>
+    <div class="jr-fact"><p class="jr-lab">Group size</p><p data-group-size>8 to 30 children a session</p></div>
+    <div class="jr-fact"><p class="jr-lab">Time</p><p>1 to 2 hours</p></div>
+    <div class="jr-fact"><p class="jr-lab">Where</p><p>Your home, hall or school</p></div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad">
+  <div class="jr-in jr-col">
+    <h2 class="jr-w jr-h2" id="how"><span class="jr-s">How</span>the patch bar works</h2>
+    <div class="jr-grid">
+      <div class="jr-step" style="background: #F6F1E7; transform: rotate(-1.5deg)"><p class="jr-w jr-num">01</p><h3 class="jr-w">Pick a base</h3><p>A tote or a tee in their size. Children can also bring a denim jacket or school bag from home.</p></div>
+      <div class="jr-step" style="background: #E4EE3F; transform: rotate(1deg)"><p class="jr-w jr-num">02</p><h3 class="jr-w">Choose the patches</h3><p style="color: #1A0B45">From the junior patch menu: the danfo, the jollof pot, the suya and plenty more.</p></div>
+      <div class="jr-step" style="background: #FF8FCF; transform: rotate(-1deg)"><p class="jr-w jr-num" style="color: #1A0B45">03</p><h3 class="jr-w">Plan the layout</h3><p style="color: #1A0B45">They move the patches around until it looks right. This is the part they love.</p></div>
+      <div class="jr-step" style="background: #F6F1E7; transform: rotate(1.5deg)"><p class="jr-w jr-num">04</p><h3 class="jr-w">We press it on</h3><p>A grown-up from our team does the heat press. Once it cools, it's theirs to wear home.</p></div>
+    </div>
+    <div class="jr-patches" aria-label="Some of the junior patches">
+      <img src="images/junior/patch-danfo.webp" alt="Danfo bus patch" loading="lazy" style="transform: rotate(-6deg)">
+      <img src="images/junior/patch-jollof.webp" alt="Jollof pot patch" loading="lazy" style="transform: rotate(4deg)">
+      <img src="images/junior/patch-logo.webp" alt="Show and Tell logo patch" loading="lazy" style="transform: rotate(-3deg)">
+      <img src="images/junior/patch-suya.webp" alt="Suya patch" loading="lazy" style="transform: rotate(7deg)">
+    </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-pack">
+  <div class="jr-in jr-col">
+    <h2 class="jr-w jr-h2" id="package"><span class="jr-s">What's</span>in the package</h2>
+    <div class="jr-pack-grid">
+      <div class="jr-card is-ink">
+        <p class="jr-lab">For every child</p>
+        <ul class="jr-tick">
+          <li>One tote or one tee, in their size</li>
+          <li>Three patches of their choice</li>
+          <li>Pressing by our team</li>
+          <li>A Show and Tell logo sticker</li>
+          <li>A care card to take home</li>
+        </ul>
+        <div class="jr-bases"><img src="images/products/premium.png" alt="Plain natural tote" loading="lazy"><img src="images/products/tee-front.png" alt="White T-shirt" loading="lazy"></div>
+      </div>
+      <div class="jr-card">
+        <p class="jr-lab">We bring</p>
+        <ul class="jr-tick">
+          <li>The heat press and a trained presser</li>
+          <li>A host who helps the children choose and lay out</li>
+          <li>The junior patch menu, with samples to look at</li>
+          <li>Table covers, trays and layout mats</li>
+          <li>Set-up 45 minutes before, and all the tidying after</li>
+        </ul>
+      </div>
+      <div class="jr-card">
+        <p class="jr-lab">You provide</p>
+        <ul class="jr-tick">
+          <li>Two sturdy tables and a power socket nearby</li>
+          <li>An indoor or shaded space</li>
+          <li>One adult from your side for every ten children</li>
+          <li>Final numbers and tee sizes seven days before</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad">
+  <div class="jr-in jr-col" style="gap: 24px">
+    <h2 class="jr-w jr-h2" id="sizes"><span class="jr-s">Pick</span>your size</h2>
+    <div class="jr-grid" style="gap: 16px">
+      <div class="jr-tier">
+        <span class="jr-tag">For parents</span>
+        <h3 class="jr-w">The party</h3>
+        <p>Birthdays and playdates at home or in a hall.</p>
+        <ul class="jr-tick"><li data-party-size>8 to 12 children</li><li>1 hour at the table</li><li>One host and one presser</li></ul>
+        <p class="jr-price" data-tier-price="patchBarParty"></p>
+      </div>
+      <div class="jr-tier is-pick">
+        <span class="jr-tag">For schools and clubs</span>
+        <h3 class="jr-w">The class</h3>
+        <p>One class, a holiday club or an after-school group.</p>
+        <ul class="jr-tick"><li>Up to 30 children</li><li>2 hours, in groups of ten</li><li>Two hosts and one presser</li></ul>
+        <p class="jr-price" data-tier-price="patchBarClass"></p>
+      </div>
+      <div class="jr-tier">
+        <span class="jr-tag">For whole schools</span>
+        <h3 class="jr-w">The fun day</h3>
+        <p>Open days, end-of-term parties and fairs.</p>
+        <ul class="jr-tick"><li>More than 30 children</li><li>Half a day, class by class</li><li>Two presses and a bigger team</li></ul>
+        <p class="jr-price"><b>Ask for a quote</b></p>
+      </div>
+    </div>
+    <p class="jr-small" data-price-note>Prices are in naira and cover everything in the package. Travel outside Abuja city is quoted separately.</p>
+  </div>
+</section>
+
+<section class="jr-pad">
+  <div class="jr-in jr-safe">
+    <div class="jr-safe-text">
+      <h2 class="jr-w">The hot part<span class="jr-s">is ours</span></h2>
+      <p>Children choose and design. Only our team goes near the heat press.</p>
+    </div>
+    <ul class="jr-tick">
+      <li>The press sits behind our table, out of reach</li>
+      <li>One team member stays with the press the whole time</li>
+      <li>Every item cools before it goes back to a child</li>
+      <li>Patches only: no pins and no sharp parts</li>
+      <li>The junior menu has child-friendly designs only</li>
+    </ul>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad">
+  <div class="jr-in jr-story">
+    <div class="jr-story-pic" data-story-pic>Photo from the Abuja pop-up</div>
+    <div class="jr-story-text">
+      <p class="jr-lab">Tried and tested</p>
+      <h2 class="jr-w">First stop: our Abuja pop-up</h2>
+      <p>On 19 December we ran the patch bar at Nibcard Games Café. The children were the first at the table and the last to leave it, so we built a package just for them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-extras">
+  <div class="jr-in jr-col" style="gap: 28px">
+    <h2 class="jr-w" id="extras">Add a little extra</h2>
+    <div class="jr-extra-grid">
+      <div class="jr-extra"><h3 class="jr-w">Extra patches</h3><p>For the child who can't stop at three. <span data-each="patchBarExtraPatch" data-unit="each"></span></p></div>
+      <div class="jr-extra"><h3 class="jr-w">Sticker pack favours</h3><p>Ten stickers in a bag for every guest. <span data-each="patchBarFavour" data-unit="a pack"></span></p></div>
+      <a class="jr-extra" href="cards.html?for=junior"><h3 class="jr-w">Junior pun cards</h3><p>A birthday card for the celebrant, or thank-you cards to send after.</p></a>
+      <a class="jr-extra" href="story-kit.html"><h3 class="jr-w">A Story Kit</h3><p>A bigger make-it-yourself gift for the birthday child.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad">
+  <div class="jr-in jr-col" style="gap: 28px">
+    <h2 class="jr-w jr-h2" id="shop"><span class="jr-s">Shop</span>ST Junior</h2>
+    <ul class="jr-shop-grid" data-shop></ul>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad" style="padding-top: 0">
+  <div class="jr-faq">
+    <h2 class="jr-w jr-h2" id="faq"><span class="jr-s">Good</span>to know</h2>
+    <div>
+      <details><summary>What ages is it for?</summary><p>Ages 5 to 12. Younger brothers and sisters can join in with a grown-up beside them.</p></details>
+      <details><summary>Can children bring their own things to press?</summary><p>Yes. Cotton and denim work best: a jacket, a school bag or a plain tee. We check each item before pressing, and we may say no to fabrics that could melt.</p></details>
+      <details><summary>How do we look after the patches?</summary><p>Wait 24 hours before the first wash, then wash cold and inside out. The care card says the same.</p></details>
+      <details><summary>What if more children turn up on the day?</summary><p>We bring a few spare totes and patches. Extra children are charged at the same price per child.</p></details>
+      <details><summary>How far ahead should we book?</summary><p data-book-ahead>At least two weeks, so we can bring the right sizes and enough patches.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="jr-sec jr-pad jr-book" id="book">
+  <div class="jr-in">
+    <div class="jr-book-text">
+      <h2 class="jr-w"><span class="jr-s">Save</span>your date</h2>
+      <p>Tell us the date, the place and how many children. We reply with a quote within two working days.</p>
+    </div>
+    <div class="jr-book-cta">
+      <a class="jr-btn jr-btn-cream" data-book-wa target="_blank" rel="noopener">Book on WhatsApp</a>
+      <p>WhatsApp <a data-book-wa target="_blank" rel="noopener" data-wa-text></a> &nbsp;✦&nbsp; <a href="https://www.instagram.com/showandtell.co/" target="_blank" rel="noopener">@showandtell.co</a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="home-footer" id="site-footer"></footer>
@@ -46,8 +361,50 @@ body{margin:0;background:#FDFDFD;font-family:'DM Sans',Helvetica,Arial,sans-seri
 
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
-<script src="assets/collection.js"></script>
-<script src="assets/menu.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function p(key) { return typeof priceFor === 'function' ? priceFor(key) : null; }
 
+  // Prices from assets/prices.js. Without one (e.g. in euros), the page asks people to message for a price.
+  function draw() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tier-price]'), function (el) {
+      var v = p(el.getAttribute('data-tier-price'));
+      el.innerHTML = v == null ? '<b>Ask for a price</b>' : '<b>' + esc(money(v)) + '</b><span>per child</span>';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-each]'), function (el) {
+      var v = p(el.getAttribute('data-each'));
+      el.textContent = v == null ? '' : money(v) + ' ' + el.getAttribute('data-unit') + '.';
+    });
+    var min = p('patchBarMinChildren'), dep = p('patchBarDeposit'), party = p('patchBarParty');
+    document.querySelector('[data-book-ahead]').textContent = 'At least two weeks, so we can bring the right sizes and enough patches.'
+      + (dep != null ? ' A deposit of ' + money(dep) + ' holds your date.' : '');
+    document.querySelector('[data-price-note]').textContent = party == null
+      ? 'Message us for a price. Travel outside Abuja city is quoted separately.'
+      : 'Prices are in naira and cover everything in the package.' + (min ? ' The smallest group is ' + min + ' children.' : '') + ' Travel outside Abuja city is quoted separately.';
+  }
+  draw();
+  window.addEventListener('regionchange', draw);
+
+  // Booking on WhatsApp, with the questions we need answered already in the message.
+  var num = typeof WHATSAPP_NUMBER === 'string' ? WHATSAPP_NUMBER : '2347057776753';
+  var msg = "Hi Show and Tell! I'd like to book a junior patch bar.\nDate:\nPlace:\nNumber of children:\nAges:";
+  Array.prototype.forEach.call(document.querySelectorAll('[data-book-wa]'), function (a) { a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg); });
+  document.querySelector('[data-wa-text]').textContent = '+' + num.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+
+  // ST Junior products (COLLECTIONS.junior in assets/catalog.js)
+  var shop = document.querySelector('[data-shop]');
+  var items = typeof catalogItems === 'function' && COLLECTIONS.junior ? catalogItems(COLLECTIONS.junior.items) : [];
+  if (!items.length) { shop.closest('section').hidden = true; return; }
+  shop.innerHTML = items.map(function (it) {
+    return '<li><a class="jr-prod" href="' + esc(it.href) + '">'
+      + '<span class="jr-prod-img' + (it.fit === 'contain' ? ' is-contain' : '') + '"' + (it.bg ? ' style="background: ' + esc(it.bg) + '"' : '') + '>'
+      + '<img src="' + esc(imgAt(it.img, 500)) + '" alt="" loading="lazy"></span>'
+      + '<span class="jr-prod-meta"><span><span class="jr-prod-kind">' + esc(it.kind || '') + '</span><span class="jr-prod-name">' + esc(it.name) + '</span></span>'
+      + '<span class="jr-prod-price">' + tilePrice(it) + '</span></span></a></li>';
+  }).join('');
+})();
+</script>
+<script src="assets/menu.js"></script>
 </body>
 </html>
