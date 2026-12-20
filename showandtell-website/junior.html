@@ -170,6 +170,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
 .jr-menu-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
 .jr-menu-grid span { font-size: 14px; line-height: 1.3; font-weight: 500; color: #1A0B45; }
 .jr-menu-count { font-size: 14px; color: #4A3F6B; font-weight: 400; }
+.jr-menu-head p a { color: #1A0B45; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1000px) { .jr-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .jr-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .jr-menu-grid li { padding: 8px 6px 10px; gap: 6px; } .jr-menu-grid span { font-size: 12px; } }
 
@@ -276,7 +277,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
     <div class="jr-menu-head">
       <div>
         <h2 class="jr-w jr-h2" id="menu"><span class="jr-s">The</span>junior menu</h2>
-        <p>The stickers the children choose from on the day.</p>
+        <p>A taste of the stickers the children choose from. It isn't the full list: we make new stickers every day, and we can make custom ones for your party, such as the birthday child's name, their age or your party theme. <a href="#book">Ask us about a custom sticker</a>.</p>
       </div>
     </div>
     <ul class="jr-menu-grid" id="menu-list" aria-labelledby="menu" data-menu-list></ul>
@@ -469,7 +470,7 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   document.querySelector('[data-menu-list]').innerHTML = menu.map(function (d) {
     return '<li><img src="' + esc(imgAt(d.img, 300)) + '" alt="" loading="lazy"><span>' + esc(d.name) + '</span></li>';
   }).join('');
-  document.querySelector('[data-menu-count]').textContent = menu.length + (menu.length === 1 ? ' sticker' : ' stickers') + ' to choose from. Designs can change with what we have in stock on the day.';
+  document.querySelector('[data-menu-count]').textContent = 'Showing ' + menu.length + (menu.length === 1 ? ' sticker' : ' stickers') + ' of many. New designs land every day, so there will be more to choose from on the day.';
 
   // ---------- Gallery: totes and tees the children made ----------
   // Add one line per photo: { img: 'images/junior/gallery/<file>.webp', caption: 'Tote, age 7' }.
