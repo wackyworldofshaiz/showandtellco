@@ -10,11 +10,18 @@ img { max-width: 100%; }
   article[style*="padding: 44px"] { padding: 28px !important; }
 }
 
-/* Site header (built by assets/header.js): announcement bar, then a white bar with the
-   currency switch, logo and search, and the menu underneath. Fonts: assets/fonts/fonts.css. */
+/* Site header (built by assets/header.js): a grey bar of audience links, then a white bar with the
+   currency switch, logo and search, the menu underneath, and the announcement bar last. Fonts: assets/fonts/fonts.css. */
 .site-bar { background: #FFFFFF; border-bottom: 1px solid #E6E6E3; color: #1F1F1F; font-family: 'Jost', Helvetica, Arial, sans-serif; font-weight: 400; }
 
-.announce { overflow: hidden; background: #E4EE3F; border-bottom: 1.5px solid #1A0B45; color: #1A0B45; }
+.top-links { background: #F3F3F2; border-bottom: 1px solid #E6E6E3; }
+.top-links ul { list-style: none; margin: 0; padding: 0 40px; display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; }
+.top-links ul::-webkit-scrollbar { display: none; }
+.top-links a { display: inline-flex; align-items: center; min-height: 36px; color: #1F1F1F; font-size: 14px; white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; }
+.top-links a:hover { border-bottom-color: #1F1F1F; }
+.top-links a[aria-current="page"] { color: #5D1AFA; border-bottom-color: #5D1AFA; }
+.top-links .top-short { display: none; }
+.announce { overflow: hidden; background: #E4EE3F; border-top: 1px solid #E6E6E3; color: #1A0B45; }
 .announce-track { display: flex; width: max-content; animation: announce-scroll 40s linear infinite; }
 .announce-set { display: flex; flex: none; gap: 22px; padding: 9px 11px; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .announce:hover .announce-track { animation-play-state: paused; }
@@ -26,6 +33,7 @@ img { max-width: 100%; }
 .nav-left { justify-self: start; display: flex; align-items: center; gap: 12px; }
 .nav-right { justify-self: end; display: flex; align-items: center; gap: 12px; }
 .nav-logo { display: block; line-height: 0; }
+.nav-logo picture { display: block; line-height: 0; }
 .nav-logo img { height: 42px; width: auto; display: block; }
 .nav-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: #1F1F1F; }
 .nav-icon:hover { color: #5D1AFA; }
@@ -41,6 +49,8 @@ img { max-width: 100%; }
 .site-links a { display: inline-block; padding: 4px 0; border-bottom: 1px solid transparent; color: #1F1F1F; font-size: 14px; font-weight: 400; text-decoration: none; }
 .site-links a:hover { border-bottom-color: #1F1F1F; color: #1F1F1F; }
 .site-links a[aria-current="page"] { border-bottom-color: #5D1AFA; color: #5D1AFA; }
+.site-links .nav-sale > a, .site-links .nav-sale > a:hover, .site-links .nav-sale > a[aria-current="page"] { color: #B3122E; }
+.site-links .nav-sale > a:hover, .site-links .nav-sale > a[aria-current="page"] { border-bottom-color: #B3122E; }
 .nav-drop { position: relative; display: flex; align-items: center; gap: 2px; }
 .drop-btn { display: inline-flex; padding: 4px 2px; border: 0; background: none; color: inherit; cursor: pointer; }
 .drop-btn svg { transition: transform 0.15s; }
@@ -77,7 +87,9 @@ img { max-width: 100%; }
   .menu-btn { display: inline-flex; }
   .region-desktop { display: none !important; }
   .nav-logo { display: flex; align-items: center; min-height: 44px; }
-  .nav-logo img { height: 30px; }
+  .nav-logo img { height: 56px; }
+  .top-links ul { padding: 0 16px; gap: 22px; }
+  .top-links a { font-size: 13px; min-height: 34px; }
   .nav-help-text { display: none; }
   .nav-help { min-width: 44px; justify-content: center; padding-right: 0; }
   .nav-help svg { width: 21px; height: 21px; }
@@ -103,6 +115,9 @@ img { max-width: 100%; }
 }
 @media (max-width: 640px) {
   .announce-set { font-size: 12px; padding: 8px 11px; }
+  .top-links .top-long { display: none; }   /* "For Weddings" instead of "Show and Tell for Weddings" */
+  .top-links .top-short { display: inline; }
+  .top-links ul { justify-content: center; }
 }
 
 /* The banner at the top of the shop pages (cards, digital cards, the collections, the design menu):

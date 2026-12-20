@@ -64,7 +64,15 @@
     return grid(items);
   }
 
+  // The Sales page: everything on sale in the visitor's currency, worked out again when the currency changes.
+  function saleIds() {
+    var ids = COLLECTIONS['all-products'].items.concat(STICKER_PACKS.map(function (x) { return 'stickers-' + x.id; }));
+    return catalogItems(ids).filter(function (it) { return it.priceKey && wasFor(it.priceKey) != null; })
+      .map(function (it) { return it.id; });
+  }
+
   function body() {
+    if (col.onSale) col.items = saleIds();
     if (col.filters) { var all = allItems(); if (all.length) return railBody(all); }
     if (col.sections) {
       return col.sections.map(function (s) { return section(s.id, s.title, s.note, catalogItems(s.items)); }).join('');

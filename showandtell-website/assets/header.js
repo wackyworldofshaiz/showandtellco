@@ -1,9 +1,9 @@
-// The site header on every page: the scrolling announcement bar, then the
-// currency switch, logo and search on one row, and the menu underneath.
+// The site header on every page: a thin grey bar of audience links (TOP_LINKS), then the
+// currency switch, logo and search on one row, the menu underneath, and the scrolling announcements last.
 // Edit ANNOUNCEMENTS or NAV to change them everywhere. Each page has
 // <div id="site-header" data-page="..."></div> followed by this script;
 // data-page matches an item's page so it shows as the current one.
-// Bestsellers and Collectibles are off the menu for now; their pages still work if linked.
+// Bestsellers, Collectibles, the Holiday Gift Guide and All products are off the menu for now; their pages still work if linked.
 
 // Prices go in as <span data-price="..."></span> and assets/prices.js fills them in NGN or EUR.
 var ANNOUNCEMENTS = [
@@ -43,39 +43,55 @@ function imgAt(src, width) {
   return '/.netlify/images?url=' + encodeURIComponent('/' + src.replace(/^\//, '')) + '&w=' + width;
 }
 
+// The thin grey bar above everything: one link for each audience. short is the label on phones.
+var TOP_LINKS = [
+  { page: 'weddings', label: 'Show and Tell for Weddings', short: 'For Weddings', href: 'weddings.html' },
+  { page: 'corporate-gifting', label: 'Show and Tell for Business', short: 'For Business', href: 'corporate-gifting.html' },
+  { page: 'junior', label: 'Show and Tell for Kids', short: 'For Kids', href: 'junior.html' }
+];
+
+// Each item: page (matches data-page), label, href, optional children (the drop-down),
+// optional pages (more data-page values that count as this item), optional sale: true (shown in red).
+// The Holiday Gift Guide is off the menu for now; holiday-gift-guide.html still works if linked.
+// All products is off the bar too: the search icon opens it.
 var NAV = [
-  { page: 'stationery', label: 'Stationery', href: 'stationery.html', children: [
-    { label: 'Stickers', href: 'stickers.html' },
-    { label: 'Sketchbooks', href: 'sketchbooks.html' },
-    { label: 'Notebooks', href: 'notebooks.html' }
-  ] },
-  { page: 'cards', label: 'Cards', href: 'cards.html', children: [
+  { page: 'sales', label: 'Sales', href: 'sales.html', sale: true },
+  { page: 'cards', label: 'Cards & Invitations', href: 'cards.html', children: [
     { label: 'Physical cards', href: 'cards.html' },
     { label: 'Digital cards', href: 'send-a-card.html' },
     { label: 'Digital invitations', href: 'digital-invitations.html' }
   ] },
-  { page: 'totes', label: 'Tote bags', href: 'build-your-tote.html' },
-  { page: 'designs', label: 'Accessories', href: 'patches.html', children: [
+  { page: 'stationery', label: 'Stationery & Stickers', href: 'stationery.html', children: [
+    { label: 'Stickers', href: 'stickers.html' },
+    { label: 'Sketchbooks', href: 'sketchbooks.html' },
+    { label: 'Notebooks', href: 'notebooks.html' }
+  ] },
+  { page: 'totes', pages: ['story-kits'], label: 'Totes & Story Kits', href: 'build-your-tote.html', children: [
+    { label: 'Build your tote', href: 'build-your-tote.html' },
+    { label: 'Story Kits', href: 'story-kit.html' }
+  ] },
+  { page: 'designs', label: 'Prints, Patches & Pins', href: 'patches.html', children: [
     // ?type= opens the designs page already filtered to that type.
     { label: 'Prints', href: 'patches.html?type=print' },
     { label: 'Patches', href: 'patches.html?type=patch' },
     { label: 'Pins', href: 'pins.html' },
-    { label: 'Earrings', href: 'earrings.html' }    // coming soon: back to patches.html?type=pin once PATCHES has pins
+    { label: 'Earrings', href: 'earrings.html' }
   ] },
-  { page: 'games', label: 'Games', href: 'games.html' },
-  { page: 'story-kits', label: 'Story Kits', href: 'story-kit.html' },
+  { page: 'games', pages: ['play'], label: 'Games & Puzzles', href: 'games.html', children: [
+    { label: 'Puzzles', href: 'puzzle.html' },
+    { label: 'All games', href: 'games.html' },
+    { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
+  ] },
   { page: 'junior', label: 'ST Junior', href: 'junior.html' },
-  { page: 'holiday-gift-guide', label: 'Holiday Gift Guide', href: 'holiday-gift-guide.html', children: [
-    // These match the sections in COLLECTIONS in assets/catalog.js.
-    { label: 'For her', href: 'holiday-gift-guide.html#for-her' },
-    { label: 'For him', href: 'holiday-gift-guide.html#for-him' },
-    { label: 'For the foodie', href: 'holiday-gift-guide.html#for-the-foodie' },
-    { label: 'For kids', href: 'holiday-gift-guide.html#for-kids' },
-    { label: 'Bestsellers', href: 'holiday-gift-guide.html#bestsellers' },
-    { label: 'Gift wrapping', href: 'gift-wrapping.html' }
+  { page: 'gifting', pages: ['corporate-gifting', 'popup'], label: 'Gifting & Pop-ups', href: 'corporate-gifting.html', children: [
+    { label: 'Gift wrapping', href: 'gift-wrapping.html' },
+    { label: 'Corporate gifting', href: 'corporate-gifting.html' },
+    { label: 'Pop-up spots', href: 'popup.html' }
   ] },
-  { page: 'all-products', label: 'All products', href: 'all-products.html' },
-  { page: 'play', label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html', children: [
+    { label: 'Custom design', href: 'design-services.html' },
+    { label: 'Custom cards & invitations', href: 'special-orders.html' }
+  ] }
   // About us and FAQ are in the footer.
 ];
 
@@ -103,26 +119,37 @@ var NAV = [
     + '</div></div>';
 
   var items = NAV.map(function (n, i) {
-    var cur = n.page === current ? ' aria-current="page"' : '';
+    var on = n.page === current || (n.pages || []).indexOf(current) >= 0;
+    var cur = on ? ' aria-current="page"' : '';
     var link = '<a href="' + esc(n.href) + '"' + cur + '>' + esc(n.label) + '</a>';
-    if (!n.children) return '<li>' + link + '</li>';
+    var liCls = n.sale ? ' class="nav-sale"' : '';
+    if (!n.children) return '<li' + liCls + '>' + link + '</li>';
     var panelId = 'nav-drop-' + i;
-    return '<li class="nav-drop">' + link
+    return '<li class="nav-drop' + (n.sale ? ' nav-sale' : '') + '">' + link
       + '<button type="button" class="drop-btn" aria-expanded="false" aria-controls="' + panelId + '" aria-label="' + esc(n.label) + ' sections">' + chevron + '</button>'
       + '<ul class="drop-panel" id="' + panelId + '">'
       + n.children.map(function (c) { return '<li><a href="' + esc(c.href) + '">' + esc(c.label) + '</a></li>'; }).join('')
       + '</ul></li>';
   }).join('');
 
+  var topbar = '<nav class="top-links" aria-label="Show and Tell for"><ul>'
+    + TOP_LINKS.map(function (t) {
+      return '<li><a href="' + esc(t.href) + '"' + (t.page === current ? ' aria-current="page"' : '') + '>' + '<span class="top-long">' + esc(t.label) + '</span><span class="top-short">' + esc(t.short) + '</span>' + '</a></li>';
+    }).join('') + '</ul></nav>';
+
   host.className = 'site-bar';
-  host.innerHTML = announce
+  // Order: the grey audience bar, the logo row and menu, then the scrolling announcements.
+  host.innerHTML = topbar
     + '<div class="site-nav"><div class="nav-top">'
     + '<div class="nav-left">'
     + '<button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-links">'
     + icon('<path class="menu-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-x" d="M6 6l12 12M18 6L6 18"/>', 22) + '</button>'
     + regionSwitch('region-desktop')
     + '</div>'
-    + '<a class="nav-logo" href="index.html" aria-label="Show and Tell Co home"><img src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="299" height="42"></a>'
+    + '<a class="nav-logo" href="index.html" aria-label="Show and Tell Co home">'
+    // The wide logo on computers, the stacked one on tablets and phones (see .nav-logo in assets/site.css).
+    + '<picture><source media="(max-width: 1099px)" srcset="images/brand/logo-stacked-violet.png" width="173" height="136">'
+    + '<img src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="299" height="42"></picture></a>'
     + '<div class="nav-right">'
     + '<a class="nav-help" href="https://wa.me/' + esc(HELP_WHATSAPP) + '" target="_blank" rel="noopener" aria-label="Do you need help? Message us on WhatsApp at ' + esc(HELP_PHONE) + '">' + icon('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.4-2.6 3.9"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/>', 22)
     + '<span class="nav-help-text" aria-hidden="true"><span class="nav-help-q">Do you need help?</span><span class="nav-help-num">' + esc(HELP_PHONE) + '</span></span></a>'
@@ -132,5 +159,6 @@ var NAV = [
     + '<a class="nav-icon nav-portal" href="portal.html" aria-label="Staff portal" title="Staff portal">' + portalIcon + '</a></div>'
     + '</div>'
     + '<nav id="site-links" class="site-links" aria-label="Main"><ul>' + items + '</ul>' + regionSwitch('region-mobile')
-    + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>';
+    + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>'
+    + announce;
 })();
