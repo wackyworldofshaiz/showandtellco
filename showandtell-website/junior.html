@@ -430,6 +430,25 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
     patches: [],
     stickers: []
   };
+  // The print stickers made for juniors. Image: images/stickers/junior/<id>.webp (background already cut out).
+  // While this list has designs, the Stickers tab shows these instead of STICKER_LIST.
+  var JUNIOR_STICKERS = [
+    { id: 'totally-adorable-elephant', name: 'Totally Adorable' },
+    { id: 'meow-cats', name: 'Meow' },
+    { id: 'good-vibes-pup', name: 'Good Vibes Only' },
+    { id: 'minnie', name: 'Minnie' },
+    { id: 'daisy-duck', name: 'Daisy Duck' },
+    { id: 'stitch', name: 'Stitch' },
+    { id: 'super-mario', name: 'Super Mario' },
+    { id: 'tom-and-jerry', name: 'Tom and Jerry' },
+    { id: 'hey-arnold', name: 'Hey Arnold!' },
+    { id: 'reggie-rocket', name: 'Reggie' },
+    { id: 'reggie-sipping', name: 'Reggie, sipping' },
+    { id: 'dexter-and-dee-dee', name: 'Dexter and Dee Dee' },
+    { id: 'sailor-moon-tea', name: 'Sailor Moon tea time' },
+    { id: 'lizzie-mcguire', name: 'Lizzie' },
+    { id: 'home-alone', name: 'Home Alone' }
+  ];
   function pick(all, ids) {
     if (!ids.length) return all;
     return ids.map(function (id) { return all.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean);
@@ -437,8 +456,10 @@ a.jr-extra:hover h3 { color: #5D1AFA; }
   var MENU = {
     patches: pick(PATCHES.filter(function (d) { return typesOf(d).indexOf('patch') >= 0; }), JUNIOR_MENU.patches)
       .map(function (d) { return { name: d.name, img: d.src }; }),
-    stickers: pick(STICKER_LIST, JUNIOR_MENU.stickers)
-      .map(function (d) { return { name: d.name, img: 'images/stickers/' + d.id + '.webp' }; })
+    stickers: JUNIOR_STICKERS.length
+      ? JUNIOR_STICKERS.map(function (d) { return { name: d.name, img: 'images/stickers/junior/' + d.id + '.webp' }; })
+      : pick(STICKER_LIST, JUNIOR_MENU.stickers)
+        .map(function (d) { return { name: d.name, img: 'images/stickers/' + d.id + '.webp' }; })
   };
   var menuList = document.querySelector('[data-menu-list]');
   function showMenu(kind) {
