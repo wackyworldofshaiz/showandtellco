@@ -30,6 +30,13 @@ var PRICES = {
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     notebook: 4500,       // each slim notebook (notebook.html)
     earrings: 3000,       // a set of 3 pairs of earrings (earrings.html)
+    // Junior patch bar (junior.html). Per child unless it says otherwise. null shows "Ask for a price".
+    patchBarParty: 20000,     // The party: 8 to 12 children, 1 hour, tote or tee + 3 patches each
+    patchBarClass: 16000,     // The class: up to 30 children, 2 hours
+    patchBarMinChildren: 8,   // smallest group we book (a number of children, not a price)
+    patchBarExtraPatch: 2500, // one more patch for a child, on the day
+    patchBarFavour: 5000,     // sticker favour bag: 10 stickers, per guest
+    patchBarDeposit: 50000,   // deposit that holds a date
     digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
   },
   eu: {
@@ -60,6 +67,12 @@ var PRICES = {
     sketchbook: 5,
     notebook: null,
     earrings: null,
+    patchBarParty: null,
+    patchBarClass: null,
+    patchBarMinChildren: null,
+    patchBarExtraPatch: null,
+    patchBarFavour: null,
+    patchBarDeposit: null,
     digitalCard: 2
   }
 };
