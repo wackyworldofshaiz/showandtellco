@@ -131,4 +131,30 @@
 
   window.addEventListener('regionchange', render);
   render();
+
+  // Hero: show the kit photo first, then fade to the video of the kit being made.
+  // Skipped on Data Saver, 2G connections and Reduce Motion: they keep the photo.
+  (function () {
+    var v = document.querySelector('[data-kit-video]');
+    if (!v || !v.play) return;
+    var c = navigator.connection || {};
+    if (c.saveData || /2g/.test(c.effectiveType || '')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var shown = Date.now(), ready = false, waited = false;
+    function go() {
+      if (!ready || !waited) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {}); // the browser said no: the photo stays
+    }
+    v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+    v.addEventListener('canplaythrough', function () { ready = true; go(); }, { once: true });
+    function start() {
+      v.preload = 'auto';
+      v.src = v.getAttribute('data-kit-video');
+      v.load();
+      // Keep the photo up for at least 2.5 seconds.
+      setTimeout(function () { waited = true; go(); }, Math.max(0, 2500 - (Date.now() - shown)));
+    }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  })();
 })();
