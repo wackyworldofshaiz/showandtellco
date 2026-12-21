@@ -9,7 +9,7 @@
 var ANNOUNCEMENTS = [
   'New: Story Kits. Only 10 made',
   'Totes made online, ready in 3 days',
-  'Patch bar in Abuja and Barcelona',
+  'Live sticker &amp; patch bar in Abuja and Barcelona',
   'Prints <span data-price="print"></span> · patches <span data-price="patch"></span> · pins <span data-price="pin"></span>'
 ];
 
@@ -77,21 +77,12 @@ var NAV = [
     { label: 'Pins', href: 'pins.html' },
     { label: 'Earrings', href: 'earrings.html' }
   ] },
-  { page: 'games', pages: ['play'], label: 'Games & Puzzles', href: 'games.html', children: [
+  { page: 'games', pages: ['play'], label: 'Games', href: 'games.html', children: [
     { label: 'Puzzles', href: 'puzzle.html' },
     { label: 'All games', href: 'games.html' },
     { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
   ] },
-  { page: 'junior', label: 'ST Junior', href: 'junior.html' },
-  { page: 'gifting', pages: ['corporate-gifting', 'popup'], label: 'Gifting & Pop-ups', href: 'corporate-gifting.html', children: [
-    { label: 'Gift wrapping', href: 'gift-wrapping.html' },
-    { label: 'Corporate gifting', href: 'corporate-gifting.html' },
-    { label: 'Pop-up spots', href: 'popup.html' }
-  ] },
-  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html', children: [
-    { label: 'Custom design', href: 'design-services.html' },
-    { label: 'Custom cards & invitations', href: 'special-orders.html' }
-  ] }
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' }
   // About us and FAQ are in the footer.
 ];
 
