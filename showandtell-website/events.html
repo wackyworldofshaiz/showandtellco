@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Patch &amp; Sticker Bar for events: Show and Tell Co</title>
+<meta name="description" content="Book the Show and Tell live patch and sticker bar for weddings, corporate days, brand launches and parties. Guests pick a tote and patches, and we press them on the spot.">
+<link rel="canonical" href="https://showandtellco.shop/events.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Show and Tell Co">
+<meta property="og:title" content="Live Patch &amp; Sticker Bar for events · Show and Tell Co">
+<meta property="og:description" content="An activity your guests will queue for. They pick a tote, choose their patches, and we press them on the spot.">
+<meta property="og:url" content="https://showandtellco.shop/events.html">
+<meta property="og:image" content="https://showandtellco.shop/images/share/share-popup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Show and Tell Co live patch bar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/footer.css">
+<style>
+/* Live Patch & Sticker Bar for events: for planners, vendors and anyone booking the bar for an event.
+   In the menu right after Sales. The public pop-up dates are on popup.html. */
+.ev { font-family: Jost, Helvetica, Arial, sans-serif; color: #1F1F1F; background: #FFFFFF; font-weight: 300; overflow: hidden; }
+.ev a { color: #1A0B45; }
+.ev a:hover { color: #5D1AFA; }
+.ev .w { font-family: Archivo, Helvetica, Arial, sans-serif; font-weight: 800; font-stretch: 118%; font-variation-settings: "wdth" 118; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; margin: 0; }
+.ev .s { font-family: "Pinyon Script", cursive; font-weight: 400; font-stretch: normal; font-variation-settings: normal; text-transform: none; letter-spacing: 0; line-height: .8; }
+.ev .lab { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 0; }
+.ev .btn-ev { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-sizing: border-box; }
+.ev .btn-lime { background: #E4EE3F; color: #1A0B45; }
+.ev .btn-lime:hover { color: #1A0B45; background: #EEF57A; }
+.ev .btn-line { border: 2px solid #FFFFFF; color: #FFFFFF; }
+.ev .btn-line:hover { color: #1A0B45; background: #FFFFFF; }
+.ev .btn-ink { background: #1A0B45; color: #FFFFFF; }
+.ev .btn-ink:hover { color: #FFFFFF; background: #5D1AFA; }
+.ev ul.tick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.ev ul.tick li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; font-weight: 400; }
+.ev ul.tick li::before { content: "✦"; flex: none; line-height: 1.45; }
+.ev details { border-bottom: 1px solid #E6E6E3; }
+.ev summary { cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 500; color: #1A0B45; min-height: 44px; box-sizing: border-box; }
+.ev details p { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #3A3A38; max-width: 720px; }
+
+.ev-sec { padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 40px); }
+.ev-in { max-width: 1200px; margin: 0 auto; }
+.ev-col { display: flex; flex-direction: column; gap: 36px; }
+.ev-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.ev-half { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ev-h2 { font-size: clamp(23px, 3vw, 34px); color: #1A0B45; }
+.ev-h2 .s { color: #5D1AFA; font-size: 1.45em; margin-right: .2em; }
+
+/* Hero */
+.ev-hero { background: #1A0B45; color: #FFFFFF; padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 40px); }
+.ev-hero .ev-in { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+.ev-hero-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.ev-pill { background: #EFE9FF; color: #1A0B45; border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ev-hero h1 { font-size: clamp(36px, 5.6vw, 76px); line-height: .95; }
+.ev-hero h1 .s { display: block; color: #E4EE3F; font-size: 1.45em; margin-top: .22em; }
+.ev-hero p { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; max-width: 520px; }
+.ev-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.ev-hero-art { flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; padding: 20px 0; }
+.ev-tote { position: relative; width: min(100%, 400px); }
+.ev-tote > img:first-child { display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4)); }
+.ev-tote-patch { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%) rotate(-5deg); background: #FF8FCF; color: #1A0B45; border: 4px solid #F6F1E7; outline: 2px dashed #1A0B45; outline-offset: -9px; border-radius: 18px; padding: 16px 22px; text-align: center; white-space: nowrap; box-shadow: 0 4px 8px rgba(26, 11, 69, 0.25); }
+.ev-tote-patch .s { font-size: clamp(26px, 3.4vw, 40px); line-height: 1; }
+.ev-tote-patch .w { font-size: 11px; margin-top: 6px; }
+.ev-float { position: absolute; width: 30%; height: auto; }
+.ev-float-l { left: -6%; top: 30%; transform: rotate(-12deg); }
+.ev-float-r { right: -6%; bottom: 2%; transform: rotate(10deg); }
+
+/* Quick facts */
+.ev-facts { border-bottom: 1px solid #E6E6E3; padding: 0 clamp(16px, 4vw, 40px); }
+.ev-facts .ev-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.ev-fact { padding: 26px 16px; display: flex; flex-direction: column; gap: 6px; }
+.ev-fact .lab { color: #6B6B68; }
+.ev-fact p:last-child { margin: 0; font-size: 20px; font-weight: 500; color: #1A0B45; }
+
+/* Where it fits */
+.ev-fits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; }
+.ev-fit { border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 150px; color: #1A0B45; }
+.ev-fit h3 { font-size: 20px; line-height: 1.1; }
+.ev-fit p { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ev-fit.pink { background: #FF8FCF; }
+.ev-fit.plum { background: #4A3F6B; color: #FFFFFF; }
+.ev-fit.lime { background: #E4EE3F; }
+.ev-fit.cream { background: #F6F1E7; }
+
+/* Planners */
+.ev-planners { background: repeating-linear-gradient(90deg, #5D1AFA 0 46px, #6B30FF 46px 92px); color: #FFFFFF; }
+.ev-planners h2 { font-size: clamp(30px, 4.6vw, 60px); }
+.ev-planners h2 .s { display: block; color: #E4EE3F; font-size: 1.3em; margin-top: .3em; }
+.ev-planners .ev-half > p:last-child { margin: 0; font-size: 19px; line-height: 1.45; max-width: 480px; }
+.ev-card { flex: 1 1 380px; min-width: 0; border-radius: 14px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px; }
+.ev-card.cream { background: #F6F1E7; color: #1A0B45; }
+.ev-card.ink { background: #1A0B45; color: #FFFFFF; }
+
+/* How it runs */
+.ev-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.ev-step { border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.ev-step .num { font-size: 34px; color: #5D1AFA; }
+.ev-step h3 { font-size: 16px; color: #1A0B45; line-height: 1.2; }
+.ev-step p:last-child { margin: 0; font-size: 16px; line-height: 1.5; color: #1A0B45; font-weight: 400; }
+.ev-step.cream { background: #F6F1E7; }
+.ev-step.cream p:last-child { color: #4A3F6B; }
+.ev-step.lime { background: #E4EE3F; }
+.ev-step.pink { background: #FF8FCF; }
+.ev-step.pink .num { color: #1A0B45; }
+.ev-step:nth-child(1) { transform: rotate(-1.5deg); }
+.ev-step:nth-child(2) { transform: rotate(1deg); }
+.ev-step:nth-child(3) { transform: rotate(-1deg); }
+.ev-step:nth-child(4) { transform: rotate(1.5deg); }
+
+/* Made for this event */
+.ev-soft { background: #F4F4F2; }
+.ev-made p.big { margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; max-width: 480px; }
+.ev-badges { flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; padding: 20px 0; }
+.ev-badge { color: #FFFFFF; border: 4px solid #FFFFFF; outline-offset: -10px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 16px 26px rgba(0, 0, 0, 0.14); }
+.ev-badge.round { background: #5D1AFA; outline: 2px dashed #FFFFFF; border-radius: 999px; width: 210px; height: 210px; gap: 6px; transform: rotate(-6deg); }
+.ev-badge.round .s { font-size: 30px; line-height: 1; color: #E4EE3F; }
+.ev-badge.rect { background: #1A0B45; outline: 2px dashed #E4EE3F; border-radius: 18px; width: 200px; height: 130px; gap: 8px; transform: rotate(5deg); }
+.ev-badge.rect .w:first-child { font-size: 20px; color: #E4EE3F; }
+.ev-badge .w { font-size: 11px; }
+.ev-badges img { width: 130px; height: auto; }
+
+/* Packages */
+.ev-packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.ev-pack { border: 1px solid #E6E6E3; border-radius: 14px; padding: 30px; display: flex; flex-direction: column; gap: 16px; }
+.ev-pack.top { border: 2px solid #5D1AFA; }
+.ev-tag { align-self: flex-start; background: #EDE5D6; color: #1A0B45; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ev-pack.top .ev-tag { background: #5D1AFA; color: #FFFFFF; }
+.ev-pack h3 { font-size: 26px; color: #1A0B45; }
+.ev-pack > p { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ev-pack ul.tick { color: #1A0B45; }
+.ev-pack .price { margin: auto 0 0; padding-top: 12px; font-size: 22px; font-weight: 600; color: #1A0B45; }
+.ev-pack .price a { text-decoration: none; }
+.ev-note { margin: 0; font-size: 15px; color: #6B6B68; font-weight: 400; }
+
+/* Bring / need */
+.ev-two { padding: 0 clamp(16px, 4vw, 40px); }
+.ev-two .ev-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; }
+
+/* Seen it work */
+.ev-photo { flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #EFE9FF; }
+.ev-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ev-seen h2 { line-height: 1.1; }
+.ev-seen p.big { margin: 0; font-size: 18px; line-height: 1.55; font-weight: 400; max-width: 480px; }
+
+/* FAQ */
+.ev-faq .ev-in { max-width: 860px; display: flex; flex-direction: column; gap: 20px; }
+.ev-faq .ev-list { border-top: 1px solid #E6E6E3; }
+
+/* Quote */
+.ev-quote { background: repeating-linear-gradient(90deg, #F6F1E7 0 46px, #E4EE3F 46px 92px); color: #1A0B45; scroll-margin-top: 20px; }
+.ev-quote-box { background: #FFFFFF; border-radius: 14px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; box-shadow: 0 20px 40px rgba(26, 11, 69, 0.18); }
+.ev-quote h2 { font-size: clamp(28px, 4vw, 52px); }
+.ev-quote h2 .s { display: block; color: #5D1AFA; font-size: 1.45em; margin-bottom: .1em; }
+.ev-quote .ev-half p { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 400; max-width: 480px; }
+.ev-quote-go { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.ev-quote-go p { margin: 0; font-size: 16px; font-weight: 400; }
+#planners, #quote { scroll-margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .ev-float { width: 26%; }
+  .ev-float-l { left: -2%; }
+  .ev-float-r { right: -2%; }
+  .ev-badge.round { width: 180px; height: 180px; }
+  .ev-badges img { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-step, .ev-badge, .ev-badges img, .ev-float, .ev-tote-patch { transform: none; }
+  .ev-tote-patch { transform: translate(-50%, -50%); }
+}
+</style>
+</head>
+<body>
+<header><div id="site-header" data-page="events"></div></header>
+<script src="assets/header.js"></script>
+
+<main class="ev" id="main">
+
+<section class="ev-hero">
+<div class="ev-in">
+<div class="ev-hero-text">
+<span class="ev-pill">The live patch &amp; sticker bar</span>
+<h1 class="w">Show and Tell<span class="s">for events</span></h1>
+<p>An activity your clients' guests will queue for. They pick a tote, choose their patches, and we press them on the spot. Everyone leaves carrying the event home.</p>
+<div class="ev-btns">
+<a class="btn-ev btn-lime" href="#quote">Ask for a quote</a>
+<a class="btn-ev btn-line" href="#planners">See the planner rate</a>
+</div>
+</div>
+<div class="ev-hero-art">
+<div class="ev-tote">
+<img src="images/products/premium.png" alt="A natural canvas tote with a custom event patch" width="1000" height="1000">
+<div class="ev-tote-patch" aria-hidden="true">
+<div class="s">Ada &amp; Tolu</div>
+<div class="w">Abuja ✦ 2027</div>
+</div>
+<img class="ev-float ev-float-l" src="images/events/patch-lagos-bus.webp" alt="" width="520" height="294">
+<img class="ev-float ev-float-r" src="images/events/patch-jollof-chicken.webp" alt="" width="520" height="427">
+</div>
+</div>
+</div>
+</section>
+
+<section class="ev-facts" aria-label="Quick facts">
+<div class="ev-in">
+<div class="ev-fact"><p class="lab">Every guest gets</p><p>One tote, three patches</p></div>
+<div class="ev-fact"><p class="lab">Space needed</p><p>Two tables, one socket</p></div>
+<div class="ev-fact"><p class="lab">Made in</p><p>Nigeria, for your event</p></div>
+<div class="ev-fact"><p class="lab">Planner rate</p><p>15% off every booking</p></div>
+</div>
+</section>
+
+<section class="ev-sec">
+<div class="ev-in ev-col">
+<h2 class="w ev-h2"><span class="s">Where</span>it fits</h2>
+<div class="ev-fits">
+<div class="ev-fit pink"><h3 class="w">Weddings and showers</h3><p>The souvenir guests make themselves, with the couple's names pressed on.</p></div>
+<div class="ev-fit plum"><h3 class="w">Corporate days</h3><p>End-of-year parties, retreats and team days. Staff press a tote with the company patch.</p></div>
+<div class="ev-fit lime"><h3 class="w">Brand launches</h3><p>A station that keeps people at the stand, and merchandise they choose to carry.</p></div>
+<div class="ev-fit cream"><h3 class="w">Children's parties</h3><p>Our <a href="junior.html">Junior patch bar</a>, for birthdays and school fun days.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ev-sec ev-planners" id="planners">
+<div class="ev-in ev-row">
+<div class="ev-half">
+<p class="lab" style="color: #E4EE3F">For planners and vendors</p>
+<h2 class="w">You bring the client.<span class="s">You earn too</span></h2>
+<p>Registered planners get 15% off our public price on every booking. Keep it as your margin, or pass it on to win the job. Your choice.</p>
+</div>
+<div class="ev-card cream">
+<p class="lab" style="color: #5D1AFA">What you get</p>
+<ul class="tick">
+<li>15% planner rate on every event you bring</li>
+<li>One contact from first message to pack-down</li>
+<li>A clear quote you can forward to your client</li>
+<li>A sample tote pressed with your business name</li>
+<li>Photos from the day for your own pages</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="ev-sec">
+<div class="ev-in ev-col">
+<h2 class="w ev-h2"><span class="s">How</span>it runs</h2>
+<ol class="ev-steps" style="list-style: none; margin: 0; padding: 0">
+<li class="ev-step cream"><p class="w num">01</p><h3 class="w">Send the brief</h3><p>Event type, date, guest count and venue. We reply with a quote within two working days.</p></li>
+<li class="ev-step lime"><p class="w num">02</p><h3 class="w">We make the stock</h3><p>Totes, the patch menu and your custom patch, made for this event's numbers.</p></li>
+<li class="ev-step pink"><p class="w num">03</p><h3 class="w">We set up</h3><p>We arrive an hour before guests, dress the table and test the presses.</p></li>
+<li class="ev-step cream"><p class="w num">04</p><h3 class="w">Guests design, we press</h3><p>Our hosts keep the queue moving. Then we pack down and leave the space as we found it.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="ev-sec ev-soft">
+<div class="ev-in ev-row">
+<div class="ev-half ev-made">
+<h2 class="w ev-h2"><span class="s">Made</span>for this event</h2>
+<p class="big">Every booking can carry a patch nobody else has. It sits on the menu beside our own designs, so each guest's tote is theirs and still says where they were.</p>
+<ul class="tick" style="color: #1A0B45">
+<li>The couple's names and wedding date</li>
+<li>A company or brand logo</li>
+<li>Totes and table dressing in the event colours</li>
+<li>Your artwork early, so we can make the patches in time</li>
+</ul>
+</div>
+<div class="ev-badges" aria-hidden="true">
+<div class="ev-badge round"><div class="s">Ada &amp; Tolu</div><div class="w">Abuja ✦ 2027</div></div>
+<div class="ev-badge rect"><div class="w">Your logo</div><div class="w">Team day 2027</div></div>
+<img src="images/events/patch-suya.webp" alt="" width="520" height="326" style="transform: rotate(-8deg)">
+<img src="images/events/patch-logo.webp" alt="" width="520" height="520" style="transform: rotate(7deg)">
+</div>
+</div>
+</section>
+
+<section class="ev-sec">
+<div class="ev-in ev-col">
+<h2 class="w ev-h2"><span class="s">Packages</span>by guest count</h2>
+<div class="ev-packs">
+<div class="ev-pack">
+<span class="ev-tag">Up to 50 guests</span>
+<h3 class="w">The gathering</h3>
+<p>Showers, dinners, team days and small launches.</p>
+<ul class="tick"><li>One press, two hosts</li><li>Up to 2 hours of pressing</li><li>One custom patch design</li></ul>
+<p class="price"><a href="#quote">Ask for a quote</a></p>
+</div>
+<div class="ev-pack top">
+<span class="ev-tag">50 to 150 guests</span>
+<h3 class="w">The celebration</h3>
+<p>Most weddings, office parties and brand events.</p>
+<ul class="tick"><li>Two presses, three hosts</li><li>Up to 3 hours of pressing</li><li>Two custom patch designs</li></ul>
+<p class="price"><a href="#quote">Ask for a quote</a></p>
+</div>
+<div class="ev-pack">
+<span class="ev-tag">More than 150 guests</span>
+<h3 class="w">The owambe</h3>
+<p>Big weddings, conferences and festivals.</p>
+<ul class="tick"><li>Three presses or more</li><li>A team sized to your numbers</li><li>Pressing through the event</li></ul>
+<p class="price"><a href="#quote">Ask for a quote</a></p>
+</div>
+</div>
+<p class="ev-note">Every guest gets one tote and three patches, pressed on the spot. Prices are in naira; the planner rate is 15% less. Travel outside Abuja is quoted separately.</p>
+</div>
+</section>
+
+<section class="ev-two">
+<div class="ev-in">
+<div class="ev-card ink">
+<p class="lab" style="color: #E4EE3F">We bring</p>
+<ul class="tick">
+<li>Heat presses and trained pressers</li>
+<li>Hosts who guide guests and manage the queue</li>
+<li>Totes, the patch menu and your custom patches</li>
+<li>A dressed table with signage and a sample display</li>
+<li>Extension leads, and all the packing down</li>
+</ul>
+</div>
+<div class="ev-card cream">
+<p class="lab" style="color: #5D1AFA">We need at the venue</p>
+<ul class="tick">
+<li>Two sturdy tables for each press</li>
+<li>A power socket within reach, and generator cover</li>
+<li>Indoor or shaded space, away from the dance floor</li>
+<li>Access one hour before guests arrive</li>
+<li>Final guest numbers seven days before</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="ev-sec">
+<div class="ev-in ev-row">
+<div class="ev-photo"><img src="images/brand/hero-tote-patches.webp" alt="Totes pressed with Show and Tell patches" loading="lazy"></div>
+<div class="ev-half ev-seen">
+<p class="lab" style="color: #5D1AFA">Seen it work</p>
+<h2 class="w ev-h2">Live in Abuja, 19 December</h2>
+<p class="big">We ran the patch bar at our pop-up at Nibcard Games Café. Guests designed their own totes and we pressed them while they waited. Ask us for photos and a short video from the day.</p>
+</div>
+</div>
+</section>
+
+<section class="ev-sec ev-soft ev-faq">
+<div class="ev-in">
+<h2 class="w ev-h2"><span class="s">Booking</span>and terms</h2>
+<div class="ev-list">
+<details><summary>How far ahead should we book?</summary><p>As early as you can, because we make the totes and custom patches for your event. We'll confirm the latest date in your quote. Ask us about shorter notice; our own patch menu is quicker.</p></details>
+<details><summary>How does payment work?</summary><p>A 50% deposit confirms the date and starts production. The balance is due before the event. We invoice you or your client, whichever you prefer.</p></details>
+<details><summary>What if guest numbers change?</summary><p>Tell us seven days before. After that we can add guests if stock allows, but we can't reduce the count, because the stock is already made.</p></details>
+<details><summary>What happens to leftover custom patches?</summary><p>They belong to your client. We hand them over at the end of the event.</p></details>
+<details><summary>Do you work outside Abuja?</summary><p>Yes. Travel and accommodation for the team are added to the quote.</p></details>
+</div>
+</div>
+</section>
+
+<section class="ev-sec ev-quote" id="quote">
+<div class="ev-in ev-quote-box">
+<div class="ev-half">
+<h2 class="w"><span class="s">Let's</span>plan one together</h2>
+<p>Send the event type, date, guest count and city. We'll send the planner pack and a quote for your client.</p>
+</div>
+<div class="ev-quote-go">
+<a class="btn-ev btn-ink" href="https://wa.me/2347057776753?text=Hi%20Show%20and%20Tell!%20I'd%20like%20a%20quote%20for%20the%20live%20patch%20bar.%20Event%20type%3A%20%20Date%3A%20%20Guest%20count%3A%20%20City%3A%20" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<p>WhatsApp +234 705 777 6753</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="home-footer" id="site-footer"></footer>
+<script src="assets/footer.js"></script>
+<script src="assets/menu.js"></script>
+</body>
+</html>

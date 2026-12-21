@@ -56,6 +56,7 @@ var TOP_LINKS = [
 // All products is off the bar too: the search icon opens it.
 var NAV = [
   { page: 'sales', label: 'Sales', href: 'sales.html', sale: true },
+  { page: 'events', label: 'Live Patch & Sticker Bar', href: 'events.html' },
   { page: 'cards', label: 'Cards & Invitations', href: 'cards.html', children: [
     { label: 'Physical cards', href: 'cards.html' },
     { label: 'Digital cards', href: 'send-a-card.html' },
