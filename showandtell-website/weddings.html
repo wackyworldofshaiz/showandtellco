@@ -269,35 +269,35 @@ var WEDDING = {
     img: 'images/invitations/shop/luxe-wedding-tile.webp', fit: 'contain', bg: '#4A0E22',
     buttons: [
       { label: 'Shop 2027 designs', href: '#themes', style: 'cream' },
-      { label: 'See all invites', href: '#bestsellers', style: 'outline' },
+      { label: 'See all invites', href: 'wedding-category.html?c=invitation-suites', style: 'outline' },
       { label: 'Get a free sample kit', href: '#extras', style: 'outline' }
     ]
   },
   themesYear: '2027',
   themesIntro: 'Six looks for the year, each one a full suite from save the date to thank you.',
   shopAll: [
-    { name: 'Save the dates', img: '', href: '' },
-    { name: 'Invitation suites', img: '', href: '' },
-    { name: 'Ceremony and reception essentials', img: '', href: '' },
-    { name: 'Wedding signs', img: '', href: '' },
-    { name: 'Parties and showers', img: '', href: '' },
-    { name: 'Thank you cards', img: '', href: '' },
-    { name: 'Keepsakes', img: '', href: '' },
+    { name: 'Save the dates', img: '', href: 'wedding-category.html?c=save-the-dates' },
+    { name: 'Invitation suites', img: '', href: 'wedding-category.html?c=invitation-suites' },
+    { name: 'Ceremony and reception essentials', img: '', href: 'wedding-category.html?c=ceremony-and-reception' },
+    { name: 'Wedding signs', img: '', href: 'wedding-category.html?c=wedding-signs' },
+    { name: 'Parties and showers', img: '', href: 'wedding-category.html?c=parties-and-showers' },
+    { name: 'Thank you cards', img: '', href: 'wedding-category.html?c=thank-you-cards' },
+    { name: 'Keepsakes', img: '', href: 'wedding-category.html?c=keepsakes' },
     { name: 'Sample kit', img: '', href: '' }
   ],
   bestsellers: [
-    { name: 'Wedding invites', kind: 'Invitation', price: '', img: '', href: '', flag: 'Bestseller' },
-    { name: 'Save the date cards', kind: 'Card', price: '', img: '', href: '', flag: 'Bestseller' },
-    { name: 'Foam board signs', kind: 'Sign', price: '', img: '', href: '', flag: 'Bestseller' },
-    { name: 'Napkins', kind: 'Table', price: '', img: '', href: '', flag: 'Bestseller' },
-    { name: 'Itinerary cards', kind: 'Card', price: '', img: '', href: '' },
-    { name: 'Menu cards', kind: 'Table', price: '', img: '', href: '' },
-    { name: 'Bridal shower invites', kind: 'Invitation', price: '', img: '', href: '' },
-    { name: 'RSVP cards', kind: 'Card', price: '', img: '', href: '' },
-    { name: 'Thank you cards', kind: 'Card', price: '', img: '', href: '' },
-    { name: 'Enclosure cards', kind: 'Card', price: '', img: '', href: '' },
-    { name: 'Guest books', kind: 'Keepsake', price: '', img: '', href: '' },
-    { name: 'Wedding programmes', kind: 'Ceremony', price: '', img: '', href: '' }
+    { name: 'Wedding invites', kind: 'Invitation', price: '', img: '', href: 'wedding-designs.html?c=invitation-suites&sub=invitation', flag: 'Bestseller' },
+    { name: 'Save the date cards', kind: 'Card', price: '', img: '', href: 'wedding-category.html?c=save-the-dates', flag: 'Bestseller' },
+    { name: 'Foam board signs', kind: 'Sign', price: '', img: '', href: 'wedding-designs.html?c=wedding-signs&sub=welcome-signs', flag: 'Bestseller' },
+    { name: 'Napkins', kind: 'Table', price: '', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=napkins', flag: 'Bestseller' },
+    { name: 'Itinerary cards', kind: 'Card', price: '', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=itinerary-cards' },
+    { name: 'Menu cards', kind: 'Table', price: '', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=menu-cards' },
+    { name: 'Bridal shower invites', kind: 'Invitation', price: '', img: '', href: 'wedding-designs.html?c=parties-and-showers&sub=bridal-shower' },
+    { name: 'RSVP cards', kind: 'Card', price: '', img: '', href: 'wedding-designs.html?c=invitation-suites&sub=rsvp' },
+    { name: 'Thank you cards', kind: 'Card', price: '', img: '', href: 'wedding-category.html?c=thank-you-cards' },
+    { name: 'Enclosure cards', kind: 'Card', price: '', img: '', href: 'wedding-designs.html?c=invitation-suites&sub=details' },
+    { name: 'Guest books', kind: 'Keepsake', price: '', img: '', href: 'wedding-designs.html?c=keepsakes&sub=guest-books' },
+    { name: 'Wedding programmes', kind: 'Ceremony', price: '', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=programmes' }
   ],
   // soon: true shows "Coming soon" in place of the link.
   extras: [
@@ -306,20 +306,20 @@ var WEDDING = {
     { name: 'Free QR code', text: 'One scan takes guests to your RSVP page, gift list or directions.', link: 'Make a QR code', href: '', img: '', bg: '#FF8FCF', tilt: -0.6, soon: true }
   ],
   themes: [
-    { name: 'Owambe gold', img: '', href: '' },
-    { name: 'Garden party', img: '', href: '' },
-    { name: 'Old-school glamour', img: '', href: '' },
-    { name: 'Bold and graphic', img: '', href: '' },
-    { name: 'Hibiscus bloom', img: '', href: '' },
-    { name: 'Beach vows', img: '', href: '' }
+    { name: 'Owambe gold', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=owambe-gold' },
+    { name: 'Garden party', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=garden-party' },
+    { name: 'Old-school glamour', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=old-school-glamour' },
+    { name: 'Bold and graphic', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=bold-and-graphic' },
+    { name: 'Hibiscus bloom', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=hibiscus-bloom' },
+    { name: 'Beach vows', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=beach-vows' }
   ],
   newArrivals: [
     { name: 'Custom matches', kind: 'Favour', img: '', href: '', flag: 'New' },
     { name: 'Letterpress invitations', kind: 'Invitation', img: '', href: '', flag: 'New' },
-    { name: 'Favour bags', kind: 'Favour', img: '', href: '', flag: 'New' },
+    { name: 'Favour bags', kind: 'Favour', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=favour-bags', flag: 'New' },
     { name: 'Wax seals', kind: 'Finishing touch', img: '', href: '', flag: 'New' },
-    { name: 'Guest books', kind: 'Keepsake', img: '', href: '', flag: 'New' },
-    { name: 'Party cups', kind: 'Party', img: '', href: '', flag: 'New' }
+    { name: 'Guest books', kind: 'Keepsake', img: '', href: 'wedding-designs.html?c=keepsakes&sub=guest-books', flag: 'New' },
+    { name: 'Party cups', kind: 'Party', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=party-cups', flag: 'New' }
   ],
   details: [
     { script: 'Gold', word: 'foil', text: 'Names, dates and borders pressed in gold foil that catches the light.', button: 'Shop gold foil invites', href: '', img: '', bg: '#1A0B45' },
