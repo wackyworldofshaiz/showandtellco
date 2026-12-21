@@ -83,6 +83,14 @@
 .ds-collage img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; box-shadow: 0 22px 44px rgba(26, 11, 69, 0.35); background: #FFFFFF; transform: rotate(-3deg); }
 .ds-sticker { position: absolute; right: -12px; bottom: 22px; z-index: 2; padding: 12px 18px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-6deg); box-shadow: 0 10px 24px rgba(26, 11, 69, 0.25); }
 
+.ds-tabs { display: flex; gap: 28px; margin: 0 0 28px; border-bottom: 1px solid #E4DDF7; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ds-tabs::-webkit-scrollbar { display: none; }
+.ds-tab { flex: 0 0 auto; padding: 0 0 14px; margin: 0; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: 17px; color: #6B6385; cursor: pointer; white-space: nowrap; }
+.ds-tab:hover { color: #1A0B45; }
+.ds-tab[aria-pressed="true"] { color: #1A0B45; font-weight: 500; border-bottom-color: #5D1AFA; }
+.ds-tab:focus-visible { outline: 2px solid #5D1AFA; outline-offset: 4px; }
+.ds-services li[hidden] { display: none; }
+@media (max-width: 560px) { .ds-tabs { gap: 20px; margin-left: -24px; margin-right: -24px; padding: 0 24px; } .ds-tab { font-size: 15px; } }
 .ds-services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .ds-service { display: flex; flex-direction: column; height: 100%; border-radius: 18px; overflow: hidden; background: #F4F0FF; color: #1A0B45; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .ds-service:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(26, 11, 69, 0.14); }
@@ -181,18 +189,28 @@
 <section class="ds-sec" aria-labelledby="ds-services-h">
 <div class="ds-wrap">
 <div class="ds-head">
-<h2 id="ds-services-h" class="wide ds-h2"><span class="script">What</span>we design</h2>
+<h2 id="ds-services-h" class="wide ds-h2">Design services</h2>
 <p class="ds-lead">Pick a starting point. Each one opens the request form with that service already chosen.</p>
 </div>
+<div class="ds-tabs" role="group" aria-label="Filter design services">
+<button type="button" class="ds-tab" data-filter="all" aria-pressed="true">Popular</button>
+<button type="button" class="ds-tab" data-filter="business" aria-pressed="false">Business &amp; branding</button>
+<button type="button" class="ds-tab" data-filter="cards" aria-pressed="false">Cards &amp; invitations</button>
+<button type="button" class="ds-tab" data-filter="clothing" aria-pressed="false">Clothing &amp; bags</button>
+<button type="button" class="ds-tab" data-filter="stickers" aria-pressed="false">Stickers &amp; patches</button>
+<button type="button" class="ds-tab" data-filter="packaging" aria-pressed="false">Packaging</button>
+<button type="button" class="ds-tab" data-filter="social" aria-pressed="false">Social media</button>
+<button type="button" class="ds-tab" data-filter="illustration" aria-pressed="false">Illustration</button>
+</div>
 <ul class="ds-services" id="services">
-<li><a class="ds-service" href="#request" data-service="Logo and branding"><span class="ds-service-img"><img src="images/totes/logo-tote-black.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Logo &amp; branding</h3><p>A logo, colours and fonts that look like you, ready for signs, bags and socials.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Cards and invitations"><span class="ds-service-img"><img src="images/invitations/shop/luxe-wedding-tile.webp" alt="" loading="lazy" style="object-fit: contain; background: #4A0E22"></span><span class="ds-service-body"><h3 class="wide">Cards &amp; invitations</h3><p>Weddings, birthdays and naming days, printed or digital, with a pun if you want one.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Illustration"><span class="ds-service-img"><img src="images/story-kits/danfo-days-scene.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Illustration</h3><p>Scenes, portraits and characters in our hand-drawn style, for walls, books or gifts.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Totes, tees or merch"><span class="ds-service-img"><img src="images/home/hero-tote-patches.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Totes, tees &amp; merch</h3><p>Designs for your team, your event or your shop, and we can make the pieces too.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Prints, patches or stickers"><span class="ds-service-img is-contain"><img src="images/home/patch-las-gidi.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Prints, patches &amp; stickers</h3><p>Your own iron-on patch or sticker sheet, from one-offs to party favours.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Packaging and labels"><span class="ds-service-img"><img src="images/story-kits/danfo-days-box.jpg" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Packaging &amp; labels</h3><p>Boxes, labels and swing tags that make people want to open what's inside.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Social media graphics"><span class="ds-service-img"><img src="images/home/card-37.jpg" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Social media graphics</h3><p>Posts, stories and announcements that match the rest of your brand.</p><span class="ds-service-go">Start a request</span></span></a></li>
-<li><a class="ds-service" href="#request" data-service="Something else"><span class="ds-service-img is-contain"><img src="images/home/lagos-traffic-box-cutout.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Something else</h3><p>A puzzle, a game, a menu? If it can be drawn, ask us.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="business"><a class="ds-service" href="#request" data-service="Logo and branding"><span class="ds-service-img"><img src="images/totes/logo-tote-black.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Logo &amp; branding</h3><p>A logo, colours and fonts that look like you, ready for signs, bags and socials.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="cards"><a class="ds-service" href="#request" data-service="Cards and invitations"><span class="ds-service-img"><img src="images/invitations/shop/luxe-wedding-tile.webp" alt="" loading="lazy" style="object-fit: contain; background: #4A0E22"></span><span class="ds-service-body"><h3 class="wide">Cards &amp; invitations</h3><p>Weddings, birthdays and naming days, printed or digital, with a pun if you want one.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="illustration"><a class="ds-service" href="#request" data-service="Illustration"><span class="ds-service-img"><img src="images/story-kits/danfo-days-scene.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Illustration</h3><p>Scenes, portraits and characters in our hand-drawn style, for walls, books or gifts.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="clothing business"><a class="ds-service" href="#request" data-service="Totes, tees or merch"><span class="ds-service-img"><img src="images/home/hero-tote-patches.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Totes, tees &amp; merch</h3><p>Designs for your team, your event or your shop, and we can make the pieces too.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="stickers"><a class="ds-service" href="#request" data-service="Prints, patches or stickers"><span class="ds-service-img is-contain"><img src="images/home/patch-las-gidi.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Prints, patches &amp; stickers</h3><p>Your own iron-on patch or sticker sheet, from one-offs to party favours.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="packaging business"><a class="ds-service" href="#request" data-service="Packaging and labels"><span class="ds-service-img"><img src="images/story-kits/danfo-days-box.jpg" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Packaging &amp; labels</h3><p>Boxes, labels and swing tags that make people want to open what's inside.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats="social business"><a class="ds-service" href="#request" data-service="Social media graphics"><span class="ds-service-img"><img src="images/home/card-37.jpg" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Social media graphics</h3><p>Posts, stories and announcements that match the rest of your brand.</p><span class="ds-service-go">Start a request</span></span></a></li>
+<li data-cats=""><a class="ds-service" href="#request" data-service="Something else"><span class="ds-service-img is-contain"><img src="images/home/lagos-traffic-box-cutout.webp" alt="" loading="lazy"></span><span class="ds-service-body"><h3 class="wide">Something else</h3><p>A puzzle, a game, a menu? If it can be drawn, ask us.</p><span class="ds-service-go">Start a request</span></span></a></li>
 </ul>
 </div>
 </section>
@@ -340,6 +358,16 @@ document.addEventListener('click', function (e) {
       .catch(function () { status.textContent = 'Sorry, that didn’t go through. Please try again in a moment.'; btn.disabled = false; });
   });
 })();
+document.querySelectorAll('.ds-tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    var f = tab.getAttribute('data-filter');
+    document.querySelectorAll('.ds-tab').forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+    document.querySelectorAll('.ds-services > li').forEach(function (li) {
+      var cats = (li.getAttribute('data-cats') || '').split(' ');
+      li.hidden = f !== 'all' && cats.indexOf(f) === -1;
+    });
+  });
+});
 </script>
 <script src="assets/menu.js"></script>
 </body>
