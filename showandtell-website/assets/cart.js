@@ -64,11 +64,11 @@
     if (o.item === 'single-stickers') return (o.picks || []).reduce(function (t, p) { return t + (Number(p.qty) || 0); }, 0);
     return Number(o.qty) || 1;
   }
-  // Lines that can't take a quantity: a built tote is one of a kind, and single stickers are counted inside.
-  function fixedQty(line) { return line.order.item === 'tote' || line.order.item === 'single-stickers'; }
+  // Lines that can't take a quantity: a built tote and a wedding design are one of a kind, and single stickers are counted inside.
+  function fixedQty(line) { return line.order.item === 'tote' || line.order.item === 'wedding-design' || line.order.item === 'single-stickers'; }
   function same(a, b) {
     if (a.item === 'single-stickers' || b.item === 'single-stickers') return a.item === b.item;
-    if (a.item === 'tote' || b.item === 'tote') return false;
+    if (a.item === 'tote' || b.item === 'tote' || a.item === 'wedding-design' || b.item === 'wedding-design') return false;
     var x = Object.assign({}, a), y = Object.assign({}, b);
     delete x.qty; delete y.qty;
     return JSON.stringify(x, Object.keys(x).sort()) === JSON.stringify(y, Object.keys(y).sort());
@@ -192,7 +192,9 @@
     panel.innerHTML = head + '<div class="ct-body">' + body + '</div>'
       + '<div class="ct-foot">'
       + '<div class="ct-total"><span>Total</span><b>' + (q ? esc(q.totalText) : quote === 'loading' ? '…' : '') + '</b></div>'
-      + '<p class="ct-note">Delivery is paid separately: after you pay, we message you on WhatsApp with the fee, or to arrange pickup.</p>'
+      + (c.every(function (l) { return l.order.item === 'wedding-design'; })
+        ? '<p class="ct-note">Nothing to deliver: after you pay, we get in touch for your details and send your design by email.</p>'
+        : '<p class="ct-note">Delivery is paid separately: after you pay, we message you on WhatsApp with the fee, or to arrange pickup.</p>')
       + (err ? '<p class="ct-err" role="alert">' + esc(err) + '</p>' : '')
       + '<button type="button" class="ct-go" data-cart-checkout' + (ready ? '' : ' disabled') + '>' + (ready ? 'Checkout · ' + esc(q.totalText) : 'Checkout') + '</button>'
       + '<div class="ct-alt"><button type="button" data-cart-close>Keep shopping</button><a href="' + esc(waLink(c)) + '" target="_blank" rel="noopener">Order on WhatsApp instead</a></div>'

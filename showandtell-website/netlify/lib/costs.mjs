@@ -70,6 +70,7 @@ export function orderCost(o, costs, blanks) {
       case 'storykit': add('storyKit', qty, 'Story Kit'); break;
       case 'sketchbook': add('sketchbook', qty, 'Sketchbook'); break;
       case 'giftwrap': add('giftWrap', qty, 'Gift wrapping'); break;
+      case 'wedding': break; // a wedding design, sent by email: no materials to cost
       case 'tote': {
         const b = (blanks || []).find((x) => x.id === i.id);
         add(b ? (i.zip && b.zipPriceKey ? b.zipPriceKey : b.priceKey) : null, 1, i.title);

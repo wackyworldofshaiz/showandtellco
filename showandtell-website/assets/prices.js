@@ -37,7 +37,16 @@ var PRICES = {
     patchBarExtraPatch: 2500, // one more patch for a child, on the day
     patchBarFavour: 5000,     // sticker favour bag: 10 stickers, per guest
     patchBarDeposit: 50000,   // deposit that holds a date
-    digitalCard: 1500     // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
+    digitalCard: 1500,    // Digital card (send-a-card.html), paid online with Flutterwave. null = can't be paid for yet
+    // Wedding designs (wedding-design.html), one price per category, paid online. We design it and email it.
+    // null shows "Price coming soon" and the design can't be paid for yet.
+    weddingSaveTheDate: null,
+    weddingInvitationSuite: null,
+    weddingDayOf: null,       // Ceremony and reception essentials
+    weddingSign: null,
+    weddingParty: null,       // Parties and showers
+    weddingThankYou: null,
+    weddingKeepsake: null
   },
   eu: {
     card: 6,
@@ -73,7 +82,14 @@ var PRICES = {
     patchBarExtraPatch: null,
     patchBarFavour: null,
     patchBarDeposit: null,
-    digitalCard: 2
+    digitalCard: 2,
+    weddingSaveTheDate: null,
+    weddingInvitationSuite: null,
+    weddingDayOf: null,
+    weddingSign: null,
+    weddingParty: null,
+    weddingThankYou: null,
+    weddingKeepsake: null
   }
 };
 // ---------- End of prices ----------
