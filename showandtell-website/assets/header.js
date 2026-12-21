@@ -9,7 +9,7 @@
 var ANNOUNCEMENTS = [
   'New: Story Kits. Only 10 made',
   'Totes made online, ready in 3 days',
-  'Patch bar in Abuja and Barcelona',
+  'Live sticker &amp; patch bar in Abuja and Barcelona',
   'Prints <span data-price="print"></span> · patches <span data-price="patch"></span> · pins <span data-price="pin"></span>'
 ];
 
