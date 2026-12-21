@@ -82,7 +82,6 @@ var NAV = [
     { label: 'All games', href: 'games.html' },
     { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
   ] },
-  { page: 'junior', label: 'ST Junior', href: 'junior.html' },
   { page: 'gifting', pages: ['corporate-gifting', 'popup'], label: 'Gifting & Pop-ups', href: 'corporate-gifting.html', children: [
     { label: 'Gift wrapping', href: 'gift-wrapping.html' },
     { label: 'Corporate gifting', href: 'corporate-gifting.html' },
