@@ -88,10 +88,7 @@ var NAV = [
     { label: 'Corporate gifting', href: 'corporate-gifting.html' },
     { label: 'Pop-up spots', href: 'popup.html' }
   ] },
-  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html', children: [
-    { label: 'Custom design', href: 'design-services.html' },
-    { label: 'Custom cards & invitations', href: 'special-orders.html' }
-  ] }
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' }
   // About us and FAQ are in the footer.
 ];
 
