@@ -89,14 +89,6 @@
 .ws-extra p { font-size: 16px; line-height: 1.5; font-weight: 400; }
 .ws-extra-link { margin-top: auto; color: #1A0B45 !important; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; min-height: 44px; display: inline-flex; align-items: center; }
 .ws-extra-soon { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #1A0B45; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.ws-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 48px; color: #FFFFFF; border-radius: 14px; }
-.ws-detail-text { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.ws-detail h3 { margin: 0; display: flex; flex-direction: column; line-height: 0.95; }
-.ws-detail h3 .ws-script { font-size: 84px; line-height: 0.86; color: #E4EE3F; }
-.ws-detail h3 .ws-wide { font-size: clamp(26px, 2.5vw, 36px); }
-.ws-detail p { font-size: 16px; line-height: 1.5; font-weight: 400; }
-.ws-detail-pic { flex: 1 1 200px; min-width: 0; transform: rotate(-4deg); }
-.ws-detail-pic .ws-ph { border-radius: 14px; }
 .ws-why { display: flex; flex-direction: column; gap: 10px; }
 .ws-why .ws-why-num { font-size: 34px; line-height: 1; color: #5D1AFA; }
 .ws-why h3 { margin: 0; font-size: 15px; line-height: 1.2; color: #1A0B45; }
@@ -141,8 +133,6 @@
   .ws-pills::-webkit-scrollbar { display: none; }
   .ws-pill { flex: 0 0 auto; }
   .ws-extra { padding: 24px; }
-  .ws-detail { padding: 32px 24px; }
-  .ws-detail h3 .ws-script { font-size: 68px; }
   .ws-made { padding: 32px 24px; }
   .ws-faqs h2 { font-size: 24px; }
   .ws-faq summary { font-size: 16px; }
@@ -174,7 +164,6 @@
   <a href="#extras" class="ws-pill">Free wedding extras</a>
   <a href="#themes" class="ws-pill" data-t="themesPill"></a>
   <a href="#new" class="ws-pill">New arrivals</a>
-  <a href="#details" class="ws-pill">More custom details</a>
 </nav>
 
 <section class="ws-sec ws-edge"><div class="ws-in">
@@ -201,11 +190,6 @@
 <section class="ws-sec is-tight ws-edge"><div class="ws-in">
   <h2 id="new" class="ws-lockup"><span class="ws-script">New</span><span class="ws-wide">arrivals</span></h2>
   <ul class="ws-g ws-g6" data-list="newArrivals"></ul>
-</div></section>
-
-<section class="ws-sec ws-edge"><div class="ws-in">
-  <h2 id="details" class="ws-lockup"><span class="ws-script">More</span><span class="ws-wide">custom details</span></h2>
-  <div class="ws-g ws-g2" data-details></div>
 </div></section>
 
 <section class="ws-sec ws-edge"><div class="ws-in">
@@ -269,8 +253,7 @@ var WEDDING = {
     img: 'images/invitations/shop/luxe-wedding-tile.webp', fit: 'contain', bg: '#4A0E22',
     buttons: [
       { label: 'Shop 2027 designs', href: '#themes', style: 'cream' },
-      { label: 'See all invites', href: '#bestsellers', style: 'outline' },
-      { label: 'Get a free sample kit', href: '#extras', style: 'outline' }
+      { label: 'See all invites', href: '#bestsellers', style: 'outline' }
     ]
   },
   themesYear: '2027',
@@ -301,8 +284,8 @@ var WEDDING = {
   ],
   // soon: true shows "Coming soon" in place of the link.
   extras: [
-    { name: 'Free sample kit', text: 'Feel the paper, see the print and check the colours before you order.', link: 'Order a sample kit', href: '', img: '', bg: '#F6F1E7', tilt: -1 },
-    { name: 'Free addressing', text: 'Send us your guest list and we print every name and address on the envelopes.', link: 'Add addressing', href: '', img: '', bg: '#E4EE3F', tilt: 0.8 },
+    { name: 'Free reception game kit', text: 'Games and little activities for your guests to play at the tables.', link: 'Get the game kit', href: '', img: '', bg: '#F6F1E7', tilt: -1, soon: true },
+    { name: 'Free monogram tool', text: 'Turn your initials into a wedding monogram for your invitations, signs and favours.', link: 'Make a monogram', href: '', img: '', bg: '#E4EE3F', tilt: 0.8, soon: true },
     { name: 'Free QR code', text: 'One scan takes guests to your RSVP page, gift list or directions.', link: 'Make a QR code', href: '', img: '', bg: '#FF8FCF', tilt: -0.6, soon: true }
   ],
   themes: [
@@ -320,10 +303,6 @@ var WEDDING = {
     { name: 'Wax seals', kind: 'Finishing touch', img: '', href: '', flag: 'New' },
     { name: 'Guest books', kind: 'Keepsake', img: '', href: '', flag: 'New' },
     { name: 'Party cups', kind: 'Party', img: '', href: '', flag: 'New' }
-  ],
-  details: [
-    { script: 'Gold', word: 'foil', text: 'Names, dates and borders pressed in gold foil that catches the light.', button: 'Shop gold foil invites', href: '', img: '', bg: '#1A0B45' },
-    { script: 'Your', word: 'monogram', text: 'Two initials, one mark, carried from the invitation to the napkins.', button: 'Shop monogram invites', href: '', img: '', bg: '#4A3F6B' }
   ],
   why: [
     { title: 'Fair prices', text: 'You see the price for your quantity before you order.' },
@@ -419,12 +398,6 @@ var WEDDING = {
       + '</div>';
   }).join('');
 
-  document.querySelector('[data-details]').innerHTML = W.details.map(function (d) {
-    return '<div class="ws-detail" style="background: ' + esc(d.bg) + '"><div class="ws-detail-text">'
-      + '<h3><span class="ws-script">' + esc(d.script) + '</span><span class="ws-wide">' + esc(d.word) + '</span></h3>'
-      + '<p>' + esc(d.text) + '</p><a class="ws-btn ws-btn-cream" ' + link({ href: d.href, name: d.word + ' invitations' }) + '>' + esc(d.button) + '</a></div>'
-      + '<div class="ws-detail-pic">' + pic({ img: d.img }, 'is-sq') + '</div></div>';
-  }).join('');
 
   document.querySelector('[data-why]').innerHTML = W.why.map(function (w, i) {
     return '<div class="ws-why"><p class="ws-wide ws-why-num">' + (i < 9 ? '0' : '') + (i + 1) + '</p><h3 class="ws-wide">' + esc(w.title) + '</h3><p>' + esc(w.text) + '</p></div>';
