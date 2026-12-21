@@ -313,6 +313,12 @@
     var box = document.querySelector('.so-form input[name="' + name + '"][value="' + v.replace(/"/g, '') + '"]');
     if (box) box.checked = true;
   });
+  // Links from other pages end in #request. The menu and photos load after the browser's own jump,
+  // so jump to the form again once the page has finished loading.
+  if (location.hash === '#request') window.addEventListener('load', function () {
+    var t = document.getElementById('request');
+    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset, behavior: 'instant' });
+  });
 })();
 // Service cards and the logo button pick that service in the form, then jump to it.
 document.addEventListener('click', function (e) {
