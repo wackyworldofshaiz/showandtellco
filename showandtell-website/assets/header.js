@@ -77,7 +77,7 @@ var NAV = [
     { label: 'Pins', href: 'pins.html' },
     { label: 'Earrings', href: 'earrings.html' }
   ] },
-  { page: 'games', pages: ['play'], label: 'Games & Puzzles', href: 'games.html', children: [
+  { page: 'games', pages: ['play'], label: 'Games', href: 'games.html', children: [
     { label: 'Puzzles', href: 'puzzle.html' },
     { label: 'All games', href: 'games.html' },
     { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
