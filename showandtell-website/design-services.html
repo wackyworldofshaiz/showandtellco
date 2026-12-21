@@ -79,12 +79,9 @@
 .ds-hero h1 { margin: 6px 0 18px; font-size: clamp(42px, 5.6vw, 76px); line-height: 0.95; color: #FFFFFF; }
 .ds-hero-intro { max-width: 520px; font-size: 19px; line-height: 1.55; color: #E9E3FF; }
 .ds-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.ds-collage { position: relative; height: 460px; }
-.ds-collage img { position: absolute; display: block; object-fit: cover; border-radius: 18px; box-shadow: 0 22px 44px rgba(26, 11, 69, 0.35); background: #FFFFFF; }
-.ds-collage .c1 { width: 58%; aspect-ratio: 4 / 5; left: 0; top: 30px; transform: rotate(-5deg); }
-.ds-collage .c2 { width: 50%; aspect-ratio: 1 / 1; right: 0; top: 0; transform: rotate(4deg); }
-.ds-collage .c3 { width: 44%; aspect-ratio: 5 / 7; right: 6%; bottom: 0; transform: rotate(-2deg); }
-.ds-sticker { position: absolute; left: 34%; bottom: 18px; z-index: 2; padding: 12px 18px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-6deg); box-shadow: 0 10px 24px rgba(26, 11, 69, 0.25); }
+.ds-collage { position: relative; max-width: 460px; margin: 0 auto; }
+.ds-collage img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; box-shadow: 0 22px 44px rgba(26, 11, 69, 0.35); background: #FFFFFF; transform: rotate(-3deg); }
+.ds-sticker { position: absolute; right: -12px; bottom: 22px; z-index: 2; padding: 12px 18px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-6deg); box-shadow: 0 10px 24px rgba(26, 11, 69, 0.25); }
 
 .ds-services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .ds-service { display: flex; flex-direction: column; height: 100%; border-radius: 18px; overflow: hidden; background: #F4F0FF; color: #1A0B45; text-decoration: none; transition: transform .2s, box-shadow .2s; }
@@ -141,7 +138,7 @@
 }
 @media (max-width: 800px) {
   .ds-hero-grid { grid-template-columns: minmax(0, 1fr); padding: 48px 0 56px; gap: 36px; }
-  .ds-collage { height: 360px; }
+  .ds-collage { max-width: 380px; }
   .ds-how { grid-template-columns: minmax(0, 1fr); }
   .ds-band-inner { grid-template-columns: minmax(0, 1fr); padding: 36px 26px; }
   .ds-band img { max-width: 260px; }
@@ -153,7 +150,7 @@
   .ds-why-grid { grid-template-columns: minmax(0, 1fr); }
   .ds-hero .so-kicker { font-size: 36px; }
   .ds-hero-btns .btn { flex: 1 1 100%; }
-  .ds-collage { height: 300px; }
+  .ds-collage { max-width: 320px; }
   .ds-request { padding: 64px 16px 72px; }
 }
 </style>
@@ -168,16 +165,14 @@
 <div>
 <p class="script so-kicker">Your idea, drawn by us</p>
 <h1 id="so-h" class="wide">Design Services</h1>
-<p class="ds-hero-intro">Logos, invitations, illustrations, merch and packaging, designed by the same people who draw every Show and Tell card, patch and Story Kit. Tell us the idea; we'll send back drafts and a price.</p>
+<p class="ds-hero-intro">Our creative designers can turn your ideas into beautiful moments – creating custom logos, invitations, cards, merch, arts and gifts.</p>
 <div class="ds-hero-btns">
 <a class="btn btn-cream" href="#services">See what we design</a>
 <a class="btn btn-outline" href="#how">How it works</a>
 </div>
 </div>
 <div class="ds-collage" aria-hidden="true">
-<img class="c1" src="images/story-kits/danfo-days-scene.webp" alt="" fetchpriority="high">
-<img class="c2" src="images/invitations/shop/luxe-wedding-tile.webp" alt="" style="object-fit: contain; background: #4A0E22">
-<img class="c3" src="images/home/card-24.jpg" alt="">
+<img src="images/design-services/patch-table.jpg" alt="" width="960" height="960" fetchpriority="high">
 <span class="ds-sticker">Drawn in-house</span>
 </div>
 </div>
