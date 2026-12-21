@@ -22,7 +22,8 @@ var FOOTER_LINKS = [
   { label: 'Show and Tell', links: [
     ['About us', 'about.html'],
     ['Patch bar pop-ups', 'popup.html'],
-    ['Corporate gifting', 'corporate-gifting.html']
+    ['Corporate gifting', 'corporate-gifting.html'],
+    ['Gift wrapping', 'gift-wrapping.html']
   ] },
   { label: 'Help', links: [
     ['FAQ', 'faq.html'],
