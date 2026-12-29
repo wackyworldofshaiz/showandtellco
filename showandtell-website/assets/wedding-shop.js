@@ -83,7 +83,7 @@
           })
         : [navTile('All ' + cat.name.toLowerCase(), listHref({ c: cat.id }), cat.img || firstImg(inCat))].concat((cat.subs || []).map(function (sb) {
             var ds = inCat.filter(function (d) { return d.sub === sb.id; });
-            return navTile(sb.name, listHref({ c: cat.id, sub: sb.id }), sb.img || firstImg(ds));
+            return navTile(sb.name, sb.studio || listHref({ c: cat.id, sub: sb.id }), sb.img || firstImg(ds));
           }));
       return '<section class="ws-sec is-tight ws-edge"><div class="ws-in"><div class="ws-head">'
         + '<h2 class="ws-h2 ws-wide">' + esc(s.title) + '</h2>' + (s.note ? '<p class="ws-lead">' + esc(s.note) + '</p>' : '') + '</div>'

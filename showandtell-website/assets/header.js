@@ -113,9 +113,16 @@ var NAV = [
 
 // The menu on Studio pages, by product. type matches studio.html?type=... so the open one shows as current.
 // The links work the same way as in NAV above. kindOf('gift-label') lists the designs of that kind in
-// assets/studio.js, and wed('category', 'type') opens the matching wedding page (assets/wedding-catalog.js).
+// assets/studio.js, and wed('category', 'type') opens the matching Studio designs, or the Wedding Shop's page (assets/wedding-catalog.js)
+// when Studio has none.
 function kindOf(id) { return 'studio.html?kind=' + id; }
-function wed(cat, sub) { return sub ? 'wedding-designs.html?c=' + cat + '&sub=' + sub : 'wedding-category.html?c=' + cat; }
+// The wedding pieces Studio has designs for go straight to them; the rest open the Wedding Shop's own lists
+var WED_KINDS = { invitation: 'wedding-invitation', rsvp: 'details-and-rsvp-card', details: 'details-and-rsvp-card', 'place-cards': 'place-card', 'menu-cards': 'menu-card', 'itinerary-cards': 'order-of-events-card', 'table-numbers': 'table-number',
+  'welcome-signs': 'welcome-sign', 'seating-charts': 'seating-chart', 'bar-signs': 'bar-menu', engagement: 'engagement-party-invitation', 'bridal-shower': 'bridal-shower-invitation', 'monogram-prints': 'monogram-sign' };
+// These whole categories have a page in Studio too (WEDDING_LISTS in assets/studio.js)
+var WED_TYPES = ['save-the-dates', 'invitation-suites', 'ceremony-and-reception', 'parties-and-showers', 'wedding-signs', 'thank-you-cards'];
+var WED_LINKS = { 'save-the-dates/one-photo': 'studio.html?type=save-the-dates&photo=With your photo', 'save-the-dates/no-photo': 'studio.html?type=save-the-dates&photo=No photo', 'invitation-suites/full-suite': 'studio.html?type=invitation-suites' };
+function wed(cat, sub) { return WED_LINKS[cat + '/' + sub] ? WED_LINKS[cat + '/' + sub] : cat === 'thank-you-cards' && sub === 'no-photo' ? kindOf('wedding-thank-you-card') : WED_KINDS[sub] ? kindOf(WED_KINDS[sub]) : sub ? 'wedding-designs.html?c=' + cat + '&sub=' + sub : WED_TYPES.indexOf(cat) >= 0 ? 'studio.html?type=' + cat : 'wedding-category.html?c=' + cat; }
 // types: more ?type= lists that count as this item. A \n in a label starts its second line on computers.
 function ask(service) { return 'design-services.html?service=' + encodeURIComponent(service) + '#request'; }
 var STUDIO_NAV = [
@@ -127,50 +134,7 @@ var STUDIO_NAV = [
     [['Wedding Shop', 'weddings.html', [['Save the dates', wed('save-the-dates')], ['Invitation suites', wed('invitation-suites')], ['Ceremony and reception', wed('ceremony-and-reception')], ['Wedding signs', wed('wedding-signs')], ['Parties and showers', wed('parties-and-showers')], ['Thank you cards', wed('thank-you-cards')], ['Keepsakes', wed('keepsakes')]]]]
   ], pics: [{ href: 'weddings.html', img: 'images/invitations/shop/luxe-wedding-tile.webp', title: 'Shop all wedding', text: 'Every piece for the day, in one matching look.' }] },
 
-  { type: 'invitations', types: ['stationery', 'save-the-dates', 'guest-experience'], label: 'Invitations, Stationery\n& Wedding', href: 'studio.html?type=invitations', cols: [
-    [['Party invitations', 'studio.html?type=invitations', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Baby shower invitations', kindOf('baby-shower-invitation')], ['Bridal shower invitations', kindOf('bridal-shower-invitation')], ['Graduation invitations', kindOf('graduation-invitation')]]],
-     ['Stationery gifts', 'studio.html?type=stationery', [['Note cards', kindOf('note-card')], ['Notepads', kindOf('notepad')], ['Notebooks', kindOf('notebook')], ['Bookmarks', kindOf('bookmark')]]],
-     ['Cards', 'studio.html?type=thank-you', [['Thank-you cards', kindOf('thank-you-card')], ['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
-    [['Wedding invitations', wed('invitation-suites'), [['Full invitation suites', wed('invitation-suites', 'full-suite')], ['Invitations', wed('invitation-suites', 'invitation')], ['RSVP cards', wed('invitation-suites', 'rsvp')], ['Details cards', wed('invitation-suites', 'details')]]],
-     ['Save the dates', wed('save-the-dates'), [['With one photo', wed('save-the-dates', 'one-photo')], ['With more photos', wed('save-the-dates', 'photos')], ['No photo', wed('save-the-dates', 'no-photo')]]]],
-    [['Before the wedding', wed('parties-and-showers'), [['Introduction ceremony', wed('parties-and-showers', 'introduction')], ['Engagement party', wed('parties-and-showers', 'engagement')], ['Bridal shower', wed('parties-and-showers', 'bridal-shower')], ['Bachelorette', wed('parties-and-showers', 'bachelorette')], ['Rehearsal dinner', wed('parties-and-showers', 'rehearsal-dinner')]]],
-     ['For the wedding day', 'weddings.html', [['Menu cards', wed('ceremony-and-reception', 'menu-cards')], ['Place cards', wed('ceremony-and-reception', 'place-cards')], ['Wedding signs', wed('wedding-signs')]]]]
-  ], pics: [{ href: 'digital-invitations.html', img: 'images/invitations/shop/black-luxe-wedding-tile.webp', title: 'Digital invitations', text: 'An invitation you send as a link.' }] },
-
-  // These open the request form with that service already ticked. Websites isn't a service of its own there yet.
-  { label: 'Logo, Websites\n& Social', href: 'design-services.html', cols: [
-    [['Logo & branding', ask('Logo and branding'), [['A new logo', ask('Logo and branding')], ['Colours and fonts', ask('Logo and branding')], ['Packaging and labels', ask('Packaging and labels')]]]],
-    [['Websites', ask('Something else'), [['Ask us about a website', ask('Something else')], ['Digital invitations', 'digital-invitations.html']]]],
-    [['Social media', ask('Social media graphics'), [['Posts and stories', ask('Social media graphics')], ['Announcements', ask('Social media graphics')], ['Illustration', ask('Illustration')]]]]
-  ], pics: [{ href: 'design-services.html', script: 'Look', word: 'like you', bg: '#5D1AFA', ink: '#E4EE3F', title: 'See all design services', text: 'Our designers draw it, you approve it.' }] },
-
-  { type: 'cards-and-signs', types: ['business-cards', 'signs', 'stickers'], label: 'Business Cards,\nSigns & Posters', href: 'studio.html?type=cards-and-signs', cols: [
-    [['Business cards', 'studio.html?type=business-cards', [['Business cards', kindOf('business-card')], ['Loyalty cards', kindOf('loyalty-card')]]],
-     ['For your packaging', '', [['Stickers, labels & tags', 'studio.html?type=stickers'], ['Thank-you cards', kindOf('thank-you-card')]]]],
-    [['Posters', 'studio.html?type=signs', [['Business posters', kindOf('poster')], ['Graduation posters', kindOf('graduation-poster')]]],
-     ['Prints to keep', wed('keepsakes'), [['Vow prints', wed('keepsakes', 'vow-prints')], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]]],
-    [['Wedding signs', wed('wedding-signs'), [['Welcome signs', wed('wedding-signs', 'welcome-signs')], ['Seating charts', wed('wedding-signs', 'seating-charts')], ['Direction signs', wed('wedding-signs', 'direction-signs')], ['Bar and menu signs', wed('wedding-signs', 'bar-signs')]]]]
-  ], pics: [{ href: 'design-services.html', script: 'Go', word: 'bigger', bg: '#1A0B45', ink: '#E4EE3F', title: 'Need something else?', text: 'Tell us the size and we\'ll design it.' }] },
-
-  // There's no T-shirt to buy online yet, so T-shirt links open the request form.
-  { type: 'clothing', label: 'Clothing & Bags', href: 'studio.html?type=clothing', cols: [
-    [['Bags', 'build-your-tote.html', [['Build your tote', 'build-your-tote.html'], ['Canvas bags', 'build-your-tote.html?style=white-canvas'], ['Jean bags', 'build-your-tote.html?style=jean'], ['Black XL tote', 'build-your-tote.html?style=black-xl'], ['Show and Tell totes', 'build-your-tote.html?style=logo-black']]]],
-    [['Clothing', '', [['T-shirts with your design', ask('Totes, tees or merch')], ['Danfo Days tee kit', 'story-kit.html?kit=danfo-days']]],
-     ['Add to them', '', [['Patches', designs('patch')], ['Pins', 'pins.html']]]],
-    [['For groups', '', [['Totes and tees for your team', 'corporate-gifting.html#enquire'], ['Patch bar for events', 'events.html'], ['Children\'s patch bar', 'junior.html']]]]
-  ], pics: [{ href: 'build-your-tote.html', img: 'images/totes/tote-pair-styled.webp', title: 'Build your tote', text: 'Pick a bag, then add your designs.' }] },
-
-  { type: 'table', label: 'Menus & Table Cards', href: 'studio.html?type=table', cols: [
-    [['Menus and table cards', 'studio.html?type=table', [['Menu cards', kindOf('menu-card')], ['Place cards', kindOf('place-card')], ['Table numbers', kindOf('table-number')]]]],
-    [['For the ceremony', wed('ceremony-and-reception'), [['Programmes', wed('ceremony-and-reception', 'programmes')], ['Itinerary cards', wed('ceremony-and-reception', 'itinerary-cards')]]]],
-    [['For the reception', wed('ceremony-and-reception'), [['Napkins', wed('ceremony-and-reception', 'napkins')], ['Coasters', wed('ceremony-and-reception', 'coasters')], ['Party cups', wed('ceremony-and-reception', 'party-cups')], ['Drink labels', wed('ceremony-and-reception', 'drink-labels')]]]]
-  ], pics: [{ href: wed('ceremony-and-reception'), script: 'All', word: 'matching', bg: '#FF8FCF', ink: '#1A0B45', title: 'Dress the whole table', text: 'Menus, names and numbers in your colours.' }] },
-
-  { type: 'thank-you', label: 'Greeting & Thank-you Cards', href: 'studio.html?type=thank-you', cols: [
-    [['Thank-you cards', kindOf('thank-you-card'), [['For your customers', kindOf('thank-you-card')], ['Wedding, with a photo', wed('thank-you-cards', 'photo')], ['Wedding, no photo', wed('thank-you-cards', 'no-photo')]]]],
-    [['Greeting cards', 'studio.html?type=thank-you', [['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
-    [['From the Shop', '', [['Pun cards', 'cards.html'], ['Digital cards', 'send-a-card.html'], ['Gift wrapping', 'gift-wrapping.html']]]]
-  ], pics: [{ href: 'cards.html', img: 'images/home/card-07.jpg', cut: true, bg: '#F6F1E7', title: 'Pun cards', text: 'Ready to send, from our Shop.' }] },
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' },
 
   // Gifts for anyone, mostly from the Shop side, with the business enquiry page alongside.
   { page: 'corporate-gifting', label: 'Gift Items', href: 'all-products.html', cols: [
@@ -179,7 +143,48 @@ var STUDIO_NAV = [
     [['Ready to give', 'all-products.html', [['Puzzles', 'games.html'], ['Sketchbooks', 'sketchbooks.html'], ['Notebooks', 'notebooks.html'], ['Sticker packs', 'stickers.html'], ['Patches', designs('patch')], ['Pins', 'pins.html'], ['Earrings', 'earrings.html'], ['Pun cards', 'cards.html']]]],
     [['Business gifts', 'corporate-gifting.html', [['Gifts for clients and teams', 'corporate-gifting.html'], ['Ask for a quote', 'corporate-gifting.html#enquire']]]]
   ], pics: [{ href: 'build-your-tote.html', img: 'images/home/hero-tote-patches.webp', title: 'Build a tote', text: 'Pick a bag, then add their favourite things.' }] },
-  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' },
+
+  { type: 'invitations', types: ['stationery', 'save-the-dates', 'guest-experience', 'table', 'invitation-suites', 'ceremony-and-reception', 'parties-and-showers', 'wedding-signs', 'thank-you-cards'], label: 'Invitations, Stationery\n& Wedding', href: 'studio.html?type=invitations', cols: [
+    [['Party invitations', 'studio.html?type=invitations', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Baby shower invitations', kindOf('baby-shower-invitation')], ['Bridal shower invitations', kindOf('bridal-shower-invitation')], ['Graduation invitations', kindOf('graduation-invitation')]]],
+     ['Stationery gifts', 'studio.html?type=stationery', [['Note cards', kindOf('note-card')], ['Notepads', kindOf('notepad')], ['Notebooks', kindOf('notebook')], ['Bookmarks', kindOf('bookmark')]]],
+     ['Cards', 'studio.html?type=thank-you', [['Thank-you cards', kindOf('thank-you-card')], ['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
+    [['Wedding invitations', wed('invitation-suites'), [['Full invitation suites', wed('invitation-suites', 'full-suite')], ['Invitations', wed('invitation-suites', 'invitation')], ['RSVP cards', wed('invitation-suites', 'rsvp')], ['Details cards', wed('invitation-suites', 'details')]]],
+     ['Save the dates', wed('save-the-dates'), [['With one photo', wed('save-the-dates', 'one-photo')], ['With more photos', wed('save-the-dates', 'photos')], ['No photo', wed('save-the-dates', 'no-photo')]]]],
+    [['Matching collections', 'studio.html?for=weddings', [['The Thandi collection', 'studio.html?set=thandi'], ['The Imani collection', 'studio.html?set=imani'], ['Aso ebi cards', kindOf('aso-ebi-card')], ['Cards for guests to fill in', 'studio.html?type=guest-experience']]],
+     ['Before the wedding', wed('parties-and-showers'), [['Introduction ceremony', wed('parties-and-showers', 'introduction')], ['Engagement party', wed('parties-and-showers', 'engagement')], ['Bridal shower', wed('parties-and-showers', 'bridal-shower')], ['Bachelorette', wed('parties-and-showers', 'bachelorette')], ['Rehearsal dinner', wed('parties-and-showers', 'rehearsal-dinner')]]]],
+    [['Menus and table cards', 'studio.html?type=table', [['Menu cards', kindOf('menu-card')], ['Place cards', kindOf('place-card')], ['Table numbers', kindOf('table-number')], ['Bar menus', kindOf('bar-menu')], ['Order of events cards', kindOf('order-of-events-card')]]],
+     ['For the wedding day', wed('ceremony-and-reception'), [['Programmes', wed('ceremony-and-reception', 'programmes')], ['Wedding signs', wed('wedding-signs')], ['Napkins', wed('ceremony-and-reception', 'napkins')], ['Coasters', wed('ceremony-and-reception', 'coasters')], ['Party cups', wed('ceremony-and-reception', 'party-cups')], ['Drink labels', wed('ceremony-and-reception', 'drink-labels')]]]]
+  ], pics: [{ href: 'digital-invitations.html', img: 'images/invitations/shop/black-luxe-wedding-tile.webp', title: 'Digital invitations', text: 'An invitation you send as a link.' }] },
+
+  // These open the request form with that service already ticked. Websites isn't a service of its own there yet.
+  { label: 'Logo & Websites', href: 'design-services.html', cols: [
+    [['Logo & branding', ask('Logo and branding'), [['A new logo', ask('Logo and branding')], ['Colours and fonts', ask('Logo and branding')], ['Packaging and labels', ask('Packaging and labels')], ['Illustration', ask('Illustration')]]]],
+    [['Websites', ask('Something else'), [['Ask us about a website', ask('Something else')], ['Digital invitations', 'digital-invitations.html']]]]
+  ], pics: [{ href: 'design-services.html', script: 'Look', word: 'like you', bg: '#5D1AFA', ink: '#E4EE3F', title: 'See all design services', text: 'Our designers draw it, you approve it.' }] },
+
+  { type: 'cards-and-signs', types: ['business-cards', 'signs', 'stickers'], label: 'Business Branding', href: 'studio.html?type=cards-and-signs', cols: [
+    [['Business cards', 'studio.html?type=business-cards', [['Business cards', kindOf('business-card')], ['Loyalty cards', kindOf('loyalty-card')]]],
+     ['For your packaging', '', [['Stickers, labels & tags', 'studio.html?type=stickers'], ['Thank-you cards', kindOf('thank-you-card')]]]],
+    [['Posters', 'studio.html?type=signs', [['Business posters', kindOf('poster')], ['Graduation posters', kindOf('graduation-poster')]]],
+     ['Prints to keep', wed('keepsakes'), [['Vow prints', wed('keepsakes', 'vow-prints')], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]]],
+    [['Wedding signs', wed('wedding-signs'), [['Welcome signs', wed('wedding-signs', 'welcome-signs')], ['Seating charts', wed('wedding-signs', 'seating-charts')], ['Direction signs', wed('wedding-signs', 'direction-signs')], ['Bar and menu signs', wed('wedding-signs', 'bar-signs')]]]]
+  ], pics: [{ href: 'design-services.html', script: 'Go', word: 'bigger', bg: '#1A0B45', ink: '#E4EE3F', title: 'Need something else?', text: 'Tell us the size and we\'ll design it.' }] },
+
+  // There's no T-shirt to buy online yet, so T-shirt links open the request form.
+  // off: true keeps it out of the menu for now. Delete that to bring it back.
+  { type: 'clothing', off: true, label: 'Clothing & Bags', href: 'studio.html?type=clothing', cols: [
+    [['Bags', 'build-your-tote.html', [['Build your tote', 'build-your-tote.html'], ['Canvas bags', 'build-your-tote.html?style=white-canvas'], ['Jean bags', 'build-your-tote.html?style=jean'], ['Black XL tote', 'build-your-tote.html?style=black-xl'], ['Show and Tell totes', 'build-your-tote.html?style=logo-black']]]],
+    [['Clothing', '', [['T-shirts with your design', ask('Totes, tees or merch')], ['Danfo Days tee kit', 'story-kit.html?kit=danfo-days']]],
+     ['Add to them', '', [['Patches', designs('patch')], ['Pins', 'pins.html']]]],
+    [['For groups', '', [['Totes and tees for your team', 'corporate-gifting.html#enquire'], ['Patch bar for events', 'events.html'], ['Children\'s patch bar', 'junior.html']]]]
+  ], pics: [{ href: 'build-your-tote.html', img: 'images/totes/tote-pair-styled.webp', title: 'Build your tote', text: 'Pick a bag, then add your designs.' }] },
+
+  { type: 'thank-you', label: 'Greeting Cards', href: 'studio.html?type=thank-you', cols: [
+    [['Thank-you cards', kindOf('thank-you-card'), [['For your customers', kindOf('thank-you-card')], ['Wedding, with a photo', wed('thank-you-cards', 'photo')], ['Wedding, no photo', wed('thank-you-cards', 'no-photo')]]]],
+    [['Greeting cards', 'studio.html?type=thank-you', [['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
+    [['From the Shop', '', [['Pun cards', 'cards.html'], ['Digital cards', 'send-a-card.html'], ['Gift wrapping', 'gift-wrapping.html']]]]
+  ], pics: [{ href: 'cards.html', img: 'images/home/card-07.jpg', cut: true, bg: '#F6F1E7', title: 'Pun cards', text: 'Ready to send, from our Shop.' }] },
+
   // Computers have For Kids at the very top of the page; phones don't show that row, so it's here for them.
   { page: 'junior', label: 'For Kids', href: 'junior.html', phoneOnly: true }
 ];
@@ -225,8 +230,8 @@ var STUDIO_NAV = [
       }).join('') + '</div></div>';
   }
 
-  var items = (side === 'studio' ? STUDIO_NAV : NAV).map(function (n, i) {
-    var on = n.type ? current === 'studio' && [n.type].concat(n.types || []).indexOf(query.get('type')) >= 0 : n.page === 'weddings' && current === 'studio' ? query.has('for') && query.get('for') !== 'business' : n.page === current || (n.pages || []).indexOf(current) >= 0;
+  var items = (side === 'studio' ? STUDIO_NAV : NAV).filter(function (n) { return !n.off; }).map(function (n, i) {
+    var on = n.type ? current === 'studio' && [n.type].concat(n.types || []).indexOf(query.has('set') ? 'invitations' : query.get('type')) >= 0 : n.page === 'weddings' && current === 'studio' ? query.has('for') && query.get('for') !== 'business' : n.page === current || (n.pages || []).indexOf(current) >= 0;
     var cur = on ? ' aria-current="page"' : '';
     var link = '<a href="' + esc(n.href) + '"' + cur + '>' + esc(n.label) + '</a>';
     var liCls = n.sale ? ' class="nav-sale"' : n.phoneOnly ? ' class="nav-phone"' : '';

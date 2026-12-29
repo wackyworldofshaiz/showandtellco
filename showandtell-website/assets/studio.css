@@ -544,3 +544,89 @@
   .su .su-own { min-height: 200px; padding: 16px 10px; }
   .su-own > span { width: 64px; height: 64px; margin-bottom: 12px; }
 }
+
+/* ---------- The Thandi and Imani wedding collections (assets/studio-weddings.js) ---------- */
+/* Every piece of text is placed on the card. --s is its size. */
+.is-set .t { position: absolute; box-sizing: border-box; overflow: visible; white-space: nowrap; text-align: center; font-size: var(--s); line-height: 1; }
+.is-set .L { text-align: left; }
+.is-set .R { text-align: right; }
+.is-set .w { white-space: normal; }
+.is-set .s { font-family: 'Instrument Serif', Georgia, serif; text-transform: uppercase; letter-spacing: -.01em; }
+.is-set .c { font-family: 'Pinyon Script', cursive; line-height: 1.1; }
+.is-set .b { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-weight: 500; line-height: 1.32; text-transform: uppercase; letter-spacing: .01em; }
+.is-set .m { font-family: 'Cormorant', Georgia, serif; font-weight: 500; line-height: 1.3; text-transform: uppercase; }
+.is-set .h { font-family: 'Mr De Haviland', cursive; line-height: 1; }
+.is-set .sp { letter-spacing: .1em; }
+.is-set .b.sp { letter-spacing: .06em; }
+.is-set .low { text-transform: none; }
+.is-set .tight { line-height: .86; }
+.is-set .air { line-height: 1.6; }
+.is-set .caps { line-height: 1; letter-spacing: 0; }
+.is-set .s i { font: 400 .92em/.8 'Pinyon Script', cursive; text-transform: none; letter-spacing: 0; }
+.is-set .rule { position: absolute; height: .3cqw; background: currentColor; }
+.is-set .qr svg { display: block; width: 100%; }
+.is-set .qr { position: absolute; }
+.is-set .ph { position: absolute; overflow: hidden; background: #B9ADA2; }
+.is-set .ph img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.is-set .snap { position: absolute; aspect-ratio: 41 / 48; background: #F1F0EB; box-shadow: 0 0 .6cqw rgba(0, 0, 0, .35); }
+.is-set .snap .ph { left: 4.5%; right: 4.5%; top: 4.5%; bottom: 22%; }
+.is-set .plan { display: grid; grid-template-columns: max-content 1fr; column-gap: 6cqw; align-content: space-between; text-transform: none; }
+.is-set .plan b { font-weight: inherit; }
+.is-set .m.plan { text-transform: uppercase; }
+.is-set .list { display: flex; flex-direction: column; gap: 1.05em; }
+.is-set .ticks span::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .6em; vertical-align: -.15em; border: .25cqw solid currentColor; border-radius: .25em; box-sizing: border-box; }
+.is-set .tables { display: grid; gap: 1.6em 2em; align-content: start; font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-weight: 500; line-height: 1.4; }
+.is-set .tables.is-2 { grid-template-columns: 1fr 1fr; }
+.is-set .tables.is-3 { grid-template-columns: repeat(3, 1fr); text-align: left; }
+.is-set .tables.is-3 > div { padding-left: 1.2em; border-left: .25cqw solid currentColor; }
+.is-set .tables span { display: block; min-height: 1.4em; }
+.is-set .tables b { display: block; margin-bottom: .4em; font: 400 1.6em/1.2 'Instrument Serif', serif; text-transform: uppercase; }
+.is-set .cloth { position: absolute; width: 17cqw; height: 16cqw; border-radius: 1.6cqw; background: repeating-linear-gradient(90deg, transparent 0 2.6cqw, rgba(224, 184, 88, .95) 2.6cqw 3cqw, transparent 3cqw 3.7cqw, rgba(0, 0, 0, .28) 3.7cqw 4.4cqw), var(--c); }
+.is-set .seal { position: absolute; width: var(--z); height: var(--z); }
+.is-set .seal b { position: absolute; left: 13%; top: 11%; width: 56%; font: 400 calc(var(--z) * .5)/1 'Pinyon Script', cursive; text-align: center; }
+.is-set .seal b + b { left: 31%; top: 36%; }
+.is-set .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.is-set .seal text { font: 400 8.4px 'Instrument Serif', serif; letter-spacing: .6px; text-transform: uppercase; fill: currentColor; }
+.is-thandi .down { position: absolute; left: 18cqw; top: 28cqw; font: 400 12cqw/1 'Instrument Serif', serif; letter-spacing: .28em; text-transform: uppercase; writing-mode: vertical-rl; }
+.is-imani .s { font-family: 'Bellefair', Georgia, serif; font-size: calc(var(--s) * 1.1); letter-spacing: -.03em; line-height: .92; }
+.is-imani .tight { line-height: .8; }
+.is-imani .s i, .is-imani .mono i { font: 400 .95em/.7 'Mr De Haviland', cursive; }
+.is-imani .frame { position: absolute; inset: 0; border: 2.8cqw solid var(--edge); }
+.is-imani .num { line-height: .77; }
+.is-imani .stack span { display: block; }
+.is-imani .stack .in { margin: -.12em 0 0 1.25em; }
+.is-imani .stack .in i { margin-right: .08em; }
+.is-imani .mono { position: absolute; font-family: 'Bellefair', serif; line-height: .74; text-align: right; }
+.is-imani .mono span { display: block; }
+.is-imani .mono span:first-child { padding-right: .18em; }
+.is-imani .turn { position: absolute; left: 8cqw; bottom: 8cqw; width: 10cqw; height: 88cqw; }
+.is-imani .turn .s { position: absolute; left: 0; bottom: 0; width: 88cqw; height: 10cqw; font-size: 9.4cqw; line-height: 10cqw; text-align: left; white-space: nowrap; transform-origin: 0 100%; transform: translateX(10cqw) rotate(-90deg); }
+.is-imani .turn.is-day { left: 12cqw; bottom: 47cqw; }
+.is-imani .turn.is-day .s { font-size: 18cqw; line-height: .84; height: 30cqw; transform: translateX(31cqw) rotate(-90deg); }
+.is-imani .turn.is-day span { margin-left: 2.35em; }
+.is-imani .post { position: absolute; left: 20cqw; top: 98cqw; width: .4cqw; height: 34cqw; background: currentColor; }
+.is-imani .tower { position: absolute; left: -2cqw; top: 9cqw; font: 400 50cqw/.79 'Bellefair', serif; text-align: left; }
+.is-imani .tower span { display: block; }
+.is-imani .write { display: flex; align-items: flex-end; gap: 1.5cqw; }
+.is-imani .write::after { content: ""; flex: 1; border-bottom: .3cqw solid currentColor; }
+.su-tone { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.su-tone label { margin: 0 !important; }
+.su-tone input[type="color"] { width: 64px; height: 44px; padding: 4px; border: 1px solid #8E86A6; border-radius: 10px; background: #FFFFFF; cursor: pointer; }
+.is-imani .t { font-variant-numeric: lining-nums; }
+.is-thandi em { font: 400 1.05em/.6 'Monsieur La Doulaise', cursive; }
+.is-imani em { font-style: normal; }
+/* In the editor these stay in view while someone fills in a long form, and show bigger for the small print */
+@media (min-width: 761px) {
+  .su-ed-view:has(.is-set) { align-items: start; }
+  .su-ed-view:has(.is-set) .su-stay { position: sticky; top: 32px; }
+  .su-stay > .pc.is-set { width: min(100%, 440px, calc((100dvh - 130px) * .714)); }
+}
+.ed-more > .su-tone { display: flex; margin: 2px 0 8px; }
+/* Wedding collections: two wide tiles, each with a few of its pieces */
+.su-slide.is-2 ul { grid-auto-columns: calc((100% - 18px) / 2); }
+.su-pic.is-spread { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+.is-spread > .pc { flex: none; width: 25%; margin: 0 -.8%; }
+.is-spread > .pc:nth-child(odd) { transform: translateY(-7%) rotate(-4deg); }
+.is-spread > .pc:nth-child(even) { transform: translateY(7%) rotate(3deg); }
+.is-2 .su-tile > b { font-size: 20px; }
+@media (max-width: 760px) { .su-slide.is-2 ul { grid-auto-flow: row; grid-auto-columns: auto; gap: 24px; } }
