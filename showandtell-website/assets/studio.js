@@ -370,6 +370,16 @@
   function gift(id, bg, name, text) {
     return link('studio.html?kind=' + slug(byId(DESIGNS, id).kind), pic(piece(id), bg), name, text).replace('</a>', '<small data-from="' + id + '"></small></a>');
   }
+  // Wrapping, drawn until there are photos of the real thing
+  var WRAPS = {
+    gift: '<rect x="30" y="82" width="140" height="92" rx="5" fill="#E4EE3F"/><rect x="22" y="58" width="156" height="32" rx="5" fill="#FFC6E6"/><path d="M90 58h20v116H90z" fill="#1A0B45"/><path d="M100 58C70 16 36 40 62 58ZM100 58c30-42 64-18 38 0Z" fill="#FF8FCF"/><circle cx="100" cy="57" r="9" fill="#1A0B45"/>',
+    paper: '<g transform="rotate(-24 100 100)"><rect x="24" y="52" width="152" height="34" rx="17" fill="#5D1AFA"/><path d="M52 52v34M84 52v34M116 52v34M148 52v34" stroke="#E4EE3F" stroke-width="9"/><rect x="24" y="100" width="152" height="34" rx="17" fill="#C8102E"/><g fill="#FFF"><circle cx="50" cy="111" r="4"/><circle cx="70" cy="123" r="4"/><circle cx="90" cy="111" r="4"/><circle cx="110" cy="123" r="4"/><circle cx="130" cy="111" r="4"/><circle cx="150" cy="123" r="4"/></g></g>',
+    ribbon: '<path d="M94 100 58 172l24-8 10 20 20-80ZM106 100l36 72-24-8-10 20-20-80Z" fill="#C8102E"/><path d="M100 94C62 30 14 62 34 96c12 20 44 16 66-2ZM100 94c38-64 86-32 66 2-12 20-44 16-66-2Z" fill="#E3354F"/><path d="M100 94C76 66 50 68 52 86c2 12 26 14 48 8ZM100 94c24-28 50-26 48-8-2 12-26 14-48 8Z" fill="#9E0C24"/><rect x="86" y="80" width="28" height="28" rx="9" fill="#C8102E"/>',
+    bag: '<path d="M74 66V48a26 26 0 0 1 52 0v18" fill="none" stroke="#1A0B45" stroke-width="5"/><path d="M46 62h108l8 116H38Z" fill="#5D1AFA"/><path d="M154 62l8 116h-22l-4-116Z" fill="#4711CC"/><circle cx="90" cy="120" r="25" fill="#E4EE3F"/><path d="m90 104 4.700 10.200 11.100 1.300-8.200 7.600 2.200 11L90 128.600l-9.800 5.500 2.200-11-8.200-7.600 11.100-1.300Z" fill="#1A0B45"/>'
+  };
+  function wrap(id, bg, name, price, after) {
+    return link('gift-wrapping.html', pic('<svg class="su-draw" viewBox="0 0 200 200" aria-hidden="true">' + WRAPS[id] + '</svg>', bg), name).replace('</a>', '<small data-wrap="' + price + '" data-after="' + after + '"></small></a>');
+  }
   // 'Gift label' is ?kind=gift-label
   function slug(t) { return t.toLowerCase().replace(/[^a-z]+/g, '-'); }
   var LILAC = '#EFE9FF', LIME = '#E4EE3F', PINK = '#FFC6E6', CREAM = '#F6F1E7';
@@ -431,6 +441,32 @@
       link('digital-invitations.html', pic(photo('invitations/shop/black-luxe-wedding-tile.webp')), 'Digital invitations', 'An invitation you send as a link.'),
       link('gift-wrapping.html', '<span class="su-pic" style="--bg:#E4EE3F"><span class="su-word"><i>All</i>wrapped up</span></span>', 'Gift wrapping', 'Paper, ribbon or a custom bag.'),
       link('events.html', pic(photo('home/hero-tote-patches.webp')), 'Patch bar for events', 'We press patches for your guests, live.')
+    ],
+    // The page at studio.html?type=gifts. Only things we already make or offer
+    family: [
+      link('build-your-tote.html', pic(photo('totes/tote-pair-styled.webp', '', false, '1.2 50% 95%')), 'Totes', 'Pick a bag, then add the patches they\'d love.'),
+      link('studio.html?type=stationery', pic(piece('dot-book', { cls: 'is-back' }) + piece('initial-journal', { cls: 'is-front' }), LILAC), 'Personal stationery', 'Notebooks, notepads and journals with their name on.'),
+      link('story-kit.html', pic(photo('story-kits/danfo-days-model.webp')), 'Story Kits', 'A tee and iron-on pieces to tell a story.'),
+      link('games.html', pic(photo('puzzles/lagos-traffic-coffee-table.webp')), 'Puzzles', 'Lagos scenes to piece together.'),
+      link('sketchbooks.html', pic(photo('sketchbooks/tiny-artist-front.jpg')), 'Sketchbooks', 'For the one who\'s always drawing.'),
+      link('cards.html', pic(photo('home/card-07.jpg', '', true), CREAM), 'Pun cards', 'A laugh to go with the present.')
+    ],
+    teams: [
+      link('corporate-gifting.html?product=Totes#enquire', pic(photo('totes/white-canvas-bag.webp'), '#EFEDE8'), 'Totes'),
+      link('corporate-gifting.html?product=Tees#enquire', pic(photo('products/tee-front.png', '', true)), 'T-shirts'),
+      link('studio.html?type=stationery', pic(piece('list-pad', { cls: 'is-back' }) + piece('dot-book', { cls: 'is-front', colour: 'green' }), PINK), 'Notebooks, notepads and journals'),
+      link('studio.html?kind=thank-you-card', pic(piece('thanks-note', { colour: 'green' }), LIME), 'Thank-you cards'),
+      link('corporate-gifting.html?product=Puzzles#enquire', pic(photo('puzzles/lagos-traffic-box-standing.webp')), 'Puzzles'),
+      link('corporate-gifting.html?product=A gift set#enquire', '<span class="su-pic" style="--bg:#1A0B45;color:#E4EE3F"><span class="su-word"><i>Made up</i>gift sets</span></span>', 'Gift sets')
+    ],
+    // The fourth word is the name of a price in assets/prices.js
+    wrapping: [
+      wrap('gift', '#5D1AFA', 'Gift wrapping', 'giftWrap', ' a gift'),
+      wrap('paper', PINK, 'Wrapping paper', 'giftWrapPaper', ' more'),
+      wrap('ribbon', LIME, 'Ribbon', 'giftWrapRibbon', ' more'),
+      wrap('bag', LILAC, 'Custom paper bags', 'giftWrapBag', ' more'),
+      gift('ribbon-tag', CREAM, 'Gift labels'),
+      gift('swing-tag', '#0B5D3B', 'Swing tags')
     ],
     // The page at studio.html?type=clothing: things to link to, not designs to edit
     clothing: [
@@ -528,11 +564,13 @@
       slider(box);
     });
   }
-  // ?type=invitations is a page of tiles; ?type=invitations&all lists every invitation
-  if (type === 'invitations' && !ofKind.length && !query.has('all')) {
-    document.title = 'Invitations and stationery: Show and Tell Studio';
-    $('home').hidden = true; $('invites').hidden = false;
-    fillRows($('invites'));
+  // These types are pages of tiles: the id of the page in studio.html, and its name. ?type=invitations&all lists every invitation
+  var LANDINGS = { invitations: ['invites', 'Invitations and stationery'], gifts: ['gifts', 'Gifts'] };
+  var landing = !ofKind.length && !query.has('all') && LANDINGS[type];
+  if (landing) {
+    document.title = landing[1] + ': Show and Tell Studio';
+    $('home').hidden = true; $(landing[0]).hidden = false;
+    fillRows($(landing[0]));
   } else if (ofKind.length || TYPES[type] || FOR[who] || set || query.has('q') || query.has('all')) {
     var words = q.toLowerCase().split(/\s+/).map(function (w) { return w.replace(/s$/, ''); });
     var found = ofKind.length ? ofKind : DESIGNS.filter(function (d) {
@@ -550,6 +588,7 @@
     var first = found[0] || {};
     var underInvites = ['invitations', 'save-the-dates', 'guest-experience', 'table', 'stationery'].concat(BOTH.stationery, Object.keys(WEDDING_LISTS));
     if (SETS[set] || underInvites.indexOf(ofKind.length ? first.type : type) >= 0) $('list-up').innerHTML = '<a href="studio.html?type=invitations">Invitations and stationery</a> / ';
+    else if (first.kind === 'Gift label' && ofKind.length) $('list-up').innerHTML = '<a href="studio.html?type=gifts">Gifts</a> / ';
     $('list-title').textContent = title; $('list-here').textContent = title;
     var links = !ofKind.length && type === 'clothing' ? ROWS.clothing : [];
     $('none').hidden = links.length + found.length > 0;
@@ -568,6 +607,7 @@
     fillRows($('home'));
   }
   function tilePrices() {
+    document.querySelectorAll('[data-wrap]').forEach(function (el) { el.textContent = money(priceFor(el.getAttribute('data-wrap'))) + el.getAttribute('data-after'); });
     document.querySelectorAll('[data-from]').forEach(function (el) {
       var d = byId(DESIGNS, el.getAttribute('data-from')), n = d.start || START, one = eachPrice(d, n);
       el.textContent = 'From ' + money(one == null ? null : one * n) + (n === 1 ? ' each' : ' for ' + n);

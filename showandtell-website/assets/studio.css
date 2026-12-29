@@ -630,3 +630,6 @@
 .is-spread > .pc:nth-child(even) { transform: translateY(7%) rotate(3deg); }
 .is-2 .su-tile > b { font-size: 20px; }
 @media (max-width: 760px) { .su-slide.is-2 ul { grid-auto-flow: row; grid-auto-columns: auto; gap: 24px; } }
+/* Gifts: the drawn wrapping */
+.su-draw { width: 68%; height: auto; }
+.su-pic img[src$="white-canvas-bag.webp"] { mix-blend-mode: multiply; }

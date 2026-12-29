@@ -137,7 +137,7 @@ var STUDIO_NAV = [
   { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' },
 
   // Gifts for anyone, mostly from the Shop side, with the business enquiry page alongside.
-  { page: 'corporate-gifting', label: 'Gift Items', href: 'all-products.html', cols: [
+  { type: 'gifts', pages: ['corporate-gifting'], label: 'Gift Items', href: 'studio.html?type=gifts', cols: [
     [['Make it theirs', '', [['Build a tote', 'build-your-tote.html'], ['Story Kits', 'story-kit.html'], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]],
      ['Finishing touch', '', [['Gift wrapping', 'gift-wrapping.html'], ['Gift labels', kindOf('gift-label')]]]],
     [['Ready to give', 'all-products.html', [['Puzzles', 'games.html'], ['Sketchbooks', 'sketchbooks.html'], ['Notebooks', 'notebooks.html'], ['Sticker packs', 'stickers.html'], ['Patches', designs('patch')], ['Pins', 'pins.html'], ['Earrings', 'earrings.html'], ['Pun cards', 'cards.html']]]],
@@ -231,7 +231,7 @@ var STUDIO_NAV = [
   }
 
   var items = (side === 'studio' ? STUDIO_NAV : NAV).filter(function (n) { return !n.off; }).map(function (n, i) {
-    var on = n.type ? current === 'studio' && [n.type].concat(n.types || []).indexOf(query.has('set') ? 'invitations' : query.get('type')) >= 0 : n.page === 'weddings' && current === 'studio' ? query.has('for') && query.get('for') !== 'business' : n.page === current || (n.pages || []).indexOf(current) >= 0;
+    var on = n.type ? (n.pages || []).indexOf(current) >= 0 || current === 'studio' && [n.type].concat(n.types || []).indexOf(query.has('set') ? 'invitations' : query.get('type')) >= 0 : n.page === 'weddings' && current === 'studio' ? query.has('for') && query.get('for') !== 'business' : n.page === current || (n.pages || []).indexOf(current) >= 0;
     var cur = on ? ' aria-current="page"' : '';
     var link = '<a href="' + esc(n.href) + '"' + cur + '>' + esc(n.label) + '</a>';
     var liCls = n.sale ? ' class="nav-sale"' : n.phoneOnly ? ' class="nav-phone"' : '';
