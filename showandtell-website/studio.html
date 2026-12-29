@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio: Show and Tell Co</title>
+<meta name="description" content="Pick a design, add your words, choose your colour. We print it and send it to you.">
+<!-- Draft page. Remove this line when Studio goes live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/footer.css">
+<link rel="stylesheet" href="assets/studio.css">
+</head>
+<body style="margin: 0">
+<header id="site-header" data-page="studio"></header>
+<script src="assets/header.js"></script>
+<script src="assets/prices.js"></script>
+
+<main class="su">
+
+<div id="home">
+  <section class="su-hero">
+    <div class="su-hero-in">
+      <div class="su-hero-box">
+        <h1>Saying &ldquo;I&nbsp;do&rdquo; in&nbsp;2027?</h1>
+        <p>Save the dates, invitations and menus with your names on them. Pick a design, make it yours, and we'll print it.</p>
+        <a class="su-btn" href="studio.html?for=weddings">Shop wedding designs</a>
+      </div>
+      <div class="su-pile" aria-hidden="true">
+        <span data-piece="arch-invite" data-colour="green"></span>
+        <span data-piece="loud-invite" data-colour="pink"></span>
+        <span data-piece="stripe-menu" data-colour="red"></span>
+        <span data-piece="place-card" data-colour="red"></span>
+        <span data-piece="round-label" data-colour="ink" data-name="Ada &amp; Tolu" data-line="Thank you for coming"></span>
+        <span data-piece="table-number" data-colour="green"></span>
+      </div>
+    </div>
+  </section>
+  <p class="su-note" style="margin: 0"><b>We send you a proof before we print anything.</b> <a href="#how">See how it works</a></p>
+
+  <section class="su-in su-row">
+    <div class="su-row-head"><h2><i>Browse</i>all categories</h2><a href="studio.html?all">See every design</a></div>
+    <div class="su-slide is-cat" data-row="categories"></div>
+  </section>
+
+  <section class="su-in su-row" id="occasions">
+    <div class="su-row-head"><h2><i>Shop</i>by occasion</h2></div>
+    <div class="su-slide is-5" data-row="collections"></div>
+  </section>
+
+  <section class="su-in su-row">
+    <div class="su-row-head"><h2><i>Popular</i>designs</h2></div>
+    <div class="su-slide" data-row="popular"></div>
+  </section>
+
+  <section class="su-feature">
+    <div class="su-in">
+      <div>
+        <h2>Dress the whole table to match.</h2>
+        <p>Menus, place cards, table numbers and favour stickers, all in your colours.</p>
+        <a class="su-btn" href="studio.html?type=table">Shop menus and table cards</a>
+      </div>
+      <div class="su-table" aria-hidden="true">
+        <span data-piece="stripe-menu" data-colour="violet"></span>
+        <span data-piece="table-number" data-colour="violet"></span>
+        <span data-piece="place-card" data-colour="violet"></span>
+        <span data-piece="round-label" data-colour="violet" data-name="Ada &amp; Tolu" data-line="With love"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="su-in su-row">
+    <div class="su-row-head"><h2><i>Starting</i>a small business?</h2><a href="studio.html?for=business">See all business designs</a></div>
+    <div class="su-slide" data-row="business"></div>
+  </section>
+
+  <section class="su-in su-row">
+    <div class="su-row-head"><h2><i>More</i>ways we can help</h2></div>
+    <div class="su-slide" data-row="services"></div>
+  </section>
+
+  <section class="su-in su-row">
+    <div class="su-row-head"><h2><i>Made</i>by us</h2><a href="index.html">Go to the Shop</a></div>
+    <div class="su-slide is-4" data-row="made"></div>
+  </section>
+
+  <section class="su-how" id="how">
+    <div class="su-in">
+      <h2><i>How</i>it works</h2>
+      <ol>
+        <li><h3>Make it yours</h3><p>Choose a design, add your words and pick a colour and quantity.</p></li>
+        <li><h3>Check your proof</h3><p>Our team tidies the layout and sends you a proof by email or WhatsApp.</p></li>
+        <li><h3>Say yes</h3><p>Ask for changes, or approve it. Nothing is printed until you do.</p></li>
+        <li><h3>We print and deliver</h3><p>We print it, pack it and send it to your door.</p></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<div id="list" class="su-in su-list" hidden>
+  <p class="su-crumb"><a href="studio.html">Studio</a> / <span id="list-here"></span></p>
+  <h1 id="list-title"></h1>
+  <nav class="su-chips" id="chips" aria-label="Occasions"></nav>
+  <ul class="su-grid" id="grid"></ul>
+  <p class="su-none" id="none" hidden>We don't have a design for that yet. Try a shorter word, or <a href="design-services.html">ask us to design it for you</a>.</p>
+</div>
+
+</main>
+
+<dialog class="su-dialog" id="editor" aria-labelledby="ed-title">
+  <div class="su-ed">
+    <div class="su-ed-view"><div id="ed-piece"></div></div>
+    <form class="su-ed-form" id="ed-form">
+      <button type="button" class="su-close" id="ed-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="ed-title"></h2>
+      <p id="ed-kind"></p>
+      <div id="ed-fields"></div>
+      <fieldset><legend>Colour</legend><div class="su-swatches" data-swatches="editor"></div></fieldset>
+      <fieldset><legend>How many?</legend><div class="su-qty" id="ed-qty"></div></fieldset>
+      <label for="ed-notes">Anything else we should know? (optional)</label>
+      <textarea id="ed-notes" rows="2" placeholder="For example: please use our logo"></textarea>
+      <div class="su-total"><span>Total</span><b>[PRICE]</b></div>
+      <button type="submit" class="su-btn">Add to cart</button>
+      <p class="su-small">We send a proof before we print.</p>
+    </form>
+    <div class="su-ed-done" id="ed-done" hidden>
+      <h2 tabindex="-1">This is where the cart opens</h2>
+      <p>This page is a draft, so nothing was added. On the finished site, your customer pays here and you get their words, colour and quantity in the staff portal.</p>
+      <button type="button" class="su-btn" id="ed-back">Back to the designs</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="home-footer" id="site-footer"></footer>
+<script src="assets/footer.js"></script>
+<script src="assets/menu.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

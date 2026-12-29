@@ -14,13 +14,66 @@ img { max-width: 100%; }
    currency switch, logo and search, the menu underneath, and the announcement bar last. Fonts: assets/fonts/fonts.css. */
 .site-bar { background: #FFFFFF; border-bottom: 1px solid #E6E6E3; color: #1F1F1F; font-family: 'Jost', Helvetica, Arial, sans-serif; font-weight: 400; }
 
-.top-links { background: #F3F3F2; border-bottom: 1px solid #E6E6E3; }
+/* Shop / Studio: two tabs on the left, the audience links on the right. The open side is white, like a folder tab. */
+.top-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-left: 40px; background: #1A0B45; }
+.side-tabs { display: flex; gap: 4px; padding-top: 6px; }
+.site-bar .side-tabs a { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 11px 20px 9px; border-radius: 10px 10px 0 0; color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+.side-tabs b { font-family: 'Archivo', Helvetica, Arial, sans-serif; font-weight: 800; font-stretch: 118%; font-size: 15px; }
+.side-tabs span { font-size: 14px; }
+.site-bar .side-tabs a:hover { background: #33216B; }
+.site-bar .side-tabs a[aria-current] { background: #FFFFFF; color: #1A0B45; }
+.side-tabs a:focus-visible { outline: 2px solid #E4EE3F; outline-offset: -4px; }
+.top-bar .top-links a { color: #FFFFFF; min-height: 44px; }
+.top-bar .top-links a:hover { border-bottom-color: #FFFFFF; }
+.top-bar .top-links a[aria-current="page"] { color: #E4EE3F; border-bottom-color: #E4EE3F; }
+/* Studio: logo on the left, a wide search box, then the icons, with the product menu spread across the page. */
+.nav-search { display: flex; min-width: 0; height: 50px; box-sizing: border-box; border: 2px solid #1A0B45; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+.nav-search:focus-within { border-color: #5D1AFA; box-shadow: 0 0 0 2px #5D1AFA; }
+.nav-search input { flex: 1; min-width: 0; padding: 0 16px; border: 0; outline: 0; background: none; color: #1A0B45; font: 400 17px 'Jost', Helvetica, Arial, sans-serif; }
+.nav-search input::placeholder { color: #6B6485; }
+.nav-search button { flex: none; width: 52px; display: grid; place-items: center; border: 0; background: none; color: #1A0B45; cursor: pointer; }
+.nav-search button:hover { background: #E4EE3F; }
+.is-studio .nav-find { display: none; }
+@media (min-width: 1100px) {
+  .is-studio .nav-top { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 24px; }
+  .is-studio .nav-logo { order: -1; }
+  .is-studio .nav-left { order: 1; }
+  .is-studio .nav-right { order: 2; }
+  .is-studio .nav-help-text { display: none; }
+  .is-studio .site-links > ul { flex-wrap: nowrap; justify-content: space-between; gap: 2px 18px; }
+  .is-studio .site-links > ul > li { align-items: stretch; }
+  .is-studio .site-links > ul > .nav-phone { display: none; }
+  .is-studio .site-links > ul > li > a { display: flex; align-items: center; text-align: center; line-height: 1.3; }
+  .is-studio .site-links > ul > .nav-lines > a { white-space: pre; }   /* the label's own line break */
+}
+.mega ul { list-style: none; margin: 0; padding: 0; }
+.site-links .mega a { white-space: normal; }
+.site-links .mega .mega-title { display: inline-block; margin-bottom: 8px; padding: 0; font-size: 18px; font-weight: 600; color: #1A0B45; }
+.site-links .mega li a { display: inline-block; padding: 6px 0; font-size: 17px; border-radius: 0; color: #1F1F1F; }
+.site-links .mega a:hover { background: none; color: #5D1AFA; text-decoration: underline; text-underline-offset: 4px; }
+.site-links .mega .mega-pic { display: block; padding: 0; font-size: 16px; line-height: 1.4; color: #3A3158; }
+.site-links .mega .mega-pic:hover { text-decoration: none; }
+.mega-img { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; margin-bottom: 14px; border-radius: 14px; overflow: hidden; }
+.mega-img img { width: 100%; height: 100%; object-fit: cover; }
+.mega-img img.is-cut { object-fit: contain; padding: 14%; box-sizing: border-box; }
+.mega-img i { font: 400 60px/.8 'Pinyon Script', cursive; }
+.mega-img b { margin-top: 14px; font: 800 27px/1 'Archivo', Helvetica, Arial, sans-serif; font-stretch: 118%; text-transform: uppercase; }
+.mega-pic strong { display: block; font-size: 18px; font-weight: 600; color: #1A0B45; }
+@media (max-width: 1099px) { .is-studio .nav-search { grid-column: 1 / -1; order: 1; } }
+
+@media (max-width: 1099px) {
+  .top-bar { padding: 0 12px; }
+  .top-bar .top-links { display: none; }   /* the Studio menu has links to all three here */
+  .side-tabs { flex: 1; }
+  .site-bar .side-tabs a { flex: 1; flex-direction: column; align-items: center; gap: 0; padding: 7px 6px 6px; min-height: 48px; }
+  .side-tabs span { font-size: 12px; }
+}
+
 .top-links ul { list-style: none; margin: 0; padding: 0 40px; display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; }
 .top-links ul::-webkit-scrollbar { display: none; }
 .top-links a { display: inline-flex; align-items: center; min-height: 36px; color: #1F1F1F; font-size: 14px; white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; }
 .top-links a:hover { border-bottom-color: #1F1F1F; }
 .top-links a[aria-current="page"] { color: #5D1AFA; border-bottom-color: #5D1AFA; }
-.top-links .top-short { display: none; }
 .announce { overflow: hidden; background: #E4EE3F; border-top: 1px solid #E6E6E3; color: #1A0B45; }
 .announce-track { display: flex; width: max-content; animation: announce-scroll 40s linear infinite; }
 .announce-set { display: flex; flex: none; gap: 22px; padding: 9px 11px; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -80,6 +133,25 @@ img { max-width: 100%; }
 .region-switch button:hover { color: #1F1F1F; }
 .region-switch button[aria-pressed="true"] { color: #1F1F1F; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
+@media (min-width: 1100px) {
+  /* The wide menus: the panel hangs from the whole header, and dims the page below it */
+  .site-nav { position: relative; z-index: 40; }
+  .site-links > ul { padding: 0; }
+  .site-links > ul > li { position: static; display: flex; align-items: center; }
+  .site-links > ul > li > a { padding: 12px 0 11px; border-bottom: 3px solid transparent; }
+  .site-links > ul > li:hover > a, .site-links > ul > li[data-open] > a, .site-links > ul > li > a[aria-current] { border-bottom-color: #5D1AFA; }
+  .site-links > ul > .nav-sale:hover > a, .site-links > ul > .nav-sale > a[aria-current] { border-bottom-color: #B3122E; }
+  .site-links .drop-btn { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .site-links .drop-btn:focus-visible { position: static; width: auto; height: auto; padding: 4px 2px; clip-path: none; }
+  .mega.drop-panel { left: 0; right: 0; min-width: 0; padding: 0; transform: none; border: 0; border-top: 1px solid #D9D3E8; border-radius: 0; box-shadow: 0 0 0 200vmax rgba(26, 11, 69, .55); clip-path: inset(0 -200vmax -200vmax); max-height: calc(100vh - 170px); overflow-y: auto; }
+  /* Opens and closes a moment late, so it doesn't flicker as the mouse crosses the menu */
+  .mega.drop-panel { display: block; visibility: hidden; z-index: 50; transition: visibility 0s .16s; }
+  .nav-drop:hover > .mega, .nav-drop:focus-within > .mega, .nav-drop[data-open] > .mega { visibility: visible; z-index: 51; transition-delay: .1s; }
+  .mega-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) repeat(var(--pics), minmax(200px, 270px)); gap: 40px; max-width: 1360px; margin: 0 auto; padding: 36px 40px 44px; box-sizing: border-box; }
+  .mega-col { display: flex; flex-direction: column; gap: 32px; }
+  .mega-col + .mega-col:has(+ .mega-pic) { padding-left: 40px; border-left: 1px solid #D9D3E8; }
+}
+
 /* Smaller screens: hamburger on the left, menu opens as a full panel below the logo. */
 @media (max-width: 1099px) {
   .site-nav { padding: 10px 16px 0; }
@@ -106,6 +178,9 @@ img { max-width: 100%; }
   .drop-panel a { padding: 10px 0; font-size: 16px; }
   .drop-panel a:hover { background: transparent; }
   .nav-drop:hover .drop-panel, .nav-drop:focus-within .drop-panel { display: none; }
+  .mega-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px; padding: 4px 0 18px; }
+  .mega-pic { display: none !important; }
+  .mega-col { display: grid; gap: 18px; align-content: start; }
   .nav-drop[data-open] .drop-panel { display: block; }
   .region-mobile { display: inline-flex !important; margin: 4px 0 24px; font-size: 15px; }
   /* The staff portal lives in the menu here, not beside search */
@@ -115,8 +190,6 @@ img { max-width: 100%; }
 }
 @media (max-width: 640px) {
   .announce-set { font-size: 12px; padding: 8px 11px; }
-  .top-links .top-long { display: none; }   /* "For Weddings" instead of "Show and Tell for Weddings" */
-  .top-links .top-short { display: inline; }
   .top-links ul { justify-content: center; }
 }
 

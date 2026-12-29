@@ -43,54 +43,152 @@ function imgAt(src, width) {
   return '/.netlify/images?url=' + encodeURIComponent('/' + src.replace(/^\//, '')) + '&w=' + width;
 }
 
-// The thin grey bar above everything: one link for each audience. short is the label on phones.
+// The two sides of the site, as two tabs at the very top of every page.
+// Shop: things we've made. Studio: templates people make their own, and we print them.
+// STUDIO_PAGES lists the data-page values that belong to Studio; every other page is Shop.
+var SIDES = [
+  { side: 'shop', label: 'Shop', note: 'Things we\'ve made', href: 'index.html' },
+  { side: 'studio', label: 'Studio', note: 'Make it yours, we print it', href: 'studio.html' }
+];
+var STUDIO_PAGES = ['studio', 'weddings', 'corporate-gifting', 'junior', 'design-services', 'special-orders'];
+
+// Beside the tabs on computers: one link for each audience.
 var TOP_LINKS = [
-  { page: 'weddings', label: 'Show and Tell for Weddings', short: 'For Weddings', href: 'weddings.html' },
-  { page: 'corporate-gifting', label: 'Show and Tell for Business', short: 'For Business', href: 'corporate-gifting.html' },
-  { page: 'junior', label: 'Show and Tell for Kids', short: 'For Kids', href: 'junior.html' }
+  { page: 'weddings', label: 'For Weddings', href: 'weddings.html' },
+  { page: 'corporate-gifting', label: 'For Business', href: 'corporate-gifting.html' },
+  { page: 'junior', label: 'For Kids', href: 'junior.html' }
 ];
 
-// Each item: page (matches data-page), label, href, optional children (the drop-down),
+// Each item: page (matches data-page), label, href, optional cols and pics (the wide panel),
 // optional pages (more data-page values that count as this item), optional sale: true (shown in red).
 // The Holiday Gift Guide is off the menu for now; holiday-gift-guide.html still works if linked.
 // All products is off the bar too: the search icon opens it.
+// cols: each column is a list of groups, and each group is a heading, its page ('' for no link) and its links.
+// pics: one or two pictures on the right. Each is a photo (img; cut: true shows all of it on the bg colour),
+// or words on a colour (script, word, bg, ink).
+function cardsFor(cat) { return 'cards.html?cat=' + encodeURIComponent(cat); }
+function designs(type, cat) { return 'patches.html?type=' + type + (cat ? '&cat=' + encodeURIComponent(cat) : ''); }
 var NAV = [
   { page: 'sales', label: 'Sales', href: 'sales.html', sale: true },
   { page: 'events', label: 'Live Patch & Sticker Bar', href: 'events.html' },
-  { page: 'cards', label: 'Cards & Invitations', href: 'cards.html', children: [
-    { label: 'Physical cards', href: 'cards.html' },
-    { label: 'Digital cards', href: 'send-a-card.html' },
-    { label: 'Digital invitations', href: 'digital-invitations.html' }
-  ] },
-  { page: 'stationery', label: 'Stationery & Stickers', href: 'stationery.html', children: [
-    { label: 'Stickers', href: 'stickers.html' },
-    { label: 'Sketchbooks', href: 'sketchbooks.html' },
-    { label: 'Notebooks', href: 'notebooks.html' }
-  ] },
-  { page: 'totes', pages: ['story-kits'], label: 'Totes & Story Kits', href: 'build-your-tote.html', children: [
-    { label: 'Build your tote', href: 'build-your-tote.html' },
-    { label: 'Story Kits', href: 'story-kit.html' }
-  ] },
-  { page: 'designs', label: 'Prints, Patches & Pins', href: 'patches.html', children: [
-    // ?type= opens the designs page already filtered to that type.
-    { label: 'Prints', href: 'patches.html?type=print' },
-    { label: 'Patches', href: 'patches.html?type=patch' },
-    { label: 'Pins', href: 'pins.html' },
-    { label: 'Earrings', href: 'earrings.html' }
-  ] },
-  { page: 'games', pages: ['play'], label: 'Games', href: 'games.html', children: [
-    { label: 'Puzzles', href: 'puzzle.html' },
-    { label: 'All games', href: 'games.html' },
-    { label: 'Play', href: 'play.html' }   // prototype of the play membership: puzzles and Stop! online
-  ] },
-  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' }
+
+  { page: 'cards', label: 'Cards & Invitations', href: 'cards.html', cols: [
+    [['Physical cards', 'cards.html', [['Birthday', cardsFor('Birthday')], ['Love', cardsFor('Love')], ['Friendship', cardsFor('Friendship')], ['Anniversary', cardsFor('Anniversary')], ['Christmas', cardsFor('Christmas')]]]],
+    [['More occasions', '', [['Wedding', cardsFor('Wedding')], ['New baby', cardsFor('Baby')], ['Graduation', cardsFor('Graduation')], ['Thank you & congrats', cardsFor('Thank you & congrats')], ['See all cards', 'cards.html']]]],
+    [['Send it online', '', [['Digital cards', 'send-a-card.html'], ['Digital invitations', 'digital-invitations.html']]],
+     ['Finishing touch', '', [['Gift wrapping', 'gift-wrapping.html']]]]
+  ], pics: [{ href: 'cards.html', img: 'images/home/card-25.jpg', cut: true, bg: '#FF8FCF', title: 'Pun cards', text: 'Terrible jokes, lovely paper.' }] },
+
+  { page: 'stationery', label: 'Stationery & Stickers', href: 'stationery.html', cols: [
+    [['Stickers', 'stickers.html', [['Sticker packs', 'stickers.html#packs'], ['Single stickers', 'stickers.html#singles']]],
+     ['Notebooks', 'notebooks.html', [['Line-ruled notebooks', 'notebooks.html']]]],
+    [['Sketchbooks', 'sketchbooks.html', [['I Had to Put It Somewhere', 'sketchbook.html?book=put-it-somewhere'], ['The Tiny Artist', 'sketchbook.html?book=tiny-artist'], ['Stuff I Will Forget', 'sketchbook.html?book=stuff-i-will-forget']]]]
+  ], pics: [
+    { href: 'stickers.html', img: 'images/stickers/card-lagos-life.webp', cut: true, bg: '#E4EE3F', title: 'Sticker packs', text: '10 stickers in every pack.' },
+    { href: 'sketchbooks.html', img: 'images/sketchbooks/tiny-artist-front.jpg', title: 'Sketchbooks', text: 'For doodles, plans and big ideas.' }] },
+
+  { page: 'totes', pages: ['story-kits'], label: 'Totes & Story Kits', href: 'build-your-tote.html', cols: [
+    [['Build your tote', 'build-your-tote.html', [['White canvas bag', 'build-your-tote.html?style=white-canvas'], ['Black canvas bag', 'build-your-tote.html?style=black-canvas'], ['White and blue canvas bag', 'build-your-tote.html?style=white-blue'], ['Jean bag', 'build-your-tote.html?style=jean'], ['Jean hobo bag', 'build-your-tote.html?style=jean-hobo'], ['Black XL tote', 'build-your-tote.html?style=black-xl']]]],
+    [['Show and Tell totes', '', [['Black', 'build-your-tote.html?style=logo-black'], ['Blue', 'build-your-tote.html?style=logo-blue']]],
+     ['Story Kits', 'story-kit.html', [['Danfo Days', 'story-kit.html?kit=danfo-days']]]]
+  ], pics: [
+    { href: 'build-your-tote.html', img: 'images/home/hero-tote-patches.webp', title: 'Build your tote', text: 'Pick a bag, then add your designs.' },
+    { href: 'story-kit.html', img: 'images/home/danfo-days-model.webp', title: 'Danfo Days', text: 'A tee and iron-on pieces to tell a story.' }] },
+
+  { page: 'designs', label: 'Prints, Patches & Pins', href: 'patches.html', cols: [
+    [['Prints', designs('print'), [['Places', designs('print', 'Places')], ['Sayings', designs('print', 'Sayings')], ['Rides', designs('print', 'Rides')], ['Culture', designs('print', 'Culture')], ['Snacks & drinks', designs('print', 'Snacks & drinks')]]]],
+    [['Patches', designs('patch'), [['Places', designs('patch', 'Places')], ['Sayings', designs('patch', 'Sayings')], ['Rides', designs('patch', 'Rides')], ['Food', designs('patch', 'Food')], ['Snacks & drinks', designs('patch', 'Snacks & drinks')]]]],
+    [['Pins & earrings', '', [['Pins', 'pins.html'], ['Earrings', 'earrings.html']]],
+     ['See everything', '', [['All designs', 'patches.html']]]]
+  ], pics: [{ href: 'patches.html?type=patch', img: 'images/home/patch-keke.webp', cut: true, bg: '#C9B6FF', title: 'Patches', text: 'For bags, jackets and jeans.' }] },
+
+  { page: 'games', pages: ['play'], label: 'Games', href: 'games.html', cols: [
+    [['Puzzles', 'games.html', [['Owambe Wahala', 'puzzle.html?puzzle=owambe-wahala'], ['Lagos Traffic Chronicles', 'puzzle.html?puzzle=lagos-traffic']]]],
+    [['Play online', 'play.html', [['Puzzles', 'play.html#puzzles'], ['Stop!', 'play.html#stop']]]]   // prototype of the play membership
+  ], pics: [
+    { href: 'puzzle.html?puzzle=owambe-wahala', img: 'images/puzzles/owambe-wahala-box-standing.webp', bg: '#F1EFEE', title: 'Owambe Wahala', text: 'Two puzzles, one eventful party.' },
+    { href: 'puzzle.html?puzzle=lagos-traffic', img: 'images/puzzles/lagos-traffic-box-standing.webp', bg: '#F1EFEE', title: 'Lagos Traffic Chronicles', text: 'Two puzzles, one long go-slow.' }] }
   // About us and FAQ are in the footer.
+];
+
+// The menu on Studio pages, by product. type matches studio.html?type=... so the open one shows as current.
+// The links work the same way as in NAV above. kindOf('gift-label') lists the designs of that kind in
+// assets/studio.js, and wed('category', 'type') opens the matching wedding page (assets/wedding-catalog.js).
+function kindOf(id) { return 'studio.html?kind=' + id; }
+function wed(cat, sub) { return sub ? 'wedding-designs.html?c=' + cat + '&sub=' + sub : 'wedding-category.html?c=' + cat; }
+// types: more ?type= lists that count as this item. A \n in a label starts its second line on computers.
+function ask(service) { return 'design-services.html?service=' + encodeURIComponent(service) + '#request'; }
+var STUDIO_NAV = [
+  { page: 'weddings', label: 'Shop by Occasion', href: 'studio.html#occasions', cols: [
+    [['Holiday Shop', 'studio.html?for=holidays', [['Christmas cards', kindOf('christmas-card')], ['Gift labels', kindOf('gift-label')]]],
+     ['Birthday Shop', 'studio.html?for=birthdays', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Drink labels', kindOf('drink-label')]]]],
+    [['Baby Shop', 'studio.html?for=baby', [['Baby shower invitations', kindOf('baby-shower-invitation')], ['Birth announcements', kindOf('birth-announcement')]]],
+     ['Graduation Shop', 'studio.html?for=graduation', [['Graduation invitations', kindOf('graduation-invitation')], ['Graduation posters', kindOf('graduation-poster')]]]],
+    [['Wedding Shop', 'weddings.html', [['Save the dates', wed('save-the-dates')], ['Invitation suites', wed('invitation-suites')], ['Ceremony and reception', wed('ceremony-and-reception')], ['Wedding signs', wed('wedding-signs')], ['Parties and showers', wed('parties-and-showers')], ['Thank you cards', wed('thank-you-cards')], ['Keepsakes', wed('keepsakes')]]]]
+  ], pics: [{ href: 'weddings.html', img: 'images/invitations/shop/luxe-wedding-tile.webp', title: 'Shop all wedding', text: 'Every piece for the day, in one matching look.' }] },
+
+  { type: 'invitations', label: 'Invitations, Stationery\n& Wedding', href: 'studio.html?type=invitations', cols: [
+    [['Party invitations', 'studio.html?type=invitations', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Baby shower invitations', kindOf('baby-shower-invitation')], ['Graduation invitations', kindOf('graduation-invitation')]]],
+     ['Stationery', 'studio.html?type=thank-you', [['Thank-you cards', kindOf('thank-you-card')], ['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
+    [['Wedding invitations', wed('invitation-suites'), [['Full invitation suites', wed('invitation-suites', 'full-suite')], ['Invitations', wed('invitation-suites', 'invitation')], ['RSVP cards', wed('invitation-suites', 'rsvp')], ['Details cards', wed('invitation-suites', 'details')]]],
+     ['Save the dates', wed('save-the-dates'), [['With one photo', wed('save-the-dates', 'one-photo')], ['With more photos', wed('save-the-dates', 'photos')], ['No photo', wed('save-the-dates', 'no-photo')]]]],
+    [['Before the wedding', wed('parties-and-showers'), [['Introduction ceremony', wed('parties-and-showers', 'introduction')], ['Engagement party', wed('parties-and-showers', 'engagement')], ['Bridal shower', wed('parties-and-showers', 'bridal-shower')], ['Bachelorette', wed('parties-and-showers', 'bachelorette')], ['Rehearsal dinner', wed('parties-and-showers', 'rehearsal-dinner')]]],
+     ['For the wedding day', 'weddings.html', [['Menu cards', wed('ceremony-and-reception', 'menu-cards')], ['Place cards', wed('ceremony-and-reception', 'place-cards')], ['Wedding signs', wed('wedding-signs')]]]]
+  ], pics: [{ href: 'digital-invitations.html', img: 'images/invitations/shop/black-luxe-wedding-tile.webp', title: 'Digital invitations', text: 'An invitation you send as a link.' }] },
+
+  // These open the request form with that service already ticked. Websites isn't a service of its own there yet.
+  { label: 'Logo, Websites\n& Social', href: 'design-services.html', cols: [
+    [['Logo & branding', ask('Logo and branding'), [['A new logo', ask('Logo and branding')], ['Colours and fonts', ask('Logo and branding')], ['Packaging and labels', ask('Packaging and labels')]]]],
+    [['Websites', ask('Something else'), [['Ask us about a website', ask('Something else')], ['Digital invitations', 'digital-invitations.html']]]],
+    [['Social media', ask('Social media graphics'), [['Posts and stories', ask('Social media graphics')], ['Announcements', ask('Social media graphics')], ['Illustration', ask('Illustration')]]]]
+  ], pics: [{ href: 'design-services.html', script: 'Look', word: 'like you', bg: '#5D1AFA', ink: '#E4EE3F', title: 'See all design services', text: 'Our designers draw it, you approve it.' }] },
+
+  { type: 'cards-and-signs', types: ['business-cards', 'signs', 'stickers'], label: 'Business Cards,\nSigns & Posters', href: 'studio.html?type=cards-and-signs', cols: [
+    [['Business cards', 'studio.html?type=business-cards', [['Business cards', kindOf('business-card')], ['Loyalty cards', kindOf('loyalty-card')]]],
+     ['For your packaging', '', [['Stickers, labels & tags', 'studio.html?type=stickers'], ['Thank-you cards', kindOf('thank-you-card')]]]],
+    [['Posters', 'studio.html?type=signs', [['Business posters', kindOf('poster')], ['Graduation posters', kindOf('graduation-poster')]]],
+     ['Prints to keep', wed('keepsakes'), [['Vow prints', wed('keepsakes', 'vow-prints')], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]]],
+    [['Wedding signs', wed('wedding-signs'), [['Welcome signs', wed('wedding-signs', 'welcome-signs')], ['Seating charts', wed('wedding-signs', 'seating-charts')], ['Direction signs', wed('wedding-signs', 'direction-signs')], ['Bar and menu signs', wed('wedding-signs', 'bar-signs')]]]]
+  ], pics: [{ href: 'design-services.html', script: 'Go', word: 'bigger', bg: '#1A0B45', ink: '#E4EE3F', title: 'Need something else?', text: 'Tell us the size and we\'ll design it.' }] },
+
+  // There's no T-shirt to buy online yet, so T-shirt links open the request form.
+  { type: 'clothing', label: 'Clothing & Bags', href: 'studio.html?type=clothing', cols: [
+    [['Bags', 'build-your-tote.html', [['Build your tote', 'build-your-tote.html'], ['Canvas bags', 'build-your-tote.html?style=white-canvas'], ['Jean bags', 'build-your-tote.html?style=jean'], ['Black XL tote', 'build-your-tote.html?style=black-xl'], ['Show and Tell totes', 'build-your-tote.html?style=logo-black']]]],
+    [['Clothing', '', [['T-shirts with your design', ask('Totes, tees or merch')], ['Danfo Days tee kit', 'story-kit.html?kit=danfo-days']]],
+     ['Add to them', '', [['Patches', designs('patch')], ['Pins', 'pins.html']]]],
+    [['For groups', '', [['Totes and tees for your team', 'corporate-gifting.html#enquire'], ['Patch bar for events', 'events.html'], ['Children\'s patch bar', 'junior.html']]]]
+  ], pics: [{ href: 'build-your-tote.html', img: 'images/totes/tote-pair-styled.webp', title: 'Build your tote', text: 'Pick a bag, then add your designs.' }] },
+
+  { type: 'table', label: 'Menus & Table Cards', href: 'studio.html?type=table', cols: [
+    [['Menus and table cards', 'studio.html?type=table', [['Menu cards', kindOf('menu-card')], ['Place cards', kindOf('place-card')], ['Table numbers', kindOf('table-number')]]]],
+    [['For the ceremony', wed('ceremony-and-reception'), [['Programmes', wed('ceremony-and-reception', 'programmes')], ['Itinerary cards', wed('ceremony-and-reception', 'itinerary-cards')]]]],
+    [['For the reception', wed('ceremony-and-reception'), [['Napkins', wed('ceremony-and-reception', 'napkins')], ['Coasters', wed('ceremony-and-reception', 'coasters')], ['Party cups', wed('ceremony-and-reception', 'party-cups')], ['Drink labels', wed('ceremony-and-reception', 'drink-labels')]]]]
+  ], pics: [{ href: wed('ceremony-and-reception'), script: 'All', word: 'matching', bg: '#FF8FCF', ink: '#1A0B45', title: 'Dress the whole table', text: 'Menus, names and numbers in your colours.' }] },
+
+  { type: 'thank-you', label: 'Greeting & Thank-you Cards', href: 'studio.html?type=thank-you', cols: [
+    [['Thank-you cards', kindOf('thank-you-card'), [['For your customers', kindOf('thank-you-card')], ['Wedding, with a photo', wed('thank-you-cards', 'photo')], ['Wedding, no photo', wed('thank-you-cards', 'no-photo')]]]],
+    [['Greeting cards', 'studio.html?type=thank-you', [['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
+    [['From the Shop', '', [['Pun cards', 'cards.html'], ['Digital cards', 'send-a-card.html'], ['Gift wrapping', 'gift-wrapping.html']]]]
+  ], pics: [{ href: 'cards.html', img: 'images/home/card-07.jpg', cut: true, bg: '#F6F1E7', title: 'Pun cards', text: 'Ready to send, from our Shop.' }] },
+
+  // Gifts for anyone, mostly from the Shop side, with the business enquiry page alongside.
+  { page: 'corporate-gifting', label: 'Gift Items', href: 'all-products.html', cols: [
+    [['Make it theirs', '', [['Build a tote', 'build-your-tote.html'], ['Story Kits', 'story-kit.html'], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]],
+     ['Finishing touch', '', [['Gift wrapping', 'gift-wrapping.html'], ['Gift labels', kindOf('gift-label')]]]],
+    [['Ready to give', 'all-products.html', [['Puzzles', 'games.html'], ['Sketchbooks', 'sketchbooks.html'], ['Notebooks', 'notebooks.html'], ['Sticker packs', 'stickers.html'], ['Patches', designs('patch')], ['Pins', 'pins.html'], ['Earrings', 'earrings.html'], ['Pun cards', 'cards.html']]]],
+    [['Business gifts', 'corporate-gifting.html', [['Gifts for clients and teams', 'corporate-gifting.html'], ['Ask for a quote', 'corporate-gifting.html#enquire']]]]
+  ], pics: [{ href: 'build-your-tote.html', img: 'images/home/hero-tote-patches.webp', title: 'Build a tote', text: 'Pick a bag, then add their favourite things.' }] },
+  { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' },
+  // Computers have For Kids at the very top of the page; phones don't show that row, so it's here for them.
+  { page: 'junior', label: 'For Kids', href: 'junior.html', phoneOnly: true }
 ];
 
 (function () {
   var host = document.getElementById('site-header');
   if (!host) return;
   var current = host.getAttribute('data-page');
+  var query = new URLSearchParams(location.search);
+  var side = STUDIO_PAGES.indexOf(current) >= 0 ? 'studio' : 'shop';
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function regionSwitch(cls) {
@@ -110,26 +208,48 @@ var NAV = [
     + '<div class="announce-set">' + msgs + '</div><div class="announce-set" aria-hidden="true">' + msgs + '</div>'
     + '</div></div>';
 
-  var items = NAV.map(function (n, i) {
-    var on = n.page === current || (n.pages || []).indexOf(current) >= 0;
+  // The wide panel under a menu item: columns of links, then one or two pictures.
+  function mega(n, id) {
+    return '<div class="drop-panel mega" id="' + id + '"><div class="mega-in" style="--cols:' + n.cols.length + ';--pics:' + n.pics.length + '">'
+      + n.cols.map(function (groups) {
+        return '<div class="mega-col">' + groups.map(function (g) {
+          return '<div class="mega-group">' + (g[1] ? '<a class="mega-title" href="' + esc(g[1]) + '">' + esc(g[0]) + '</a>' : '<span class="mega-title">' + esc(g[0]) + '</span>')
+            + '<ul>' + g[2].map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul></div>';
+        }).join('') + '</div>';
+      }).join('')
+      + n.pics.map(function (p) {
+        return '<a class="mega-pic" href="' + esc(p.href) + '"><span class="mega-img" style="background:' + (p.bg || '#F3F3F2') + ';color:' + (p.ink || '#1A0B45') + '">'
+          + (p.img ? '<img src="' + imgAt(p.img, 500) + '" alt="" loading="lazy"' + (p.cut ? ' class="is-cut"' : '') + '>' : '<i>' + esc(p.script) + '</i><b>' + esc(p.word) + '</b>')
+          + '</span><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span></a>';
+      }).join('') + '</div></div>';
+  }
+
+  var items = (side === 'studio' ? STUDIO_NAV : NAV).map(function (n, i) {
+    var on = n.type ? current === 'studio' && [n.type].concat(n.types || []).indexOf(query.get('type')) >= 0 : n.page === 'weddings' && current === 'studio' ? query.has('for') && query.get('for') !== 'business' : n.page === current || (n.pages || []).indexOf(current) >= 0;
     var cur = on ? ' aria-current="page"' : '';
     var link = '<a href="' + esc(n.href) + '"' + cur + '>' + esc(n.label) + '</a>';
-    var liCls = n.sale ? ' class="nav-sale"' : '';
-    if (!n.children) return '<li' + liCls + '>' + link + '</li>';
+    var liCls = n.sale ? ' class="nav-sale"' : n.phoneOnly ? ' class="nav-phone"' : '';
+    if (!n.cols) return '<li' + liCls + '>' + link + '</li>';
     var panelId = 'nav-drop-' + i;
-    return '<li class="nav-drop' + (n.sale ? ' nav-sale' : '') + '">' + link
+    return '<li class="nav-drop' + (n.sale ? ' nav-sale' : '') + (n.label.indexOf('\n') > 0 ? ' nav-lines' : '') + '">' + link
       + '<button type="button" class="drop-btn" aria-expanded="false" aria-controls="' + panelId + '" aria-label="' + esc(n.label) + ' sections">' + chevron + '</button>'
-      + '<ul class="drop-panel" id="' + panelId + '">'
-      + n.children.map(function (c) { return '<li><a href="' + esc(c.href) + '">' + esc(c.label) + '</a></li>'; }).join('')
-      + '</ul></li>';
+      + mega(n, panelId) + '</li>';
   }).join('');
 
-  var topbar = '<nav class="top-links" aria-label="Show and Tell for"><ul>'
+  var topbar = '<div class="top-bar"><nav class="side-tabs" aria-label="Shop or Studio">'
+    + SIDES.map(function (t) {
+      return '<a href="' + t.href + '"' + (t.side === side ? ' aria-current="true"' : '') + '><b>' + t.label + '</b><span>' + t.note + '</span></a>';
+    }).join('') + '</nav>'
+    + '<nav class="top-links" aria-label="Show and Tell for"><ul>'
     + TOP_LINKS.map(function (t) {
-      return '<li><a href="' + esc(t.href) + '"' + (t.page === current ? ' aria-current="page"' : '') + '>' + '<span class="top-long">' + esc(t.label) + '</span><span class="top-short">' + esc(t.short) + '</span>' + '</a></li>';
-    }).join('') + '</ul></nav>';
+      return '<li><a href="' + esc(t.href) + '"' + (t.page === current ? ' aria-current="page"' : '') + '>' + esc(t.label) + '</a></li>';
+    }).join('') + '</ul></nav></div>';
 
-  host.className = 'site-bar';
+  // Studio has a search box beside the logo, for finding a design.
+  var search = side === 'studio' ? '<form class="nav-search" action="studio.html" role="search"><input type="search" name="q" aria-label="Search designs" placeholder="Search invitations, stickers, menus" value="' + esc(query.get('q') || '') + '">'
+    + '<button type="submit" aria-label="Search">' + icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>', 22) + '</button></form>' : '';
+
+  host.className = 'site-bar' + (side === 'studio' ? ' is-studio' : '');
   // Order: the grey audience bar, the logo row and menu, then the scrolling announcements.
   host.innerHTML = topbar
     + '<div class="site-nav"><div class="nav-top">'
@@ -142,10 +262,11 @@ var NAV = [
     // The wide logo on computers, the stacked one on tablets and phones (see .nav-logo in assets/site.css).
     + '<picture><source media="(max-width: 1099px)" srcset="images/brand/logo-stacked-violet.png" width="173" height="136">'
     + '<img src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="299" height="42"></picture></a>'
+    + search
     + '<div class="nav-right">'
     + '<a class="nav-help" href="https://wa.me/' + esc(HELP_WHATSAPP) + '" target="_blank" rel="noopener" aria-label="Do you need help? Message us on WhatsApp at ' + esc(HELP_PHONE) + '">' + icon('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.4-2.6 3.9"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/>', 22)
     + '<span class="nav-help-text" aria-hidden="true"><span class="nav-help-q">Do you need help?</span><span class="nav-help-num">' + esc(HELP_PHONE) + '</span></span></a>'
-    + '<a class="nav-icon" href="all-products.html#search" aria-label="Search products">' + icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>', 21) + '</a>'
+    + '<a class="nav-icon nav-find" href="all-products.html#search" aria-label="Search products">' + icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>', 21) + '</a>'
     // The cart (assets/cart.js): a bag with the number of things in it
     + '<button type="button" class="nav-icon nav-cart" data-cart-open aria-label="Cart">' + icon('<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>', 22) + '<span class="nav-cart-count" data-cart-count hidden>0</span></button>'
     // The staff portal (portal.html): an arched doorway. Staff sign in there with the code.
@@ -154,7 +275,7 @@ var NAV = [
     + '</div>'
     + '<nav id="site-links" class="site-links" aria-label="Main"><ul>' + items + '</ul>' + regionSwitch('region-mobile')
     + '<a class="nav-portal-menu" href="portal.html">' + portalIcon + '<span>Staff portal</span></a></nav></div>'
-    + announce;
+    + (side === 'shop' ? announce : '');   // the moving banner is about Shop products, so Studio pages don't show it
 
   // The cart and the checkout, on every page. Pages that list checkout.js themselves still work: it only runs once.
   ['assets/checkout.js', 'assets/cart.js'].forEach(function (src) {
