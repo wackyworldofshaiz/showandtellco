@@ -30,9 +30,15 @@
 .su-pile > :nth-child(4) { width: 34%; left: 5%; top: 60%; transform: rotate(7deg); z-index: 3; }
 .su-pile > :nth-child(5) { width: 23%; left: 44%; top: 62%; transform: rotate(-12deg); z-index: 4; }
 .su-pile > :nth-child(6) { width: 29%; left: 68%; top: 44%; transform: rotate(8deg); z-index: 3; }
-.su-note { padding: 16px; background: #EFE9FF; text-align: center; font-size: 17px; }
-.su-note b { font-weight: 600; }
-.su .su-note a { text-decoration: underline; text-underline-offset: 4px; margin-left: 10px; }
+/* What Studio is, right under the banner */
+.su-about { padding: clamp(44px, 5vw, 76px) 0; background: #F3F3F2; }
+.su-about > .su-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(40px, 9vw, 140px); }
+.su-about h2 { margin: 0 0 20px; font-size: clamp(26px, 2.7vw, 38px); line-height: 1.1; }
+.su-about p, .su-about dd { margin: 0; font-size: 18px; line-height: 1.55; }
+.su-about p + p { margin-top: 16px; }
+.su-about dl { display: grid; gap: 26px; margin: 0; }
+.su-about dt { margin-bottom: 4px; font-size: 20px; font-weight: 600; }
+.su .su-about a { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Rows that slide sideways, with an arrow when there's more */
 .su-row { padding-top: clamp(40px, 4.4vw, 60px); }
@@ -151,6 +157,7 @@
   .su-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .su-about > .su-in { grid-template-columns: minmax(0, 1fr); }
   .su-hero-in { display: block; padding: 16px 16px 0; min-height: 0; }
   .su-pile { position: relative; left: 0; right: 0; height: 250px; margin: 0 -16px; }
   .su-hero-box { width: 100%; }
