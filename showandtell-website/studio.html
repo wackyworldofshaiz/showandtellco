@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<!-- Draft only: the lettering on the children's party invitations. Move these into assets/fonts before Studio goes live. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400&family=Handlee&family=Italiana&family=Mouse+Memoirs&family=Quicksand:wght@500&family=Red+Hat+Display:wght@400;500&family=WindSong:wght@500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/footer.css">
 <link rel="stylesheet" href="assets/studio.css">
@@ -23,22 +25,76 @@
 <main class="su">
 
 <div id="home">
-  <section class="su-hero">
-    <div class="su-hero-in">
-      <div class="su-hero-box">
-        <h1>Saying &ldquo;I&nbsp;do&rdquo; in&nbsp;2027?</h1>
-        <p>Save the dates, invitations and menus with your names on them. Pick a design, make it yours, and we'll print it.</p>
-        <a class="su-btn" href="studio.html?for=weddings">Shop wedding designs</a>
+  <section class="su-hero" id="hero" aria-roledescription="carousel" aria-label="What you can make">
+    <div class="su-slides" id="hero-slides">
+      <div class="su-hero-slide is-all" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="su-hero-in">
+          <div class="su-hero-box">
+            <h1>New shop? Big&nbsp;day? Make it&nbsp;yours.</h1>
+            <p>Invitations, business cards, menus, posters and thank-you cards. Pick a design, add your words, and we'll print it.</p>
+            <a class="su-btn" href="studio.html?all">See every design</a>
+          </div>
+          <div class="su-pile" aria-hidden="true">
+            <span data-piece="cap-invite" data-colour="green"></span>
+            <span data-piece="dino-party" data-colour="cream"></span>
+            <span data-piece="open-poster" data-colour="ink"></span>
+            <span data-piece="block-card" data-colour="ink"></span>
+            <span data-piece="thanks-note" data-colour="pink"></span>
+            <span data-piece="big-number" data-colour="red"></span>
+          </div>
+        </div>
       </div>
-      <div class="su-pile" aria-hidden="true">
-        <span data-piece="arch-invite" data-colour="green"></span>
-        <span data-piece="loud-invite" data-colour="pink"></span>
-        <span data-piece="stripe-menu" data-colour="red"></span>
-        <span data-piece="place-card" data-colour="red"></span>
-        <span data-piece="round-label" data-colour="ink" data-name="Ada &amp; Tolu" data-line="Thank you for coming"></span>
-        <span data-piece="table-number" data-colour="green"></span>
+      <div class="su-hero-slide is-birthday" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="su-hero-in">
+          <div class="su-hero-box">
+            <h2>Whose birthday is&nbsp;it?</h2>
+            <p>Invitations for little ones and big ones. Add the name, the date and the place, and they're ready to print.</p>
+            <a class="su-btn" href="studio.html?for=birthdays">Shop birthday designs</a>
+          </div>
+          <div class="su-pile" aria-hidden="true">
+            <span data-piece="big-number" data-colour="violet"></span>
+            <span data-piece="dino-party" data-colour="cream"></span>
+            <span data-piece="wavy-kids" data-colour="green"></span>
+            <span data-piece="thanks-note" data-colour="ink" data-name="Zara" data-line="For coming to my party"></span>
+            <span></span>
+            <span data-piece="photo-party"></span>
+          </div>
+        </div>
+      </div>
+      <div class="su-hero-slide is-business" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="su-hero-in">
+          <div class="su-hero-box">
+            <h2>Look good from day&nbsp;one.</h2>
+            <p>Business cards, loyalty cards, posters and thank-you cards with your business name on them.</p>
+            <a class="su-btn" href="studio.html?for=business">Shop business designs</a>
+          </div>
+          <div class="su-pile" aria-hidden="true">
+            <span data-piece="open-poster" data-colour="violet"></span>
+            <span data-piece="block-card" data-colour="ink"></span>
+            <span data-piece="loyalty-card" data-colour="red"></span>
+            <span data-piece="thanks-note" data-colour="pink"></span>
+          </div>
+        </div>
+      </div>
+      <div class="su-hero-slide is-wedding" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="su-hero-in">
+          <div class="su-hero-box">
+            <h2>Saying &ldquo;I&nbsp;do&rdquo; in&nbsp;2027?</h2>
+            <p>Save the dates, invitations and menus with your names on them, all to match.</p>
+            <a class="su-btn" href="studio.html?for=weddings">Shop wedding designs</a>
+          </div>
+          <div class="su-pile" aria-hidden="true">
+            <span data-piece="arch-invite" data-colour="green"></span>
+            <span data-piece="loud-invite" data-colour="pink"></span>
+            <span data-piece="stripe-menu" data-colour="red"></span>
+            <span data-piece="place-card" data-colour="red"></span>
+            <span data-piece="round-label" data-colour="violet" data-name="Ada &amp; Tolu" data-line="Thank you for coming"></span>
+            <span data-piece="table-number" data-colour="green"></span>
+          </div>
+        </div>
       </div>
     </div>
+    <div class="su-hero-nav" id="hero-nav" hidden></div>
   </section>
   <section class="su-about" aria-labelledby="about-h">
     <div class="su-in">
@@ -114,11 +170,46 @@
   </section>
 </div>
 
+<!-- studio.html?type=invitations: the way in to every kind of invitation. The tiles are in ROWS in assets/studio.js -->
+<div id="invites" class="su-in su-invites" hidden>
+  <p class="su-crumb"><a href="studio.html">Studio</a> / Invitations and stationery</p>
+  <h1>Invitations and stationery</h1>
+  <section aria-labelledby="inv-1">
+    <div class="su-row-head"><h2 id="inv-1">Invitations for every occasion</h2><a href="studio.html?type=invitations&amp;all">See every invitation</a></div>
+    <div class="su-slide is-cat is-7" data-row="invites"></div>
+  </section>
+  <section aria-labelledby="inv-2">
+    <div class="su-row-head"><h2 id="inv-2">Stationery gifts with their name on</h2><a href="studio.html?type=stationery">See every stationery gift</a></div>
+    <p class="su-row-note">Paper presents for the people you love, with their name and their colours.</p>
+    <div class="su-slide" data-row="stationery"></div>
+  </section>
+  <section aria-labelledby="inv-3">
+    <div class="su-row-head"><h2 id="inv-3">Just got engaged?</h2><a href="weddings.html">Go to the Wedding Shop</a></div>
+    <p class="su-row-note">From the first save the date to the games on the tables, all in one matching look.</p>
+    <div class="su-slide is-5" data-row="engaged"></div>
+  </section>
+</div>
+
 <div id="list" class="su-in su-list" hidden>
-  <p class="su-crumb"><a href="studio.html">Studio</a> / <span id="list-here"></span></p>
+  <p class="su-crumb"><a href="studio.html">Studio</a> / <span id="list-up"></span><span id="list-here"></span></p>
   <h1 id="list-title"></h1>
-  <nav class="su-chips" id="chips" aria-label="Occasions"></nav>
-  <ul class="su-grid" id="grid"></ul>
+  <div class="su-browse">
+    <form class="su-filter" id="filter" aria-label="Filter designs">
+      <button type="button" class="su-filter-open" id="filter-open" aria-expanded="false" aria-controls="filter-in">Search and filter</button>
+      <div id="filter-in">
+        <div class="su-filter-search">
+          <input type="search" id="filter-q" aria-label="Search these designs" placeholder="Search designs" autocomplete="off">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </div>
+        <div id="filter-groups"></div>
+      </div>
+    </form>
+    <div>
+      <p class="su-count"><span id="filter-count" role="status"></span> <button type="button" id="filter-clear" hidden>Clear filters</button></p>
+      <ul class="su-grid" id="grid"></ul>
+      <p class="su-none" id="filter-none" hidden>No design here matches all of that. Try taking one filter off.</p>
+    </div>
+  </div>
   <p class="su-none" id="none" hidden>We don't have a design for that yet. Try a shorter word, or <a href="design-services.html">ask us to design it for you</a>.</p>
 </div>
 
@@ -126,17 +217,53 @@
 
 <dialog class="su-dialog" id="editor" aria-labelledby="ed-title">
   <div class="su-ed">
-    <div class="su-ed-view"><div id="ed-piece"></div></div>
+    <div class="su-ed-view">
+      <div class="su-stay">
+        <div id="ed-piece"></div>
+        <div class="su-side" id="ed-side" role="group" aria-label="Side of the card" hidden>
+          <label><input type="radio" name="side" value="front" checked><span>Front</span></label>
+          <label><input type="radio" name="side" value="back"><span>Back</span></label>
+        </div>
+      </div>
+    </div>
     <form class="su-ed-form" id="ed-form">
       <button type="button" class="su-close" id="ed-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <h2 id="ed-title"></h2>
       <p id="ed-kind"></p>
+      <div class="su-price">
+        <p><b id="ed-each"></b> each</p>
+        <p id="ed-count"></p>
+      </div>
+      <details class="su-delivery" id="ed-delivery">
+        <summary><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3V6h11v11H9M14 9h4l3 4v4h-2M14 17h1"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg><span>Delivery information</span></summary>
+        <div>
+          <p>Delivery and pickup are both available, and delivery is paid separately.</p>
+          <p><b>In Abuja</b>, we use local delivery apps. We check the fee on the app, and that's what you pay.</p>
+          <p><b>Elsewhere in Nigeria</b>, we send it with our delivery partners and charge what they charge.</p>
+          <p>We message you on WhatsApp with the delivery fee. <a href="faq.html#ordering" target="_blank" rel="noopener">More about ordering and delivery</a></p>
+        </div>
+      </details>
+      <div class="su-photo" id="ed-photo" hidden>
+        <label class="su-photo-add"><input type="file" id="ed-file" accept="image/*"><span id="ed-file-label">Add your photo</span></label>
+        <div id="ed-photo-tools" hidden>
+          <label for="ed-zoom">Zoom</label>
+          <input type="range" id="ed-zoom" min="1" max="3" step="0.01" value="1">
+        </div>
+        <p id="ed-photo-note" role="status"></p>
+      </div>
       <div id="ed-fields"></div>
       <fieldset><legend>Colour</legend><div class="su-swatches" data-swatches="editor"></div></fieldset>
-      <fieldset><legend>How many?</legend><div class="su-qty" id="ed-qty"></div></fieldset>
+      <fieldset id="ed-edge-set"><legend>Edges</legend><div class="su-edges" id="ed-edges"></div></fieldset>
+      <label for="ed-qty">How many?</label>
+      <div class="su-qty">
+        <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+        <input type="number" id="ed-qty" inputmode="numeric" min="10" step="1" aria-describedby="ed-least" required>
+        <button type="button" data-step="1" aria-label="One more">+</button>
+      </div>
+      <p class="su-least" id="ed-least"></p>
       <label for="ed-notes">Anything else we should know? (optional)</label>
       <textarea id="ed-notes" rows="2" placeholder="For example: please use our logo"></textarea>
-      <div class="su-total"><span>Total</span><b>[PRICE]</b></div>
+      <div class="su-total"><span>Total<small id="ed-sum"></small></span><b id="ed-total"></b></div>
       <button type="submit" class="su-btn">Add to cart</button>
       <p class="su-small">We send a proof before we print.</p>
     </form>
@@ -151,6 +278,7 @@
 <footer class="home-footer" id="site-footer"></footer>
 <script src="assets/footer.js"></script>
 <script src="assets/menu.js"></script>
+<script src="assets/studio-art.js"></script>
 <script src="assets/studio.js"></script>
 </body>
 </html>

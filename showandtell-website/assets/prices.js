@@ -46,7 +46,23 @@ var PRICES = {
     weddingSign: null,
     weddingParty: null,       // Parties and showers
     weddingThankYou: null,
-    weddingKeepsake: null
+    weddingKeepsake: null,
+    // Studio (studio.html): the price of ONE, by how many they order. For example { 25: 900, 50: 800, 100: 700, 250: 600 }.
+    // Customers can type any amount: 60 gets the price for 50, and fewer than 25 gets the price for 25.
+    // null shows [PRICE] until you set it.
+    studio: {
+      'invitations': { 25: null, 50: null, 100: null, 250: null },
+      'save-the-dates': { 25: null, 50: null, 100: null, 250: null },
+      'thank-you': { 25: null, 50: null, 100: null, 250: null },
+      'table': { 25: null, 50: null, 100: null, 250: null },
+      'business-cards': { 25: null, 50: null, 100: null, 250: null },
+      'signs': { 25: null, 50: null, 100: null, 250: null },
+      'stickers': { 25: null, 50: null, 100: null, 250: null },
+      'guest-experience': { 25: null, 50: null, 100: null, 250: null },
+      'notepads': { 1: null }, 'notebooks': { 1: null }, 'sticky-notes': { 1: null }, 'journals': { 1: null },
+      'note-cards': { 25: null, 50: null, 100: null, 250: null }, 'bookmarks': { 25: null, 50: null, 100: null, 250: null }
+    },
+    studioEdges: { rounded: null, wavy: null } // added to each one for a rounded or wavy edge. 0 shows "Included". Straight is always included
   },
   eu: {
     card: 6,
@@ -89,7 +105,23 @@ var PRICES = {
     weddingSign: null,
     weddingParty: null,
     weddingThankYou: null,
-    weddingKeepsake: null
+    weddingKeepsake: null,
+    // Studio (studio.html): the price of ONE, by how many they order. For example { 25: 900, 50: 800, 100: 700, 250: 600 }.
+    // Customers can type any amount: 60 gets the price for 50, and fewer than 25 gets the price for 25.
+    // null shows [PRICE] until you set it.
+    studio: {
+      'invitations': { 25: null, 50: null, 100: null, 250: null },
+      'save-the-dates': { 25: null, 50: null, 100: null, 250: null },
+      'thank-you': { 25: null, 50: null, 100: null, 250: null },
+      'table': { 25: null, 50: null, 100: null, 250: null },
+      'business-cards': { 25: null, 50: null, 100: null, 250: null },
+      'signs': { 25: null, 50: null, 100: null, 250: null },
+      'stickers': { 25: null, 50: null, 100: null, 250: null },
+      'guest-experience': { 25: null, 50: null, 100: null, 250: null },
+      'notepads': { 1: null }, 'notebooks': { 1: null }, 'sticky-notes': { 1: null }, 'journals': { 1: null },
+      'note-cards': { 25: null, 50: null, 100: null, 250: null }, 'bookmarks': { 25: null, 50: null, 100: null, 250: null }
+    },
+    studioEdges: { rounded: null, wavy: null } // added to each one for a rounded or wavy edge. 0 shows "Included". Straight is always included
   }
 };
 // ---------- End of prices ----------

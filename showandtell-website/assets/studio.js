@@ -10,13 +10,34 @@
     { id: 'red', name: 'Red', main: '#C8102E', on: '#FFFFFF', pop: '#FFC9E6' },
     { id: 'ink', name: 'Midnight', main: '#1A0B45', on: '#FFFFFF', pop: '#FF8FCF' }
   ];
+  // Party papers for the dinosaur invitation. main: the paper. pop: the name. accent: the date. back: the back of the card.
+  var PARTY = [
+    { id: 'cream', name: 'Cream and mint', main: '#FFFCF8', on: '#3B3836', pop: '#72BD6E', accent: '#E5813A', back: '#C2E2D6' },
+    { id: 'blush', name: 'Blush', main: '#FDEBEC', on: '#3B3836', pop: '#9A6FB5', accent: '#DD6A3C', back: '#F5C6CF' },
+    { id: 'sky', name: 'Sky', main: '#E9F4FA', on: '#3B3836', pop: '#3F5BA9', accent: '#E5813A', back: '#B5D6E8' },
+    { id: 'butter', name: 'Butter', main: '#FFF4D2', on: '#3B3836', pop: '#E5813A', accent: '#3F8F4A', back: '#FBDD8E' }
+  ];
+  // vars: the colours used inside a drawing from assets/studio-art.js. small: the small words.
+  function sun(id, name, c1, c2, c3, small, cloud, cloud2) {
+    return { id: id, name: name, main: '#FFFFFF', on: small, pop: c2, vars: { c1: c1, c2: c2, c3: c3, cloud: cloud, cloud2: cloud2 },
+      swatch: 'linear-gradient(120deg,' + c1 + ' 34%,' + c2 + ' 34% 67%,' + c3 + ' 67%)' };
+  }
+  var SUNNY = [
+    sun('sunny', 'Sunny', '#E8BE52', '#9CCAC0', '#E58B80', '#A87A17', '#EAF5F7', '#DDEDEF'),
+    sun('berry', 'Berry', '#F3A95F', '#BFA0D6', '#E8709A', '#8F4A8A', '#FBEDF4', '#F3DFEA'),
+    sun('ocean', 'Ocean', '#F2C75C', '#7DBBDD', '#4678B0', '#2F5F96', '#E8F3FA', '#D9E9F3'),
+    sun('garden', 'Garden', '#EFB944', '#93BE8E', '#4F8C66', '#38704E', '#EDF5E9', '#DFEBDA')
+  ];
+  // The photo invitation: the front is the customer's photo, so the colour is the striped back.
+  function stripe(id, name, a, b) { return { id: id, name: name, main: a, on: '#FFFFFF', pop: b, swatch: 'repeating-linear-gradient(90deg,' + a + ' 0 9px,' + b + ' 9px 18px)' }; }
+  var STRIPES = [stripe('stone', 'Stone', '#AFA69E', '#A0968F'), stripe('rose', 'Rose', '#C79089', '#BB827B'), stripe('sage', 'Sage', '#94A088', '#87937B'), stripe('blue', 'Blue', '#8299B0', '#748CA4'), stripe('midnight', 'Midnight', '#2B1D5C', '#1A0B45')];
   // The occasions and the products, with the heading each one's page shows.
   var OCCASIONS = { holidays: 'Holiday Shop', weddings: 'Wedding Shop', birthdays: 'Birthday Shop', baby: 'Baby Shop', graduation: 'Graduation Shop' };
   var FOR = Object.assign({ business: 'Small business' }, OCCASIONS);
   var TYPES = { invitations: 'Invitations', 'save-the-dates': 'Save the dates', 'business-cards': 'Business cards', stickers: 'Stickers, labels and tags',
-    table: 'Menus and table cards', 'thank-you': 'Greeting and thank-you cards', signs: 'Signs and posters', 'cards-and-signs': 'Business cards, signs and posters', clothing: 'Clothing and bags' };
+    table: 'Menus and table cards', 'thank-you': 'Greeting and thank-you cards', signs: 'Signs and posters', 'cards-and-signs': 'Business cards, signs and posters', clothing: 'Clothing and bags', stationery: 'Stationery gifts', 'guest-experience': 'Guest experience' };
   // A type that lists the designs of more than one type
-  var BOTH = { 'cards-and-signs': ['business-cards', 'signs'] };
+  var BOTH = { stationery: ['note-cards', 'notepads', 'notebooks', 'sticky-notes', 'journals', 'bookmarks'], 'cards-and-signs': ['business-cards', 'signs'] };
 
   // name: what it says before anyone types. line: the second line, which people can change too.
   // {n} and {l} are where the name and the line go.
@@ -35,6 +56,32 @@
       html: '<b class="script">Thank you</b><div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
     { id: 'arch-invite', type: 'save-the-dates', colour: 'green', title: 'Garden gate', kind: 'Save the date', who: 'weddings', name: 'Ada & Tolu', line: '12 June 2027',
       html: '<div class="arch"><i></i><div class="n script" data-fit>{n}</div></div><p>Save the date</p><p class="l">{l}</p>' },
+    // fields: what the customer fills in after the name. Each one shows on the design where its {key} is.
+    { id: 'dino-party', type: 'invitations', colour: 'cream', colours: PARTY, title: 'Dinosaur party', kind: 'Children\'s party invitation', who: 'birthdays', find: 'dino dinosaurs kids', name: 'Carter', nameLabel: 'Child\'s name',
+      fields: [
+        { key: 'date', label: 'Date', kind: 'date', value: '2027-06-08' }, { key: 'time', label: 'Time', value: '3:00PM', max: 16 },
+        { key: 'place', label: 'Place', value: 'The Four Seasons', max: 34 }, { key: 'address', label: 'Address', kind: 'lines', rows: 2, value: '1564 Willow Tree Avenue\nSuite 32000', max: 90 },
+        { key: 'rsvp', label: 'Who to reply to', kind: 'lines', rows: 3, value: 'RSVP to Rebecca Graham at\n0800 000 0000\nby May 5th', max: 110 }
+      ],
+      html: '<img class="art" src="images/studio/dino-front.svg" alt=""><div class="w"><div class="j">Join us to celebrate the birthday of</div><div class="n" data-fit>{n}</div><div class="d">{date}</div><div class="t">{time}</div><div class="v" data-fit>{place}</div><div class="a" data-fit>{address}</div><div class="r" data-fit>{rsvp}</div></div>',
+      back: '<img class="art" src="images/studio/dino-back.svg" alt="">' },
+    // photo: the customer adds their own picture. Until then it shows images/studio/sample-portrait.svg.
+    { id: 'photo-party', type: 'invitations', colour: 'stone', colours: STRIPES, photo: true, title: 'Picture this', kind: 'Children\'s party invitation', who: 'birthdays', find: 'photo picture baby kids first', name: 'Marlow Jade', nameLabel: 'Child\'s name',
+      fields: [
+        { key: 'date', label: 'Date', kind: 'date', value: '2027-08-25' }, { key: 'time', label: 'Time', value: '2:00pm', max: 16 },
+        { key: 'address', label: 'Place', value: '101 MLK Boulevard, Palmer, TX', max: 60 },
+        { key: 'rsvp', label: 'Who to reply to (on the back)', side: 'back', kind: 'lines', rows: 2, value: 'RSVP to Rebecca Graham\nat 0800 000 0000 by 5 August', max: 90 }
+      ],
+      html: '<div class="ph">{photo}</div><div class="top"><b>birthday</b><span>Party</span></div><div class="low"><div class="s">celebrating</div><div class="n" data-fit>{n}</div><div class="s" data-fit>{date_long}{time_at}</div><div class="s" data-fit>{address}</div></div>',
+      back: '<div class="low"><b>rsvp</b><div class="r" data-fit>{rsvp}</div></div>' },
+    { id: 'sunshine', type: 'invitations', colour: 'sunny', colours: SUNNY, wide: true, shape: [5.5, 4.25], title: 'Our little sunshine', kind: 'Children\'s party invitation', who: 'birthdays', find: 'sun clouds kids first', name: 'Kamsi Okafor', nameLabel: 'Child\'s name',
+      fields: [
+        { key: 'date', label: 'Date', kind: 'date', value: '2027-09-18' }, { key: 'time', label: 'Time', value: '4:00 PM', max: 12 },
+        { key: 'place', label: 'Place', value: 'The Garden House', max: 34 }, { key: 'address', label: 'Address', kind: 'lines', dots: true, rows: 2, value: '12 Palm Street\nLekki, Lagos', max: 80 },
+        { key: 'more', label: 'More about the party (on the back)', side: 'back', kind: 'lines', rows: 2, value: 'Additional information about the event', max: 120 }
+      ],
+      html: STUDIO_ART.sunshine + '<div class="w"><div class="j">Join us to celebrate the birthday of</div><div class="n" data-fit>{n}</div><div class="d"><span>{date_month}</span><b>{date_day}</b><span>{time}</span></div><div class="v" data-fit>{place}</div><div class="a" data-fit>{address}</div></div>',
+      back: STUDIO_ART.sunshineBack + '<div class="m" data-fit>{more}</div>' },
     { id: 'wavy-kids', type: 'invitations', colour: 'violet', title: 'Wobble', kind: 'Children\'s party invitation', who: 'birthdays', name: 'Zara', line: 'Sunday at 2pm, our house', extra: { label: 'Age', value: '6' },
       html: '<div class="blob">{x}</div><div class="n" data-fit>{n}</div><p>is having a party</p><p class="l">{l}</p>' },
     { id: 'bottle-label', type: 'stickers', colour: 'ink', title: 'House pour', kind: 'Drink label', who: 'birthdays', name: 'Bola at 50', line: 'Drink slowly, dance quickly', wide: true,
@@ -56,6 +103,28 @@
       html: '<div class="bow"></div><div class="box"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
     { id: 'moon-shower', type: 'invitations', colour: 'ink', title: 'Over the moon', kind: 'Baby shower invitation', who: 'baby', name: 'Baby Okafor', line: 'Saturday 8 May, 2pm',
       html: '<div class="moon"></div><div class="low"><p>A baby shower for</p><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
+    { id: 'ring-shower', type: 'invitations', colour: 'pink', title: 'Put a ring on it', kind: 'Bridal shower invitation', who: 'weddings', name: 'Ada', nameLabel: 'Bride\'s name', line: 'Saturday 1 May, 2pm', find: 'hen bride',
+      html: '<div class="ring"><i></i><div class="n" data-fit>{n}</div></div><b class="script">Bridal shower</b><p class="l">{l}</p>' },
+    // Stationery gifts. start and least: how many the order starts at, and the smallest order, when it isn't START and LEAST.
+    { id: 'check-note', type: 'note-cards', colour: 'green', title: 'Quick word', kind: 'Note card', who: 'gifts', name: 'Ngozi Bello', line: 'A note from', wide: true, find: 'stationery gift',
+      html: '<div class="in"><p class="l">{l}</p><div class="n" data-fit>{n}</div></div>' },
+    { id: 'list-pad', type: 'notepads', colour: 'violet', title: 'On my list', kind: 'Notepad', who: 'gifts', name: 'Ngozi', line: 'Things to do, or not', start: 1, least: 1, find: 'stationery gift list',
+      html: '<div class="top"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div><div class="rule"></div>' },
+    { id: 'dot-book', type: 'notebooks', colour: 'red', title: 'Full of ideas', kind: 'Notebook', who: 'gifts', name: 'Tobi\'s big ideas', line: 'Volume one', start: 1, least: 1, find: 'stationery gift spiral',
+      html: '<div class="n" data-fit>{n}</div><p class="l">{l}</p><div class="wire"></div>' },
+    { id: 'square-note', type: 'sticky-notes', colour: 'violet', title: 'Stuck on you', kind: 'Sticky note pad', who: 'gifts', name: 'Note to self', line: 'From the desk of Kemi', start: 1, least: 1, find: 'stationery gift',
+      html: '<div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
+    { id: 'initial-journal', type: 'journals', colour: 'green', title: 'First initial', kind: 'Journal', who: 'gifts', name: 'KO', nameLabel: 'Initials', line: 'Kemi Okoro', start: 1, least: 1, find: 'stationery gift diary monogram',
+      html: '<div class="n" data-fit>{n}</div><p class="l">{l}</p><i class="band"></i>' },
+    { id: 'stop-bookmark', type: 'bookmarks', colour: 'violet', title: 'I stopped here', kind: 'Bookmark', who: 'gifts', name: 'Kemi was here', line: 'Do not lose my page', find: 'stationery gift book reading',
+      html: '<div class="hole"></div><div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
+    // Guests tick which of the couple each question is about. One question on each line; the tick circles follow the lines.
+    { id: 'couple-game', type: 'guest-experience', colour: 'pink', title: 'This one or that one', kind: 'Couple\'s game card', who: 'weddings', name: 'Ada', nameLabel: 'First person\'s name', find: 'wedding game quiz trivia guests table reception',
+      fields: [
+        { key: 'two', label: 'Second person\'s name', value: 'Tolu', max: 26 },
+        { key: 'asks', label: 'Questions, one on each line (up to 9)', kind: 'lines', lines: 9, rows: 7, value: 'Who said \u201cI love you\u201d first?\nWho takes longer to get ready?\nWho is the better cook?\nWho starts the dancing?\nWho is always late?\nWho cried at the proposal?\nWho drives like a danfo?', max: 260 }
+      ],
+      html: '<p class="k">How well do you know us?</p><div class="t" data-fit>{n} or {two}?</div><div class="sheet"><div class="who"><span data-fit>{n}</span><span data-fit>{two}</span></div><div class="q"><div data-fit>{asks}</div></div><p class="you">Your name</p></div>' },
     { id: 'hello-baby', type: 'thank-you', colour: 'pink', title: 'Hello, you', kind: 'Birth announcement', who: 'baby', name: 'Kamsi', line: 'Born 3 March 2027', wide: true, find: 'newborn new',
       html: '<div class="hi">hello</div><div class="low"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
     { id: 'cap-invite', type: 'invitations', colour: 'green', title: 'Hats off', kind: 'Graduation invitation', who: 'graduation', name: 'Dami Bello', line: 'Party on 17 July, 4pm', extra: { label: 'Class of', value: '2027', max: 4 },
@@ -63,7 +132,119 @@
     { id: 'did-it-poster', type: 'signs', colour: 'violet', title: 'We did it', kind: 'Graduation poster', who: 'graduation', name: 'Dami Bello', line: 'Class of 2027',
       html: '<div class="big">We<br>did<br>it!</div><div class="low"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' }
   ];
-  var QUANTITIES = [25, 50, 100, 250];
+  // ---------- The filter beside a list of designs ----------
+  // Colours have their own names in each palette, so the filter groups them. It shows each design in the colour picked.
+  var SHADES = { Violet: ['violet'], Pink: ['pink', 'blush', 'berry', 'rose'], Red: ['red'], Green: ['green', 'garden', 'sage'], Blue: ['sky', 'ocean', 'blue'], 'Dark blue': ['ink', 'midnight'], Yellow: ['butter', 'sunny'], Neutral: ['cream', 'stone'] };
+  var DOTS = { Violet: '#5D1AFA', Pink: '#FF8FCF', Red: '#C8102E', Green: '#0B5D3B', Blue: '#7DBBDD', 'Dark blue': '#1A0B45', Yellow: '#F2C75C', Neutral: '#E3DACB' };
+  // What each design looks like. A new design needs a line here to show up under Style.
+  var STYLES = {
+    Bold: ['loud-invite', 'round-label', 'big-number', 'open-poster', 'did-it-poster', 'swing-tag', 'couple-game', 'initial-journal', 'dot-book', 'list-pad'],
+    Classic: ['arch-invite', 'place-card', 'table-number', 'thanks-note', 'stripe-menu', 'ring-shower', 'photo-party'],
+    Playful: ['dino-party', 'sunshine', 'wavy-kids', 'moon-shower', 'cap-invite', 'hello-baby', 'bauble-card', 'ribbon-tag', 'couple-game', 'square-note', 'stop-bookmark'],
+    Patterned: ['stripe-menu', 'bottle-label', 'check-note', 'stop-bookmark', 'square-note', 'loyalty-card'],
+    Simple: ['block-card', 'thanks-note', 'initial-journal', 'loyalty-card', 'list-pad']
+  };
+  // The first colour a design comes in that belongs to that shade
+  function inShade(d, shade) { return (d.colours || COLOURS).filter(function (c) { return SHADES[shade].indexOf(c.id) >= 0; })[0]; }
+  // Each group: its name, its options in order, and whether a design has that option. Options no design has are left out.
+  var GROUPS = [
+    { id: 'edge', name: 'Edges', options: ['Straight', 'Rounded', 'Wavy'], has: function (d, o) { return o === 'Straight' || HAS_EDGES.indexOf(d.type) >= 0; } },
+    { id: 'style', name: 'Style', options: Object.keys(STYLES), has: function (d, o) { return STYLES[o].indexOf(d.id) >= 0; } },
+    { id: 'colour', name: 'Colour', options: Object.keys(SHADES), has: function (d, o) { return !!inShade(d, o); } },
+    { id: 'photo', name: 'Photos', options: ['With your photo', 'No photo'], has: function (d, o) { return !!d.photo === (o === 'With your photo'); } },
+    { id: 'shape', name: 'Shape', options: ['Tall', 'Wide', 'Square'], has: function (d, o) { return o === (d.wide ? 'Wide' : ['round-label', 'square-note'].indexOf(d.id) >= 0 ? 'Square' : 'Tall'); } },
+    { id: 'back', name: 'Back', options: ['Printed', 'Blank'], has: function (d, o) { return !!d.back === (o === 'Printed'); } },
+    // These two only show when the list has more than one
+    { id: 'occasion', name: 'Occasion', many: true, options: ['Weddings', 'Birthdays', 'Baby', 'Graduation', 'Holidays', 'Business', 'Gifts'], has: function (d, o) { return d.who === o.toLowerCase(); } },
+    { id: 'kind', name: 'Product', many: true, options: DESIGNS.map(function (d) { return d.kind + 's'; }).filter(function (k, i, all) { return all.indexOf(k) === i; }), has: function (d, o) { return d.kind + 's' === o; } }
+  ];
+  // Every list starts with this: the request form, with the service and what it's for filled in
+  function ownDesign(what, t) {
+    var service = t === 'stickers' || t === 'signs' ? 'Prints, patches or stickers' : ['invitations', 'save-the-dates', 'thank-you', 'table', 'business-cards', 'cards-and-signs', 'note-cards'].indexOf(t) >= 0 ? 'Cards and invitations' : 'Something else';
+    return '<li><a class="su-own" href="design-services.html?service=' + encodeURIComponent(service) + '&amp;own=' + encodeURIComponent(what) + '#request">'
+      + '<span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 .5 8.4M12 20v-8m-3 3 3-3 3 3"/></svg></span>'
+      + '<b>Upload your own design</b><small>Send us your file and we\'ll reply with a price.</small></a></li>';
+  }
+  function filters(found, own) {
+    var picked = {}, box = $('filter-groups');
+    GROUPS.forEach(function (g) { picked[g.id] = []; });
+    box.innerHTML = GROUPS.map(function (g) {
+      var on = g.options.filter(function (o) { return found.some(function (d) { return g.has(d, o); }); });
+      if (!on.length || g.many && on.length < 2) return '';
+      return '<details><summary>' + g.name + '<b data-picked="' + g.id + '"></b></summary>' + on.map(function (o) {
+        return '<label><input type="checkbox" name="' + g.id + '" value="' + esc(o) + '">' + (g.id === 'colour' ? '<i style="background:' + DOTS[o] + '"></i>' : '') + '<span>' + esc(o) + '</span><small>' + found.filter(function (d) { return g.has(d, o); }).length + '</small></label>';
+      }).join('') + '</details>';
+    }).join('');
+    function show() {
+      var words = $('filter-q').value.trim().toLowerCase().split(/\s+/).map(function (w) { return w.replace(/s$/, ''); });
+      var some = false;
+      GROUPS.forEach(function (g) {
+        picked[g.id] = [].map.call(box.querySelectorAll('[name="' + g.id + '"]:checked'), function (i) { return i.value; });
+        some = some || picked[g.id].length > 0;
+        var n = box.querySelector('[data-picked="' + g.id + '"]'); if (n) n.textContent = picked[g.id].length || '';
+      });
+      var list = found.filter(function (d) {
+        return matches(d, words) && GROUPS.every(function (g) { return !picked[g.id].length || picked[g.id].some(function (o) { return g.has(d, o); }); });
+      });
+      $('grid').innerHTML = own + list.map(function (d) {
+        var shade = picked.colour.filter(function (o) { return inShade(d, o); })[0], edge = picked.edge.filter(function (o) { return GROUPS[0].has(d, o); })[0];
+        return product(d.id, { colour: shade ? inShade(d, shade).id : '', edge: edge ? edge.toLowerCase() : '' });
+      }).join('');
+      $('filter-count').textContent = list.length + (list.length === 1 ? ' design' : ' designs');
+      $('filter-clear').hidden = !some && !$('filter-q').value;
+      $('filter-none').hidden = list.length > 0;
+      tilePrices(); drawPage();
+    }
+    $('filter').onchange = $('filter-q').oninput = show;
+    $('filter').onsubmit = function (e) { e.preventDefault(); show(); };
+    $('filter-clear').onclick = function () { $('filter').reset(); show(); $('filter-q').focus({ preventScroll: true }); };
+    $('filter-open').onclick = function () { this.setAttribute('aria-expanded', $('filter').classList.toggle('is-open')); };
+    show();
+  }
+
+  // Customers type any amount. It starts at START, and they can order from LEAST to MOST.
+  var START = 25, LEAST = 10, MOST = 5000;
+  // How the card is cut. Prices are in assets/prices.js (studio and studioEdges).
+  var HAS_EDGES = ['invitations', 'save-the-dates', 'thank-you'];
+  // The pictures: one corner of a card, tilted
+  function corner(path) {
+    return '<svg viewBox="0 0 120 92" aria-hidden="true"><path d="' + path + '" transform="translate(-3 4)" fill="#1A0B45" opacity=".35"/><path d="' + path + '" fill="#F3E9D3"/></svg>';
+  }
+  var EDGES = [
+    { id: 'straight', name: 'Straight', pic: corner('M22 34L84-4H130V104H84Z') },
+    { id: 'rounded', name: 'Rounded', pic: corner('M31 28L84-4H130V104H84L27 47Q19 36 31 28Z') },
+    { id: 'wavy', name: 'Wavy', pic: corner('M20 36C20 22 36 24 46 21C58 18 54 7 66 3C76 0 82 2 88-8H130V104H86C88 92 80 86 70 82C58 77 62 66 54 58C44 49 20 50 20 36Z') }
+  ];
+  // The wavy edge as a clip-path: whole waves along each side, with a round bump on every corner.
+  // w and h are the card's shape, for example 5 by 7.
+  function wave(w, h) {
+    var amp = Math.min(w, h) * 0.019, r = Math.min(w, h) * 0.075, pts = [], a = w / 2 - amp, b = h / 2 - amp;
+    // walk round a rounded rectangle, a quarter turn at a time, starting at the middle of each corner
+    [[1, -1, 0], [1, 1, 1], [-1, 1, 2], [-1, -1, 3]].forEach(function (c) {
+      var side = c[2] % 2 ? w : h, straight = side - 2 * amp - 2 * r, arc = Math.PI * r / 4, len = straight + 2 * arc, waves = Math.round(side), steps = waves * 14;
+      for (var i = 0; i < steps; i++) {
+        var s = len * i / steps, turn = c[2] * Math.PI / 2, x, y, ang, cx = c[0] * (a - r), cy = c[1] * (b - r);
+        if (s < arc) { ang = turn - Math.PI / 4 + s / r; x = cx + Math.cos(ang) * r; y = cy + Math.sin(ang) * r; }
+        else if (s < arc + straight) { ang = turn; x = cx + Math.cos(ang) * r - Math.sin(ang) * (s - arc); y = cy + Math.sin(ang) * r + Math.cos(ang) * (s - arc); }
+        else { ang = turn + (s - arc - straight) / r; x = cx + Math.cos(ang) * r - Math.sin(turn) * straight; y = cy + Math.sin(ang) * r + Math.cos(turn) * straight; }
+        var out = amp * Math.cos(2 * Math.PI * waves * i / steps);
+        pts.push(((x + Math.cos(ang) * out) / w * 100 + 50).toFixed(2) + '% ' + ((y + Math.sin(ang) * out) / h * 100 + 50).toFixed(2) + '%');
+      }
+    });
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  // The price of one, with its edge. null until it's set in assets/prices.js.
+  function edgePrice(edge) { return edge === 'straight' ? 0 : (priceFor('studioEdges') || {})[edge]; }
+  function eachPrice(d, qty, edge) {
+    var list = (priceFor('studio') || {})[d.type] || {};
+    // 60 gets the price for 50. Fewer than the first amount gets the first price.
+    var steps = Object.keys(list).map(Number).sort(function (a, b) { return a - b; });
+    var step = steps.filter(function (n) { return n <= qty; }).pop() || steps[0];
+    var one = list[step], more = edgePrice(edge || 'straight');
+    return one == null || more == null ? null : one + more;
+  }
+  // 'Wedding invitation' -> '25 invitations', or '1 invitation'
+  function count(n, d) { return n.toLocaleString('en-GB') + ' ' + (d.kind === 'Save the date' ? 'save the date' : d.kind.toLowerCase().split(' ').pop()) + (n === 1 ? '' : 's'); }
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -71,23 +252,44 @@
 
   var ed = null; // the design open in the editor
 
+  // 2027-06-08 shows as 08 | 06 | 27, and a new line in a long answer stays a new line
+  function show(f, value) {
+    if (f.kind === 'date') return value.split('-').reverse().map(function (x) { return esc(x.slice(-2)); }).join('<i>|</i>');
+    return esc(value).replace(/\n+$/, '').replace(/\n/g, f.dots ? ' <i>&bull;</i> ' : '<br>');
+  }
+  // The other ways a design can use a date or a time: {date_month} Sept. {date_day} 18 {date_long} september 18, 2027 {time_at} at 2:00pm
+  function extras(words, f, value) {
+    if (f.key === 'time') words.time_at = value ? (words.date_long ? ' at ' : '') + esc(value) : '';
+    if (f.kind !== 'date') return;
+    var d = value ? value.split('-').map(Number) : null, m = d && new Date(d[0], d[1] - 1, d[2]);
+    words.date_month = m ? ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'][m.getMonth()] : '';
+    words.date_day = m ? d[2] : '';
+    words.date_long = m ? m.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toLowerCase() : '';
+  }
+  // The customer's photo, cropped to fill the card. x and y (0 to 100) say which part shows.
+  function photoStyle(p) { return 'object-position:' + p.x + '% ' + p.y + '%;transform-origin:' + p.x + '% ' + p.y + '%;transform:scale(' + p.zoom + ')'; }
+  function photoImg(p) { return p ? '<img src="' + p.src + '" alt="" draggable="false" style="' + photoStyle(p) + '">' : '<img src="images/studio/sample-portrait.svg" alt="" draggable="false">'; }
   function draw(el, d, v) {
-    var c = byId(COLOURS, v.colour);
+    var c = byId(d.colours || COLOURS, v.colour) || (d.colours || COLOURS)[0];
     var name = esc(v.name || d.name);
     // "Ada & Tolu" on three lines, for designs that stack the names.
     if (d.stack) name = name.replace(/ (&amp;|and) /, '<br>$1<br>');
-    el.className = el.className.replace(/(^| )pc .*$/, '').trim() + ' pc p-' + d.id + (d.wide ? ' is-wide' : '');
-    el.style.cssText = '--main:' + c.main + ';--on:' + c.on + ';--pop:' + c.pop + ';--onpop:' + (c.onpop || '#1A0B45');
-    el.innerHTML = '<div class="face">' + d.html.replace('{n}', function () { return name; })
-      .replace('{l}', function () { return esc(v.line || d.line); })
-      .replace('{x}', function () { return esc(v.extra || (d.extra || {}).value || ''); }) + '</div>';
+    el.className = el.className.replace(/(^| )pc .*$/, '').trim() + ' pc p-' + d.id + (d.wide ? ' is-wide' : '') + (v.edge && v.edge !== 'straight' ? ' edge-' + v.edge : '');
+    el.style.cssText = '--main:' + c.main + ';--on:' + c.on + ';--pop:' + c.pop + ';--onpop:' + (c.onpop || '#1A0B45') + (c.back ? ';--accent:' + c.accent + ';--back:' + c.back : '')
+      + Object.keys(c.vars || {}).map(function (k) { return ';--' + k + ':' + c.vars[k]; }).join('');
+    var words = { n: name, l: esc(v.line || d.line || ''), x: esc(v.extra || (d.extra || {}).value || '') };
+    (d.fields || []).forEach(function (f) { var value = v[f.key] === undefined ? f.value : v[f.key]; words[f.key] = show(f, value); extras(words, f, value); });
+    if (d.photo) words.photo = photoImg(v.photo);
+    var back = d.back && v.side === 'back';
+    el.innerHTML = '<div class="face' + (back ? ' is-back-side' : '') + '">' + (back ? d.back : d.html).replace(/\{(\w+)\}/g, function (m, k) { return words[k]; }) + '</div>';
+    if (v.edge === 'wavy') el.firstChild.style.clipPath = d.shape ? wave(d.shape[0], d.shape[1]) : d.wide ? wave(8, 5.18) : wave(5, 7);
     fit(el);
   }
   // Long names shrink until they fit the space the design gives them. Letters always stick out of these
   // tight lines a little, so the height only counts once it's nearly half a line too tall.
-  function fit(el) {
-    var n = el.querySelector('[data-fit]');
-    if (!n || !n.clientWidth) return;
+  function fit(el) { el.querySelectorAll('[data-fit]').forEach(fitOne); }
+  function fitOne(n) {
+    if (!n.clientWidth) return;
     n.style.fontSize = '';
     var size = parseFloat(getComputedStyle(n).fontSize), i = 0;
     while ((n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + size * 0.45) && i++ < 60) {
@@ -95,10 +297,10 @@
     }
   }
 
-  function swatches(where, colour, pick) {
+  function swatches(where, colours, colour, pick) {
     var box = document.querySelector('[data-swatches="' + where + '"]');
-    box.innerHTML = COLOURS.map(function (c) {
-      return '<label title="' + c.name + '"><input type="radio" name="colour-' + where + '" value="' + c.id + '"' + (c.id === colour ? ' checked' : '') + '><span style="background:' + c.main + '"></span><em>' + c.name + '</em></label>';
+    box.innerHTML = colours.map(function (c) {
+      return '<label title="' + c.name + '"><input type="radio" name="colour-' + where + '" value="' + c.id + '"' + (c.id === colour ? ' checked' : '') + '><span style="background:' + (c.swatch || (c.back ? 'linear-gradient(135deg,' + c.main + ' 50%,' + c.back + ' 50%)' : c.main)) + '"' + (c.back || c.swatch ? ' class="is-pale"' : '') + '></span><em>' + c.name + '</em></label>';
     }).join('');
     box.onchange = function (e) { pick(e.target.value); };
   }
@@ -107,7 +309,7 @@
   // A piece on the page: a design, with its own colour and words unless you give others.
   function piece(id, o) {
     o = o || {};
-    return '<span class="' + (o.cls || '') + '" data-piece="' + id + '" data-colour="' + (o.colour || '') + '" data-name="' + esc(o.name || '') + '" data-line="' + esc(o.line || '') + '"></span>';
+    return '<span class="' + (o.cls || '') + '" data-piece="' + id + '" data-colour="' + (o.colour || '') + '" data-name="' + esc(o.name || '') + '" data-line="' + esc(o.line || '') + '"' + (o.edge ? ' data-edge="' + o.edge + '"' : '') + '></span>';
   }
   function pic(inner, bg) { return '<span class="su-pic"' + (bg ? ' style="--bg:' + bg + '"' : '') + '>' + inner + '</span>'; }
   // near zooms the tile in on part of the photo: how much, then which point to zoom towards (across, down)
@@ -121,10 +323,43 @@
   // A design for sale: opens the editor.
   function product(id, o) {
     var d = byId(DESIGNS, id);
-    return '<li><button type="button" class="su-tile" data-open="' + id + '" data-with="' + ((o || {}).colour || '') + '">' + pic(piece(id, o)) + '<b>' + d.title + '</b><span>' + d.kind + '</span><small>From [PRICE] for ' + QUANTITIES[0] + '</small></button></li>';
+    return '<li><button type="button" class="su-tile" data-open="' + id + '" data-with="' + ((o || {}).colour || '') + '" data-cut="' + ((o || {}).edge || '') + '">' + pic(piece(id, o)) + '<b>' + d.title + '</b><span>' + d.kind + '</span><small data-from="' + id + '"></small></button></li>';
   }
+  // An invitation standing up against a coloured wall
+  function stand(href, inner, bg, name) { return link(href, '<span class="su-pic is-stand" style="--bg:' + bg + '">' + inner + '</span>', name); }
+  // A stationery gift: goes to the page with every design of that kind
+  function gift(id, bg, name, text) {
+    return link('studio.html?kind=' + slug(byId(DESIGNS, id).kind), pic(piece(id), bg), name, text).replace('</a>', '<small data-from="' + id + '"></small></a>');
+  }
+  // 'Gift label' is ?kind=gift-label
+  function slug(t) { return t.toLowerCase().replace(/[^a-z]+/g, '-'); }
   var LILAC = '#EFE9FF', LIME = '#E4EE3F', PINK = '#FFC6E6', CREAM = '#F6F1E7';
   var ROWS = {
+    invites: [
+      stand('studio.html?kind=wedding-invitation', piece('loud-invite', { colour: 'violet' }), '#E9E0CF', 'Wedding invitations'),
+      stand('studio.html?kind=graduation-invitation', piece('cap-invite', { colour: 'pink' }), '#0B5D3B', 'Graduation invitations'),
+      stand('studio.html?type=save-the-dates', piece('arch-invite', { colour: 'red' }), '#FFB3DD', 'Save the dates'),
+      stand('studio.html?kind=baby-shower-invitation', piece('moon-shower', { colour: 'ink' }), '#C9BBF5', 'Baby shower invitations'),
+      stand('studio.html?kind=children-s-party-invitation', piece('dino-party'), '#F2C25B', 'Children\'s party invitations'),
+      stand('studio.html?kind=bridal-shower-invitation', piece('ring-shower', { colour: 'pink' }), '#C8102E', 'Bridal shower invitations'),
+      stand('studio.html?kind=birthday-invitation', piece('big-number', { colour: 'green' }), '#5D1AFA', 'Birthday invitations')
+    ],
+    stationery: [
+      gift('check-note', '#FFC6E6', 'Note cards', 'For a thank-you, a hello or a sorry.'),
+      gift('list-pad', LIME, 'Notepads', 'For lists, plans and doodles.'),
+      gift('dot-book', LILAC, 'Notebooks', 'Their name on the cover, their ideas inside.'),
+      gift('square-note', '#0B5D3B', 'Sticky notes', 'For the things they always forget.'),
+      gift('initial-journal', CREAM, 'Journals', 'A keepsake with their initials on the front.'),
+      gift('stop-bookmark', '#FF8FCF', 'Bookmarks', 'So they never fold a page again.')
+    ],
+    // All but the last open the Wedding Shop's own pages (assets/wedding-catalog.js)
+    engaged: [
+      link('wedding-category.html?c=save-the-dates', pic(piece('arch-invite', { colour: 'green' }), LILAC), 'Save the dates'),
+      link('wedding-category.html?c=invitation-suites', pic(piece('stripe-menu', { cls: 'is-back', colour: 'violet' }) + piece('loud-invite', { cls: 'is-front', colour: 'violet' }), PINK), 'Invitation suites'),
+      link('wedding-category.html?c=ceremony-and-reception', pic(piece('table-number', { cls: 'is-back', colour: 'green' }) + piece('place-card', { cls: 'is-front', colour: 'green' }), LIME), 'Ceremony and reception'),
+      link('wedding-category.html?c=parties-and-showers', pic(piece('ring-shower', { colour: 'violet' }), CREAM), 'Parties and showers'),
+      link('studio.html?type=guest-experience', '<span class="su-pic is-game">' + piece('couple-game', { cls: 'is-back', colour: 'green' }) + piece('couple-game', { cls: 'is-front', colour: 'pink' }) + '<i class="pencil"></i></span>', 'Guest experience')
+    ],
     categories: [
       link('studio.html?type=invitations', pic(piece('big-number', { cls: 'is-back', colour: 'violet' }) + piece('loud-invite', { cls: 'is-front', colour: 'red' }), LILAC), 'Invitations'),
       link('studio.html?type=business-cards', pic(photo('studio/business-cards.webp', '', false, '1.4 100% 28%')), 'Business cards'),
@@ -135,7 +370,7 @@
       link('studio.html?type=save-the-dates', pic(piece('arch-invite', { colour: 'violet' }), PINK), 'Save the dates'),
       link('design-services.html', '<span class="su-pic" style="--bg:#5D1AFA;color:#fff"><span class="su-word"><i>Just</i>for you</span></span>', 'Design services')
     ],
-    popular: [product('loud-invite'), product('round-label'), product('stripe-menu'), product('thanks-note'), product('big-number', { colour: 'green' }), product('place-card')],
+    popular: [product('sunshine'), product('photo-party'), product('loud-invite'), product('dino-party'), product('round-label'), product('stripe-menu'), product('thanks-note'), product('big-number', { colour: 'green' }), product('place-card')],
     collections: [
       link('studio.html?for=holidays', pic(piece('bauble-card', { cls: 'is-back' }) + piece('ribbon-tag', { cls: 'is-front' }), PINK), OCCASIONS.holidays),
       link('weddings.html', pic(piece('arch-invite', { cls: 'is-back', colour: 'violet' }) + piece('loud-invite', { cls: 'is-front', colour: 'pink' }), LILAC), OCCASIONS.weddings),
@@ -172,7 +407,7 @@
   function drawPage() {
     document.querySelectorAll('[data-piece]').forEach(function (el) {
       var d = byId(DESIGNS, el.getAttribute('data-piece'));
-      draw(el, d, { colour: el.getAttribute('data-colour') || d.colour, name: el.getAttribute('data-name'), line: el.getAttribute('data-line') });
+      draw(el, d, { colour: el.getAttribute('data-colour') || d.colour, name: el.getAttribute('data-name'), line: el.getAttribute('data-line'), edge: el.getAttribute('data-edge') });
     });
   }
   var CHEVRON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="';
@@ -194,61 +429,229 @@
     ul.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
   }
 
+  // ---------- The sliding banner ----------
+  // Moves on by itself every 6 seconds. It waits while someone points at it or tabs into it, and stops for good
+  // once they use it or press pause. It never moves by itself for people who ask their device for less motion.
+  function banner() {
+    var track = $('hero-slides'), slides = [].slice.call(track.children), at = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, waiting = false;
+    var smooth = playing ? 'smooth' : 'auto';
+    var PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>', PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+    $('hero-nav').innerHTML = '<div><button type="button" data-go="-1" aria-label="Previous slide">' + CHEVRON + 'M15 6l-6 6 6 6"/></svg></button>'
+      + slides.map(function (s, i) { return '<button type="button" class="is-dot" data-slide="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join('')
+      + '<button type="button" data-go="1" aria-label="Next slide">' + CHEVRON + 'M9 6l6 6-6 6"/></svg></button><button type="button" data-play></button></div>';
+    $('hero-nav').hidden = false;
+    var play = $('hero-nav').querySelector('[data-play]');
+    var show = function () {
+      slides.forEach(function (s, i) { s.inert = i !== at; });
+      $('hero-nav').querySelectorAll('.is-dot').forEach(function (b, i) { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      play.innerHTML = playing ? PAUSE : PLAY;
+      play.setAttribute('aria-label', playing ? 'Stop the slides moving' : 'Start the slides moving');
+    };
+    var go = function (i) { track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: smooth }); };
+    track.addEventListener('scroll', function () {
+      var now = Math.round(track.scrollLeft / track.clientWidth);
+      if (now !== at) { at = now; show(); }
+    }, { passive: true });
+    $('hero-nav').onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b === play) playing = !playing;
+      else { playing = false; go(b.hasAttribute('data-go') ? at + +b.getAttribute('data-go') : +b.getAttribute('data-slide')); }
+      show();
+    };
+    track.addEventListener('touchstart', function () { playing = false; show(); }, { passive: true });
+    var box = $('hero');
+    box.addEventListener('mouseenter', function () { waiting = true; });
+    box.addEventListener('mouseleave', function () { waiting = false; });
+    window.addEventListener('resize', function () { track.scrollTo({ left: at * track.clientWidth, behavior: 'auto' }); });
+    setInterval(function () {
+      if (playing && !waiting && !document.hidden && !box.contains(document.activeElement) && !$('editor').open && box.getBoundingClientRect().bottom > 0) go(at + 1);
+    }, 6000);
+    show();
+  }
+
   // ---------- A list of designs: studio.html?kind=gift-label, ?type=stickers, ?for=weddings, ?q=menu or ?all ----------
   var query = new URLSearchParams(location.search);
   var type = query.get('type'), who = query.get('for'), q = (query.get('q') || '').trim();
-  // 'Gift label' is ?kind=gift-label
-  var slug = function (t) { return t.toLowerCase().replace(/[^a-z]+/g, '-'); };
   var ofKind = DESIGNS.filter(function (d) { return slug(d.kind) === query.get('kind'); });
-  if (ofKind.length || TYPES[type] || FOR[who] || query.has('q') || query.has('all')) {
+  function matches(d, words) {
+    var text = [d.title, d.kind, FOR[d.who], TYPES[d.type], d.find || ''].join(' ').toLowerCase();
+    return words.every(function (w) { return text.indexOf(w) >= 0; });
+  }
+  function fillRows(page) {
+    page.querySelectorAll('[data-row]').forEach(function (box) {
+      box.innerHTML = '<ul>' + ROWS[box.getAttribute('data-row')].join('') + '</ul>';
+      slider(box);
+    });
+  }
+  // ?type=invitations is a page of tiles; ?type=invitations&all lists every invitation
+  if (type === 'invitations' && !ofKind.length && !query.has('all')) {
+    document.title = 'Invitations and stationery: Show and Tell Studio';
+    $('home').hidden = true; $('invites').hidden = false;
+    fillRows($('invites'));
+  } else if (ofKind.length || TYPES[type] || FOR[who] || query.has('q') || query.has('all')) {
     var words = q.toLowerCase().split(/\s+/).map(function (w) { return w.replace(/s$/, ''); });
     var found = ofKind.length ? ofKind : DESIGNS.filter(function (d) {
       if (BOTH[type]) return BOTH[type].indexOf(d.type) >= 0;
       if (TYPES[type]) return d.type === type;
       if (FOR[who]) return d.who === who;
-      var text = [d.title, d.kind, FOR[d.who], TYPES[d.type], d.find || ''].join(' ').toLowerCase();
-      return words.every(function (w) { return text.indexOf(w) >= 0; });
+      return matches(d, words);
     });
-    var title = (ofKind.length ? ofKind[0].kind + 's' : '') || TYPES[type] || FOR[who] || (q ? 'Results for \u201c' + q + '\u201d' : 'All designs');
+    var title = (ofKind.length ? ofKind[0].kind + 's' : '') || (type === 'invitations' ? 'All invitations' : TYPES[type]) || FOR[who] || (q ? 'Results for \u201c' + q + '\u201d' : 'All designs');
     document.title = title + ': Show and Tell Studio';
     $('home').hidden = true; $('list').hidden = false;
+    // The way back to the page of tiles
+    var first = found[0] || {};
+    if (type === 'invitations' || type === 'save-the-dates' || type === 'stationery' || type === 'guest-experience' || ofKind.length && (first.type === 'invitations' || first.type === 'save-the-dates' || first.type === 'guest-experience' || BOTH.stationery.indexOf(first.type) >= 0)) $('list-up').innerHTML = '<a href="studio.html?type=invitations">Invitations and stationery</a> / ';
     $('list-title').textContent = title; $('list-here').textContent = title;
-    $('chips').innerHTML = '<a href="studio.html?all"' + (title === 'All designs' ? ' aria-current="page"' : '') + '>All designs</a>' + Object.keys(OCCASIONS).map(function (k) {
-      return '<a href="studio.html?for=' + k + '"' + (k === who ? ' aria-current="page"' : '') + '>' + OCCASIONS[k] + '</a>';
-    }).join('');
     var links = !ofKind.length && type === 'clothing' ? ROWS.clothing : [];
-    $('grid').innerHTML = links.join('') + found.map(function (d) { return product(d.id); }).join('');
     $('none').hidden = links.length + found.length > 0;
+    if (found.length) {
+      // A search or an occasion mixes products, so the request form just says "printing"
+      var oneThing = ofKind.length || TYPES[type];
+      filters(found, ownDesign(oneThing ? title.replace(/^All /, '').toLowerCase() : 'printing', ofKind.length ? first.type : type));
+    } else {
+      // The clothing page is links, and a search can find nothing: no filter
+      $('filter').hidden = true; document.querySelector('.su-count').hidden = true;
+      document.querySelector('.su-browse').classList.add('is-plain');
+      $('grid').innerHTML = links.join('');
+    }
   } else {
-    document.querySelectorAll('[data-row]').forEach(function (box) {
-      box.innerHTML = '<ul>' + ROWS[box.getAttribute('data-row')].join('') + '</ul>';
-      slider(box);
+    banner();
+    fillRows($('home'));
+  }
+  function tilePrices() {
+    document.querySelectorAll('[data-from]').forEach(function (el) {
+      var d = byId(DESIGNS, el.getAttribute('data-from')), n = d.start || START, one = eachPrice(d, n);
+      el.textContent = 'From ' + money(one == null ? null : one * n) + (n === 1 ? ' each' : ' for ' + n);
     });
   }
+  tilePrices();
   drawPage();
 
   // ---------- The editor ----------
   function drawEditor() { draw($('ed-piece'), ed.d, ed); }
-  function open(id, colour) {
+  function least() { return ed.d.least || LEAST; }
+  function drawPrices() {
+    var one = eachPrice(ed.d, ed.qty, ed.edge);
+    $('ed-each').textContent = money(one);
+    document.querySelector('[data-step="-1"]').disabled = ed.qty <= least();
+    $('ed-count').textContent = count(ed.qty, ed.d);
+    $('ed-sum').textContent = count(ed.qty, ed.d) + ' at ' + money(one) + ' each';
+    $('ed-total').textContent = money(one == null ? null : one * ed.qty);
+    $('ed-edges').querySelectorAll('[data-edge-price]').forEach(function (el) {
+      var more = edgePrice(el.getAttribute('data-edge-price'));
+      el.textContent = more === 0 ? 'Included' : '+' + money(more) + ' each';
+    });
+  }
+  window.addEventListener('regionchange', function () { tilePrices(); if (ed) drawPrices(); });
+  function open(id, colour, edge) {
     var d = byId(DESIGNS, id);
-    ed = { d: d, name: d.name, line: d.line, extra: (d.extra || {}).value, colour: colour || d.colour };
+    ed = { d: d, name: d.name, line: d.line, extra: (d.extra || {}).value, colour: colour || d.colour, edge: edge || 'straight', qty: d.start || START };
     $('ed-title').textContent = d.title;
     $('ed-kind').textContent = d.kind;
     var field = function (key, label, value, max) {
       return '<label for="ed-' + key + '">' + label + '</label><input type="text" id="ed-' + key + '" data-key="' + key + '" maxlength="' + max + '" autocomplete="off" value="' + esc(value) + '">';
     };
-    $('ed-fields').innerHTML = field('name', d.who === 'business' ? 'Business or name' : 'Name or names', ed.name, 26)
-      + (d.extra ? field('extra', d.extra.label, d.extra.value, d.extra.max || 2) : '') + field('line', 'Second line', ed.line, 34);
-    $('ed-qty').innerHTML = QUANTITIES.map(function (q, i) {
-      return '<label><input type="radio" name="qty" value="' + q + '"' + (i === 0 ? ' checked' : '') + '><span>' + q + '</span></label>';
+    var more = function (f) {
+      ed[f.key] = f.value;
+      if (f.kind === 'lines') return '<div class="is-full"><label for="ed-' + f.key + '">' + f.label + '</label><textarea id="ed-' + f.key + '" data-key="' + f.key + '" rows="' + f.rows + '" maxlength="' + f.max + '">' + esc(f.value) + '</textarea></div>';
+      if (f.kind === 'date') return '<div><label for="ed-' + f.key + '">' + f.label + '</label><input type="date" id="ed-' + f.key + '" data-key="' + f.key + '" value="' + f.value + '"></div>';
+      return '<div' + (f.key === 'time' ? '' : ' class="is-full"') + '>' + field(f.key, f.label, f.value, f.max) + '</div>';
+    };
+    $('ed-side').hidden = !d.back;
+    $('ed-side').querySelector('input').checked = true;
+    resetPhoto(d);
+    $('ed-fields').innerHTML = field('name', d.nameLabel || (d.who === 'business' ? 'Business or name' : 'Name or names'), ed.name, 26)
+      + (d.fields ? '<div class="ed-more">' + d.fields.map(more).join('') + '</div>' : (d.extra ? field('extra', d.extra.label, d.extra.value, d.extra.max || 2) : '') + field('line', 'Second line', ed.line, 34));
+    $('ed-qty').value = ed.qty; $('ed-qty').min = least();
+    $('ed-least').textContent = least() > 1 ? 'The smallest order is ' + least() + '.' : '';
+    $('ed-edge-set').hidden = HAS_EDGES.indexOf(d.type) < 0;
+    $('ed-edges').innerHTML = EDGES.map(function (e, i) {
+      return '<label><input type="radio" name="edge" value="' + e.id + '"' + (e.id === ed.edge ? ' checked' : '') + '><span>' + e.pic + '<b>' + e.name + '</b><small data-edge-price="' + e.id + '"></small></span></label>';
     }).join('');
-    swatches('editor', ed.colour, function (c) { ed.colour = c; drawEditor(); });
+    $('ed-delivery').open = false;
+    swatches('editor', d.colours || COLOURS, ed.colour, function (c) { ed.colour = c; drawEditor(); });
     $('ed-form').hidden = false; $('ed-done').hidden = true; $('ed-notes').value = '';
     $('editor').showModal();
-    drawEditor();
+    drawEditor(); drawPrices();
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) open(b.getAttribute('data-open'), b.getAttribute('data-with')); });
-  $('ed-fields').oninput = function (e) { ed[e.target.getAttribute('data-key')] = e.target.value.trim(); drawEditor(); };
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) open(b.getAttribute('data-open'), b.getAttribute('data-with'), b.getAttribute('data-cut')); });
+  $('ed-edges').onchange = function (e) { ed.edge = e.target.value; drawEditor(); drawPrices(); };
+  // While the box is empty or under the smallest order, the last amount stays; leaving it puts a proper number back
+  function setQty(n) { ed.qty = Math.min(MOST, Math.max(least(), Math.round(n) || ed.qty)); drawPrices(); }
+  $('ed-qty').max = MOST;
+  $('ed-qty').oninput = function () { if (+this.value >= least()) setQty(+this.value); };
+  $('ed-qty').onblur = function () { if (this.value !== '') setQty(+this.value); this.value = ed.qty; };
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.onclick = function () { setQty(ed.qty + +b.getAttribute('data-step')); $('ed-qty').value = ed.qty; };
+  });
+  $('ed-side').onchange = function (e) { ed.side = e.target.value; drawEditor(); };
+  // Show the side the words are on
+  function turnTo(key) {
+    var f = (ed.d.fields || []).filter(function (x) { return x.key === key; })[0], side = f && f.side || 'front';
+    ed.side = side;
+    $('ed-side').querySelector('input[value="' + side + '"]').checked = true;
+  }
+  // ---------- Adding a photo ----------
+  // It stays in the browser for now. When Studio takes orders, the photo has to be sent with the order.
+  var ENOUGH = 1000; // dots across the card below which a 5-inch print looks soft
+  function resetPhoto(d) {
+    if (resetPhoto.src) URL.revokeObjectURL(resetPhoto.src);
+    resetPhoto.src = null;
+    $('ed-photo').hidden = !d.photo; $('ed-photo-tools').hidden = true; $('ed-file').value = '';
+    $('ed-file-label').textContent = 'Add your photo';
+    $('ed-photo-note').textContent = 'A tall photo with space above the head works best.';
+    $('ed-piece').removeAttribute('tabindex'); $('ed-piece').removeAttribute('aria-label'); $('ed-piece').removeAttribute('role');
+  }
+  // How far the photo sticks out past the card, across and down
+  function spare() {
+    var box = $('ed-piece').querySelector('.ph'), p = ed.photo;
+    if (!box) return null;
+    var k = Math.max(box.clientWidth / p.w, box.clientHeight / p.h) * p.zoom;
+    return { x: p.w * k - box.clientWidth, y: p.h * k - box.clientHeight, dots: box.clientWidth / k };
+  }
+  function movePhoto(dx, dy) {
+    var s = spare(), p = ed.photo; if (!s) return;
+    if (s.x > 1) p.x = Math.min(100, Math.max(0, p.x - dx / s.x * 100));
+    if (s.y > 1) p.y = Math.min(100, Math.max(0, p.y - dy / s.y * 100));
+    placePhoto();
+  }
+  function placePhoto() { var img = $('ed-piece').querySelector('.ph img'); if (img) img.style.cssText = photoStyle(ed.photo); }
+  function photoNote() {
+    var s = spare(); if (!s) return;
+    $('ed-photo-note').textContent = (s.dots < ENOUGH ? 'This photo may look blurry when it\'s printed. Zoom out, or use a bigger photo if you have one. ' : '') + 'Drag the photo on the card to move it.';
+  }
+  $('ed-file').onchange = function () {
+    var file = this.files[0], d = ed.d; if (!file) return;
+    var src = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      if (ed.d !== d || !$('editor').open) { URL.revokeObjectURL(src); return; }
+      if (resetPhoto.src) URL.revokeObjectURL(resetPhoto.src);
+      resetPhoto.src = src;
+      ed.photo = { src: src, w: img.naturalWidth, h: img.naturalHeight, x: 50, y: 50, zoom: 1 };
+      turnTo('name');
+      $('ed-zoom').value = 1; $('ed-photo-tools').hidden = false; $('ed-file-label').textContent = 'Change photo';
+      $('ed-piece').tabIndex = 0; $('ed-piece').setAttribute('role', 'group'); $('ed-piece').setAttribute('aria-label', 'Your card. Use the arrow keys to move the photo.');
+      drawEditor(); photoNote();
+    };
+    img.onerror = function () { URL.revokeObjectURL(src); $('ed-photo-note').textContent = 'We couldn\'t open that photo. Try a JPG or PNG.'; };
+    img.src = src;
+  };
+  $('ed-zoom').oninput = function () { ed.photo.zoom = +this.value; if (ed.side === 'back') { turnTo('name'); drawEditor(); } placePhoto(); photoNote(); };
+  var hold = null;
+  $('ed-piece').onpointerdown = function (e) { if (!ed.photo || ed.side === 'back') return; hold = [e.clientX, e.clientY]; this.setPointerCapture(e.pointerId); e.preventDefault(); this.focus({ preventScroll: true }); };
+  $('ed-piece').onpointermove = function (e) { if (!hold) return; movePhoto(e.clientX - hold[0], e.clientY - hold[1]); hold = [e.clientX, e.clientY]; };
+  $('ed-piece').onpointerup = $('ed-piece').onpointercancel = function () { hold = null; };
+  $('ed-piece').onkeydown = function (e) {
+    var by = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (by && ed.photo && ed.side !== 'back') { e.preventDefault(); movePhoto(by[0], by[1]); }
+  };
+  $('ed-fields').oninput = function (e) {
+    // lines: the most lines that fit on the card
+    var f = (ed.d.fields || []).filter(function (x) { return x.key === e.target.getAttribute('data-key'); })[0];
+    if (f && f.lines && e.target.value.split('\n').length > f.lines) e.target.value = e.target.value.split('\n').slice(0, f.lines).join('\n');
+    turnTo(e.target.getAttribute('data-key')); ed[e.target.getAttribute('data-key')] = e.target.value.trim(); drawEditor();
+  };
   $('ed-form').onsubmit = function (e) {
     e.preventDefault();
     $('ed-form').hidden = true; $('ed-done').hidden = false;
