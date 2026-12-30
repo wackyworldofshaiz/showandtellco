@@ -179,7 +179,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 
 <sc-if value="{{ soldAlone }}" hint-placeholder-val="{{ true }}">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">Quantity:<span style="font-weight: 500">{{ qtyName }}</span></legend>
+<legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">Quantity: <span style="font-weight: 500">{{ qtyName }}</span></legend>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{ qtys }}" as="q" hint-placeholder-count="5">
 <button class="opt" type="button" aria-pressed="{{ q.on }}" onClick="{{ q.pick }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px; border-radius: 14px; border: {{ q.border }}; background: #FDFDFD; color: #1A0B45; font-family: inherit; cursor: pointer">
@@ -200,9 +200,6 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <sc-if value="{{ shopClosed }}" hint-placeholder-val="{{ true }}">
 <span aria-disabled="true" style="display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #E6E6E3; color: #6B6B68; font-size: 17px; font-weight: 700; cursor: not-allowed">{{ soonLabel }}</span>
 </sc-if>
-</sc-if>
-<sc-if value="{{ notSoldAlone }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 14px 18px; border-radius: 16px; background: #EFE9FF; font-size: 15px; line-height: 1.5; font-weight: 700; text-align: center">Prints are pressed on by us. Add it to a tote.</p>
 </sc-if>
 <a href="build-your-tote.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid #1A0B45; color: #1A0B45; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">Add it to a tote</a>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #3B2E6B; text-align: center">{{ addHint }}</p>
@@ -230,10 +227,14 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 </details>
 <sc-if value="{{ isPrint }}" hint-placeholder-val="{{ false }}">
 <details class="acc" style="border-bottom: 1px solid #E3DCF7">
-<summary style="display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 20px; font-weight: 700"><span class="disp">How it's pressed</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; transition: transform 0.2s"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#1A0B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-<div style="padding: 0 0 24px; max-width: 760px; font-size: 16px; line-height: 1.65; color: #3B2E6B">
-<p style="margin: 0">We heat-press your print onto the bag with a professional press. Care: wait 24 hours before the first wash, wash cold and inside out, and air dry.</p>
-</div>
+<summary style="display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 20px; font-weight: 700"><span class="disp">How to iron it on</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; transition: transform 0.2s"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#1A0B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
+<ol style="margin: 0 0 24px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 760px; font-size: 16px; line-height: 1.55; color: #3B2E6B">
+<li>Heat your iron to the cotton setting, with no steam.</li>
+<li>Place the print, cover it with a thin cloth and press firmly for about 20 seconds without sliding the iron.</li>
+<li>Let it cool completely, then peel off the clear film.</li>
+<li>Wait 24 hours before the first wash. Wash cold, inside out, and air dry. Never iron straight onto the print.</li>
+</ol>
+<p style="margin: 0 0 24px; max-width: 760px; font-size: 16px; line-height: 1.65; color: #3B2E6B">Adding it to one of our totes? We press it on for you.</p>
 </details>
 </sc-if>
 <sc-if value="{{ isPin }}" hint-placeholder-val="{{ false }}">
@@ -301,7 +302,7 @@ var QTYS = [1, 2, 3, 5, 10];
 // The three kinds of design. Their prices are in assets/prices.js.
 // soldAlone: whether people can buy this type on its own, without a tote.
 var TYPES = {
-  print: { label: 'Print', soldAlone: false, note: 'Full colour, pressed flat onto your bag by us.' },
+  print: { label: 'Print', soldAlone: true, note: 'Full colour and flat, with an iron-on back.' },
   patch: { label: 'Patch', soldAlone: true,  note: 'Raised embroidery with an iron-on back.' },
   pin:   { label: 'Pin',   soldAlone: true,  note: 'Enamel pin with a locking back. Clip it on, swap it around.' }
 };
@@ -340,15 +341,15 @@ function startType(d, want) {
 // The banner at the top of the list. With one type ticked (from the Prints or Patches menu links,
 // or the Type filter), it names that type; otherwise it's the whole design menu.
 var HERO = {
-  all:   { kicker: 'The', title: 'Design menu', text: "Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Add them to a tote and we'll press them on, or buy patches and pins on their own." },
-  print: { kicker: 'Show and Tell', title: 'Prints', text: "Our sticker-style designs in full colour. Pick your favourites and we'll press them onto a tote for you." },
+  all:   { kicker: 'The', title: 'Design menu', text: "Our embroidered designs come as patches and our sticker-style designs as prints, and a few come as both. Buy them on their own to iron on yourself, or add them to a tote and we'll press them on." },
+  print: { kicker: 'Show and Tell', title: 'Prints', text: "Our sticker-style designs in full colour. Buy them on their own to iron onto a jacket, tee or bag, or add them to a tote and we'll press them on." },
   patch: { kicker: 'Show and Tell', title: 'Patches', text: "Our designs in raised embroidery with an iron-on back. Buy them on their own for a jacket, cap or bag, or add them to a tote and we'll press them on." },
   pin:   { kicker: 'Show and Tell', title: 'Pins', text: 'Enamel pins with a locking back. Clip them on, swap them around.' }
 };
 
-var SPEC_TYPE = { print: 'Print: full-colour heat transfer (DTF), pressed on by us', patch: 'Embroidered patch, iron-on backing', pin: 'Enamel pin, locking back' };
+var SPEC_TYPE = { print: 'Print: full-colour heat transfer (DTF), iron-on', patch: 'Embroidered patch, iron-on backing', pin: 'Enamel pin, locking back' };
 var MORE_LINE = {
-  print: "Choose it as a print and we'll press it onto one of our totes for you.",
+  print: "Buy it on its own to iron onto a jacket, tee or bag you already love, or add it to one of our totes and we'll press it on for you.",
   patch: "Buy it on its own for a jacket, cap or bag you already love, or add it to one of our totes and we'll press it on for you.",
   pin: 'Buy it on its own to clip onto a jacket, cap or bag you already love, or add it to one of our totes.'
 };
@@ -472,8 +473,8 @@ class Component extends DCLogic {
       };
     });
 
-    // Patches can be paid for online (OPEN_NOW in assets/header.js). Pins wait for SHOP_OPEN or OPEN_NOW.pins.
-    var canBuy = type === 'patch' ? isOpen('patches') && total != null : isOpen('pins');
+    // Prints and patches can be paid for online (OPEN_NOW.patches in assets/header.js). Pins wait for SHOP_OPEN or OPEN_NOW.pins.
+    var canBuy = type === 'pin' ? isOpen('pins') : isOpen('patches') && total != null;
     var orderMsg = "Hi Show and Tell! I'd like to buy " + st.qty + ' x the ' + p0.name + ' ' + word + ' on its own'
       + (total != null ? ' (' + money(total) + ')' : '') + '.' + regionNote();
 
@@ -493,7 +494,7 @@ class Component extends DCLogic {
       patch: p0,
       mainImg: imgOf(p0, type), typeWord: word, typeLabel: TYPES[type].label,
       isPrint: type === 'print', isPatch: type === 'patch', isPin: type === 'pin',
-      soldAlone: TYPES[type].soldAlone, notSoldAlone: !TYPES[type].soldAlone,
+      soldAlone: TYPES[type].soldAlone,
       specType: SPEC_TYPE[type], sizeWord: word.toUpperCase(), moreLine: MORE_LINE[type],
       unitLabel: money(unit),
       totalLine: total == null || !TYPES[type].soldAlone ? '' : 'Total for ' + plural(type, st.qty) + ': ' + money(total),
@@ -503,10 +504,10 @@ class Component extends DCLogic {
       shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,
       buy: function () {
         // Pins aren't paid for online yet: they go to WhatsApp.
-        if (type !== 'patch') { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg), '_blank', 'noopener'); return; }
+        if (type === 'pin') { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg), '_blank', 'noopener'); return; }
         openCheckout({
-          order: { item: 'patch', design: p0.id, qty: st.qty },
-          title: p0.name + ' patch', sub: plural(type, st.qty), total: money(total), img: p0.src || p0.img
+          order: { item: type, design: p0.id, qty: st.qty },
+          title: p0.name + ' ' + word, sub: plural(type, st.qty), total: money(total), img: imgOf(p0, type)
         });
       },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg),

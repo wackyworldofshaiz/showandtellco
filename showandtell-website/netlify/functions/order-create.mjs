@@ -1,4 +1,4 @@
-// POST /api/orders/create — one product from the shop, or a whole cart ({ items: [...] }), (a card, sketchbooks, sticker packs, patches or a Story Kit). Checks the form, works out the price
+// POST /api/orders/create — one product from the shop, or a whole cart ({ items: [...] }), (a card, sketchbooks, sticker packs, prints, patches or a Story Kit). Checks the form, works out the price
 // on the server (assets/prices.js and assets/catalog.js), saves the order as "unpaid" and sends back
 // a link to Flutterwave's payment page. See netlify/lib/orders.mjs.
 import { store, buildOrder, saveIndex, returnPath, json } from '../lib/orders.mjs';

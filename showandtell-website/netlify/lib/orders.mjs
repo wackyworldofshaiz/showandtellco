@@ -1,5 +1,5 @@
 // Shop orders paid online with Flutterwave, one product per order: a printed card (cards.html),
-// sketchbooks (sketchbook.html), sticker packs (stickers.html), patches (patches.html),
+// sketchbooks (sketchbook.html), sticker packs (stickers.html), prints and patches (patches.html),
 // Story Kits (story-kit.html), notebooks (notebook.html), earrings (earrings.html), pins (pin.html) or a tote from the builder (build-your-tote.html). Sketchbooks and Story Kits can't be bought past what's left in stock.
 // An order is saved as "unpaid", the customer pays on Flutterwave's page, and once Flutterwave
 // confirms it (the customer coming back, or the webhook, whichever is first) it becomes "paid":
@@ -85,7 +85,7 @@ export function returnPath(i) {
   if (i.type === 'sketchbook') return '/sketchbook.html?book=' + e(i.id) + '&';
   if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
   if (i.type === 'giftwrap') return '/gift-wrapping.html?';
-  if (i.type === 'patch') return '/patches.html?design=' + e(i.id) + '&type=patch&';
+  if (i.type === 'patch' || i.type === 'print') return '/patches.html?design=' + e(i.id) + '&type=' + i.type + '&';
   if (i.type === 'stickers' || i.type === 'sticker') return '/stickers.html?';
   if (i.type === 'notebook') return '/notebook.html?';
   if (i.type === 'earrings') return '/earrings.html?';
@@ -247,16 +247,18 @@ async function pickItem(input, origin, prices) {
       detail: qty + (qty === 1 ? ' gift' : ' gifts') + ': ' + parts.join(', ') } };
   }
 
-  if (input.item === 'patch') {
+  // A print or a patch on its own, without a tote.
+  if (input.item === 'patch' || input.item === 'print') {
+    const type = input.item;
     const designs = await forSale(origin, 'PATCHES');
     const d = designs.find((x) => x.id === clean(input.design, 20));
-    if (!d || (d.types || ['print', 'patch']).indexOf('patch') < 0) return { error: 'That patch wasn’t found. Please pick it again.' };
+    if (!d || (d.types || ['print', 'patch']).indexOf(type) < 0) return { error: 'That ' + type + ' wasn’t found. Please pick it again.' };
     const own = d.prices && d.prices[input.region === 'eu' ? 'eu' : 'ng'];
-    const unit = own && own.patch != null ? own.patch : prices.patch;
+    const unit = own && own[type] != null ? own[type] : prices[type];
     const qty = qtyOf();
     if (!qty) return { error: 'Please pick how many you’d like.' };
-    return priced(unit, 'Patches') || { item: { type: 'patch', id: d.id, title: d.name + ' patch', qty, unit, price: unit * qty,
-      detail: qty === 1 ? '1 patch' : qty + ' patches' } };
+    return priced(unit, type === 'patch' ? 'Patches' : 'Prints') || { item: { type, id: d.id, title: d.name + ' ' + type, qty, unit, price: unit * qty,
+      detail: qty === 1 ? '1 ' + type : qty + (type === 'patch' ? ' patches' : ' prints') } };
   }
 
   if (input.item === 'storykit') {
