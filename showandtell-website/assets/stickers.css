@@ -46,6 +46,7 @@
 .sk-sec-head p { max-width:460px; font-size:17px; line-height:1.55; color:#4A3F6B; }
 .sk-pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .sk-pack { display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:#F4F4F2; }
+.sk-pack[hidden] { display:none !important; }
 .sk-pack-art { display:flex; justify-content:center; padding:52px 24px 34px; background:var(--pk-bg); }
 .sk-pack-art .sk-slot { fill:var(--pk-bg); }
 .sk-pack-art .sk-hook { background:rgba(26,11,69,0.35); }

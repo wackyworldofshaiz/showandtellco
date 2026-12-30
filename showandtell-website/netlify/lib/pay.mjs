@@ -5,10 +5,11 @@
 //   FLW_SECRET_HASH   a password you make up and also type into Flutterwave (Settings › Webhooks),
 //                     so the site can tell that a "payment received" message really came from Flutterwave
 // The webhook address to put in Flutterwave is https://showandtellco.shop/api/pay/flutterwave
-// Prices come from assets/prices.js, the same list the shop uses, so there is only one place to change them.
+// Prices come from assets/prices.js with any changes made in the portal's Inventory on top (netlify/lib/shop.mjs), the same as the shop.
 import vm from 'node:vm';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { env, store, activate, json } from './cards.mjs';
+import { getShop, applyShopPrices } from './shop.mjs';
 
 const API = () => (env('FLW_API_BASE') || 'https://api.flutterwave.com/v3').replace(/\/$/, '');
 export const CURRENCY = { ng: 'NGN', eu: 'EUR' };
@@ -26,7 +27,7 @@ async function flw(path, options) {
 }
 
 // Reads the price list from the site's own assets/prices.js. Returns the PRICES object.
-export async function loadPrices(origin) {
+export async function loadBasePrices(origin) {
   const res = await fetch(origin + '/assets/prices.js', { cache: 'no-store' });
   if (!res.ok) throw new Error('Could not read the prices.');
   const js = await res.text();
@@ -35,6 +36,13 @@ export async function loadPrices(origin) {
   if (start < 0 || end < 0) throw new Error('Could not read the prices.');
   const body = js.slice(start + 'var PRICES ='.length, end).trim().replace(/;\s*$/, '');
   return vm.runInNewContext('(' + body + ')', Object.create(null), { timeout: 50 });
+}
+
+// The prices customers see: the list above with the changes from the portal. If the changes can't be read this
+// throws, so nobody is charged an old price.
+export async function loadPrices(origin) {
+  const [prices, shop] = await Promise.all([loadBasePrices(origin), getShop()]);
+  return applyShopPrices(prices, shop.prices);
 }
 
 // The price of one item for a region ('ng' or 'eu'), or null if it isn't set yet.

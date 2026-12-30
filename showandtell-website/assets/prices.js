@@ -1,4 +1,6 @@
 // ---------- Your prices ----------
+// The easy way to change most prices is the staff portal: Inventory, open a group, Change prices. Prices set there
+// are used instead of the ones below.
 // One list per region. Put numbers in place of null (for example 25 or 24.50).
 // null shows "Price coming soon" on the site, and totals show "Coming soon" until every price in them is set.
 var PRICES = {
@@ -125,6 +127,24 @@ var PRICES = {
   }
 };
 // ---------- End of prices ----------
+
+// Prices changed in the staff portal, on top of the list above. They come from /api/shop.js, which pages load
+// just before this file. The checkout does the same in netlify/lib/shop.mjs, so keep the two alike.
+function applyShopPrices(prices, over) {
+  Object.keys(prices).forEach(function (r) {
+    var p = prices[r], o = (over && over[r]) || {}, bulk = {};
+    Object.keys(o).forEach(function (k) {
+      var at = k.split('.');
+      if (!at[1]) { p[k] = o[k]; return; }
+      p[at[0]] = Object.assign({}, p[at[0]]); p[at[0]][at[1]] = o[k];
+    });
+    // Buying more never costs more: a lower price for 5 or 10 cards only counts while it is lower.
+    Object.keys(p.cardBulk || {}).forEach(function (q) { var v = p.cardBulk[q]; if (v != null && p.card != null && v < p.card) bulk[q] = v; });
+    p.cardBulk = Object.keys(bulk).length ? bulk : null;
+  });
+  return prices;
+}
+if (window.SHOP) applyShopPrices(PRICES, window.SHOP.prices);
 
 // ---------- Sale ----------
 // The old price of anything on sale. The site shows it crossed out next to the price above, with the label.
