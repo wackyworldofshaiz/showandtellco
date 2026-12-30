@@ -488,7 +488,7 @@ class Component extends DCLogic {
       var u = unitFor(n);
       return {
         label: n === 1 ? '1 card' : n + ' cards', on: on ? 'true' : 'false',
-        total: u == null ? '[TOTAL]' : money(u * n),
+        total: u == null ? 'Coming soon' : money(u * n),
         border: on ? '2px solid #5D1AFA' : '2px solid #E3DCF7',
         pick: function () { self.setState({ qty: n }); }
       };
@@ -498,7 +498,7 @@ class Component extends DCLogic {
       var on = id === size, z = SIZES[id] || { name: id, note: '' };
       var ex = id === 'A4' ? priceFor('cardA4Extra') : 0;
       return {
-        name: z.name, note: z.note + (id === 'A4' ? (ex == null ? ' · [PRICE]' : ' · +' + money(ex)) : ''),
+        name: z.name, note: z.note + (id === 'A4' ? (ex == null ? ' · price coming soon' : ' · +' + money(ex)) : ''),
         on: on ? 'true' : 'false', border: on ? '2px solid #5D1AFA' : '2px solid #E3DCF7',
         pick: function () { self.setState({ size: id }); }
       };
@@ -506,7 +506,7 @@ class Component extends DCLogic {
     var envelope = ENVELOPES.filter(function (e) { return e.id === st.envelope; })[0] || ENVELOPES[0];
     var envelopes = ENVELOPES.map(function (e) {
       var ex = e.priceKey ? priceFor(e.priceKey) : 0;
-      return { id: e.id, on: e.id === envelope.id, label: e.name + (e.priceKey ? (ex == null ? ' · [PRICE]' : ' · +' + money(ex)) : ' · free') };
+      return { id: e.id, on: e.id === envelope.id, label: e.name + (e.priceKey ? (ex == null ? ' · price coming soon' : ' · +' + money(ex)) : ' · free') };
     });
     // Junior cards aren't for sale yet: they show Available soon.
     var isJunior = (c0.for || []).indexOf('junior') >= 0 && (c0.for || []).indexOf('adults') < 0;
@@ -543,11 +543,11 @@ class Component extends DCLogic {
       qtys: qtys, qtyName: st.qty === 1 ? '1 card' : st.qty + ' cards',
       unitLabel: money(unit),
       totalLine: total == null ? 'Total shown once the card price is set' : 'Need more than one? Change the number in your cart.',
-      totalShort: total == null ? '[TOTAL]' : money(total),
+      totalShort: total == null ? 'Coming soon' : money(total),
       shopOpen: cardOpen, shopClosed: !cardOpen, soonLabel: SOON_LABEL,
       envelopes: envelopes,
       // Adds the card to the cart (assets/cart.js). The cart's checkout goes on to Flutterwave's payment page.
-      buy: function () { openCardCheckout({ no: c0.no, title: card.title, envelope: envelope.id, envelopeName: envelope.name, total: total == null ? '[TOTAL]' : money(total), img: c0.src }); },
+      buy: function () { openCardCheckout({ no: c0.no, title: card.title, envelope: envelope.id, envelopeName: envelope.name, total: total == null ? 'Coming soon' : money(total), img: c0.src }); },
       pickEnvelope: function (e) { self.setState({ envelope: e.target.value }); },
       waLink: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMsg),
       digitalLink: 'send-a-card.html?card=' + encodeURIComponent(c0.no),

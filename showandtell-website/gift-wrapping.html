@@ -154,7 +154,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
     var parts = [p('giftWrap'), state.paper !== 'none' ? p('giftWrapPaper') : 0, state.ribbon ? p('giftWrapRibbon') : 0, state.bag ? p('giftWrapBag') : 0];
     return parts.some(function (n) { return n == null; }) ? null : parts.reduce(function (a, b) { return a + b; }, 0);
   }
-  function plus(key) { var n = p(key); return n == null ? '[PRICE]' : '+' + money(n); }
+  function plus(key) { var n = p(key); return n == null ? 'Price coming soon' : '+' + money(n); }
   function paperName() { return PAPERS.find(function (x) { return x.id === state.paper; }).name; }
   function summary() {
     return [state.paper === 'none' ? 'no wrapping paper' : paperName().toLowerCase().replace('show and tell', 'Show and Tell'), state.ribbon ? 'ribbon' : null, state.bag ? 'custom paper bag' : null].filter(Boolean).join(', ');
@@ -163,7 +163,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
     var u = unit();
     var lines = ["Hi Show and Tell! I'd like gift wrapping:",
       '- ' + state.qty + (state.qty === 1 ? ' gift' : ' gifts') + ': ' + summary(),
-      '- Total: ' + (u == null ? '[TOTAL]' : money(u * state.qty))];
+      '- Total: ' + (u == null ? 'Coming soon' : money(u * state.qty))];
     if (state.note.trim()) lines.push('- What to wrap: ' + state.note.trim());
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
   }
@@ -205,7 +205,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
       +     '<h1 class="wide pz-title">Gift<span class="script">wrapping</span></h1>'
       +     '<p class="pz-tagline">Let us wrap it for you. Pick your paper, add a ribbon or a custom paper bag, and we’ll make it look like you tried really hard.</p>'
       +     '<div class="pz-price-row"><span class="pz-price">' + esc(money(p('giftWrap'))) + '</span><span class="pz-left">per gift</span></div>'
-      +     '<p class="pz-hint">The wrapping service is ' + esc(money(p('giftWrap'))) + ' per gift. Add the extras you want below.</p>'
+      +     '<p class="pz-hint">' + (p('giftWrap') == null ? '' : 'The wrapping service is ' + esc(money(p('giftWrap'))) + ' per gift. ') + 'Add the extras you want below.</p>'
 
       +     '<fieldset class="gw-opts"><legend class="label">Wrapping paper</legend>'
       +       PAPERS.map(function (x) {
@@ -232,7 +232,7 @@ var ALSO_LIKE = ['notebook', 'earrings', 'stickers-lagos-life', 'card-11'];
       +     '<div class="pz-field"><label class="label" for="gw-note">What are we wrapping? (optional)</label>'
       +       '<textarea id="gw-note" class="gw-note" maxlength="300" data-note placeholder="Something you’re buying from us, or a gift you’re bringing to us. Sizes help too.">' + esc(state.note) + '</textarea></div>'
 
-      +     '<p class="pz-total">Total: <strong data-total>' + esc(total == null ? '[TOTAL]' : money(total)) + '</strong>'
+      +     '<p class="pz-total">Total: <strong data-total>' + esc(total == null ? 'Coming soon' : money(total)) + '</strong>'
       +       (state.qty > 1 && u != null ? ' (' + esc(money(u)) + ' a gift)' : '') + '</p>'
       +     (!isOpen('giftWrap')
               ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'

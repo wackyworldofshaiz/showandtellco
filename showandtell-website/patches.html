@@ -324,7 +324,7 @@ function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0
 // A tile's price: the price of the type it opens as (the type being filtered, else patch, else its only type).
 function tilePrice(d, want) {
   var n = priceOf(d, startType(d, want || 'all'));
-  return n == null ? '[PRICE]' : money(n);
+  return n == null ? 'Price coming soon' : money(n);
 }
 function plural(type, n) {
   var w = TYPES[type].label.toLowerCase();
@@ -465,7 +465,7 @@ class Component extends DCLogic {
       var on = n === st.qty;
       return {
         label: plural(type, n), on: on ? 'true' : 'false',
-        total: unit == null ? '[TOTAL]' : money(unit * n),
+        total: unit == null ? 'Coming soon' : money(unit * n),
         border: on ? '2px solid #5D1AFA' : '2px solid #E3DCF7',
         pick: function () { self.setState({ qty: n }); }
       };
@@ -496,7 +496,7 @@ class Component extends DCLogic {
       specType: SPEC_TYPE[type], sizeWord: word.toUpperCase(), moreLine: MORE_LINE[type],
       unitLabel: money(unit),
       totalLine: total == null || !TYPES[type].soldAlone ? '' : 'Total for ' + plural(type, st.qty) + ': ' + money(total),
-      totalShort: total == null ? '[TOTAL]' : money(total),
+      totalShort: total == null ? 'Coming soon' : money(total),
       qtyName: plural(type, st.qty),
       addHint: 'In the builder, pick a tote, choose Add as: ' + TYPES[type].label + ', and find ' + p0.name + ' under ' + p0.cat + '.',
       shopOpen: canBuy, shopClosed: !canBuy, soonLabel: SOON_LABEL,

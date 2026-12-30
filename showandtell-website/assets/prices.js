@@ -1,6 +1,6 @@
 // ---------- Your prices ----------
 // One list per region. Put numbers in place of null (for example 25 or 24.50).
-// null shows [PRICE] on the site, and totals show [TOTAL] until every price in them is set.
+// null shows "Price coming soon" on the site, and totals show "Coming soon" until every price in them is set.
 var PRICES = {
   ng: {
     card: 3500,           // each card
@@ -10,7 +10,7 @@ var PRICES = {
     giftWrapPaper: 500,   // added for wrapping paper (Christmas or Show and Tell), per gift
     giftWrapRibbon: 100,  // added for a ribbon, per gift
     giftWrapBag: 2500,    // added for a custom paper bag, per gift
-    cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows [PRICE] until you set it
+    cardA4Extra: null,    // added to each A4 card (A5 is the normal card price). null shows "Price coming soon" until you set it
     jeanBag: 40000,       // Jean bag, large (build-your-tote.html)
     whiteCanvasBag: 9500, // White canvas bag, small
     blackCanvasBag: 12000, // Black canvas bag, small
@@ -26,7 +26,7 @@ var PRICES = {
     puzzle: 25000,        // Puzzle set: two 120-piece puzzles in a book box
     stickerPack: 9500,    // Sticker pack: 10 die-cut stickers + a free logo sticker. Christmas price (normally 12000, see SALE below)
     sticker: 1000,        // one single sticker, any design (stickers.html, Single stickers)
-    digitalInvitation: null, // Digital invitation, made for you. null shows [PRICE] until you set it
+    digitalInvitation: null, // Digital invitation, made for you. null shows "Price coming soon" until you set it
     sketchbook: 8500,     // each sketchbook (sketchbook.html)
     notebook: 4500,       // each slim notebook (notebook.html)
     earrings: 3000,       // a set of 3 pairs of earrings (earrings.html)
@@ -49,7 +49,7 @@ var PRICES = {
     weddingKeepsake: null,
     // Studio (studio.html): the price of ONE, by how many they order. For example { 25: 900, 50: 800, 100: 700, 250: 600 }.
     // Customers can type any amount: 60 gets the price for 50, and fewer than 25 gets the price for 25.
-    // null shows [PRICE] until you set it.
+    // null shows "Price coming soon" until you set it.
     studio: {
       'invitations': { 25: null, 50: null, 100: null, 250: null },
       'save-the-dates': { 25: null, 50: null, 100: null, 250: null },
@@ -108,7 +108,7 @@ var PRICES = {
     weddingKeepsake: null,
     // Studio (studio.html): the price of ONE, by how many they order. For example { 25: 900, 50: 800, 100: 700, 250: 600 }.
     // Customers can type any amount: 60 gets the price for 50, and fewer than 25 gets the price for 25.
-    // null shows [PRICE] until you set it.
+    // null shows "Price coming soon" until you set it.
     studio: {
       'invitations': { 25: null, 50: null, 100: null, 250: null },
       'save-the-dates': { 25: null, 50: null, 100: null, 250: null },
@@ -178,14 +178,14 @@ function priceHtml(key, label) {
 }
 // The price in a product tile (it from catalogItem), as HTML.
 function tilePrice(it) {
-  if (it.price == null) return '[PRICE]';
+  if (it.price == null) return 'Price coming soon';
   var txt = (it.from ? 'from ' : '') + money(it.price);
   return it.priceKey && wasFor(it.priceKey) != null
     ? '<s class="was-price">' + escHtml(money(wasFor(it.priceKey))) + '</s> <span class="sale-price">' + escHtml(txt) + '</span>'
     : escHtml(txt);
 }
 function money(n) {
-  if (n == null) return '[PRICE]';
+  if (n == null) return 'Price coming soon';
   return REGIONS[currentRegion].symbol + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
 // Added to WhatsApp orders so you can tell which prices the customer saw.

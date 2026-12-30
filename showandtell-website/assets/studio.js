@@ -607,10 +607,10 @@
     fillRows($('home'));
   }
   function tilePrices() {
-    document.querySelectorAll('[data-wrap]').forEach(function (el) { el.textContent = money(priceFor(el.getAttribute('data-wrap'))) + el.getAttribute('data-after'); });
+    document.querySelectorAll('[data-wrap]').forEach(function (el) { var p = priceFor(el.getAttribute('data-wrap')); el.textContent = money(p) + (p == null ? '' : el.getAttribute('data-after')); });
     document.querySelectorAll('[data-from]').forEach(function (el) {
       var d = byId(DESIGNS, el.getAttribute('data-from')), n = d.start || START, one = eachPrice(d, n);
-      el.textContent = 'From ' + money(one == null ? null : one * n) + (n === 1 ? ' each' : ' for ' + n);
+      el.textContent = one == null ? money(null) : 'From ' + money(one * n) + (n === 1 ? ' each' : ' for ' + n);
     });
   }
   tilePrices();
@@ -621,14 +621,15 @@
   function least() { return ed.d.least || LEAST; }
   function drawPrices() {
     var one = eachPrice(ed.d, ed.qty, ed.edge);
-    $('ed-each').textContent = money(one);
+    $('ed-each').textContent = money(one); $('ed-each-word').hidden = one == null;
     document.querySelector('[data-step="-1"]').disabled = ed.qty <= least();
     $('ed-count').textContent = count(ed.qty, ed.d);
-    $('ed-sum').textContent = count(ed.qty, ed.d) + ' at ' + money(one) + ' each';
-    $('ed-total').textContent = money(one == null ? null : one * ed.qty);
+    $('ed-sum').textContent = count(ed.qty, ed.d) + (one == null ? '' : ' at ' + money(one) + ' each');
+    $('ed-total').textContent = one == null ? 'Coming soon' : money(one * ed.qty);
+    $('ed-send').textContent = one == null ? 'Ask for a price on WhatsApp' : 'Order on WhatsApp';
     $('ed-edges').querySelectorAll('[data-edge-price]').forEach(function (el) {
       var more = edgePrice(el.getAttribute('data-edge-price'));
-      el.textContent = more === 0 ? 'Included' : '+' + money(more) + ' each';
+      el.textContent = more === 0 ? 'Included' : more == null ? money(null) : '+' + money(more) + ' each';
     });
   }
   window.addEventListener('regionchange', function () { tilePrices(); if (ed) drawPrices(); });
@@ -741,8 +742,27 @@
     if (f && f.lines && e.target.value.split('\n').length > f.lines) e.target.value = e.target.value.split('\n').slice(0, f.lines).join('\n');
     turnTo(e.target.getAttribute('data-key')); ed[e.target.getAttribute('data-key')] = e.target.value.trim(); drawEditor();
   };
+  // Until Studio has a checkout, the design goes to WhatsApp as a message the customer sends themselves
+  function message() {
+    var d = ed.d, one = eachPrice(d, ed.qty, ed.edge), c = byId(d.colours || COLOURS, ed.colour) || {};
+    var edge = EDGES.filter(function (x) { return x.id === ed.edge; })[0];
+    var lines = ['Hi Show and Tell! I\'d like this Studio design' + (one == null ? '. Can you send me a price?' : ':'), '- Design: ' + d.title + ' (' + d.kind + ')'];
+    var add = function (label, value) { if (value) lines.push('- ' + label + ': ' + String(value).replace(/\n/g, ' / ')); };
+    add('How many', count(ed.qty, d));
+    if (!d.noName) add(d.nameLabel || 'Name', ed.name);
+    if (d.fields) d.fields.forEach(function (f) { add(f.label.split('. ')[0], ed[f.key]); });
+    else { if (d.extra) add(d.extra.label, ed.extra); add('Second line', ed.line); }
+    add('Colour', c.name || ed.colour);
+    if (HAS_EDGES.indexOf(d.type) >= 0) add('Edges', edge && edge.name);
+    if (one != null) add('Total', money(one * ed.qty));
+    add('Notes', $('ed-notes').value.trim());
+    if (d.photo) lines.push('- I\'ll send my photo in this chat');
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
+  }
   $('ed-form').onsubmit = function (e) {
     e.preventDefault();
+    $('ed-wa').href = message();
+    window.open($('ed-wa').href, '_blank', 'noopener');
     $('ed-form').hidden = true; $('ed-done').hidden = false;
     $('ed-done').querySelector('h2').focus();
   };

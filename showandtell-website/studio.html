@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio: Show and Tell Co</title>
 <meta name="description" content="Pick a design, add your words, choose your colour. We print it and send it to you.">
-<!-- Draft page. Remove this line when Studio goes live. -->
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<!-- Draft only: the lettering on the invitations. Move these into assets/fonts before Studio goes live. -->
+<!-- The lettering on the invitations, from Google Fonts. To do: move these into assets/fonts. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Big+Shoulders+Display:wght@400&family=Bricolage+Grotesque:wght@500&family=Cormorant:wght@500&family=Handlee&family=Instrument+Serif&family=Italiana&family=Monsieur+La+Doulaise&family=Mouse+Memoirs&family=Mr+De+Haviland&family=Quicksand:wght@500&family=Red+Hat+Display:wght@400;500&family=WindSong:wght@500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/footer.css">
@@ -257,7 +255,7 @@
       <h2 id="ed-title"></h2>
       <p id="ed-kind"></p>
       <div class="su-price">
-        <p><b id="ed-each"></b> each</p>
+        <p><b id="ed-each"></b><span id="ed-each-word"> each</span></p>
         <p id="ed-count"></p>
       </div>
       <details class="su-delivery" id="ed-delivery">
@@ -290,12 +288,13 @@
       <label for="ed-notes">Anything else we should know? (optional)</label>
       <textarea id="ed-notes" rows="2" placeholder="For example: please use our logo"></textarea>
       <div class="su-total"><span>Total<small id="ed-sum"></small></span><b id="ed-total"></b></div>
-      <button type="submit" class="su-btn">Add to cart</button>
-      <p class="su-small">We send a proof before we print.</p>
+      <button type="submit" class="su-btn" id="ed-send"></button>
+      <p class="su-small">This opens WhatsApp with your design details filled in. We send a proof before we print.</p>
     </form>
     <div class="su-ed-done" id="ed-done" hidden>
-      <h2 tabindex="-1">This is where the cart opens</h2>
-      <p>This page is a draft, so nothing was added. On the finished site, your customer pays here and you get their words, colour and quantity in the staff portal.</p>
+      <h2 tabindex="-1">Finish in WhatsApp</h2>
+      <p>Your design details are in a WhatsApp message. Press send there and we'll reply. If you added a photo, please attach it to the chat.</p>
+      <p><a id="ed-wa" href="#" target="_blank" rel="noopener">WhatsApp didn't open? Try again</a></p>
       <button type="button" class="su-btn" id="ed-back">Back to the designs</button>
     </div>
   </div>

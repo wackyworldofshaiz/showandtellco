@@ -47,7 +47,7 @@
       card.href = pun.href;
       setImg(card.querySelector('img'), pun.img, 600);
       card.querySelector('[data-pun-name]').textContent = pun.name;
-      card.querySelector('[data-pun-price]').textContent = pun.price == null ? '[PRICE]' : money(pun.price);
+      card.querySelector('[data-pun-price]').textContent = pun.price == null ? 'Price coming soon' : money(pun.price);
     }
     storyKit();
     pager();
@@ -66,7 +66,7 @@
       box.querySelectorAll('a').forEach(function (a) { a.href = href; });
       set(box, '[data-kit-name]', k.name);
       set(box, '[data-kit-edition]', k.edition);
-      var pe = box.querySelector('[data-kit-price]'); if (pe) pe.innerHTML = price == null ? '[PRICE]' : priceHtml(k.priceKey, true);
+      var pe = box.querySelector('[data-kit-price]'); if (pe) pe.innerHTML = price == null ? 'Price coming soon' : priceHtml(k.priceKey, true);
       set(box, '[data-kit-left]', n ? 'Only ' + n + ' left' : 'Sold out');
       set(box, '[data-kit-link]', n ? 'Shop the kit' : 'See the kit');
       [0, 1].forEach(function (i) { var g = k.gallery[i], img = box.querySelector('[data-kit-img="' + i + '"]'); if (g && img) { setImg(img, g.src, img.loading === 'lazy' ? 800 : 1000); if (g.alt && img.alt) img.alt = g.alt; } });

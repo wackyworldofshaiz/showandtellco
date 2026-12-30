@@ -137,7 +137,7 @@ var MAX_QTY = 10;
     var price = priceFor(nb.priceKey);
     var lines = ["Hi Show and Tell! I'd like to order slim notebooks:",
       '- Quantity ' + state.qty,
-      '- Total: ' + (price == null ? '[TOTAL]' : money(price * state.qty)),
+      '- Total: ' + (price == null ? 'Coming soon' : money(price * state.qty)),
       '- Which designs do you have?'];
     if (state.gift) lines.push('- It’s a gift, please add a gift note.');
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
@@ -187,7 +187,7 @@ var MAX_QTY = 10;
       +       '</div>'
       +     '</div>'
       +     '<label class="pz-check"><input type="checkbox" data-gift' + (state.gift ? ' checked' : '') + '> It’s a gift (we’ll add a gift note)</label>'
-      +     '<p class="pz-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
+      +     '<p class="pz-total">Total: <strong>' + esc(price == null ? 'Coming soon' : money(price * state.qty)) + '</strong></p>'
       +     (!isOpen('notebooks')
               ? '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'
               : price == null
