@@ -163,7 +163,6 @@
   <a href="#bestsellers" class="ws-pill">Bestsellers</a>
   <a href="#extras" class="ws-pill">Free wedding extras</a>
   <a href="#themes" class="ws-pill" data-t="themesPill"></a>
-  <a href="#new" class="ws-pill">New arrivals</a>
 </nav>
 
 <section class="ws-sec ws-edge"><div class="ws-in">
@@ -185,11 +184,6 @@
   <h2 id="themes" class="ws-lockup"><span class="ws-script" data-t="themesYear"></span><span class="ws-wide">invite themes</span></h2>
   <p class="ws-lead" data-t="themesIntro"></p>
   <ul class="ws-g ws-g6" data-list="themes"></ul>
-</div></section>
-
-<section class="ws-sec is-tight ws-edge"><div class="ws-in">
-  <h2 id="new" class="ws-lockup"><span class="ws-script">New</span><span class="ws-wide">arrivals</span></h2>
-  <ul class="ws-g ws-g6" data-list="newArrivals"></ul>
 </div></section>
 
 <section class="ws-sec ws-edge"><div class="ws-in">
@@ -296,14 +290,6 @@ var WEDDING = {
     { name: 'Hibiscus bloom', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=hibiscus-bloom' },
     { name: 'Beach vows', img: '', href: 'wedding-designs.html?c=invitation-suites&theme=beach-vows' }
   ],
-  newArrivals: [
-    { name: 'Custom matches', kind: 'Favour', img: '', href: '', flag: 'New' },
-    { name: 'Letterpress invitations', kind: 'Invitation', img: '', href: '', flag: 'New' },
-    { name: 'Favour bags', kind: 'Favour', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=favour-bags', flag: 'New' },
-    { name: 'Wax seals', kind: 'Finishing touch', img: '', href: '', flag: 'New' },
-    { name: 'Guest books', kind: 'Keepsake', img: '', href: 'wedding-designs.html?c=keepsakes&sub=guest-books', flag: 'New' },
-    { name: 'Party cups', kind: 'Party', img: '', href: 'wedding-designs.html?c=ceremony-and-reception&sub=party-cups', flag: 'New' }
-  ],
   why: [
     { title: 'Fair prices', text: 'You see the price for your quantity before you order.' },
     { title: 'A design for every couple', text: 'Classic, bold, floral or funny, and every one comes as a matching suite.' },
@@ -373,7 +359,6 @@ var WEDDING = {
     shopAll: function (it) { return pic(it) + '<span class="ws-cap ws-wide">' + esc(it.name) + '</span>'; },
     bestsellers: function (it) { return pic(it, 'is-sq') + meta(it, true); },
     themes: function (it) { return pic(it, 'is-tall') + '<span class="ws-cap ws-name" style="padding: 12px 16px 16px">' + esc(it.name) + '</span>'; },
-    newArrivals: function (it) { return pic(it, 'is-sq') + meta(it, true); },
     ideas: function (it) { return pic(it, 'is-wide') + '<span class="ws-idea-cap"><span class="ws-kind">' + esc(it.kind) + '</span><span class="ws-name">' + esc(it.name) + '</span></span>'; }
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-list]'), function (ul) {
