@@ -8,12 +8,28 @@ export const COLUMNS = ['todo', 'doing', 'waiting', 'done'];
 const GONE = 'That task wasn’t found. Someone may have deleted it.';
 const byOrder = (a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt);
 
-export async function listTasks(s) {
-  const { blobs } = await s.list({ prefix: PREFIX });
-  return (await Promise.all(blobs.map((b) => s.get(b.key, { type: 'json' })))).filter(Boolean).sort(byOrder);
+// The people doing a task: a list of names, each one once. The first tasks held a single name as text, so that works too.
+function names(who) {
+  const out = [];
+  for (const v of Array.isArray(who) ? who : [who]) {
+    const n = line(v, 60);
+    if (n && !out.some((x) => x.toLowerCase() === n.toLowerCase())) out.push(n);
+  }
+  return out.slice(0, 20);
 }
 
-async function getTask(s, id) { id = cleanId(id); return id ? s.get(PREFIX + id, { type: 'json' }) : null; }
+async function read(s, key) {
+  const t = await s.get(key, { type: 'json' });
+  if (t) t.who = names(t.who);
+  return t;
+}
+
+export async function listTasks(s) {
+  const { blobs } = await s.list({ prefix: PREFIX });
+  return (await Promise.all(blobs.map((b) => read(s, b.key)))).filter(Boolean).sort(byOrder);
+}
+
+async function getTask(s, id) { id = cleanId(id); return id ? read(s, PREFIX + id) : null; }
 
 async function save(s, t) {
   t.updatedAt = new Date().toISOString();
@@ -50,7 +66,7 @@ export async function saveTask(s, input) {
     t = await getTask(s, input.id);
     if (!t) return { error: GONE };
   }
-  Object.assign(t, { title, due: due || null, who: line(input.who, 60), notes: text(input.notes, 4000).trim(), urgent: input.urgent === true });
+  Object.assign(t, { title, due: due || null, who: names(input.who), notes: text(input.notes, 4000).trim(), urgent: input.urgent === true });
   if (t.column !== input.column) await place(s, t, input.column);
   return save(s, t);
 }

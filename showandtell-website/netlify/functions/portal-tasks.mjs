@@ -1,6 +1,6 @@
 // The staff portal's Tasks board. Every request needs the staff code (header x-portal-code).
 // GET  /api/portal/tasks — every task, in column order
-// POST /api/portal/tasks { action:'save', id?, title, who, due, notes, urgent, column } — add a task, or change one
+// POST /api/portal/tasks { action:'save', id?, title, who, due, notes, urgent, column } — add a task, or change one (who: a list of names)
 // POST /api/portal/tasks { action:'move', id, column, before? } — before: the task to go above, or '' for the bottom
 // POST /api/portal/tasks { action:'delete', id }
 // Every POST that works answers with the full list again, so the page is always up to date.
