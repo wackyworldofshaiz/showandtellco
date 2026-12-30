@@ -131,7 +131,7 @@ var ALSO_LIKE = ['card-11', 'puzzle-owambe-wahala', 'p19:patch'];
     var price = priceFor(iv.priceKey);
     var lines = ["Hi Show and Tell! I'd like a digital invitation:",
       '- Design: ' + iv.name,
-      '- Price: ' + (price == null ? '[PRICE]' : money(price)),
+      '- Price: ' + (price == null ? 'Price coming soon' : money(price)),
       '- Event date: ',
       '- Names on the invitation: '];
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
@@ -171,7 +171,7 @@ var ALSO_LIKE = ['card-11', 'puzzle-owambe-wahala', 'p19:patch'];
       +     '<div class="iv-tags"><span class="label">Digital invitation · ' + esc(iv.occasion) + '</span>' + (isNew() ? '<span class="iv-new">New</span>' : '') + '</div>'
       +     '<h1 class="wide iv-title">' + titleHtml(iv.name) + '</h1>'
       +     '<p class="iv-tagline">' + esc(iv.tagline) + '</p>'
-      +     '<span class="iv-price">' + esc(price == null ? '[PRICE]' : money(price)) + '</span>'
+      +     '<span class="iv-price">' + esc(price == null ? 'Price coming soon' : money(price)) + '</span>'
       +     '<ul class="iv-facts"><li>Sent by link</li><li>RSVP</li><li>Your song</li><li>Your photos</li><li>Countdown</li><li>Maps and calendar</li></ul>'
       +     '<div class="iv-btns">'
       +       (SHOP_OPEN

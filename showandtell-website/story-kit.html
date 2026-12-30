@@ -154,7 +154,7 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
     var price = priceFor(kit.priceKey);
     var lines = ["Hi Show and Tell! I'd like to order a Story Kit:",
       '- ' + kit.name + ', size ' + state.size + ', quantity ' + state.qty,
-      '- Total: ' + (price == null ? '[TOTAL]' : money(price * state.qty))];
+      '- Total: ' + (price == null ? 'Coming soon' : money(price * state.qty))];
     if (state.gift) lines.push('- It’s a gift, please add a gift note.');
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
   }
@@ -206,7 +206,7 @@ var CHEST_CM = { XS: 48, S: 50, M: 53, L: 58, XL: 62, '2XL': 67 };
       +     '<label class="kit-check"><input type="checkbox" data-gift' + (state.gift ? ' checked' : '') + '> It’s a gift (we’ll add a gift note)</label>')
       +     (soldOut
               ? '<a class="btn kit-order" aria-disabled="true">Sold out</a><p class="kit-total">This edition has sold out. Follow <a href="https://www.instagram.com/showandtell.co/">@showandtell.co</a> to hear about the next scene first.</p>'
-              : '<p class="kit-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
+              : '<p class="kit-total">Total: <strong>' + esc(price == null ? 'Coming soon' : money(price * state.qty)) + '</strong></p>'
       +         (isOpen('storyKits')
                   ? (price == null
                       ? '<a class="btn kit-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'

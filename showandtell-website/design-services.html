@@ -313,6 +313,13 @@
     var box = document.querySelector('.so-form input[name="' + name + '"][value="' + v.replace(/"/g, '') + '"]');
     if (box) box.checked = true;
   });
+  // "Upload your own design" in Studio: ?own=wedding invitations starts the message and asks for the file
+  var own = (q.get('own') || '').slice(0, 60);
+  if (own) {
+    document.getElementById('so-idea').value = 'I have my own design for ' + own + '. I need this many: ';
+    document.querySelector('label[for="so-file"]').textContent = 'Your design';
+    document.querySelector('#so-file + small').textContent = 'A picture or a PDF. One file, up to 8 MB. If yours is bigger, tell us and we\u2019ll ask you for it.';
+  }
   // Links from other pages end in #request. The menu and photos load after the browser's own jump,
   // so jump to the form again once the page has finished loading.
   if (location.hash === '#request') window.addEventListener('load', function () {

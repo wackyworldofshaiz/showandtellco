@@ -406,7 +406,7 @@ function totalFor(styleId, items, zip) {
   }
   return sum;
 }
-function totalLabel(n) { return n == null ? '[TOTAL]' : money(n); }
+function totalLabel(n) { return n == null ? 'Coming soon' : money(n); }
 // How each type sits on the bag: prints read as ink on canvas, pins sit proud with a tight shadow.
 var LOOKS = {
   print: { blend: 'multiply', shadow: 'none' },
@@ -500,7 +500,7 @@ class Component extends DCLogic {
 
     var blanks = STYLES.map(function (s) {
       return {
-        name: s.name, img: s.img, thumb: imgAt(s.img, 640), price: (s.zipKey ? 'from ' : '') + money(priceFor(s.priceKey)),
+        name: s.name, img: s.img, thumb: imgAt(s.img, 640), price: (s.zipKey && priceFor(s.priceKey) != null ? 'from ' : '') + money(priceFor(s.priceKey)),
         meta: (s.size ? 'Size: ' + s.size : '') + (s.size && s.zipKey ? ' · ' : '') + (s.zipKey ? 'Without a zip, or with one for ' + money(priceFor(s.zipKey)) : '') + (s.back ? ' · designs front and back' : ''),
         use: function () { self.setState({ mode: 'build', step: 1, style: s.id, colour: s.colours[0], side: 'front', placed: [], sel: null, hist: [], notes: '' }); }
       };
@@ -534,7 +534,7 @@ class Component extends DCLogic {
     var styles = STYLES.map(function (s) {
       var on = s.id === st.style;
       return {
-        name: s.name + (s.size ? ' · ' + s.size : ''), price: (s.zipKey ? 'from ' : '') + money(priceFor(s.priceKey)), on: on ? 'true' : 'false',
+        name: s.name + (s.size ? ' · ' + s.size : ''), price: (s.zipKey && priceFor(s.priceKey) != null ? 'from ' : '') + money(priceFor(s.priceKey)), on: on ? 'true' : 'false',
         border: on ? '2px solid #5D1AFA' : '2px solid #CFC6F2',
         pick: function () { self.setState({ style: s.id, side: 'front', sel: null, colour: s.colours.indexOf(st.colour) >= 0 ? st.colour : s.colours[0] }); }
       };

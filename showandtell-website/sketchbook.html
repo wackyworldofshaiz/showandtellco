@@ -152,7 +152,7 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
     var price = priceFor(sb.priceKey);
     var lines = ["Hi Show and Tell! I'd like to order a sketchbook:",
       '- ' + sb.name + ', quantity ' + state.qty,
-      '- Total: ' + (price == null ? '[TOTAL]' : money(price * state.qty))];
+      '- Total: ' + (price == null ? 'Coming soon' : money(price * state.qty))];
     if (state.gift) lines.push('- It’s a gift, please add a gift note.');
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
   }
@@ -209,7 +209,7 @@ var ALSO_LIKE = ['card-11', 'p19:patch', 'puzzle-owambe-wahala'];
       +     '<label class="pz-check"><input type="checkbox" data-gift' + (state.gift ? ' checked' : '') + '> It’s a gift (we’ll add a gift note)</label>')
       +     (soldOut
               ? '<a class="btn pz-order" aria-disabled="true">Sold out</a><p class="pz-total">This sketchbook has sold out. Follow <a href="https://www.instagram.com/showandtell.co/">@showandtell.co</a> to hear when it’s back.</p>'
-              : '<p class="pz-total">Total: <strong>' + esc(price == null ? '[TOTAL]' : money(price * state.qty)) + '</strong></p>'
+              : '<p class="pz-total">Total: <strong>' + esc(price == null ? 'Coming soon' : money(price * state.qty)) + '</strong></p>'
       +         (isOpen('sketchbooks')
                   ? (price == null
                       ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'

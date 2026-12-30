@@ -17,39 +17,40 @@ var WEDDING_THEMES = [
 ];
 
 // Each category: its page, the types inside it (subs) and the rows of tiles on its page.
+// studio: where the tile goes when Studio has designs people can edit themselves. Without it, the tile opens the list of designs below.
 // sections: 'subs' shows a tile per type, 'themes' a tile per look. img is the tile photo ('' shows Photo coming soon).
 var WEDDING_CATEGORIES = [
-  { id: 'save-the-dates', name: 'Save the dates', priceKey: 'weddingSaveTheDate', img: '',
+  { id: 'save-the-dates', name: 'Save the dates', priceKey: 'weddingSaveTheDate', img: 'images/weddings/studio/save-the-dates.jpg',
     intro: 'Tell your guests to keep the day free. Every save the date is designed with your names and date, then sent to you by email, ready to print or share.',
     subs: [
       { id: 'full-photo', name: 'Full photo save the dates', img: '' },
-      { id: 'one-photo', name: 'One photo save the dates', img: '' },
+      { id: 'one-photo', name: 'One photo save the dates', img: 'images/weddings/studio/save-photo.jpg', studio: 'studio.html?type=save-the-dates&photo=With your photo' },
       { id: 'photos', name: 'Two or more photos', img: '' },
-      { id: 'no-photo', name: 'No photo save the dates', img: '' }
+      { id: 'no-photo', name: 'No photo save the dates', img: 'images/weddings/studio/save-no-photo.jpg', studio: 'studio.html?type=save-the-dates&photo=No photo' }
     ],
     sections: [
       { title: 'Save the dates', note: 'Pick a style, then a design.', tiles: 'subs' }
     ] },
-  { id: 'invitation-suites', name: 'Invitation suites', priceKey: 'weddingInvitationSuite', img: '',
+  { id: 'invitation-suites', name: 'Invitation suites', priceKey: 'weddingInvitationSuite', img: 'images/weddings/studio/invitation-suites.jpg',
     intro: 'The invitation and every card that goes with it, in one matching design: RSVP, details and enclosure cards.',
     subs: [
       { id: 'full-suite', name: 'Full invitation suites', img: '' },
-      { id: 'invitation', name: 'Invitations', img: '' },
-      { id: 'rsvp', name: 'RSVP cards', img: '' },
-      { id: 'details', name: 'Details cards', img: '' }
+      { id: 'invitation', name: 'Invitations', img: 'images/weddings/studio/invitation.jpg', studio: 'studio.html?kind=wedding-invitation' },
+      { id: 'rsvp', name: 'RSVP cards', img: 'images/weddings/studio/rsvp.jpg', studio: 'studio.html?kind=details-and-rsvp-card' },
+      { id: 'details', name: 'Details cards', img: 'images/weddings/studio/details.jpg', studio: 'studio.html?kind=details-and-rsvp-card' }
     ],
     sections: [
       { title: 'Top invitation suites for 2027', note: 'Six looks for the year, each one drawn by our team.', tiles: 'themes' },
       { title: 'Pieces of the suite', note: 'Need just one piece? Start here.', tiles: 'subs' }
     ] },
-  { id: 'ceremony-and-reception', name: 'Ceremony and reception essentials', priceKey: 'weddingDayOf', img: '',
+  { id: 'ceremony-and-reception', name: 'Ceremony and reception essentials', priceKey: 'weddingDayOf', img: 'images/weddings/studio/ceremony.jpg',
     intro: 'From the programme to the napkins, the small touches that make the whole day look planned.',
     subs: [
       { id: 'programmes', name: 'Ceremony programmes', img: '' },
-      { id: 'place-cards', name: 'Place cards', img: '' },
-      { id: 'menu-cards', name: 'Menu cards', img: '' },
-      { id: 'itinerary-cards', name: 'Itinerary cards', img: '' },
-      { id: 'table-numbers', name: 'Table numbers', img: '' },
+      { id: 'place-cards', name: 'Place cards', img: 'images/weddings/studio/place-cards.jpg', studio: 'studio.html?kind=place-card' },
+      { id: 'menu-cards', name: 'Menu cards', img: 'images/weddings/studio/menu-cards.jpg', studio: 'studio.html?kind=menu-card' },
+      { id: 'itinerary-cards', name: 'Itinerary cards', img: 'images/weddings/studio/itinerary-cards.jpg', studio: 'studio.html?kind=order-of-events-card' },
+      { id: 'table-numbers', name: 'Table numbers', img: 'images/weddings/studio/table-numbers.jpg', studio: 'studio.html?kind=table-number' },
       { id: 'napkins', name: 'Napkins', img: '' },
       { id: 'coasters', name: 'Coasters', img: '' },
       { id: 'drink-labels', name: 'Drink labels', img: '' },
@@ -59,23 +60,23 @@ var WEDDING_CATEGORIES = [
     sections: [
       { title: 'Day-of details', note: 'Matching pieces for the ceremony and the party.', tiles: 'subs' }
     ] },
-  { id: 'wedding-signs', name: 'Wedding signs', priceKey: 'weddingSign', img: '',
+  { id: 'wedding-signs', name: 'Wedding signs', priceKey: 'weddingSign', img: 'images/weddings/studio/signs.jpg',
     intro: 'Welcome guests and show them where to go, all in the look of your invitation.',
     subs: [
-      { id: 'welcome-signs', name: 'Welcome signs', img: '' },
-      { id: 'seating-charts', name: 'Seating charts', img: '' },
+      { id: 'welcome-signs', name: 'Welcome signs', img: 'images/weddings/studio/welcome-signs.jpg', studio: 'studio.html?kind=welcome-sign' },
+      { id: 'seating-charts', name: 'Seating charts', img: 'images/weddings/studio/seating-charts.jpg', studio: 'studio.html?kind=seating-chart' },
       { id: 'direction-signs', name: 'Direction signs', img: '' },
-      { id: 'bar-signs', name: 'Bar and menu signs', img: '' }
+      { id: 'bar-signs', name: 'Bar and menu signs', img: 'images/weddings/studio/bar-signs.jpg', studio: 'studio.html?kind=bar-menu' }
     ],
     sections: [
       { title: 'Welcome signs and seating charts', note: 'Big signs for the door, the tables and the bar.', tiles: 'subs' }
     ] },
-  { id: 'parties-and-showers', name: 'Parties and showers', priceKey: 'weddingParty', img: '',
+  { id: 'parties-and-showers', name: 'Parties and showers', priceKey: 'weddingParty', img: 'images/weddings/studio/parties.jpg',
     intro: 'Invitations and games for everything before the big day.',
     subs: [
-      { id: 'engagement', name: 'Engagement party invites', img: '' },
+      { id: 'engagement', name: 'Engagement party invites', img: 'images/weddings/studio/engagement.jpg', studio: 'studio.html?kind=engagement-party-invitation' },
       { id: 'introduction', name: 'Introduction ceremony invites', img: '' },
-      { id: 'bridal-shower', name: 'Bridal shower invites', img: '' },
+      { id: 'bridal-shower', name: 'Bridal shower invites', img: 'images/weddings/studio/bridal-shower.jpg', studio: 'studio.html?kind=bridal-shower-invitation' },
       { id: 'shower-games', name: 'Bridal shower games', img: '' },
       { id: 'bachelorette', name: 'Bachelorette invites', img: '' },
       { id: 'rehearsal-dinner', name: 'Rehearsal dinner invites', img: '' }
@@ -83,23 +84,23 @@ var WEDDING_CATEGORIES = [
     sections: [
       { title: 'Invites for pre-wedding events', note: 'Get the party started with invitations and games.', tiles: 'subs' }
     ] },
-  { id: 'thank-you-cards', name: 'Thank you cards', priceKey: 'weddingThankYou', img: '',
+  { id: 'thank-you-cards', name: 'Thank you cards', priceKey: 'weddingThankYou', img: 'images/weddings/studio/thank-you.jpg',
     intro: 'Say thank you in the same look as the rest of your wedding.',
     subs: [
       { id: 'photo', name: 'Photo thank you cards', img: '' },
-      { id: 'no-photo', name: 'No photo thank you cards', img: '' },
+      { id: 'no-photo', name: 'No photo thank you cards', img: 'images/weddings/studio/thank-you.jpg', studio: 'studio.html?kind=wedding-thank-you-card' },
       { id: 'tags', name: 'Thank you tags', img: '' }
     ],
     sections: [
       { title: 'Thank you cards', note: 'With a photo from the day or without.', tiles: 'subs' }
     ] },
-  { id: 'keepsakes', name: 'Keepsakes', priceKey: 'weddingKeepsake', img: '',
+  { id: 'keepsakes', name: 'Keepsakes', priceKey: 'weddingKeepsake', img: 'images/weddings/studio/keepsakes.jpg',
     intro: 'Things to keep long after the day: guest books, prints of your vows and a drawing of the two of you.',
     subs: [
       { id: 'guest-books', name: 'Guest books', img: '' },
       { id: 'vow-prints', name: 'Vow prints', img: '' },
       { id: 'couple-portraits', name: 'Couple portraits', img: '' },
-      { id: 'monogram-prints', name: 'Monogram prints', img: '' }
+      { id: 'monogram-prints', name: 'Monogram prints', img: 'images/weddings/studio/monogram.jpg', studio: 'studio.html?kind=monogram-sign' }
     ],
     sections: [
       { title: 'Keepsakes', note: 'Made for the two of you to keep.', tiles: 'subs' }
