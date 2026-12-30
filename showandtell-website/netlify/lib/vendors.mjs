@@ -7,9 +7,9 @@ import { EXPENSE_TYPES, listExpenses, saveExpense, deleteExpense } from './expen
 
 const PREFIX = 'vendor/';
 export const KINDS = ['supplier', 'stockist'];
-const line = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F]/g, ' ').trim().slice(0, max);
-const text = (v, max) => String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F]/g, ' ').slice(0, max);
-const cleanId = (v) => String(v || '').replace(/[^A-Za-z0-9]/g, '');
+export const line = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F]/g, ' ').trim().slice(0, max);
+export const text = (v, max) => String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F]/g, ' ').slice(0, max);
+export const cleanId = (v) => String(v || '').replace(/[^A-Za-z0-9]/g, '');
 const naira = (v) => { const n = Math.round(Number(String(v == null ? '' : v).replace(/[,₦\s]/g, '')) * 100) / 100; return n > 0 && n <= 1e9 ? n : null; };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 
