@@ -16,6 +16,16 @@ var PACKS = [
   { id: 'japa-2', name: "Japa Edition 2", bg: '#FF8FCF', fg: '#1A0B45',
     items: ["danfo", "las-gidi", "jollof", "suya", "meat-pie", "vhs", "detty", "money-spray", "wahala", "stargirl"] }
 ];
+// Packs deleted in the portal come off the page. With none left, both pack sections go and the single stickers stay.
+(function () {
+  var left = PACKS.filter(function (p) { return !isOffShop('stickers-' + p.id); });
+  PACKS.forEach(function (p) {
+    var a = document.querySelector('.sk-pack [data-pick="' + p.id + '"]');
+    if (a && left.indexOf(p) < 0) a.closest('.sk-pack').hidden = true;
+  });
+  if (left.length) PACKS = left;
+  else ['#packs', '#inside', '.sk-order'].forEach(function (x) { var el = document.querySelector(x); if (el) el.hidden = true; });
+})();
 // ---------- End of stickers ----------
 
 (function () {

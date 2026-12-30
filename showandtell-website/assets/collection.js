@@ -266,6 +266,14 @@
   // A link to a section (for example the menu's Holiday Gift Guide › For him) scrolls to it.
   window.addEventListener('hashchange', function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); });
   render();
+  // Sent here from an old link to a product that's no longer sold (the end of assets/catalog.js).
+  if (new URLSearchParams(location.search).has('gone')) {
+    var note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'max-width: 1240px; margin: 20px auto 0; padding: 14px 18px; border-radius: 14px; background: #E4EE3F; color: #1A0B45; font-size: 17px; box-sizing: border-box';
+    note.textContent = 'Sorry, that product isn’t available any more. Here’s everything else we make.';
+    root.parentNode.insertBefore(note, root);
+  }
   // The section in the link (for example #for-her) only exists once the page is drawn.
   if (location.hash) {
     var t = document.getElementById(location.hash.slice(1));

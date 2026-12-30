@@ -695,3 +695,46 @@ function badgesOf(id) {
   if (on('bestsellers')) out.push('Bestseller');
   return out;
 }
+
+// ---------- Taken off the shop ----------
+// Products deleted in the staff portal (Inventory) come off every list above, so no page shows them.
+// The ids come from /api/shop.js, loaded just before prices.js. The checkout does the same in netlify/lib/orders.mjs (forSale).
+var OFF_SHOP = {};
+((window.SHOP && window.SHOP.removed) || []).forEach(function (id) { OFF_SHOP[id] = true; });
+function isOffShop(id) { return !!OFF_SHOP[id]; }
+(function () {
+  if (!Object.keys(OFF_SHOP).length) return;
+  function prune(list, on) { for (var i = list.length - 1; i >= 0; i--) if (!on(list[i])) list.splice(i, 1); }
+  prune(CARDS, function (c) { return !isOffShop('card-' + c.no); });
+  prune(BLANKS, function (b) { return !isOffShop(b.id); });
+  prune(STORY_KITS, function (k) { return !isOffShop('kit-' + k.id); });
+  prune(PUZZLES, function (z) { return !isOffShop('puzzle-' + z.id); });
+  prune(SKETCHBOOKS, function (b) { return !isOffShop('sketchbook-' + b.id); });
+  prune(STICKER_PACKS, function (p) { return !isOffShop('stickers-' + p.id); });
+  // A design can come off as a print and stay as a patch.
+  prune(PATCHES, function (d) {
+    var left = typesOf(d).filter(function (t) { return !isOffShop(d.id + ':' + t); });
+    d.types = left; if (left.indexOf('pin') < 0) d.pinSrc = null;
+    return left.length;
+  });
+  var has = {};
+  [[CARDS, 'card-', 'no'], [BLANKS, '', 'id'], [STORY_KITS, 'kit-', 'id'], [PUZZLES, 'puzzle-', 'id'], [SKETCHBOOKS, 'sketchbook-', 'id'], [STICKER_PACKS, 'stickers-', 'id'], [INVITATIONS, 'invite-', 'id'], [PATCHES, '', 'id']]
+    .forEach(function (x) { x[0].forEach(function (y) { has[x[1] + y[x[2]]] = y; }); });
+  ['notebook', 'pin', 'earrings'].forEach(function (id) { if (!isOffShop(id)) has[id] = {}; });
+  function on(id) { var at = id.split(':'); return id.indexOf('all-') === 0 || !!has[at[0]] && (!at[1] || typesOf(has[at[0]]).indexOf(at[1]) >= 0); }
+  Object.keys(COLLECTIONS).forEach(function (k) {
+    var c = COLLECTIONS[k];
+    if (c.items) c.items = c.items.filter(on);
+    if (c.fallback) c.fallback = c.fallback.filter(on);
+    if (c.sections) { c.sections.forEach(function (s) { if (s.items) s.items = s.items.filter(on); }); c.sections = c.sections.filter(function (s) { return !s.items || s.items.length; }); }
+  });
+  HOME.forHer = HOME.forHer.filter(on); HOME.forCouples = HOME.forCouples.filter(on);
+  if (!on(HOME.punCard) && CARDS.length) HOME.punCard = 'card-' + CARDS[0].no;
+
+  // An old link to a product that's gone goes to All products with a note, except when someone is coming back from paying.
+  var page = location.pathname.split('/').pop().replace(/\.html$/, ''), q = new URLSearchParams(location.search);
+  var by = { cards: ['card', 'card-', CARDS], patches: ['design', '', PATCHES], 'story-kit': ['kit', 'kit-', STORY_KITS], puzzle: ['puzzle', 'puzzle-', PUZZLES], sketchbook: ['book', 'sketchbook-', SKETCHBOOKS], 'build-your-tote': ['style', '', BLANKS] }[page];
+  var id = by && q.get(by[0]);
+  var gone = by ? !by[2].length || (id && !has[by[1] + id] && Object.keys(OFF_SHOP).some(function (x) { return x.split(':')[0] === by[1] + id; })) : ['notebook', 'pin', 'earrings'].indexOf(page) >= 0 && isOffShop(page);
+  if (gone && !q.get('paid')) location.replace('all-products.html?gone=1');
+})();

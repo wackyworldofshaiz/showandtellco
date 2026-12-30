@@ -12,6 +12,7 @@ import vm from 'node:vm';
 import { getStore } from '@netlify/blobs';
 import { env, newId, json, sendEmail } from './cards.mjs';
 import { loadPrices, checkPayment, CURRENCY } from './pay.mjs';
+import { getShop } from './shop.mjs';
 
 export { json };
 
@@ -42,6 +43,21 @@ export async function loadList(origin, name, file) {
   const end = js.indexOf('\n];', start);
   if (start < 0 || end < 0) throw new Error('Could not read the catalogue.');
   return vm.runInNewContext('(' + js.slice(start + head.length - 1, end + 2) + ')', Object.create(null), { timeout: 50 });
+}
+
+// The products staff took off the shop in the portal's Inventory, as ids like 'card-05' or 'p22:print'.
+async function removedIds() { return new Set((await getShop()).removed.map((x) => x.id)); }
+// A list from loadList without those products. The same rules as "Taken off the shop" in assets/catalog.js.
+async function forSale(origin, name, file) {
+  const list = await loadList(origin, name, file);
+  const pre = { CARDS: 'card-', BLANKS: '', STORY_KITS: 'kit-', SKETCHBOOKS: 'sketchbook-', STICKER_PACKS: 'stickers-' }[name];
+  if (pre == null && name !== 'PATCHES') return list;
+  const off = await removedIds();
+  if (name !== 'PATCHES') return list.filter((x) => !off.has(pre + (name === 'CARDS' ? x.no : x.id)));
+  return list.map((d) => {
+    const types = (d.types || ['print', 'patch']).concat(d.pinSrc ? ['pin'] : []).filter((t) => !off.has(d.id + ':' + t));
+    return { ...d, types, pinSrc: types.includes('pin') ? d.pinSrc : undefined };
+  }).filter((d) => d.types.length);
 }
 
 // How many of each limited item have been paid for online: { 'sketchbook-<id>': n }.
@@ -84,6 +100,10 @@ async function pickItem(input, origin, prices) {
   const qtyOf = () => { const q = Math.floor(Number(input.qty)); return q >= 1 && q <= 10 ? q : 0; };
   const priced = (unit, what) => (typeof unit === 'number' && unit > 0 ? null : { error: what + ' don’t have a price here yet. Please order on WhatsApp for now.' });
 
+  // These have one page each. The rest are checked in forSale.
+  const single = { notebook: 'notebook', pins: 'pin', earrings: 'earrings' }[input.item];
+  if (single && (await removedIds()).has(single)) return { error: 'Sorry, this isn’t available any more. Please remove it.' };
+
   if (input.item === 'notebook') {
     const unit = prices.notebook;
     const bad = priced(unit, 'Notebooks');
@@ -119,10 +139,10 @@ async function pickItem(input, origin, prices) {
 
   // A wedding design (wedding-design.html): we make it with the couple's details and email it. One per line.
   if (input.item === 'wedding-design') {
-    const designs = await loadList(origin, 'WEDDING_DESIGNS', 'wedding-catalog.js');
+    const designs = await forSale(origin, 'WEDDING_DESIGNS', 'wedding-catalog.js');
     const d = designs.find((x) => x.id === clean(input.design, 80));
     if (!d) return { error: 'That design wasn’t found. Please pick it again.' };
-    const cats = await loadList(origin, 'WEDDING_CATEGORIES', 'wedding-catalog.js');
+    const cats = await forSale(origin, 'WEDDING_CATEGORIES', 'wedding-catalog.js');
     const cat = cats.find((c) => c.id === d.cat) || {};
     const sub = (cat.subs || []).find((x) => x.id === d.sub) || {};
     const unit = prices[d.priceKey || cat.priceKey];
@@ -135,7 +155,7 @@ async function pickItem(input, origin, prices) {
   }
 
   if (input.item === 'tote') {
-    const blanks = await loadList(origin, 'BLANKS');
+    const blanks = await forSale(origin, 'BLANKS');
     const blank = blanks.find((b) => b.id === clean(input.style, 20));
     if (!blank) return { error: 'Please pick a tote first.' };
     if (blank.kind !== 'Tote') return { error: 'T-shirts can’t be bought online yet. Please order on WhatsApp for now.' };
@@ -146,7 +166,7 @@ async function pickItem(input, origin, prices) {
     if (bad) return bad;
     const list = Array.isArray(input.designs) ? input.designs : [];
     if (list.length > 10) return { error: 'That’s more than 10 designs. Please remove some.' };
-    const designs = await loadList(origin, 'PATCHES');
+    const designs = await forSale(origin, 'PATCHES');
     const own = (d) => d.prices && d.prices[input.region === 'eu' ? 'eu' : 'ng'];
     const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) * 10) / 10 || 0));
     const placed = [];
@@ -171,7 +191,7 @@ async function pickItem(input, origin, prices) {
   }
 
   if (input.item === 'stickers') {
-    const packs = await loadList(origin, 'STICKER_PACKS');
+    const packs = await forSale(origin, 'STICKER_PACKS');
     const pack = packs.find((x) => x.id === clean(input.pack, 60));
     if (!pack) return { error: 'That sticker pack wasn’t found. Please pick it again.' };
     const unit = prices.stickerPack;
@@ -186,7 +206,7 @@ async function pickItem(input, origin, prices) {
     const unit = prices.sticker;
     const bad = priced(unit, 'Single stickers');
     if (bad) return bad;
-    const all = await loadList(origin, 'STICKER_LIST');
+    const all = await forSale(origin, 'STICKER_LIST');
     const picks = Array.isArray(input.picks) ? input.picks.slice(0, 40) : [];
     const chosen = [];
     let qty = 0;
@@ -228,7 +248,7 @@ async function pickItem(input, origin, prices) {
   }
 
   if (input.item === 'patch') {
-    const designs = await loadList(origin, 'PATCHES');
+    const designs = await forSale(origin, 'PATCHES');
     const d = designs.find((x) => x.id === clean(input.design, 20));
     if (!d || (d.types || ['print', 'patch']).indexOf('patch') < 0) return { error: 'That patch wasn’t found. Please pick it again.' };
     const own = d.prices && d.prices[input.region === 'eu' ? 'eu' : 'ng'];
@@ -240,7 +260,7 @@ async function pickItem(input, origin, prices) {
   }
 
   if (input.item === 'storykit') {
-    const kits = await loadList(origin, 'STORY_KITS');
+    const kits = await forSale(origin, 'STORY_KITS');
     const kit = kits.find((x) => x.id === clean(input.kit, 60));
     if (!kit) return { error: 'That Story Kit wasn’t found. Please pick it again.' };
     const size = clean(input.size, 6);
@@ -259,7 +279,7 @@ async function pickItem(input, origin, prices) {
   }
 
   if (input.item === 'sketchbook') {
-    const books = await loadList(origin, 'SKETCHBOOKS');
+    const books = await forSale(origin, 'SKETCHBOOKS');
     const sb = books.find((b) => b.id === clean(input.book, 60));
     if (!sb) return { error: 'That sketchbook wasn’t found. Please pick it again.' };
     const unit = prices[sb.priceKey || 'sketchbook'];
@@ -274,7 +294,7 @@ async function pickItem(input, origin, prices) {
       detail: 'sketchbook, ' + qty + (qty === 1 ? ' copy' : ' copies') + (gift ? ', gift note' : '') } };
   }
 
-  const cards = await loadList(origin, 'CARDS');
+  const cards = await forSale(origin, 'CARDS');
   const card = cards.find((c) => c.no === clean(input.card, 6));
   if (!card) return { error: 'That card wasn’t found. Please pick it again.' };
   const forWho = card.for || [];

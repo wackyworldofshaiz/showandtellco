@@ -313,6 +313,7 @@ a{color:#5D1AFA}a:hover{color:#3D0CB0}
 <script src="assets/morphdom.min.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/menu.js"></script>
+<script src="/api/shop.js"></script>
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
 <script src="assets/checkout.js"></script>
@@ -359,6 +360,8 @@ var STYLES = [
   { id: 'logo-black', name: 'Show and Tell tote, black', size: 'Large', priceKey: 'logoTote', zipKey: 'logoToteZip', colours: ['logoblack'], img: 'images/totes/logo-tote-black.webp', area: { x1: 26, x2: 74, y1: 48, y2: 74 } },
   { id: 'logo-blue', name: 'Show and Tell tote, blue', size: 'Large', priceKey: 'logoTote', zipKey: 'logoToteZip', colours: ['logoblue'], img: 'images/totes/logo-tote-blue.webp', area: { x1: 24, x2: 76, y1: 48, y2: 74 } }
 ];
+STYLES = STYLES.filter(function (s) { return !isOffShop(s.id); }); // bags deleted in the portal
+if (!STYLES.length) STYLES = [{ id: 'none', name: '', colours: ['canvas'], img: '', area: { x1: 24, x2: 76, y1: 50, y2: 80 } }]; // the page is about to move to All products
 
 // Positions in PRESETS and SLOTS are written for a generic bag (12-88 across, 36-92 down) and fitted to each tote's area.
 function mapPos(style, x, y) {

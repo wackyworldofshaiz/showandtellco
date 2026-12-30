@@ -358,6 +358,8 @@ body.home { margin: 0; background: #FFFFFF; color: #1F1F1F; font-family: 'Jost',
 .home .h2-kit:hover .btn-cream { background: #E4EE3F; color: #1A0B45; }
 
 .h2-tile { position: relative; overflow: hidden; text-decoration: none; }
+.h2-kit[hidden], .kitfeat[hidden] { display: none !important; }
+@media (min-width: 861px) { .h2-kit[hidden] ~ .h2-tile { grid-row: 1 / 3; } } /* no Story Kits on sale: the two small panels fill the banner */
 .home .h2-tile, .home .h2-tile:hover { color: #1A0B45; }
 .h2-cards { background: #FF8FCF; }
 .h2-tote { background: #E4EE3F; }

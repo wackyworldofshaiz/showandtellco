@@ -196,10 +196,6 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .pt-inv-top input[type=search], .pt-inv-top input[type=text] { width: auto; flex: 1 1 220px; min-height: 46px; padding: 0 13px; border: 1.5px solid #CFC6F2; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1A0B45; box-sizing: border-box; }
 .pt-inv-top .pt-seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .pt-inv-top .pt-seg span { white-space: nowrap; padding: 0 14px; }
-.pt-inv-stats { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 22px; }
-.pt-inv-stats span { padding: 8px 14px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(26, 11, 69, 0.06); font-size: 15px; color: #3B2E6B; }
-.pt-inv-stats b { color: #1A0B45; }
-.pt-inv-stats .is-low b { color: #B4235A; }
 .pt-inv-list { overflow: hidden; border-radius: 14px; background: #FFFFFF; box-shadow: 0 10px 26px rgba(26, 11, 69, 0.06); }
 .inv-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; align-items: center; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid #EEEAF6; }
 .inv-row:first-child { border-top: 0; }
@@ -208,7 +204,6 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .inv-name small { display: block; margin-top: 2px; font-size: 13px; color: #6B6B68; }
 .inv-tag { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #FDE2EC; font-size: 12px; font-weight: 700; color: #B4235A; vertical-align: 2px; }
 .inv-count { font-size: 24px; font-weight: 700; text-align: right; color: #1A0B45; font-variant-numeric: tabular-nums; }
-.inv-count.none { font-size: 15px; font-weight: 500; color: #9B95AE; }
 .inv-row.is-low .inv-count { color: #B4235A; }
 .inv-btns { display: flex; align-items: center; gap: 6px; }
 .inv-btns button { min-width: 40px; height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: #F4F0FF; font: inherit; font-size: 15px; font-weight: 600; color: #3B2E6B; cursor: pointer; }
@@ -221,11 +216,102 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 .inv-edit .pt-go { width: auto; padding: 0 22px; }
 .inv-edit .pt-error { flex-basis: 100%; }
 .inv-stop { margin-left: auto; }
-.inv-more { display: block; width: 100%; padding: 14px; border: 0; border-top: 1px solid #EEEAF6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #5D1AFA; cursor: pointer; }
-.pt-inv-log { padding: 34px 0 100px; }
-.pt-inv-log h2 { margin: 0 0 14px; font-size: 24px; color: #1A0B45; }
+.inv-sec { margin: 0 0 10px !important; font-size: 18px; font-weight: 700; color: #1A0B45; }
+.pt-inv-list + .inv-sec { margin-top: 28px !important; }
+.inv-intro { margin: 0 0 16px !important; max-width: 62ch; font-size: 16px; line-height: 1.5; color: #4A3F6B; }
+.inv-group { border-top: 1px solid #EEEAF6; }
+.inv-group:first-child { border-top: 0; }
+.inv-group > button { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 4px 16px; width: 100%; min-height: 68px; padding: 12px 18px; border: 0; background: none; font: inherit; text-align: left; color: #1A0B45; cursor: pointer; }
+.inv-group > button:hover { background: #FAF8FF; }
+.inv-group > button:focus-visible { outline: 3px solid #5D1AFA; outline-offset: -3px; }
+.inv-group > button b { display: block; font-size: 18px; font-weight: 600; }
+.inv-group > button small { display: block; margin-top: 2px; font-size: 14px; color: #6B6B68; }
+.inv-group > button .low { color: #B4235A; font-weight: 700; }
+.inv-group > button .tot { font-size: 15px; font-weight: 600; text-align: right; }
+.inv-group > button svg { width: 18px; height: 18px; transition: transform .15s ease; }
+.inv-group > button[aria-expanded=true] svg { transform: rotate(180deg); }
+.inv-inside { padding: 0 6px 12px; }
+.inv-inside h3 { margin: 18px 16px 6px; font-size: 16px; color: #1A0B45; }
+.inv-inside h3 small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: #6B6B68; }
+.inv-uncounted { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 7px 16px; font-size: 16px; color: #1A0B45; }
+.inv-uncounted small { display: block; font-size: 13px; color: #6B6B68; }
+.inv-uncounted > span[data-err]:empty { display: none; }
+.inv-uncounted > span[data-err] { grid-column: 1 / -1; font-size: 14px; color: #C2306F; }
+.inv-quick { display: flex; align-items: center; gap: 8px; }
+.pt .inv-quick input { width: 82px; min-height: 42px; text-align: center; }
+.inv-quick button, .inv-show { min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: #F4F0FF; font: inherit; font-size: 15px; font-weight: 600; color: #3B2E6B; cursor: pointer; }
+.inv-quick button:hover, .inv-show:hover { background: #E9E2FF; }
+.inv-show { margin: 14px 16px 4px; color: #5D1AFA; }
+.inv-prices { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 16px 10px; padding: 10px 14px; border-radius: 12px; background: #F4F0FF; font-size: 16px; color: #1A0B45; }
+.inv-pform { max-width: 640px; box-sizing: border-box; margin: 0 10px 14px; padding: 16px; border-radius: 14px; background: #F4F0FF; }
+.inv-prow { display: grid; grid-template-columns: minmax(0, 1fr) 130px 110px; align-items: center; gap: 6px 12px; padding: 7px 0; font-size: 16px; color: #1A0B45; }
+.inv-prow small { display: block; font-size: 13px; color: #6B6B68; }
+.inv-prow.head { padding: 0; font-size: 14px; font-weight: 700; }
+.inv-pform .vn-hint { margin: 10px 0 !important; }
+.inv-pform .pt-confirm-btns .pt-go { width: auto; padding: 0 26px; }
+.inv-del { display: grid; place-items: center; width: 40px; height: 40px; padding: 0 !important; border: 0; border-radius: 50% !important; background: none !important; color: #6B6B68 !important; cursor: pointer; }
+.inv-del:hover { background: #FDE2EC !important; color: #B4235A !important; }
+.inv-del svg { width: 19px; height: 19px; }
+.inv-back { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #EEEAF6; font-size: 16px; color: #1A0B45; }
+#inv-removed { margin-bottom: 0; } #inv-removed + .inv-log { margin-top: 14px; }
+.inv-log { margin: 34px 0 100px; }
+.inv-log summary { width: fit-content; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1A0B45; cursor: pointer; }
+.inv-log summary:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
+.inv-log .pt-field { max-width: 380px; margin: 14px 0 18px; }
+@media (prefers-reduced-motion: reduce) { .inv-group > button svg { transition: none; } }
+@media (max-width: 520px) { .inv-prices { margin: 0 8px 10px; } .inv-pform { margin: 0 4px 14px; padding: 14px 12px; } .inv-prow { grid-template-columns: 1fr 1fr; } .inv-prow > :first-child { grid-column: 1 / -1; } .inv-prow.head { display: none; } .inv-quick { gap: 4px; } .inv-group > button { padding: 12px 14px; gap: 4px 10px; } .inv-uncounted, .inv-inside .inv-row { padding-left: 8px; padding-right: 8px; } .inv-inside h3, .inv-show { margin-left: 8px; } .pt .inv-quick input { width: 66px; } .inv-quick button { padding: 0 13px; } }
 .pt-table .up { color: #14532D; font-weight: 700; }
 .pt-table .down { color: #B4235A; font-weight: 700; }
+
+/* Vendors */
+#pt-tool-vendors { padding-bottom: 100px; }
+.vn-sums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 22px; }
+.vn-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 18px; padding: 15px 18px; border-top: 1px solid #EEEAF6; color: #1A0B45; text-decoration: none; }
+.vn-row:first-child { border-top: 0; }
+.vn-row:hover { background: #FAF8FF; }
+.vn-row:focus-visible { outline: 3px solid #5D1AFA; outline-offset: -3px; }
+.vn-row b { font-size: 17px; font-weight: 600; }
+.vn-row small { display: block; margin-top: 2px; font-size: 14px; color: #6B6B68; }
+.vn-tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #F4F0FF; font-size: 12px; font-weight: 700; color: #3B2E6B; vertical-align: 2px; }
+.vn-tag.is-stockist { background: #E4EE3F; color: #1A0B45; }
+.vn-bal { font-size: 15px; font-weight: 600; text-align: right; }
+.vn-bal.is-owe { color: #B4235A; }
+.vn-bal.is-due { color: #14532D; }
+.vn-bal.is-clear { font-weight: 500; color: #6B6B68; }
+.vn-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; padding: 24px 0 20px; }
+.vn-head h2 { margin: 0; font-size: 30px; line-height: 1.15; color: #1A0B45; overflow-wrap: anywhere; }
+.vn-head p { margin-top: 6px !important; font-size: 16px; color: #4A3F6B; }
+.vn-head a { color: #5D1AFA; font-weight: 600; }
+.vn-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.vn-cols .pt-card h3, .vn-wide h3 { margin: 0; font-size: 20px; color: #1A0B45; }
+.vn-cols .pt-card, .vn-wide { min-width: 0; }
+.vn-wide { margin-top: 22px; }
+.vn-big { margin: 8px 0 16px !important; font-size: 26px; font-weight: 700; color: #1A0B45; }
+.vn-big small { display: block; font-size: 14px; font-weight: 400; color: #6B6B68; }
+.pt .vn-notes textarea { min-height: 220px; margin: 14px 0 10px; }
+.vn-notes-foot, .vn-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.vn-notes-foot small { font-size: 14px; color: #6B6B68; }
+.vn-form { margin: 14px 0 6px; padding: 16px; border-radius: 14px; background: #F4F0FF; }
+.vn-form .pt-confirm-btns .pt-go { width: auto; padding: 0 26px; }
+.vn-hint { font-size: 14px; line-height: 1.45; color: #4A3F6B; }
+.vn-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; padding: 12px 0; border-top: 1px solid #EEEAF6; font-size: 15px; color: #1A0B45; }
+.vn-line small { display: block; font-size: 13px; color: #6B6B68; }
+.vn-line .amt { font-weight: 700; text-align: right; white-space: nowrap; }
+.vn-line .amt small { font-weight: 400; }
+.vn-line .btns { display: flex; gap: 8px; }
+.vn-full { grid-column: 1 / -1; }
+.vn-lines { margin-top: 14px; }
+.vn-empty { margin-top: 14px !important; font-size: 15px; color: #6B6B68; }
+.vn-cmp { padding: 16px 18px; border-top: 1px solid #EEEAF6; }
+.vn-cmp:first-child { border-top: 0; }
+.vn-cmp h3 { margin: 0 0 4px; font-size: 17px; color: #1A0B45; }
+.vn-cmp h3 small { font-size: 14px; font-weight: 400; color: #6B6B68; }
+.vn-cmp .vn-line { padding: 8px 0; border: 0; grid-template-columns: minmax(0, 1fr) auto; }
+.vn-cmp a { color: #5D1AFA; font-weight: 600; }
+.vn-best { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #EAF7EE; font-size: 12px; font-weight: 700; color: #14532D; }
+.vn-end { margin-top: 30px !important; }
+@media (max-width: 900px) { .vn-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .vn-line { grid-template-columns: minmax(0, 1fr) auto; } .vn-line .btns { grid-column: 1 / -1; } .vn-row { grid-template-columns: minmax(0, 1fr); } .vn-row .vn-bal { text-align: left; } .vn-sums b { font-size: 20px; } }
 
 @media (max-width: 900px) {
   .pt-wrap { padding: 0 16px; }
@@ -256,7 +342,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   <section class="st-hero" aria-labelledby="pt-title">
     <div class="st-hero-inner">
       <h1 id="pt-title"><span>Staff</span>Portal</h1>
-      <p>For the Show and Tell team. Send receipts, keep track of stock, and more tools on the way.</p>
+      <p>For the Show and Tell team. Send receipts, and keep track of orders, stock and vendors.</p>
     </div>
   </section>
 
@@ -414,25 +500,63 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     </div>
 
     <div id="pt-tool-inventory" hidden>
-      <div class="pt-inv-stats" id="inv-stats" aria-live="polite"></div>
       <div class="pt-inv-top">
         <label for="inv-q" style="position:absolute;left:-9999px">Find a product</label>
         <input id="inv-q" type="search" placeholder="Find a product" autocomplete="off">
-        <div class="pt-seg" role="radiogroup" aria-label="Show">
-          <label><input type="radio" name="inv-show" value="all" checked><span>All</span></label>
-          <label><input type="radio" name="inv-show" value="low"><span>Low</span></label>
-          <label><input type="radio" name="inv-show" value="counted"><span>Counted</span></label>
-          <label><input type="radio" name="inv-show" value="none"><span>Not counted</span></label>
-        </div>
-        <label for="inv-who" style="position:absolute;left:-9999px">Your name</label>
-        <input id="inv-who" type="text" maxlength="60" placeholder="Your name (for the history)" autocomplete="off">
       </div>
       <p class="pt-error" id="inv-error" role="alert"></p>
-      <div class="pt-inv-list" id="inv-list"></div>
-      <section class="pt-inv-log" aria-labelledby="inv-log-h">
-        <h2 id="inv-log-h" class="wide">Stock history</h2>
+      <div id="inv-list"></div>
+      <details class="inv-log" id="inv-removed" hidden>
+        <summary></summary>
+        <div></div>
+      </details>
+      <details class="inv-log">
+        <summary>Stock history</summary>
+        <div class="pt-field"><label for="inv-who">Your name <span class="opt">(shown next to changes you make)</span></label><input id="inv-who" type="text" maxlength="60" autocomplete="off"></div>
         <div id="inv-log"></div>
-      </section>
+      </details>
+    </div>
+
+    <div id="pt-tool-vendors" hidden>
+      <p class="pt-error" id="vn-error" role="alert" style="padding-top:18px"></p>
+      <!-- The list -->
+      <div id="vn-home">
+        <div class="vn-sums" id="vn-sums" aria-live="polite"></div>
+        <div class="pt-inv-top">
+          <button type="button" class="pt-ord-add" id="vn-add">+ Add a vendor</button>
+          <label for="vn-q" style="position:absolute;left:-9999px">Find a vendor or an item</label>
+          <input id="vn-q" type="search" placeholder="Find a vendor or an item" autocomplete="off">
+          <div class="pt-seg" role="radiogroup" aria-label="Show">
+            <label><input type="radio" name="vn-show" value="all" checked><span>All</span></label>
+            <label><input type="radio" name="vn-show" value="supplier"><span>Suppliers</span></label>
+            <label><input type="radio" name="vn-show" value="stockist"><span>Stockists</span></label>
+            <label><input type="radio" name="vn-show" value="prices"><span>Compare prices</span></label>
+          </div>
+        </div>
+      </div>
+      <!-- Adding a vendor, or changing one's details -->
+      <form class="pt-oform" id="vn-form" hidden novalidate>
+        <h3 id="vn-form-title">Add a vendor</h3>
+        <p>Only people with the staff code can see this.</p>
+        <div class="pt-add-grid">
+          <div class="pt-field vn-full"><span class="pt-legend">What are they?</span>
+            <div class="pt-seg" role="radiogroup" aria-label="What are they?">
+              <label><input type="radio" name="kind" value="supplier" checked><span>We buy from them</span></label>
+              <label><input type="radio" name="kind" value="stockist"><span>They sell for us</span></label>
+            </div></div>
+          <div class="pt-field"><label for="vn-name">Vendor name</label><input id="vn-name" name="name" type="text" maxlength="80" autocomplete="off"></div>
+          <div class="pt-field"><label for="vn-what">What they do <span class="opt">(optional)</span></label><input id="vn-what" name="what" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Prints cards and stickers"></div>
+          <div class="pt-field"><label for="vn-contact">Who to ask for <span class="opt">(optional)</span></label><input id="vn-contact" name="contact" type="text" maxlength="80" autocomplete="off"></div>
+          <div class="pt-field"><label for="vn-phone">WhatsApp or phone <span class="opt">(optional)</span></label><input id="vn-phone" name="phone" type="tel" maxlength="30" autocomplete="off"></div>
+          <div class="pt-field"><label for="vn-email">Email <span class="opt">(optional)</span></label><input id="vn-email" name="email" type="email" maxlength="200" autocomplete="off"></div>
+          <div class="pt-field"><label for="vn-address">Address <span class="opt">(optional)</span></label><input id="vn-address" name="address" type="text" maxlength="200" autocomplete="off"></div>
+        </div>
+        <p class="pt-error" data-error role="alert"></p>
+        <div class="pt-confirm-btns"><button class="btn pt-go" type="submit">Save vendor</button><button class="pt-cancel" type="button" id="vn-cancel">Cancel</button></div>
+      </form>
+      <div class="pt-inv-list" id="vn-list"></div>
+      <!-- One vendor -->
+      <div id="vn-one" hidden></div>
     </div>
   </div>
 </main>
@@ -462,7 +586,9 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     { id: 'receipts', name: 'Receipts', blurb: 'Make a receipt and email it to a customer.', onOpen: function () { loadList(); },
       icon: '<path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>' },
     { id: 'inventory', name: 'Inventory', blurb: 'See what’s in stock, count it and spot what’s running low.', onOpen: function () { loadStock(); },
-      icon: '<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/>' }
+      icon: '<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/>' },
+    { id: 'vendors', name: 'Vendors', blurb: 'Notes, prices and money owed, for the people you buy from and the shops that sell for you.', onOpen: function () { vnOpen(); },
+      icon: '<path d="M4 9.5 5.5 4h13L20 9.5M5.5 12v8h13v-8M10 20v-5h4v5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0z"/>' }
   ];
   var svg = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   $('pt-home').innerHTML = TOOLS.map(function (t) {
@@ -470,7 +596,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   }).join('') + '<div class="pt-tool is-soon"><span class="pt-tool-icon">' + svg('<path d="M12 6v12M6 12h12"/>') + '</span><b class="wide">More tools</b><small>New tools for the team will show up here.</small></div>';
 
   function route() {
-    var id = location.hash.slice(1), tool = null;
+    var id = location.hash.slice(1).split('/')[0], tool = null; // a tool can have pages of its own, like #vendors/<id>
     TOOLS.forEach(function (t) { if (t.id === id) tool = t; });
     $('pt-home').hidden = !!tool;
     TOOLS.forEach(function (t) { var el = $('pt-tool-' + t.id); if (el) el.hidden = t !== tool; });
@@ -483,7 +609,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   window.addEventListener('hashchange', function () { if (code()) route(); });
 
   // ---------- Sign in ----------
-  function show(signedIn) { $('pt-signin').hidden = signedIn; $('pt-app').hidden = !signedIn; if (signedIn) route(); }
+  function show(signedIn) { $('pt-signin').hidden = signedIn; $('pt-app').hidden = !signedIn; if (signedIn) { loadShop(); route(); } }
   $('pt-login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var c = $('pt-code').value.trim(), err = $('pt-login-error'), btn = e.target.querySelector('button');
@@ -495,27 +621,39 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       err.textContent = d.message || 'That didn’t work. Please try again.';
     }).catch(function () { btn.disabled = false; err.textContent = 'Couldn’t reach the portal. Check your connection and try again.'; });
   });
-  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); show(false); });
+  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; show(false); });
   function signedOut(d) { if (d && d._status === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} show(false); $('pt-login-error').textContent = 'Please sign in again.'; return true; } return false; }
 
   // ---------- Products to pick from (typing suggests them and fills in the price) ----------
-  var PRODUCTS = {};
-  (function () {
-    var keep = currentRegion, list = {};
+  // This page doesn't load /api/shop.js like the shop pages do: it asks the portal for the prices and removed
+  // products itself (loadShop), so it's always up to date and can list what was removed.
+  var PRODUCTS = {}, PRODUCT_IDS = {}, SHOP_SET = null, BASE_PRICES = JSON.parse(JSON.stringify(PRICES));
+  function buildProducts() {
+    var keep = currentRegion, list = {}, ids = {}, off = {};
+    ((SHOP_SET && SHOP_SET.removed) || []).forEach(function (x) { off[x.id] = true; });
+    PRICES = applyShopPrices(JSON.parse(JSON.stringify(BASE_PRICES)), SHOP_SET && SHOP_SET.over);
     ['ng', 'eu'].forEach(function (rg) {
       currentRegion = rg;
       var items = catalogItems(COLLECTIONS['all-products'].items.filter(function (x) { return x !== 'all-designs'; }));
       PATCHES.forEach(function (d) { typesOf(d).forEach(function (t) { var it = catalogItem(d.id + ':' + t); if (it) items.push(it); }); });
       (typeof INVITATIONS !== 'undefined' ? INVITATIONS : []).forEach(function (v) { var it = catalogItem('invite-' + v.id); if (it) items.push(it); });
-      items.push({ kind: 'Sticker pack', name: 'Sticker pack', price: priceFor('stickerPack') });
+      STICKER_PACKS.forEach(function (x) { var it = catalogItem('stickers-' + x.id); it.name = it.name.replace(/ sticker pack$/i, ''); items.push(it); });
+      items.push({ kind: 'Sticker pack', name: 'Sticker pack', price: priceFor('stickerPack') }); // any pack, for receipts
       items.forEach(function (it) {
+        if (off[it.id]) return;
         var label = it.kind && it.kind !== it.name ? it.kind.split(' · ')[0].replace(/, build your own$/, '') + ': ' + it.name : it.name;
         (list[label] = list[label] || {})[rg] = it.price;
+        if (it.id) ids[label] = it.id;
       });
     });
-    currentRegion = keep; PRODUCTS = list;
+    currentRegion = keep; PRODUCTS = list; PRODUCT_IDS = ids;
     $('pt-products').innerHTML = Object.keys(list).sort().map(function (k) { return '<option value="' + esc(k) + '">'; }).join('');
-  })();
+  }
+  buildProducts();
+  function takeShop(d) { SHOP_SET = d; buildProducts(); }
+  function loadShop() {
+    return api('/api/portal/shop').then(function (d) { if (d.ok) takeShop(d); return d; }).catch(function () { return {}; });
+  }
 
   // ---------- The form ----------
   function cur() { return document.querySelector('input[name=currency]:checked').value; }
@@ -528,10 +666,8 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     row.className = 'pt-row';
     row.innerHTML = '<input type="text" list="pt-products" maxlength="120" placeholder="Start typing a product" aria-label="Product" data-k="product">'
       + '<input type="number" min="1" step="1" inputmode="numeric" aria-label="Quantity" title="Quantity" data-k="qty" value="1">'
-      + '<input type="number" min="0" step="any" inputmode="decimal" aria-label="Price each" title="Sold for, each" data-k="price" placeholder="Sold for">'
-      + '<input type="number" min="0" step="any" inputmode="decimal" aria-label="Cost each in naira (optional)" title="Cost each (optional)" data-k="cost" placeholder="Cost">'
+      + '<input type="number" min="0" step="any" inputmode="decimal" aria-label="Price each" title="Price each" data-k="price" placeholder="Price each">'
       + '<button class="pt-x" type="button" aria-label="Remove this product">×</button><span class="line"></span>';
-    if (cost != null) row.querySelector('[data-k=cost]').value = cost;
     if (product) row.querySelector('[data-k=product]').value = product;
     if (qty) row.querySelector('[data-k=qty]').value = qty;
     if (price != null) row.querySelector('[data-k=price]').value = price;
@@ -993,16 +1129,21 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
 
   // ---------- Inventory ----------
   // Products are named like on receipts, so receipts take them off the count. A product is
-  // "counted" once someone sets its stock; the rest show as "Not counted".
-  var STOCK = { items: {}, log: [] }, invOpen = null, invShown = 60, invQueue = Promise.resolve();
+  // "counted" once someone types how many there are; the rest wait inside their group.
+  var STOCK = { items: {}, log: [] }, invQueue = Promise.resolve();
+  var invOpen = null, invGroup = null, invMore = {}, invBusy = {}, invPricing = null; // the row being edited, the group that's open, groups showing what isn't counted, products being saved, the group whose prices are being changed
+  var INV_GROUPS = [['Cards', /^Card:/], ['Totes', /tote:/i], ['Patches', /^Patch:/], ['Prints', /^Print:/], ['Notebooks and sketchbooks', /^(Notebook|Sketchbook)/], ['Puzzles and Story Kits', /^(Puzzle|Story kit)/i], ['Stickers, pins and earrings', /^(Sticker|Enamel pin|Earrings)/], ['Everything else', /./]];
+  function invGroupOf(k) { for (var i = 0; i < INV_GROUPS.length; i++) if (INV_GROUPS[i][1].test(k)) return INV_GROUPS[i][0]; }
   try { $('inv-who').value = localStorage.getItem('stc-portal-name') || ''; } catch (e) {}
   $('inv-who').addEventListener('change', function () { try { localStorage.setItem('stc-portal-name', this.value.trim()); } catch (e) {} });
   function isLow(it) { return it && (it.count <= 0 || (it.low != null && it.count <= it.low)); }
   function shortDate(iso) { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
   function loadStock() {
     $('inv-error').textContent = '';
-    api('/api/portal/inventory').then(function (res) {
+    Promise.all([api('/api/portal/inventory'), loadShop()]).then(function (both) {
+      var res = both[0];
       if (signedOut(res)) return;
+      if (!both[1].ok) $('inv-error').textContent = 'Couldn’t load the shop prices, so prices and deleting are off for now. Refresh the page to try again.';
       if (!res.items) { $('inv-error').textContent = res.message || 'Couldn’t load the stock just now.'; return; }
       STOCK = res; drawStock();
     }).catch(function () { $('inv-error').textContent = 'Couldn’t load the stock just now. Check your connection.'; });
@@ -1018,44 +1159,91 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       }).catch(function () { if (done) done('Couldn’t reach the portal. Check your connection and try again.'); });
     });
   }
-  function drawStock() {
-    var items = STOCK.items, names = {};
-    Object.keys(PRODUCTS).forEach(function (k) { names[k] = 1; });
-    Object.keys(items).forEach(function (k) { names[k] = 1; });
-    var all = Object.keys(names), counted = all.filter(function (k) { return items[k]; }), low = counted.filter(function (k) { return isLow(items[k]); });
-    $('inv-stats').innerHTML = '<span class="' + (low.length ? 'is-low' : '') + '"><b>' + low.length + '</b> running low</span>'
-      + '<span><b>' + counted.length + '</b> counted</span><span><b>' + (all.length - counted.length) + '</b> not counted yet</span>';
-    var show = document.querySelector('input[name=inv-show]:checked').value, q = $('inv-q').value.trim().toLowerCase();
-    var list = all.filter(function (k) {
-      var it = items[k];
-      if (show === 'low' && !isLow(it)) return false;
-      if (show === 'counted' && !it) return false;
-      if (show === 'none' && it) return false;
-      return !q || k.toLowerCase().indexOf(q) >= 0;
-    }).sort(function (a, b) {
-      var ra = isLow(items[a]) ? 0 : items[a] ? 1 : 2, rb = isLow(items[b]) ? 0 : items[b] ? 1 : 2;
-      return ra - rb || a.localeCompare(b);
-    });
-    if (invOpen && list.indexOf(invOpen) < 0) invOpen = null;
-    var box = $('inv-list');
-    if (!list.length) { box.innerHTML = '<p class="pt-empty">' + (show === 'low' ? 'Nothing is running low.' : 'No products match.') + '</p>'; }
-    else box.innerHTML = list.slice(0, invShown).map(function (k) {
-      var it = items[k], lowNow = isLow(it);
-      var sub = it ? (it.low != null ? 'Low at ' + it.low + ' · ' : '') + 'Updated ' + shortDate(it.updatedAt) : 'Not counted yet';
-      var row = '<div class="inv-row' + (lowNow ? ' is-low' : '') + '" data-p="' + esc(k) + '">'
-        + '<div class="inv-name"><b>' + esc(k) + (lowNow ? '<span class="inv-tag">' + (it.count <= 0 ? 'Out' : 'Low') + '</span>' : '') + '</b><small>' + sub + '</small></div>'
-        + '<div class="inv-count' + (it ? '' : ' none') + '" aria-label="In stock">' + (it ? it.count : '–') + '</div>'
-        + '<div class="inv-btns">' + (it ? '<button type="button" class="pm" data-adj="-1" aria-label="Take one away from ' + esc(k) + '">−</button><button type="button" class="pm" data-adj="1" aria-label="Add one to ' + esc(k) + '">+</button>' : '')
-        + '<button type="button" data-edit>' + (it ? 'Edit' : 'Count it') + '</button></div>';
-      if (invOpen === k) row += '<form class="inv-edit" novalidate>'
-        + '<div class="pt-field"><label>In stock</label><input type="number" step="1" inputmode="numeric" data-f="count" value="' + (it ? it.count : '') + '"></div>'
-        + '<div class="pt-field"><label>Low at <span class="opt">(optional)</span></label><input type="number" min="0" step="1" inputmode="numeric" data-f="low" value="' + (it && it.low != null ? it.low : '') + '"></div>'
-        + '<div class="pt-field wide-f"><label>Why <span class="opt">(optional)</span></label><input type="text" maxlength="120" data-f="reason" placeholder="' + (it ? 'Counted, new delivery, damaged…' : 'First count') + '"></div>'
+  // The product's name without its kind ("Card: "), and the kind on its own.
+  function invName(k) { var i = k.indexOf(': '); return i < 0 ? { name: k, kind: '' } : { name: k.slice(i + 2), kind: k.slice(0, i) }; }
+  function invMoney(n, r) { return n == null ? 'no price' : (r === 'eu' ? '€' : '₦') + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 }); }
+  function invDel(k) {
+    return SHOP_SET ? '<button type="button" class="inv-del" data-del aria-label="Delete ' + esc(k) + '" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button>' : '';
+  }
+  // The price line at the top of an open group, or the form to change its prices.
+  function invPrices(g) {
+    var keys = SHOP_SET && SHOP_SET.groups[g]; if (!keys) return '';
+    if (invPricing !== g) {
+      var one = SHOP_SET.prices[keys[0][0]], main = keys.length === 1 || g === 'Cards';
+      return '<div class="inv-prices"><span>' + (main ? '<b>' + esc(invMoney(one.ng, 'ng')) + '</b> each in Nigeria, <b>' + esc(invMoney(one.eu, 'eu')) + '</b> in Europe' : 'Prices for ' + esc(g.toLowerCase().replace('story kits', 'Story Kits'))) + '</span><button type="button" class="pt-ord-edit" data-prices="' + esc(g) + '">' + (main ? 'Change price' : 'See and change prices') + '</button></div>';
+    }
+    return '<form class="inv-pform" novalidate><div class="inv-prow head" aria-hidden="true"><span></span><span>Nigeria (₦)</span><span>Europe (€)</span></div>'
+      + keys.map(function (x) {
+        var k = x[0], was = SALE.was.ng[k], onSale = was != null && SHOP_SET.prices[k].ng != null && was > SHOP_SET.prices[k].ng;
+        var box = function (r) { var v = SHOP_SET.prices[k][r]; return '<input type="text" inputmode="decimal" autocomplete="off" data-pk="' + r + '|' + k + '" data-was="' + (v == null ? '' : v) + '" value="' + (v == null ? '' : v) + '" placeholder="' + (r === 'ng' ? '₦' : '€') + '" aria-label="' + esc(x[1]) + (r === 'ng' ? ', in naira' : ', in euros') + '">'; };
+        return '<div class="inv-prow"><span>' + esc(x[1]) + (onSale ? '<small>On sale. The old price, ' + invMoney(was, 'ng') + ', shows crossed out</small>' : '') + '</span>' + box('ng') + box('eu') + '</div>';
+      }).join('')
+      + '<p class="vn-hint">Customers see the new price within about a minute. ' + (g === 'Cards' ? 'Leave a box empty if there’s no price.' : 'An empty box shows “Price coming soon”, and can’t be bought online.') + '</p>'
+      + '<p class="pt-error" data-error role="alert"></p><div class="pt-confirm-btns"><button class="btn pt-go" type="submit">Save to the shop</button><button class="pt-cancel" type="button" data-prices-cancel>Cancel</button></div></form>';
+  }
+  function invRow(k, where, showKind, showPrice) {
+    var it = STOCK.items[k], n = invName(k), lowNow = isLow(it), kind = showKind && n.kind && n.kind !== n.name ? esc(n.kind) : '';
+    if (showPrice && PRODUCTS[k]) kind = [kind, PRODUCTS[k].ng == null ? '' : invMoney(PRODUCTS[k].ng, 'ng')].filter(Boolean).join(', ');
+    if (!it) return '<div class="inv-uncounted" data-p="' + esc(k) + '"><span>' + esc(n.name) + (kind ? '<small>' + kind + '</small>' : '') + '</span>'
+      + '<form class="inv-quick" novalidate><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many in stock: ' + esc(k) + '"><button type="submit"' + (invBusy[k] ? ' disabled' : '') + '>Save</button>' + invDel(k) + '</form><span data-err role="alert"></span></div>';
+    var sub = [kind, it.low != null ? 'Low at ' + it.low : ''].filter(Boolean).join(', '), open = invOpen === where + '|' + k;
+    return '<div class="inv-row' + (lowNow ? ' is-low' : '') + '" data-p="' + esc(k) + '" data-w="' + esc(where) + '">'
+      + '<div class="inv-name"><b>' + esc(n.name) + (lowNow ? '<span class="inv-tag">' + (it.count <= 0 ? 'Out' : 'Low') + '</span>' : '') + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'
+      + '<div class="inv-count" aria-label="In stock">' + it.count + '</div>'
+      + '<div class="inv-btns"><button type="button" class="pm" data-adj="-1" aria-label="Take one away from ' + esc(k) + '">−</button><button type="button" class="pm" data-adj="1" aria-label="Add one to ' + esc(k) + '">+</button><button type="button" data-edit aria-expanded="' + open + '">Edit</button>' + invDel(k) + '</div>'
+      + (open ? '<form class="inv-edit" novalidate>'
+        + '<div class="pt-field"><label>In stock</label><input type="number" step="1" inputmode="numeric" data-f="count" value="' + it.count + '"></div>'
+        + '<div class="pt-field"><label>Warn me at <span class="opt">(optional)</span></label><input type="number" min="0" step="1" inputmode="numeric" data-f="low" value="' + (it.low != null ? it.low : '') + '"></div>'
+        + '<div class="pt-field wide-f"><label>Why <span class="opt">(optional)</span></label><input type="text" maxlength="120" data-f="reason" placeholder="New delivery, damaged…"></div>'
         + '<button class="btn pt-go" type="submit">Save</button><button class="pt-cancel" type="button" data-cancel>Cancel</button>'
-        + (it ? '<button class="pt-cancel inv-stop" type="button" data-stop>Stop counting this</button>' : '')
-        + '<p class="pt-error" data-f="error" role="alert"></p></form>';
-      return row + '</div>';
-    }).join('') + (list.length > invShown ? '<button type="button" class="inv-more" id="inv-more">Show ' + Math.min(60, list.length - invShown) + ' more of ' + (list.length - invShown) + '</button>' : '');
+        + '<button class="pt-cancel inv-stop" type="button" data-stop>Stop counting this</button>'
+        + '<p class="pt-error" data-f="error" role="alert"></p></form>' : '') + '</div>';
+  }
+  function drawStock() {
+    var items = STOCK.items, names = {}, box = $('inv-list');
+    // Digital invitations have no stock to count.
+    Object.keys(PRODUCTS).forEach(function (k) { if (!/^Digital/.test(k) && k !== 'Sticker pack') names[k] = 1; });
+    Object.keys(items).forEach(function (k) { names[k] = 1; });
+    var removed = (SHOP_SET && SHOP_SET.removed) || [];
+    removed.forEach(function (x) { delete names[x.label]; });
+    var all = Object.keys(names).sort(function (a, b) { return a.localeCompare(b); }), low = all.filter(function (k) { return isLow(items[k]) || (items[k] && invOpen === 'low|' + k); });
+    // Keep numbers typed but not saved, and the place on the page, while a save redraws the list.
+    var typed = {}, at = document.activeElement && document.activeElement.closest('.inv-quick') ? document.activeElement.closest('[data-p]') : null;
+    var focus = at && at.getAttribute('data-p'), top = at && at.getBoundingClientRect().top;
+    box.querySelectorAll('.inv-quick input').forEach(function (el) { if (el.value) typed[el.closest('[data-p]').getAttribute('data-p')] = el.value; });
+    var typedPrices = {};
+    box.querySelectorAll('[data-pk]').forEach(function (el) { typedPrices[el.getAttribute('data-pk')] = el.value; });
+    var q = $('inv-q').value.trim().toLowerCase(), counted = function (k) { return items[k]; }, waiting = function (k) { return !items[k]; };
+    if (q) {
+      var found = all.filter(function (k) { return k.toLowerCase().indexOf(q) >= 0; });
+      box.innerHTML = found.length ? '<div class="pt-inv-list">' + found.filter(counted).concat(found.filter(waiting)).map(function (k) { return invRow(k, 'find', true); }).join('') + '</div>' : '<p class="pt-empty">No products match.</p>';
+    } else {
+      box.innerHTML = (low.length ? '<h2 class="inv-sec">Running low</h2><div class="pt-inv-list">' + low.map(function (k) { return invRow(k, 'low', true); }).join('') + '</div><h2 class="inv-sec">All stock</h2>' : '')
+        + (all.some(counted) ? '' : '<p class="inv-intro">Open a group and type how many you have. You only need to count what you keep in stock, so skip the rest.</p>')
+        + '<div class="pt-inv-list">' + INV_GROUPS.map(function (g) {
+          var list = all.filter(function (k) { return invGroupOf(k) === g[0]; }), yes = list.filter(counted), no = list.filter(waiting), open = invGroup === g[0];
+          if (!list.length) return '';
+          var lowN = yes.filter(function (k) { return isLow(items[k]); }).length, total = yes.reduce(function (t, k) { return t + Math.max(0, items[k].count); }, 0);
+          var kinds = {}; list.forEach(function (k) { kinds[invName(k).kind] = 1; });
+          var row = function (k) { return invRow(k, 'group', Object.keys(kinds).length > 1, SHOP_SET && SHOP_SET.groups[g[0]] && SHOP_SET.groups[g[0]].length > 1 && g[0] !== 'Cards'); }, showNo = invMore[g[0]] || !yes.length;
+          return '<section class="inv-group"><button type="button" data-group="' + esc(g[0]) + '" aria-expanded="' + open + '"><span><b>' + esc(g[0]) + '</b><small>' + (yes.length ? yes.length + ' counted' + (lowN ? ', <span class="low">' + lowN + ' low</span>' : '') : 'Not counted yet') + '</small></span>'
+            + '<span class="tot">' + (yes.length ? total.toLocaleString('en-GB') + ' in stock' : '') + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+            + (open ? '<div class="inv-inside">' + invPrices(g[0]) + yes.map(row).join('')
+              + (no.length && showNo ? (yes.length ? '<h3>Not counted yet<small>Type how many you have. Skip anything you don’t stock.</small></h3>' : '') + no.map(row).join('') : no.length ? '<button type="button" class="inv-show" data-more="' + esc(g[0]) + '">Count more (' + no.length + ' not counted yet)</button>' : '') + '</div>' : '')
+            + '</section>';
+        }).join('') + '</div>';
+    }
+    box.querySelectorAll('[data-pk]').forEach(function (el) { var v = typedPrices[el.getAttribute('data-pk')]; if (v != null) el.value = v; });
+    var gone = $('inv-removed'); gone.hidden = !removed.length;
+    gone.firstElementChild.textContent = 'Deleted products (' + removed.length + ')';
+    gone.lastElementChild.innerHTML = '<p class="inv-intro" style="margin-top:10px !important">These are off the shop. Put one back and it returns with its old count.</p>' + removed.map(function (x) {
+      return '<div class="inv-back"><span>' + esc(x.label) + '</span><button type="button" class="pt-ord-edit" data-restore="' + esc(x.id) + '" aria-label="Put back ' + esc(x.label) + '">Put back</button></div>';
+    }).join('');
+    box.querySelectorAll('.inv-uncounted').forEach(function (r) {
+      var k = r.getAttribute('data-p'), el = r.querySelector('input');
+      if (typed[k]) el.value = typed[k];
+      if (k === focus) { el.focus({ preventScroll: true }); window.scrollBy({ top: r.getBoundingClientRect().top - top, behavior: 'instant' }); }
+    });
     var log = STOCK.log || [];
     $('inv-log').innerHTML = !log.length ? '<p class="pt-empty">No changes yet. When stock is counted, added, taken away or sold on a receipt, it shows here.</p>'
       : '<table class="pt-table"><thead><tr><th>When</th><th>Product</th><th>Change</th><th>Now</th><th>Why</th></tr></thead><tbody>'
@@ -1065,18 +1253,27 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
             + '<td>' + (e.count == null ? '–' : e.count) + '</td><td>' + esc(e.reason) + (e.staff ? '<br><small style="color:#6B6B68">' + esc(e.staff) + '</small>' : '') + '</td></tr>';
         }).join('') + '</tbody></table>';
   }
-  $('inv-q').addEventListener('input', function () { invShown = 60; drawStock(); });
-  document.querySelectorAll('input[name=inv-show]').forEach(function (r) { r.addEventListener('change', function () { invShown = 60; drawStock(); }); });
+  $('inv-q').addEventListener('input', function () { invOpen = null; drawStock(); });
   $('inv-list').addEventListener('click', function (e) {
-    if (e.target.id === 'inv-more') { invShown += 60; drawStock(); return; }
+    var b;
+    if ((b = e.target.closest('[data-group]'))) {
+      var g = b.getAttribute('data-group'); invGroup = invGroup === g ? null : g; invOpen = null; invPricing = null; drawStock();
+      b = $('inv-list').querySelector('[data-group="' + g + '"]'); b.focus({ preventScroll: true });
+      if (b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start', behavior: 'instant' }); // a long group above it just closed
+      return;
+    }
+    if ((b = e.target.closest('[data-prices]'))) { invPricing = b.getAttribute('data-prices'); drawStock(); $('inv-list').querySelector('[data-pk]').focus(); return; }
+    if (e.target.closest('[data-prices-cancel]')) { $('inv-list').querySelector('.inv-pform').remove(); invPricing = null; drawStock(); return; }
+    if ((b = e.target.closest('[data-del]'))) { deleteProduct(b.closest('[data-p]').getAttribute('data-p'), b); return; }
+    if ((b = e.target.closest('[data-more]'))) { invMore[b.getAttribute('data-more')] = true; drawStock(); return; }
     var row = e.target.closest('.inv-row'); if (!row) return;
-    var p = row.getAttribute('data-p'), b;
+    var p = row.getAttribute('data-p'), key = row.getAttribute('data-w') + '|' + p;
     if ((b = e.target.closest('[data-adj]'))) {
       b.disabled = true;
-      changeStock({ action: 'adjust', product: p, change: Number(b.getAttribute('data-adj')) }, function (msg) { if (msg) $('inv-error').textContent = msg; });
+      changeStock({ action: 'adjust', product: p, change: Number(b.getAttribute('data-adj')) }, function (msg) { if (msg) { $('inv-error').textContent = msg; b.disabled = false; } });
     } else if (e.target.closest('[data-edit]')) {
-      invOpen = invOpen === p ? null : p; drawStock();
-      var f = row.parentNode.querySelector('.inv-row[data-p="' + CSS.escape(p) + '"] [data-f=count]'); if (f) f.focus();
+      invOpen = invOpen === key ? null : key; drawStock();
+      var f = $('inv-list').querySelector('.inv-edit [data-f=count]'); if (f) f.focus();
     } else if (e.target.closest('[data-cancel]')) {
       invOpen = null; drawStock();
     } else if ((b = e.target.closest('[data-stop]'))) {
@@ -1084,18 +1281,266 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       invOpen = null; changeStock({ action: 'remove', product: p });
     }
   });
+  // Changes to the shop itself: prices, and products taken off or put back.
+  function shopSend(body, btn, fail, done) {
+    body.staff = $('inv-who').value.trim(); if (btn) btn.disabled = true;
+    api('/api/portal/shop', { method: 'POST', body: body }).then(function (d) {
+      if (btn) btn.disabled = false;
+      if (signedOut(d)) return;
+      if (!d.ok) { fail(d.error && d._status < 500 ? d.error : 'That didn’t save. Please try again.', d.field); return; }
+      takeShop(d); if (done) done();
+      return api('/api/portal/inventory').then(function (r) { if (r.items) STOCK = r; drawStock(); }); // the history has a new line
+    }).catch(function () { if (btn) btn.disabled = false; fail('Couldn’t reach the portal. Check your connection and try again.'); });
+  }
+  function savePrices(f) {
+    var values = { ng: {}, eu: {} }, odd = [], n = 0, err = f.querySelector('[data-error]');
+    f.querySelectorAll('[data-pk]').forEach(function (el) {
+      var v = el.value.trim(), was = el.getAttribute('data-was'), at = el.getAttribute('data-pk').split('|');
+      if (v.replace(/[,₦€\s]/g, '') === was) return;
+      n++; values[at[0]][at[1]] = v;
+      var a = Number(was), b = Number(v.replace(/[,₦€\s]/g, ''));
+      if (was && b && (b > a * 2 || b < a / 2)) odd.push(el.getAttribute('aria-label') + ': ' + invMoney(a, at[0]) + ' to ' + invMoney(b, at[0]));
+    });
+    if (!n) { invPricing = null; drawStock(); return; }
+    if (odd.length && !confirm('That’s a big change. Is it right?\n\n' + odd.join('\n'))) return;
+    err.textContent = '';
+    shopSend({ action: 'prices', values: values }, f.querySelector('.pt-go'), function (msg, field) {
+      err.textContent = msg; var bad = field && f.querySelector('[data-pk="' + field + '"]'); if (bad) bad.focus();
+    }, function () { f.remove(); invPricing = null; drawStock(); });
+  }
+  function deleteProduct(k, btn) {
+    var id = PRODUCT_IDS[k], fail = function (msg) { $('inv-error').textContent = msg; $('inv-error').scrollIntoView({ block: 'center' }); };
+    $('inv-error').textContent = ''; invOpen = null;
+    if (!id) { // something counted here that the shop doesn't sell
+      if (confirm('Delete “' + k + '” and its count? This can’t be undone.')) changeStock({ action: 'remove', product: k }, function (msg) { if (msg) fail(msg); });
+      return;
+    }
+    if (!confirm('Delete “' + k + '”?\n\nIt comes off the shop too, so customers can’t see or buy it.' + (/^Card:/.test(k) ? ' It can’t be sent as a digital card either.' : '') + ' You can put it back from Deleted products.')) return;
+    shopSend({ action: 'remove', id: id, label: k }, btn, fail);
+  }
+  $('inv-removed').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-restore]');
+    if (b) shopSend({ action: 'restore', id: b.getAttribute('data-restore') }, b, function (msg) { $('inv-error').textContent = msg; $('inv-error').scrollIntoView({ block: 'center' }); });
+  });
+
+  // A first count: type a number, press Enter, and the next box is ready.
+  function quickCount(f) {
+    var row = f.closest('.inv-uncounted'), p = row.getAttribute('data-p'), el = f.querySelector('input'), v = el.value.trim(), err = row.querySelector('[data-err]');
+    if (invBusy[p]) return;
+    if (!/^\d+$/.test(v)) { err.textContent = 'Type how many you have, like 12.'; el.focus(); return; }
+    err.textContent = ''; invBusy[p] = true; f.querySelector('button').disabled = true;
+    invMore[invGroupOf(p)] = true;
+    var next = row.nextElementSibling; if (next && next.classList.contains('inv-uncounted')) next.querySelector('input').focus();
+    changeStock({ action: 'set', product: p, count: Number(v), low: '' }, function (msg) {
+      delete invBusy[p]; if (!msg) return;
+      drawStock();
+      var again = $('inv-list').querySelector('.inv-uncounted[data-p="' + CSS.escape(p) + '"] [data-err]');
+      if (again) again.textContent = msg; else $('inv-error').textContent = msg;
+    });
+  }
   $('inv-list').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (e.target.classList.contains('inv-pform')) { savePrices(e.target); return; }
+    if (e.target.classList.contains('inv-quick')) { quickCount(e.target); return; }
     var f = e.target, p = f.closest('.inv-row').getAttribute('data-p'), get = function (k) { return f.querySelector('[data-f=' + k + ']'); };
     var count = get('count').value.trim(), low = get('low').value.trim();
     if (!/^-?\d+$/.test(count)) { get('error').textContent = 'Enter how many are in stock, as a whole number.'; get('count').focus(); return; }
-    if (low && !/^\d+$/.test(low)) { get('error').textContent = 'The “low at” number should be a whole number.'; get('low').focus(); return; }
+    if (low && !/^\d+$/.test(low)) { get('error').textContent = 'The “warn me at” number should be a whole number.'; get('low').focus(); return; }
     f.querySelector('.pt-go').disabled = true;
     changeStock({ action: 'set', product: p, count: Number(count), low: low === '' ? '' : Number(low), reason: get('reason').value.trim() }, function (msg) {
       if (msg) { f.querySelector('.pt-go').disabled = false; get('error').textContent = msg; return; }
       invOpen = null;
     });
   });
+
+  // ---------- Vendors ----------
+  // Suppliers (you buy from them) and stockists (they sell for you). Data: netlify/functions/portal-vendors.mjs.
+  // The list is at #vendors and each vendor at #vendors/<id>.
+  var VENDORS = null, VN_TYPES = [], vnEditing = null, vnPanel = null, vnPriceId = null, vnDrafts = {};
+  function vnCur() { var id = location.hash.split('/')[1]; return id && VENDORS ? VENDORS.filter(function (v) { return v.id === id; })[0] || null : null; }
+  function vnMoney(n) { return '₦' + Number(n || 0).toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
+  function vnTake(d) { VENDORS = d.vendors; VN_TYPES = d.expenseTypes || []; }
+  function vnOpen() {
+    vnPanel = null; vnPriceId = null; vnEditing = null; $('vn-form').hidden = true; $('vn-error').textContent = '';
+    if (VENDORS) vnDraw(); else { $('vn-home').hidden = false; $('vn-one').hidden = true; $('vn-list').hidden = false; $('vn-list').innerHTML = '<p class="pt-empty">Loading…</p>'; }
+    api('/api/portal/vendors').then(function (d) {
+      if (signedOut(d)) return;
+      if (!d.vendors) { if (!VENDORS) $('vn-list').innerHTML = ''; $('vn-error').textContent = d.message || 'The vendors couldn’t be loaded. Refresh the page to try again.'; return; }
+      vnTake(d);
+      if (!vnPanel && $('vn-form').hidden) vnDraw(); // don't clear something already being typed
+    }).catch(function () { if (!VENDORS) $('vn-list').innerHTML = ''; $('vn-error').textContent = 'Couldn’t load the vendors. Check your connection.'; });
+  }
+  // Sends a change. Runs done(answer) if it saved; otherwise shows why in the form, or at the top of the page.
+  function vnSend(body, form, btn, done) {
+    var err = form ? form.querySelector('[data-error]') : $('vn-error');
+    err.textContent = ''; if (btn) btn.disabled = true;
+    api('/api/portal/vendors', { method: 'POST', body: body }).then(function (d) {
+      if (btn) btn.disabled = false;
+      if (signedOut(d)) return;
+      if (!d.ok) { err.textContent = d.error && d._status < 500 ? d.error : 'That didn’t save. Please try again.'; var bad = form && d.field && form.elements[d.field]; if (bad && bad.focus) bad.focus(); return; }
+      vnTake(d); done(d);
+    }).catch(function () { if (btn) btn.disabled = false; err.textContent = 'That didn’t save. Check your connection and try again.'; });
+  }
+  function vnBalance(v) {
+    var b = v.balance, sup = v.kind === 'supplier';
+    if (!b) return { cls: 'is-clear', text: v.money.length ? 'All settled' : 'Nothing owed' };
+    if (b < 0) return { cls: 'is-clear', text: (sup ? 'You’ve paid ' : 'They’ve paid ') + vnMoney(-b) + ' ahead' };
+    return sup ? { cls: 'is-owe', text: 'You owe ' + vnMoney(b) } : { cls: 'is-due', text: 'They owe you ' + vnMoney(b) };
+  }
+  function vnTag(v) { return '<span class="vn-tag is-' + v.kind + '">' + (v.kind === 'supplier' ? 'Supplier' : 'Stockist') + '</span>'; }
+  function vnDraw() {
+    var v = vnCur(), missing = location.hash.split('/')[1] && !v;
+    if (missing) { history.replaceState(null, '', '#vendors'); $('vn-error').textContent = 'That vendor wasn’t found. They may have been deleted.'; }
+    $('vn-home').hidden = !!v; $('vn-list').hidden = !!v; $('vn-one').hidden = !v;
+    if (v) { vnDrawOne(v); return; }
+    var owe = 0, due = 0, nOwe = 0, nDue = 0;
+    VENDORS.forEach(function (x) { if (x.balance > 0) { if (x.kind === 'supplier') { owe += x.balance; nOwe++; } else { due += x.balance; nDue++; } } });
+    var sum = function (label, n, small) { return '<div class="pt-stat"><span class="lbl">' + label + '</span><b>' + vnMoney(n) + '</b><small>' + small + '</small></div>'; };
+    $('vn-sums').innerHTML = sum('You owe suppliers', owe, nOwe ? 'To ' + nOwe + (nOwe === 1 ? ' supplier' : ' suppliers') : 'Nothing to pay')
+      + sum('Stockists owe you', due, nDue ? 'From ' + nDue + (nDue === 1 ? ' stockist' : ' stockists') : 'Nothing to collect');
+    var show = document.querySelector('input[name=vn-show]:checked').value, q = $('vn-q').value.trim().toLowerCase();
+    if (show === 'prices') { vnCompare(q); return; }
+    var list = VENDORS.filter(function (x) {
+      if (show !== 'all' && x.kind !== show) return false;
+      return !q || [x.name, x.what, x.contact, x.notes].concat(x.prices.map(function (p) { return p.item; })).join('\n').toLowerCase().indexOf(q) >= 0;
+    });
+    $('vn-list').innerHTML = !VENDORS.length ? '<p class="pt-empty">No vendors yet. Press “+ Add a vendor” to add your first one.</p>'
+      : !list.length ? '<p class="pt-empty">No vendors match.</p>'
+      : list.map(function (x) {
+        var b = vnBalance(x);
+        return '<a class="vn-row" href="#vendors/' + esc(x.id) + '"><span><b>' + esc(x.name) + '</b>' + vnTag(x) + (x.what ? '<small>' + esc(x.what) + '</small>' : '') + '</span><span class="vn-bal ' + b.cls + '">' + b.text + '</span></a>';
+      }).join('');
+  }
+  // The same item from different suppliers, side by side. Prices only compare when they're "per" the same thing.
+  function vnCompare(q) {
+    var groups = {};
+    VENDORS.forEach(function (v) {
+      if (v.kind !== 'supplier') return;
+      v.prices.forEach(function (p) {
+        var k = (p.item + '|' + p.per).toLowerCase().replace(/\s+/g, ' ');
+        if (q && (p.item + ' ' + v.name).toLowerCase().indexOf(q) < 0) return;
+        (groups['$' + k] = groups['$' + k] || { item: p.item, per: p.per, rows: [] }).rows.push({ v: v, p: p });
+      });
+    });
+    var keys = Object.keys(groups).sort(function (a, b) { return (groups[b].rows.length > 1) - (groups[a].rows.length > 1) || a.localeCompare(b); });
+    $('vn-list').innerHTML = !keys.length ? '<p class="pt-empty">' + (q ? 'No prices match.' : 'No supplier prices yet. Open a supplier and add what they charge. When two suppliers have the same item, you’ll see them side by side here.') + '</p>'
+      : keys.map(function (k) {
+        var g = groups[k]; g.rows.sort(function (a, b) { return a.p.price - b.p.price; });
+        var low = g.rows[0].p.price, differ = g.rows[g.rows.length - 1].p.price > low;
+        return '<section class="vn-cmp"><h3>' + esc(g.item) + ' <small>' + esc(vnPer(g.per)) + '</small></h3>' + g.rows.map(function (r) {
+          return '<div class="vn-line"><span><a href="#vendors/' + esc(r.v.id) + '">' + esc(r.v.name) + '</a>' + (differ && r.p.price === low ? '<span class="vn-best">Cheapest</span>' : '') + '<small>' + (r.p.note ? esc(r.p.note) + '. ' : '') + 'Updated ' + shortDate(r.p.updatedAt) + '</small></span><span class="amt">' + vnMoney(r.p.price) + '</span></div>';
+        }).join('') + '</section>';
+      }).join('');
+  }
+  function vnPer(per) { return /^each$/i.test(per) ? 'each' : 'per ' + per.replace(/^per\s+/i, ''); }
+  function vnDrawOne(v) {
+    var sup = v.kind === 'supplier', b = vnBalance(v), wa = String(v.phone || '').replace(/[^0-9]/g, '').replace(/^00/, '').replace(/^0(?=\d{10}$)/, '234');
+    var contact = [v.contact ? 'Ask for ' + esc(v.contact) : '', wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(v.phone) + '</a>' : '', v.email ? '<a href="mailto:' + esc(v.email) + '">' + esc(v.email) + '</a>' : '', esc(v.address)].filter(Boolean).join('<br>');
+    var bill = sup ? 'Add a bill' : 'Add what they sold', pay = sup ? 'Add a payment' : 'Add a payment from them';
+    var form = '';
+    if (vnPanel === 'bill' || vnPanel === 'payment') {
+      var isPay = vnPanel === 'payment';
+      form = '<form class="vn-form" id="vn-money-form" novalidate><div class="pt-add-grid">'
+        + '<div class="pt-field"><label for="vm-amount">' + (isPay ? (sup ? 'You paid (₦)' : 'They paid (₦)') : (sup ? 'Their bill (₦)' : 'They owe you (₦)')) + '</label><input id="vm-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="25,000"></div>'
+        + '<div class="pt-field"><label for="vm-date">Date</label><input id="vm-date" name="date" type="date" value="' + todayLagos() + '" max="' + todayLagos() + '"></div>'
+        + '<div class="pt-field vn-full"><label for="vm-what">What for? <span class="opt">(optional)</span></label><input id="vm-what" name="what" type="text" maxlength="120" autocomplete="off" placeholder="' + (isPay ? 'e.g. Deposit, by transfer' : sup ? 'e.g. 200 pun cards' : 'e.g. 12 pun cards sold in March') + '"></div>'
+        + (isPay && sup ? '<label class="pt-add-check vn-full"><input type="checkbox" name="expense" id="vm-ex"> Also add it to Expenses</label>'
+          + '<p class="vn-hint vn-full">Leave this unticked if you paid for products that are in Cost prices. Those come off your profit already, so they’d be counted twice.</p>'
+          + '<div class="pt-field vn-full" id="vm-type-f" hidden><label for="vm-type">Type of expense</label><select id="vm-type" name="expenseType">' + VN_TYPES.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' : '')
+        + (isPay && !sup ? '<p class="vn-hint vn-full">This doesn’t count as a sale yet. To count it, add it in Orders too.</p>' : '')
+        + '</div><p class="pt-error" data-error role="alert"></p><div class="pt-confirm-btns"><button class="btn pt-go" type="submit">' + (isPay ? 'Save payment' : 'Save') + '</button><button class="pt-cancel" type="button" data-vn="close">Cancel</button></div></form>';
+    }
+    var billed = 0, paid = 0; v.money.forEach(function (m) { if (m.type === 'bill') billed += m.amount; else paid += m.amount; });
+    var priceForm = '';
+    if (vnPanel === 'price') {
+      var p = v.prices.filter(function (x) { return x.id === vnPriceId; })[0] || {}, items = {};
+      VENDORS.forEach(function (x) { x.prices.forEach(function (y) { items[y.item] = 1; }); });
+      priceForm = '<form class="vn-form" id="vn-price-form" novalidate><div class="pt-add-grid">'
+        + '<div class="pt-field vn-full"><label for="vp-item">Item</label><input id="vp-item" name="item" type="text" maxlength="100" autocomplete="off" list="vp-items" placeholder="e.g. A6 card, printed both sides" value="' + esc(p.item) + '"><datalist id="vp-items">' + Object.keys(items).sort().map(function (k) { return '<option value="' + esc(k) + '">'; }).join('') + '</datalist></div>'
+        + '<div class="pt-field"><label for="vp-price">Price (₦)</label><input id="vp-price" name="price" type="text" inputmode="decimal" autocomplete="off" placeholder="350" value="' + esc(p.price) + '"></div>'
+        + '<div class="pt-field"><label for="vp-per">Per</label><input id="vp-per" name="per" type="text" maxlength="40" autocomplete="off" placeholder="each, 100, metre…" value="' + esc(p.per || 'each') + '"></div>'
+        + '<div class="pt-field vn-full"><label for="vp-note">Note <span class="opt">(optional)</span></label><input id="vp-note" name="note" type="text" maxlength="200" autocomplete="off" placeholder="e.g. Smallest order 50" value="' + esc(p.note) + '"></div>'
+        + '</div>' + (sup ? '<p class="vn-hint" style="margin-top:12px">To compare suppliers, use the same item name and “per” for each one.</p>' : '') + '<p class="pt-error" data-error role="alert"></p><div class="pt-confirm-btns"><button class="btn pt-go" type="submit">Save price</button><button class="pt-cancel" type="button" data-vn="close">Cancel</button></div></form>';
+    }
+    var draft = vnDrafts[v.id];
+    $('vn-one').innerHTML = '<div class="vn-head"><div><h2 class="wide">' + esc(v.name) + '</h2><p>' + vnTag(v).replace('class="vn-tag', 'style="margin-left:0" class="vn-tag') + (v.what ? ' ' + esc(v.what) : '') + '</p>' + (contact ? '<p>' + contact + '</p>' : '') + '</div>'
+      + '<div class="vn-btns"><a class="pt-back" href="#vendors">← All vendors</a><button type="button" class="pt-ord-edit" data-vn="edit">Edit details</button></div></div>'
+      + '<div class="vn-cols"><section class="pt-card"><h3>Money</h3><p class="vn-big">' + b.text + '<small>' + (sup ? 'Billed ' : 'Sold ') + vnMoney(billed) + ', paid ' + vnMoney(paid) + '</small></p>'
+      + '<div class="vn-btns"><button type="button" class="pt-ord-add" data-vn="bill">' + bill + '</button><button type="button" class="pt-ord-edit" data-vn="payment">' + pay + '</button></div>' + form
+      + (v.money.length ? '<div class="vn-lines">' + v.money.map(function (m) {
+          var isBill = m.type === 'bill';
+          return '<div class="vn-line"><span>' + esc(m.what || (isBill ? (sup ? 'Bill' : 'Sold') : 'Payment')) + '<small>' + (isBill ? (sup ? 'Bill' : 'Sold') : (sup ? 'You paid' : 'They paid')) + ', ' + esc(exFmtDate(m.date)) + (m.inExpenses ? '. In Expenses' : '') + '</small></span><span class="amt">' + (isBill ? '' : '−') + vnMoney(m.amount) + '</span><span class="btns"><button type="button" class="pt-ord-del" data-vn="money-delete" data-id="' + esc(m.id) + '">Delete</button></span></div>';
+        }).join('') + '</div>' : '') + '</section>'
+      + '<section class="pt-card vn-notes"><h3><label for="vn-notes">Notes</label></h3><textarea id="vn-notes" maxlength="10000" placeholder="Anything worth remembering: how long they take, what went well, what to check next time.">' + esc(draft == null ? v.notes : draft) + '</textarea>'
+      + '<div class="vn-notes-foot"><button type="button" class="pt-ord-add" data-vn="notes">Save notes</button><small id="vn-notes-state" role="status">' + (draft == null ? '' : 'Not saved yet') + '</small></div></section></div>'
+      + '<section class="pt-card vn-wide"><h3>' + (sup ? 'What they charge' : 'What they pay you') + '</h3><div class="vn-btns" style="margin-top:14px"><button type="button" class="pt-ord-add" data-vn="price">Add a price</button></div>' + priceForm
+      + (v.prices.length ? '<div class="vn-lines">' + v.prices.map(function (x) {
+          return '<div class="vn-line"><span>' + esc(x.item) + '<small>' + (x.note ? esc(x.note) + '. ' : '') + 'Updated ' + shortDate(x.updatedAt) + '</small></span><span class="amt">' + vnMoney(x.price) + '<small>' + esc(vnPer(x.per)) + '</small></span><span class="btns"><button type="button" class="pt-ord-edit" data-vn="price-edit" data-id="' + esc(x.id) + '">Edit</button><button type="button" class="pt-ord-del" data-vn="price-delete" data-id="' + esc(x.id) + '">Delete</button></span></div>';
+        }).join('') + '</div>' : '<p class="vn-empty">No prices yet.</p>') + '</section>'
+      + '<p class="vn-end"><button type="button" class="pt-ord-del" data-vn="delete">Delete this vendor</button></p>';
+  }
+  function vnShowForm(v) {
+    var f = $('vn-form'); f.reset(); f.querySelector('[data-error]').textContent = ''; vnEditing = v ? v.id : null;
+    $('vn-form-title').textContent = v ? 'Edit details' : 'Add a vendor';
+    if (v) { ['name', 'what', 'contact', 'phone', 'email', 'address'].forEach(function (k) { f.elements[k].value = v[k] || ''; }); f.elements.kind.value = v.kind; }
+    f.hidden = false; f.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('vn-name').focus({ preventScroll: true });
+  }
+  $('vn-add').addEventListener('click', function () { vnShowForm(null); });
+  $('vn-cancel').addEventListener('click', function () { $('vn-form').hidden = true; vnEditing = null; });
+  $('vn-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = this, body = { action: 'save', id: vnEditing || undefined, kind: f.elements.kind.value };
+    ['name', 'what', 'contact', 'phone', 'email', 'address'].forEach(function (k) { body[k] = f.elements[k].value; });
+    vnSend(body, f, f.querySelector('.pt-go'), function (d) {
+      f.hidden = true;
+      if (vnEditing) { vnEditing = null; vnDraw(); } else location.hash = 'vendors/' + d.id;
+    });
+  });
+  $('vn-q').addEventListener('input', function () { if (VENDORS) vnDraw(); });
+  document.querySelectorAll('input[name=vn-show]').forEach(function (r) { r.addEventListener('change', function () { if (VENDORS) vnDraw(); }); });
+  $('vn-one').addEventListener('input', function (e) {
+    var v = vnCur(); if (!v || e.target.id !== 'vn-notes') return;
+    if (e.target.value === v.notes) delete vnDrafts[v.id]; else vnDrafts[v.id] = e.target.value;
+    $('vn-notes-state').textContent = vnDrafts[v.id] == null ? '' : 'Not saved yet';
+  });
+  $('vn-one').addEventListener('change', function (e) { if (e.target.id === 'vm-ex') $('vm-type-f').hidden = !e.target.checked; });
+  $('vn-one').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-vn]'), v = vnCur(); if (!btn || !v) return;
+    var act = btn.getAttribute('data-vn'), id = btn.getAttribute('data-id');
+    var find = function (list) { return list.filter(function (x) { return x.id === id; })[0] || {}; };
+    if (act === 'edit') { vnShowForm(v); return; }
+    if (act === 'close') { vnPanel = null; vnDrawOne(v); return; }
+    if (act === 'bill' || act === 'payment' || act === 'price' || act === 'price-edit') {
+      vnPanel = act === 'price-edit' ? 'price' : act; vnPriceId = id; vnDrawOne(v);
+      $(vnPanel === 'price' ? 'vp-item' : 'vm-amount').focus(); return;
+    }
+    if (act === 'notes') {
+      var sent = $('vn-notes').value;
+      vnSend({ action: 'notes', id: v.id, notes: sent }, null, btn, function () {
+        if (vnDrafts[v.id] === sent) delete vnDrafts[v.id];
+        if ($('vn-notes-state')) $('vn-notes-state').textContent = vnDrafts[v.id] == null ? 'Saved' : 'Not saved yet';
+      });
+      return;
+    }
+    var redraw = function () { if (vnCur()) vnDraw(); };
+    if (act === 'money-delete') {
+      var m = find(v.money);
+      if (confirm('Delete this ' + (m.type === 'payment' ? 'payment' : v.kind === 'supplier' ? 'bill' : 'sale') + ' of ' + vnMoney(m.amount) + '?' + (m.inExpenses ? ' It will come out of Expenses too.' : '') + ' This can’t be undone.')) vnSend({ action: 'money-delete', id: v.id, entry: id }, null, btn, redraw);
+    } else if (act === 'price-delete') {
+      if (confirm('Delete the price for “' + find(v.prices).item + '”? This can’t be undone.')) vnSend({ action: 'price-delete', id: v.id, entry: id }, null, btn, redraw);
+    } else if (act === 'delete') {
+      if (confirm('Delete ' + v.name + ', with their notes, prices and money records? Anything already in Expenses stays there. This can’t be undone.')) vnSend({ action: 'delete', id: v.id }, null, btn, function () { delete vnDrafts[v.id]; location.hash = 'vendors'; });
+    }
+  });
+  $('vn-one').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, v = vnCur(), x = f.elements; if (!v) return;
+    var body = f.id === 'vn-price-form' ? { action: 'price', id: v.id, entry: vnPriceId || undefined, item: x.item.value, price: x.price.value, per: x.per.value, note: x.note.value }
+      : { action: 'money', id: v.id, type: vnPanel, amount: x.amount.value, date: x.date.value, what: x.what.value, expense: !!(x.expense && x.expense.checked), expenseType: x.expenseType ? x.expenseType.value : undefined };
+    try { body.by = localStorage.getItem('stc-portal-name') || ''; } catch (err) {}
+    vnSend(body, f, f.querySelector('.pt-go'), function () { vnPanel = null; vnPriceId = null; if (vnCur()) vnDraw(); });
+  });
+  window.addEventListener('beforeunload', function (e) { if (Object.keys(vnDrafts).length) e.preventDefault(); });
 
   // ---------- Start ----------
   addRow(); preview();
