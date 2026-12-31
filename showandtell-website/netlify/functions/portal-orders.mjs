@@ -10,7 +10,8 @@
 // POST /api/portal/orders { action:'delete-unpaid', id? } — delete one unpaid order, or every unpaid one (never a paid one)
 import { checkCode } from '../lib/portal.mjs';
 import { store, listOrders, saveIndex, deleteUnpaid, addManualOrder, editOrder, deleteManualOrder, orderStats, loadList, json } from '../lib/orders.mjs';
-import { COST_ITEMS, getCosts, saveCosts, orderCost } from '../lib/costs.mjs';
+import { getShop, addedLabel } from '../lib/shop.mjs';
+import { COST_ITEMS, getCosts, saveCosts, orderCost, withAddedCosts } from '../lib/costs.mjs';
 import { EXPENSE_TYPES, listExpenses, saveExpense, deleteExpense, expenseStats } from '../lib/expenses.mjs';
 
 export default async (req) => {
@@ -23,7 +24,7 @@ export default async (req) => {
     const list = all.filter((o) => o.status === 'paid' || Date.parse(o.createdAt) > since);
     list.sort((a, b) => Date.parse(b.paidAt || b.createdAt) - Date.parse(a.paidAt || a.createdAt));
     // Profit: each paid naira order's cost, from its full record and the cost prices.
-    const costs = await getCosts(s);
+    const costs = withAddedCosts(await getCosts(s), await getShop(), addedLabel);
     const blanks = await loadList(new URL(req.url).origin, 'BLANKS').catch(() => []);
     const paid = all.filter((o) => o.status === 'paid' && o.currency === 'NGN');
     const full = await Promise.all(paid.map((o) => s.get('order/' + o.id, { type: 'json' }).catch(() => null)));

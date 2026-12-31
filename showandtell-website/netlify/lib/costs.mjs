@@ -43,6 +43,14 @@ export async function saveCosts(s, input) {
   return { values };
 }
 
+// Products added in the portal carry their own cost. This puts those beside the list above, by id for online
+// orders and by name for ones added by hand.
+export function withAddedCosts(costs, shop, labelOf) {
+  const out = { ...costs };
+  for (const p of shop.added) if (p.cost != null) { out['added-' + p.id] = p.cost; out['name:' + labelOf(p).toLowerCase()] = p.cost; }
+  return out;
+}
+
 // What an order cost to make. blanks: BLANKS from catalog.js (the tote styles).
 // Returns { cost, missing: [product names with no cost price yet] }.
 export function orderCost(o, costs, blanks) {
@@ -57,7 +65,8 @@ export function orderCost(o, costs, blanks) {
     const qty = i.qty || 1;
     if (o.manual) {
       if (typeof i.unitCost === 'number') { cost += i.unitCost * qty; continue; } // cost typed in on the order
-      add(guessKey(i.title, blanks), qty, i.title);
+      const own = 'name:' + String(i.title || '').toLowerCase();
+      add(typeof costs[own] === 'number' ? own : guessKey(i.title, blanks), qty, i.title);
       continue;
     }
     switch (i.type) {
@@ -71,6 +80,7 @@ export function orderCost(o, costs, blanks) {
       case 'storykit': add('storyKit', qty, 'Story Kit'); break;
       case 'sketchbook': add('sketchbook', qty, 'Sketchbook'); break;
       case 'giftwrap': add('giftWrap', qty, 'Gift wrapping'); break;
+      case 'added': add('added-' + i.id, qty, i.title); break;
       case 'wedding': break; // a wedding design, sent by email: no materials to cost
       case 'tote': {
         const b = (blanks || []).find((x) => x.id === i.id);

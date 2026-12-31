@@ -617,6 +617,20 @@ var HOME = {
   punCard: 'card-24' // the card in the middle of the pun cards banner
 };
 
+// ---------- Added in the staff portal ----------
+// Products staff add in the portal (Inventory › Add a product), newest first. They come from /api/shop.js and
+// have their own prices. Each one has a page (item.html) and joins the list for its section, All products and New arrivals.
+var ADDED = (window.SHOP && window.SHOP.added) || [];
+var ADDED_GROUPS = { 'gift-items': 'Gift items', 'art-prints': 'Art prints', 'games': 'Games', 'stationery': 'Stationery' };
+(function () {
+  function ids(f) { return ADDED.filter(f).map(function (p) { return 'added-' + p.id; }); }
+  ['gift-items', 'art-prints', 'games'].forEach(function (k) { COLLECTIONS[k].items = ids(function (p) { return p.section === k; }).concat(COLLECTIONS[k].items); });
+  var st = ids(function (p) { return p.section === 'stationery'; });
+  if (st.length) COLLECTIONS.stationery.sections.push({ id: 'more', title: 'More stationery', items: st });
+  COLLECTIONS['new-arrivals'].items = ids(function (p) { return p.isNew; }).concat(COLLECTIONS['new-arrivals'].items);
+  COLLECTIONS['all-products'].items.unshift('all-added');
+})();
+
 // ---------- Helpers shared by the pages ----------
 var TYPE_ORDER = ['print', 'patch', 'pin'];
 // A design comes in its listed types, plus Pin as soon as it has a pin image.
@@ -632,6 +646,7 @@ function hasPins() { return PATCHES.some(function (d) { return typesOf(d).indexO
 function catalogItems(ids) {
   var out = [];
   ids.forEach(function (id) {
+    if (id === 'all-added') { ADDED.forEach(function (p) { out.push(catalogItem('added-' + p.id)); }); return; }
     if (id === 'all-cards') { CARDS.forEach(function (c) { out.push(catalogItem('card-' + c.no)); }); return; }
     if (id === 'all-designs') { PATCHES.forEach(function (d) { out.push(catalogItem(d.id)); }); return; }
     if (id === 'all-sketchbooks') { SKETCHBOOKS.forEach(function (b) { out.push(catalogItem('sketchbook-' + b.id)); }); return; }
@@ -641,6 +656,12 @@ function catalogItems(ids) {
   return out;
 }
 function catalogItem(id) {
+  if (id.indexOf('added-') === 0) {
+    var a = ADDED.find(function (x) { return 'added-' + x.id === id; });
+    if (!a) return null;
+    return { id: id, group: ADDED_GROUPS[a.section], kind: a.kind + (a.left === 0 ? ' · sold out' : a.left != null && a.left <= 5 ? ' · ' + a.left + ' left' : ''), name: a.name,
+      img: '/api/shop/photo/' + a.photo + '.jpg', fit: 'cover', href: 'item.html?id=' + a.id, price: a[region()] == null ? null : a[region()], from: false, cat: a.kind };
+  }
   if (id.indexOf('card-') === 0) {
     var c = CARDS.find(function (x) { return 'card-' + x.no === id; });
     if (!c) return null;
@@ -738,7 +759,7 @@ function isOffShop(id) { return !!OFF_SHOP[id]; }
     return left.length;
   });
   var has = {};
-  [[CARDS, 'card-', 'no'], [BLANKS, '', 'id'], [STORY_KITS, 'kit-', 'id'], [PUZZLES, 'puzzle-', 'id'], [SKETCHBOOKS, 'sketchbook-', 'id'], [STICKER_PACKS, 'stickers-', 'id'], [INVITATIONS, 'invite-', 'id'], [PATCHES, '', 'id']]
+  [[CARDS, 'card-', 'no'], [BLANKS, '', 'id'], [STORY_KITS, 'kit-', 'id'], [PUZZLES, 'puzzle-', 'id'], [SKETCHBOOKS, 'sketchbook-', 'id'], [STICKER_PACKS, 'stickers-', 'id'], [INVITATIONS, 'invite-', 'id'], [ADDED, 'added-', 'id'], [PATCHES, '', 'id']]
     .forEach(function (x) { x[0].forEach(function (y) { has[x[1] + y[x[2]]] = y; }); });
   ['notebook', 'pin', 'earrings'].forEach(function (id) { if (!isOffShop(id)) has[id] = {}; });
   function on(id) { var at = id.split(':'); return id.indexOf('all-') === 0 || !!has[at[0]] && (!at[1] || typesOf(has[at[0]]).indexOf(at[1]) >= 0); }

@@ -29,7 +29,7 @@ var SHOP_OPEN = false;
 var SOON_LABEL = 'Available soon';
 // Products that are open for ordering already, while SHOP_OPEN is still false.
 // Junior cards stay Available soon (see cards.html).
-var OPEN_NOW = { weddings: true, cards: true, sketchbooks: true, notebooks: true, earrings: true, pins: true, giftWrap: true, stickers: true, patches: true, storyKits: true, totes: true };
+var OPEN_NOW = { weddings: true, cards: true, sketchbooks: true, notebooks: true, earrings: true, pins: true, giftWrap: true, stickers: true, patches: true, storyKits: true, totes: true, added: true };
 function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 
 // ---------- Smaller images for grids and thumbnails ----------
@@ -39,7 +39,7 @@ function isOpen(kind) { return SHOP_OPEN || !!OPEN_NOW[kind]; }
 // On a computer preview (localhost) the service isn't there, so the original is used instead.
 var IMG_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || location.protocol === 'file:';
 function imgAt(src, width) {
-  if (!src || IMG_LOCAL || /^(https?:|data:|\/\/)/.test(src)) return src;
+  if (!src || IMG_LOCAL || /^(https?:|data:|\/\/|\/api\/)/.test(src)) return src;
   return '/.netlify/images?url=' + encodeURIComponent('/' + src.replace(/^\//, '')) + '&w=' + width;
 }
 

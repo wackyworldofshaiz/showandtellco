@@ -1,9 +1,11 @@
 // Prices changed and products taken off the shop in the staff portal's Inventory.
 // The starting prices are in assets/prices.js; what's changed here goes on top. Kept in Netlify Blobs
-// (store "portal", key "shop"): { prices: { ng: { card: 3600 }, eu: {} }, removed: [{ id, label, at }] }.
+// (store "portal", key "shop"): { prices: { ng: { card: 3600 }, eu: {} }, removed: [{ id, label, at }], added: [product] }.
+// added: products staff made in the portal, newest first (see saveAdded below).
 // Shop pages read it from /api/shop.js (netlify/functions/shop-js.mjs) and the checkout reads it here,
 // so what a customer sees and what they're charged come from the same place.
 import { getStore } from '@netlify/blobs';
+import { randomBytes } from 'node:crypto';
 
 const KEY = 'shop';
 export const shopStore = () => getStore({ name: 'portal', consistency: 'strong' });
@@ -23,7 +25,7 @@ const KEYS = Object.values(PRICE_GROUPS).flat();
 
 export async function getShop(s) {
   const x = (await (s || shopStore()).get(KEY, { type: 'json' })) || {};
-  return { prices: { ng: (x.prices && x.prices.ng) || {}, eu: (x.prices && x.prices.eu) || {} }, removed: x.removed || [] };
+  return { prices: { ng: (x.prices && x.prices.ng) || {}, eu: (x.prices && x.prices.eu) || {} }, removed: x.removed || [], added: x.added || [] };
 }
 export const saveShop = (s, shop) => s.setJSON(KEY, shop);
 
@@ -51,7 +53,7 @@ export function readPrice(prices, region, k) {
 // base: the list from prices.js. A price typed back to that one is no longer a change. Returns { shop, changes } or { error, field }.
 export function setPrices(shop, base, values) {
   const changes = [], before = applyShopPrices(structuredClone(base), shop.prices);
-  const next = { prices: { ng: { ...shop.prices.ng }, eu: { ...shop.prices.eu } }, removed: shop.removed };
+  const next = { prices: { ng: { ...shop.prices.ng }, eu: { ...shop.prices.eu } }, removed: shop.removed, added: shop.added };
   for (const region of ['ng', 'eu']) {
     for (const [k, label] of KEYS) {
       const raw = values && values[region] && values[region][k];
@@ -78,4 +80,57 @@ export function setPrices(shop, base, values) {
     }
   }
   return { shop: next, changes };
+}
+
+// ---------- Products added in the portal ----------
+// { id, name, section, ng, eu, desc, photo, isNew, cost, at }. ng and eu are its own prices (null: no price yet).
+// cost is what it costs us: it stays in the portal, so publicAdded leaves it out.
+// section: the shop page it goes on (a key in COLLECTIONS, assets/catalog.js) and the word in front of its name in Inventory.
+export const SECTIONS = { 'gift-items': 'Gift item', 'art-prints': 'Art print', 'games': 'Game', 'stationery': 'Stationery' };
+export const addedLabel = (p) => SECTIONS[p.section] + ': ' + p.name;
+const photoKey = (id) => 'shop-photo/' + id;
+export const getPhoto = (id) => (/^[a-z0-9]{12}$/.test(id) ? shopStore().get(photoKey(id)) : null);
+
+const rand = () => Array.from(randomBytes(12), (n) => 'abcdefghijkmnpqrstuvwxyz23456789'[n % 32]).join('');
+const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0009\u000B-\u001F]/g, ' ').trim().slice(0, max);
+// '' is no price. Whole naira; euros and costs can have cents.
+function amount(v, whole) {
+  const t = String(v == null ? '' : v).replace(/[,₦€\s]/g, '');
+  if (t === '') return null;
+  const n = Number(t);
+  return /^\d+(\.\d{1,2})?$/.test(t) && n > 0 && n <= 1e7 && !(whole && n % 1) ? n : undefined;
+}
+
+// Adds a product, or changes one (input.id). input.photo: a JPEG as base64; leave it out to keep the one it has.
+// Returns { shop, product, before } or { error, field }. The caller saves the shop.
+export async function saveAdded(s, shop, input) {
+  const before = input.id ? shop.added.find((p) => p.id === input.id) : null;
+  if (input.id && !before) return { error: 'That product wasn’t found. It may have been changed on another computer.' };
+  const name = text(input.name, 80).replace(/\s+/g, ' ');
+  if (!name) return { error: 'Give the product a name.', field: 'name' };
+  if (!Object.hasOwn(SECTIONS, input.section)) return { error: 'Choose where it goes on the shop.', field: 'section' };
+  const p = { ...(before || { id: rand(), at: new Date().toISOString() }), name, section: input.section, desc: text(input.desc, 1500), isNew: !!input.isNew };
+  p.ng = amount(input.ng, true); p.eu = amount(input.eu); p.cost = amount(input.cost);
+  if (p.ng === undefined) return { error: 'Please check the naira price. Use whole naira, like 3500.', field: 'ng' };
+  if (p.eu === undefined) return { error: 'Please check the euro price. Use a price like 6 or 5.50.', field: 'eu' };
+  if (p.cost === undefined) return { error: 'Please check what it costs you.', field: 'cost' };
+  if (p.ng === null && p.eu === null) return { error: 'Add a price.', field: 'ng' };
+  if (shop.added.some((x) => x.id !== p.id && addedLabel(x).toLowerCase() === addedLabel(p).toLowerCase())) return { error: 'There’s already a product with that name there. Give this one a different name.', field: 'name' };
+  if (!before && shop.added.length >= 300) return { error: 'That’s the most products that can be added here.' };
+  if (input.photo) {
+    const raw = String(input.photo), bytes = Buffer.from(raw.slice(0, 3e6), 'base64');
+    if (raw.length >= 3e6 || !(bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF)) return { error: 'That photo couldn’t be used. Try a smaller JPG or PNG.', field: 'photo' };
+    p.photo = rand(); // a new name each time, because browsers keep photos
+    await s.set(photoKey(p.photo), bytes.toString('base64'));
+  }
+  if (!p.photo) return { error: 'Add a photo.', field: 'photo' };
+  return { shop: { ...shop, added: before ? shop.added.map((x) => (x.id === p.id ? p : x)) : [p, ...shop.added] }, product: p, before };
+}
+
+// How many are left of a product, from the count in Inventory, or null when nobody counts it.
+export function leftOf(items, p) { const it = items && items[addedLabel(p)]; return it ? Math.max(0, it.count) : null; }
+// What shop pages may see.
+export function publicAdded(shop, items) {
+  const off = new Set(shop.removed.map((x) => x.id));
+  return shop.added.filter((p) => !off.has('added-' + p.id)).map((p) => ({ id: p.id, name: p.name, section: p.section, kind: SECTIONS[p.section], ng: p.ng, eu: p.eu, desc: p.desc, photo: p.photo, isNew: p.isNew, left: leftOf(items, p) }));
 }
