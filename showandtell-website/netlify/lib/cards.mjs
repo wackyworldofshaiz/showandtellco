@@ -145,7 +145,8 @@ function fromLine(personName) {
   return '"' + name + ' via Show and Tell Co" <' + address + '>';
 }
 
-export async function sendEmail({ to, subject, html, text, replyTo, fromName }) {
+// attachments: [{ filename, content }], content as base64
+export async function sendEmail({ to, subject, html, text, replyTo, fromName, attachments }) {
   const key = env('RESEND_API_KEY');
   if (!key) return { skipped: true, note: 'No email sent: RESEND_API_KEY is not set yet.' };
   const res = await fetch('https://api.resend.com/emails', {
@@ -153,7 +154,7 @@ export async function sendEmail({ to, subject, html, text, replyTo, fromName }) 
     headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: fromLine(fromName),
-      to: [to], subject, html, text, reply_to: replyTo || undefined
+      to: [to], subject, html, text, reply_to: replyTo || undefined, attachments
     })
   });
   const data = await res.json().catch(() => ({}));
