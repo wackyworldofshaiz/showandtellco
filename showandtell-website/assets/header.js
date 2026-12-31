@@ -87,6 +87,8 @@ var NAV = [
     { href: 'stickers.html', img: 'images/stickers/card-lagos-life.webp', cut: true, bg: '#E4EE3F', title: 'Sticker packs', text: '10 stickers in every pack.' },
     { href: 'sketchbooks.html', img: 'images/sketchbooks/tiny-artist-front.jpg', title: 'Sketchbooks', text: 'For doodles, plans and big ideas.' }] },
 
+  { page: 'art-prints', label: 'Art Prints', href: 'art-prints.html' },   // coming soon for now. For walls; the iron-on prints are under Prints, Patches & Pins
+
   { page: 'totes', pages: ['story-kits'], label: 'Totes & Story Kits', href: 'build-your-tote.html', cols: [
     [['Build your tote', 'build-your-tote.html', [['White canvas bag', 'build-your-tote.html?style=white-canvas'], ['Black canvas bag', 'build-your-tote.html?style=black-canvas'], ['White and blue canvas bag', 'build-your-tote.html?style=white-blue'], ['Jean bag', 'build-your-tote.html?style=jean'], ['Jean hobo bag', 'build-your-tote.html?style=jean-hobo'], ['Black XL tote', 'build-your-tote.html?style=black-xl']]]],
     [['Show and Tell totes', '', [['Black', 'build-your-tote.html?style=logo-black'], ['Blue', 'build-your-tote.html?style=logo-blue']]],
@@ -101,6 +103,8 @@ var NAV = [
     [['Pins & earrings', '', [['Pins', 'pins.html'], ['Earrings', 'earrings.html']]],
      ['See everything', '', [['All designs', 'patches.html']]]]
   ], pics: [{ href: 'patches.html?type=patch', img: 'images/home/patch-keke.webp', cut: true, bg: '#C9B6FF', title: 'Patches', text: 'For bags, jackets and jeans.' }] },
+
+  { page: 'gift-items', label: 'Gift Items', href: 'gift-items.html' },   // coming soon for now
 
   { page: 'games', pages: ['play'], label: 'Games', href: 'games.html', cols: [
     [['Puzzles', 'games.html', [['Owambe Wahala', 'puzzle.html?puzzle=owambe-wahala'], ['Lagos Traffic Chronicles', 'puzzle.html?puzzle=lagos-traffic']]]],
@@ -127,7 +131,7 @@ function wed(cat, sub) { return WED_LINKS[cat + '/' + sub] ? WED_LINKS[cat + '/'
 function ask(service) { return 'design-services.html?service=' + encodeURIComponent(service) + '#request'; }
 var STUDIO_NAV = [
   { page: 'weddings', label: 'Shop by Occasion', href: 'studio.html#occasions', cols: [
-    [['Holiday Shop', 'studio.html?for=holidays', [['Christmas cards', kindOf('christmas-card')], ['Gift labels', kindOf('gift-label')]]],
+    [['Holiday Shop', 'studio.html?for=holidays', [['Holiday party invitations', kindOf('holiday-party-invitation')], ['Christmas cards', kindOf('christmas-card')], ['Gift labels', kindOf('gift-label')]]],
      ['Birthday Shop', 'studio.html?for=birthdays', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Drink labels', kindOf('drink-label')]]]],
     [['Baby Shop', 'studio.html?for=baby', [['Baby shower invitations', kindOf('baby-shower-invitation')], ['Birth announcements', kindOf('birth-announcement')]]],
      ['Graduation Shop', 'studio.html?for=graduation', [['Graduation invitations', kindOf('graduation-invitation')], ['Graduation posters', kindOf('graduation-poster')]]]],
@@ -136,8 +140,9 @@ var STUDIO_NAV = [
 
   { page: 'design-services', pages: ['special-orders'], label: 'Design Services', href: 'design-services.html' },
 
+  // off: true keeps it out of the menu for now. Delete that to bring it back.
   // Gifts for anyone, mostly from the Shop side, with the business enquiry page alongside.
-  { type: 'gifts', pages: ['corporate-gifting'], label: 'Gift Items', href: 'studio.html?type=gifts', cols: [
+  { type: 'gifts', off: true, pages: ['corporate-gifting'], label: 'Gift Items', href: 'studio.html?type=gifts', cols: [
     [['Make it theirs', '', [['Build a tote', 'build-your-tote.html'], ['Story Kits', 'story-kit.html'], ['Couple portraits', wed('keepsakes', 'couple-portraits')], ['Monogram prints', wed('keepsakes', 'monogram-prints')]]],
      ['Finishing touch', '', [['Gift wrapping', 'gift-wrapping.html'], ['Gift labels', kindOf('gift-label')]]]],
     [['Ready to give', 'all-products.html', [['Puzzles', 'games.html'], ['Sketchbooks', 'sketchbooks.html'], ['Notebooks', 'notebooks.html'], ['Sticker packs', 'stickers.html'], ['Patches', designs('patch')], ['Pins', 'pins.html'], ['Earrings', 'earrings.html'], ['Pun cards', 'cards.html']]]],
@@ -145,7 +150,7 @@ var STUDIO_NAV = [
   ], pics: [{ href: 'build-your-tote.html', img: 'images/home/hero-tote-patches.webp', title: 'Build a tote', text: 'Pick a bag, then add their favourite things.' }] },
 
   { type: 'invitations', types: ['stationery', 'save-the-dates', 'guest-experience', 'table', 'invitation-suites', 'ceremony-and-reception', 'parties-and-showers', 'wedding-signs', 'thank-you-cards'], label: 'Invitations, Stationery\n& Wedding', href: 'studio.html?type=invitations', cols: [
-    [['Party invitations', 'studio.html?type=invitations', [['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Baby shower invitations', kindOf('baby-shower-invitation')], ['Bridal shower invitations', kindOf('bridal-shower-invitation')], ['Graduation invitations', kindOf('graduation-invitation')]]],
+    [['Party invitations', 'studio.html?type=invitations', [['Holiday party invitations', kindOf('holiday-party-invitation')], ['Birthday invitations', kindOf('birthday-invitation')], ['Children\'s party invitations', kindOf('children-s-party-invitation')], ['Baby shower invitations', kindOf('baby-shower-invitation')], ['Bridal shower invitations', kindOf('bridal-shower-invitation')], ['Graduation invitations', kindOf('graduation-invitation')]]],
      ['Stationery gifts', 'studio.html?type=stationery', [['Note cards', kindOf('note-card')], ['Notepads', kindOf('notepad')], ['Notebooks', kindOf('notebook')], ['Bookmarks', kindOf('bookmark')]]],
      ['Cards', 'studio.html?type=thank-you', [['Thank-you cards', kindOf('thank-you-card')], ['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
     [['Wedding invitations', wed('invitation-suites'), [['Full invitation suites', wed('invitation-suites', 'full-suite')], ['Invitations', wed('invitation-suites', 'invitation')], ['RSVP cards', wed('invitation-suites', 'rsvp')], ['Details cards', wed('invitation-suites', 'details')]]],
@@ -156,13 +161,13 @@ var STUDIO_NAV = [
      ['For the wedding day', wed('ceremony-and-reception'), [['Programmes', wed('ceremony-and-reception', 'programmes')], ['Wedding signs', wed('wedding-signs')], ['Napkins', wed('ceremony-and-reception', 'napkins')], ['Coasters', wed('ceremony-and-reception', 'coasters')], ['Party cups', wed('ceremony-and-reception', 'party-cups')], ['Drink labels', wed('ceremony-and-reception', 'drink-labels')]]]]
   ], pics: [{ href: 'digital-invitations.html', img: 'images/invitations/shop/black-luxe-wedding-tile.webp', title: 'Digital invitations', text: 'An invitation you send as a link.' }] },
 
-  // These open the request form with that service already ticked. Websites isn't a service of its own there yet.
-  { label: 'Logo & Websites', href: 'design-services.html', cols: [
-    [['Logo & branding', ask('Logo and branding'), [['A new logo', ask('Logo and branding')], ['Colours and fonts', ask('Logo and branding')], ['Packaging and labels', ask('Packaging and labels')], ['Illustration', ask('Illustration')]]]],
+  // Websites isn't a service of its own on the request form yet, so it opens with "Something else" ticked. Logos are under Design Services.
+  { label: 'Websites', href: 'design-services.html', cols: [
     [['Websites', ask('Something else'), [['Ask us about a website', ask('Something else')], ['Digital invitations', 'digital-invitations.html']]]]
   ], pics: [{ href: 'design-services.html', script: 'Look', word: 'like you', bg: '#5D1AFA', ink: '#E4EE3F', title: 'See all design services', text: 'Our designers draw it, you approve it.' }] },
 
-  { type: 'cards-and-signs', types: ['business-cards', 'signs', 'stickers'], label: 'Business Branding', href: 'studio.html?type=cards-and-signs', cols: [
+  // off: we don't do business designs any more. Its designs are off in assets/studio.js too.
+  { type: 'cards-and-signs', off: true, types: ['business-cards', 'signs', 'stickers'], label: 'Business Branding', href: 'studio.html?type=cards-and-signs', cols: [
     [['Business cards', 'studio.html?type=business-cards', [['Business cards', kindOf('business-card')], ['Loyalty cards', kindOf('loyalty-card')]]],
      ['For your packaging', '', [['Stickers, labels & tags', 'studio.html?type=stickers'], ['Thank-you cards', kindOf('thank-you-card')]]]],
     [['Posters', 'studio.html?type=signs', [['Business posters', kindOf('poster')], ['Graduation posters', kindOf('graduation-poster')]]],
@@ -179,7 +184,8 @@ var STUDIO_NAV = [
     [['For groups', '', [['Totes and tees for your team', 'corporate-gifting.html#enquire'], ['Patch bar for events', 'events.html'], ['Children\'s patch bar', 'junior.html']]]]
   ], pics: [{ href: 'build-your-tote.html', img: 'images/totes/tote-pair-styled.webp', title: 'Build your tote', text: 'Pick a bag, then add your designs.' }] },
 
-  { type: 'thank-you', label: 'Greeting Cards', href: 'studio.html?type=thank-you', cols: [
+  // off: true keeps it out of the menu for now. Delete that to bring it back.
+  { type: 'thank-you', off: true, label: 'Greeting Cards', href: 'studio.html?type=thank-you', cols: [
     [['Thank-you cards', kindOf('thank-you-card'), [['For your customers', kindOf('thank-you-card')], ['Wedding, with a photo', wed('thank-you-cards', 'photo')], ['Wedding, no photo', wed('thank-you-cards', 'no-photo')]]]],
     [['Greeting cards', 'studio.html?type=thank-you', [['Christmas cards', kindOf('christmas-card')], ['Birth announcements', kindOf('birth-announcement')]]]],
     [['From the Shop', '', [['Pun cards', 'cards.html'], ['Digital cards', 'send-a-card.html'], ['Gift wrapping', 'gift-wrapping.html']]]]
@@ -252,7 +258,7 @@ var STUDIO_NAV = [
     }).join('') + '</ul></nav></div>';
 
   // Studio has a search box beside the logo, for finding a design.
-  var search = side === 'studio' ? '<form class="nav-search" action="studio.html" role="search"><input type="search" name="q" aria-label="Search designs" placeholder="Search invitations, stickers, menus" value="' + esc(query.get('q') || '') + '">'
+  var search = side === 'studio' ? '<form class="nav-search" action="studio.html" role="search"><input type="search" name="q" aria-label="Search designs" placeholder="Search designs" value="' + esc(query.get('q') || '') + '">'
     + '<button type="submit" aria-label="Search">' + icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>', 22) + '</button></form>' : '';
 
   host.className = 'site-bar' + (side === 'studio' ? ' is-studio' : '');

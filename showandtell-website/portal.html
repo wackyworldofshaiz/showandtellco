@@ -29,7 +29,7 @@
 .pt-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .pt-field > label, .pt-legend { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1A0B45; }
 .pt-field .opt { font-weight: 500; letter-spacing: 0; text-transform: none; color: #6B6B68; }
-.pt input[type=text], .pt input[type=email], .pt input[type=tel], .pt input[type=password], .pt input[type=number], .pt input[type=date], .pt select, .pt textarea {
+.pt input[type=text], .pt input[type=email], .pt input[type=tel], .pt input[type=password], .pt input[type=number], .pt input[type=date], .pt input[type=time], .pt select, .pt textarea {
   width: 100%; min-height: 48px; padding: 0 13px; border: 1.5px solid #CFC6F2; border-radius: 10px; background: #FFFFFF;
   font-family: inherit; font-size: 16px; color: #1A0B45; box-sizing: border-box; }
 .pt textarea { min-height: 90px; padding: 11px 13px; line-height: 1.5; resize: vertical; }
@@ -362,6 +362,64 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   .tk-dialog { padding: 20px 16px; }
 }
 
+/* Events */
+#pt-tool-events { padding-bottom: 100px; }
+.pt .ev-top select { width: auto; min-width: 170px; }
+.ev-kinds { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; }
+.ev-kinds button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border: 1.5px solid #CFC6F2; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #3B2E6B; cursor: pointer; }
+.ev-kinds button[aria-pressed=true] { border-color: #1A0B45; background: #1A0B45; color: #FFFFFF; }
+.ev-kinds i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.is-event { --c: #5D1AFA; --t: #FFFFFF; } .is-popup { --c: #E4EE3F; --t: #1A0B45; } .is-collab { --c: #FFB3D1; --t: #1A0B45; } .is-sale { --c: #FF9A5C; --t: #1A0B45; } .is-other { --c: #D5CDEB; --t: #1A0B45; }
+.ev-nav { display: flex; align-items: center; gap: 8px; padding-bottom: 14px; }
+.ev-nav h3 { flex: 1; margin: 0; font-size: 26px; color: #1A0B45; }
+.ev-nav button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #F4F0FF; font: inherit; font-size: 15px; font-weight: 600; color: #3B2E6B; cursor: pointer; }
+.ev-nav button:hover { background: #E9E2FF; color: #1A0B45; }
+.ev-cal { overflow: hidden; border: 1px solid #E3DCF7; border-radius: 18px; background: #FFFFFF; }
+.ev-heads { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px 0; background: #F4F0FF; font-size: 14px; font-weight: 600; text-align: center; color: #3B2E6B; }
+.ev-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; min-height: 116px; border-top: 1px solid #E3DCF7; }
+.ev-day { grid-row: 1 / -1; display: flex; justify-content: flex-start; align-items: flex-start; min-width: 0; padding: 5px; border: 0; border-left: 1px solid #EEEAF6; background: none; font: inherit; font-size: 15px; font-weight: 600; color: #1A0B45; cursor: pointer; }
+.ev-day:first-child { border-left: 0; }
+.ev-day:hover { background: #FAF8FF; }
+.ev-day span { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 999px; }
+.ev-day.is-out { background: #FBFAFD; color: #77718A; }
+.ev-day.is-today span { background: #1A0B45; color: #FFFFFF; }
+.ev-day.is-picked { box-shadow: inset 0 0 0 2px #5D1AFA; }
+.ev-chip { z-index: 1; min-width: 0; margin: 0 5px; padding: 4px 9px; border: 1.5px solid var(--c); border-radius: 8px; background: var(--c); font: inherit; font-size: 14px; line-height: 1.3; text-align: left; color: var(--t); cursor: pointer; }
+.ev-chip b, .ev-chip small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ev-chip b { font-weight: 600; } .ev-chip small { font-size: 13px; }
+.ev-chip.is-idea { border: 1.5px dashed #6B5CA5; background: linear-gradient(90deg, var(--c) 7px, #FFFFFF 7px); padding-left: 15px; color: #1A0B45; }
+.ev-chip.from-before { margin-left: 0; border-left: 0; border-radius: 0 8px 8px 0; }
+.ev-chip.goes-on { margin-right: 0; border-right: 0; border-radius: 8px 0 0 8px; }
+.ev-chip.from-before.goes-on { border-radius: 0; }
+.ev-day:focus-visible, .ev-chip:focus-visible, .ev-kinds button:focus-visible, .ev-nav button:focus-visible { outline: 3px solid #1A0B45; outline-offset: -1px; }
+.ev-hint { padding: 12px 2px 0; font-size: 14px; color: #6B6B68; }
+.ev-agenda { display: none; }
+.ev-group { margin: 30px 0 12px; font-size: 20px; color: #1A0B45; }
+.ev-rows { display: flex; flex-direction: column; gap: 10px; }
+.ev-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; width: 100%; padding: 14px 18px 14px 14px; border: 0; border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 14px rgba(26, 11, 69, 0.08); box-sizing: border-box; font: inherit; text-align: left; color: #1A0B45; cursor: pointer; }
+.ev-row:hover { box-shadow: 0 8px 20px rgba(26, 11, 69, 0.15); }
+.ev-row:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 2px; }
+.ev-when { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; border-radius: 12px; background: var(--c); color: var(--t); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
+.ev-when b { font-size: 26px; line-height: 1.1; }
+.ev-row strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.ev-row em { display: block; margin-top: 3px; font-style: normal; font-size: 15px; line-height: 1.45; color: #4A3F6B; overflow-wrap: anywhere; }
+.ev-row .tk-meta .is-nobody { background: #FFF4E5; color: #7A4A00; }
+.ev-past { margin-top: 30px; } .ev-past summary { min-height: 44px; font-size: 16px; font-weight: 600; color: #5D1AFA; cursor: pointer; }
+@media (max-width: 760px) {
+  /* Phones: coloured bars in the calendar, with the events written out under it */
+  .ev-week { min-height: 62px; row-gap: 3px; }
+  .ev-day { justify-content: center; padding: 3px 0; }
+  .ev-chip { height: 8px; margin: 0 3px; padding: 0; border-radius: 4px; pointer-events: none; }
+  .ev-chip.is-idea { padding: 0; border: 0; background: repeating-linear-gradient(135deg, var(--c) 0 5px, #FFFFFF 5px 9px); }
+  .ev-chip > * { visibility: hidden; }
+  .ev-heads { font-size: 13px; }
+  .ev-nav h3 { font-size: 21px; }
+  .ev-hint { display: none; }
+  .ev-agenda { display: block; }
+  .ev-row { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .ev-top select { flex: 1; }
+}
+
 @media (max-width: 900px) {
   .pt-wrap { padding: 0 16px; }
   .pt-main { grid-template-columns: minmax(0, 1fr); }
@@ -391,7 +449,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   <section class="st-hero" aria-labelledby="pt-title">
     <div class="st-hero-inner">
       <h1 id="pt-title"><span>Staff</span>Portal</h1>
-      <p>For the Show and Tell team. Send receipts, and keep track of orders, stock, vendors and tasks.</p>
+      <p>For the Show and Tell team. Send receipts, and keep track of orders, stock, vendors, tasks and events.</p>
     </div>
   </section>
 
@@ -636,6 +694,48 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
         </form>
       </dialog>
     </div>
+
+    <div id="pt-tool-events" hidden>
+      <p class="pt-error" id="ev-error" role="alert" style="padding-top:18px"></p>
+      <div class="pt-inv-top ev-top">
+        <button type="button" class="pt-ord-add" id="ev-add">+ Add an event</button>
+        <div class="pt-seg" role="radiogroup" aria-label="How to show the events">
+          <label><input type="radio" name="ev-view" value="calendar" checked><span>Calendar</span></label>
+          <label><input type="radio" name="ev-view" value="list"><span>List</span></label>
+        </div>
+        <label for="ev-who" style="position:absolute;left:-9999px">Whose events to show</label>
+        <select id="ev-who" hidden></select>
+      </div>
+      <div class="ev-kinds" id="ev-kinds" role="group" aria-label="Kinds to show"></div>
+      <div id="ev-body"></div>
+      <!-- Adding an event, or changing one -->
+      <dialog class="tk-dialog" id="ev-dialog" aria-labelledby="ev-title-h">
+        <form class="pt-form" id="ev-form" novalidate>
+          <h3 id="ev-title-h" style="margin:0">Add an event</h3>
+          <div class="pt-field"><label for="ev-title">Name</label><input id="ev-title" name="title" type="text" maxlength="140" placeholder="e.g. Valentine’s Day sale" autocomplete="off"></div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="ev-kind">What is it?</label><select id="ev-kind" name="kind"></select></div>
+            <div class="pt-field"><label for="ev-stage">How far along?</label><select id="ev-stage" name="stage"></select></div>
+          </div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="ev-start">Date <span class="opt">(leave empty if not set)</span></label><input id="ev-start" name="start" type="date"></div>
+            <div class="pt-field"><label for="ev-end">Last day <span class="opt">(if more than one)</span></label><input id="ev-end" name="end" type="date"></div>
+          </div>
+          <div class="pt-field"><span class="pt-legend" id="ev-people-h">Who’s handling it <span class="opt">(pick as many as you like)</span></span>
+            <div class="tk-people" id="ev-people" role="group" aria-labelledby="ev-people-h"></div>
+            <div class="tk-new"><label for="ev-person" style="position:absolute;left:-9999px">Add a name</label><input id="ev-person" type="text" maxlength="60" placeholder="Add a name" autocomplete="off"><button type="button" class="pt-add" id="ev-person-add">Add</button></div>
+          </div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="ev-place">Where <span class="opt">(optional)</span></label><input id="ev-place" name="place" type="text" maxlength="140" autocomplete="off"></div>
+            <div class="pt-field"><label for="ev-time">Start time <span class="opt">(optional)</span></label><input id="ev-time" name="time" type="time"></div>
+          </div>
+          <div class="pt-field"><label for="ev-partner">Working with <span class="opt">(optional, a brand or person)</span></label><input id="ev-partner" name="partner" type="text" maxlength="140" autocomplete="off"></div>
+          <div class="pt-field"><label for="ev-notes">Notes <span class="opt">(optional)</span></label><textarea id="ev-notes" name="notes" maxlength="4000"></textarea></div>
+          <p class="pt-error" data-error role="alert"></p>
+          <div class="pt-confirm-btns"><button class="btn pt-go" type="submit" id="ev-save">Save event</button><button class="pt-cancel" type="button" id="ev-cancel">Cancel</button><button class="pt-ord-del" type="button" id="ev-delete">Delete event</button></div>
+        </form>
+      </dialog>
+    </div>
   </div>
 </main>
 
@@ -668,7 +768,9 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     { id: 'vendors', name: 'Vendors', blurb: 'Notes, prices and money owed, for the people you buy from and the shops that sell for you.', onOpen: function () { vnOpen(); },
       icon: '<path d="M4 9.5 5.5 4h13L20 9.5M5.5 12v8h13v-8M10 20v-5h4v5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0z"/>' },
     { id: 'tasks', name: 'Tasks', blurb: 'A board of what the team needs to do, who’s doing it and when it’s due.', onOpen: function () { tkOpen(); },
-      icon: '<rect x="3.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="9.7" y="4" width="4.6" height="10" rx="1.3"/><rect x="15.9" y="4" width="4.6" height="13" rx="1.3"/>' }
+      icon: '<rect x="3.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="9.7" y="4" width="4.6" height="10" rx="1.3"/><rect x="15.9" y="4" width="4.6" height="13" rx="1.3"/>' },
+    { id: 'events', name: 'Events', blurb: 'A calendar of events, popups, collaborations and sales, and who’s handling each one.', onOpen: function () { evOpen(); },
+      icon: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3.5M8 17h7"/>' }
   ];
   var svg = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   $('pt-home').innerHTML = TOOLS.map(function (t) {
@@ -701,7 +803,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       err.textContent = d.message || 'That didn’t work. Please try again.';
     }).catch(function () { btn.disabled = false; err.textContent = 'Couldn’t reach the portal. Check your connection and try again.'; });
   });
-  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; tkClear(); show(false); });
+  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; tkClear(); evClear(); show(false); });
   function signedOut(d) { if (d && d._status === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} show(false); $('pt-login-error').textContent = 'Please sign in again.'; return true; } return false; }
 
   // ---------- Products to pick from (typing suggests them and fills in the price) ----------
@@ -1658,10 +1760,11 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   // A move that didn't save: put the board back to what's really saved, and leave the message showing.
   function tkReload() { var n = ++tkSent; api('/api/portal/tasks').then(function (d) { if (n === tkSent && d.tasks) { TASKS = d.tasks; tkDraw(); } }).catch(function () {}); }
 
-  function tkPeople() {
-    var seen = {}; (TASKS || []).forEach(function (t) { t.who.forEach(function (n) { if (!seen[n.toLowerCase()]) seen[n.toLowerCase()] = n; }); });
+  function peopleIn(list) { // each name once, A to Z
+    var seen = {}; (list || []).forEach(function (t) { t.who.forEach(function (n) { if (!seen[n.toLowerCase()]) seen[n.toLowerCase()] = n; }); });
     return Object.keys(seen).sort().map(function (k) { return seen[k]; });
   }
+  function tkPeople() { return peopleIn(TASKS); }
   function tkHas(list, name) { return list.some(function (n) { return n.toLowerCase() === name.toLowerCase(); }); }
   function tkDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function tkDate(iso) {
@@ -1711,27 +1814,33 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     tkSend({ action: 'move', id: id, column: column, before: before }, $('tk-error'));
   }
 
-  // The names in the form: everyone on the board, plus any just typed. Press one to put them on the task or take them off.
-  var tkNames = [], tkPicked = [];
-  function tkDrawNames() {
-    $('tk-people').innerHTML = tkNames.map(function (n) { return '<button type="button" aria-pressed="' + tkHas(tkPicked, n) + '">' + esc(n) + '</button>'; }).join('');
-  }
-  function tkAddNames() {
-    $('tk-person').value.split(',').forEach(function (n) {
-      n = n.trim(); if (!n) return;
-      if (tkHas(tkNames, n)) n = tkNames.filter(function (x) { return tkHas([x], n); })[0]; else tkNames.push(n);
-      if (!tkHas(tkPicked, n)) tkPicked.push(n);
+  // The names in a form: everyone known so far, plus any just typed. Press one to pick them or take them off.
+  // Works on the parts called <id>-people, <id>-person and <id>-person-add.
+  function namePicker(id) {
+    var names = [], picked = [], box = $(id + '-people'), input = $(id + '-person');
+    function draw() { box.innerHTML = names.map(function (n) { return '<button type="button" aria-pressed="' + tkHas(picked, n) + '">' + esc(n) + '</button>'; }).join(''); }
+    function add() {
+      input.value.split(',').forEach(function (n) {
+        n = n.trim(); if (!n) return;
+        if (tkHas(names, n)) n = names.filter(function (x) { return tkHas([x], n); })[0]; else names.push(n);
+        if (!tkHas(picked, n)) picked.push(n);
+      });
+      input.value = ''; draw();
+    }
+    $(id + '-person-add').addEventListener('click', function () { add(); input.focus(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && this.value.trim()) { e.preventDefault(); add(); } });
+    box.addEventListener('click', function (e) {
+      var btn = e.target.closest('button'); if (!btn) return;
+      var n = names[Array.prototype.indexOf.call(box.children, btn)], on = tkHas(picked, n);
+      if (on) picked = picked.filter(function (x) { return !tkHas([x], n); }); else picked.push(n);
+      btn.setAttribute('aria-pressed', !on);
     });
-    $('tk-person').value = ''; tkDrawNames();
+    return {
+      set: function (all, chosen) { names = all.slice(); picked = chosen.slice(); draw(); },
+      take: function () { add(); return picked; } // a name typed but not added yet still counts
+    };
   }
-  $('tk-person-add').addEventListener('click', function () { tkAddNames(); $('tk-person').focus(); });
-  $('tk-person').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && this.value.trim()) { e.preventDefault(); tkAddNames(); } });
-  $('tk-people').addEventListener('click', function (e) {
-    var btn = e.target.closest('button'); if (!btn) return;
-    var n = tkNames[Array.prototype.indexOf.call(this.children, btn)], on = tkHas(tkPicked, n);
-    if (on) tkPicked = tkPicked.filter(function (x) { return !tkHas([x], n); }); else tkPicked.push(n);
-    btn.setAttribute('aria-pressed', !on);
-  });
+  var tkNames = namePicker('tk');
 
   function tkShowForm(t) {
     var f = $('tk-form'), x = f.elements; f.reset(); f.querySelector('[data-error]').textContent = '';
@@ -1740,7 +1849,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     $('tk-column').innerHTML = tkOptions(t ? t.column : 'todo');
     $('tk-save').textContent = t ? 'Update task' : 'Save task';
     $('tk-delete').hidden = !t;
-    tkNames = tkPeople(); tkPicked = t ? t.who.slice() : []; tkDrawNames();
+    tkNames.set(tkPeople(), t ? t.who : []);
     if (t) { x.title.value = t.title; x.due.value = t.due || ''; x.notes.value = t.notes; x.urgent.checked = t.urgent; }
     $('tk-dialog').showModal(); $('tk-title').focus();
   }
@@ -1750,8 +1859,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   $('tk-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var x = this.elements;
-    tkAddNames(); // a name typed but not added yet still counts
-    tkSend({ action: 'save', id: tkEditing || undefined, title: x.title.value, who: tkPicked, due: x.due.value, notes: x.notes.value, urgent: x.urgent.checked, column: x.column.value },
+    tkSend({ action: 'save', id: tkEditing || undefined, title: x.title.value, who: tkNames.take(), due: x.due.value, notes: x.notes.value, urgent: x.urgent.checked, column: x.column.value },
       this.querySelector('[data-error]'), this.querySelector('.pt-go'), function () { $('tk-dialog').close(); });
   });
   $('tk-delete').addEventListener('click', function () {
@@ -1794,6 +1902,172 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     tkDrag = null; tkMove(id, name, before);
   });
   $('tk-board').addEventListener('dragend', function () { tkMarks(); if (tkDrag) { tkDrag = null; if (TASKS) tkDraw(); } });
+
+  // ---------- Events ----------
+  // Events, popups, collaborations and sales, on a calendar or in a list. Data: netlify/functions/portal-events.mjs.
+  // Days are text like 2027-02-14, so they sort and compare as they are.
+  var EVENTS = null, evTeam = [], evEditing = null, evSent = 0, evKind = '', evMonth = '', evPicked = '';
+  var EV_KINDS = [['event', 'Event', 'Events'], ['popup', 'Popup', 'Popups'], ['collab', 'Collaboration', 'Collaborations'], ['sale', 'Holiday or special sale', 'Sales'], ['other', 'Something else', 'Other']];
+  var EV_STAGES = [['idea', 'Just an idea'], ['planning', 'Planning it'], ['confirmed', 'Confirmed']];
+  var evNames = namePicker('ev'), evPhone = window.matchMedia('(max-width: 760px)');
+  function evFind(id) { return (EVENTS || []).filter(function (x) { return x.id === id; })[0] || null; }
+  function evAt(day) { return new Date(day + 'T12:00'); }
+  function evPlus(day, n) { var d = evAt(day); d.setDate(d.getDate() + n); return tkDay(d); }
+  function evLast(x) { return x.end || x.start; }
+  function evLabel(list, id) { return list.filter(function (k) { return k[0] === id; })[0][1]; }
+  function evClear() { EVENTS = null; evTeam = []; evEditing = null; evKind = evMonth = evPicked = ''; if ($('ev-dialog').open) $('ev-dialog').close(); $('ev-form').reset(); evNames.set([], []); $('ev-body').innerHTML = ''; $('ev-kinds').innerHTML = ''; $('ev-who').innerHTML = ''; }
+  function evOpen() {
+    $('ev-error').textContent = '';
+    if (!evMonth) evMonth = tkDay(new Date()).slice(0, 7);
+    if (EVENTS) evDraw(); else $('ev-body').innerHTML = '<p class="tk-none">Loading…</p>';
+    evLoad();
+  }
+  function evLoad() {
+    var n = ++evSent;
+    api('/api/portal/events').then(function (d) {
+      if (signedOut(d)) { evClear(); return; }
+      if (n !== evSent || !code()) return; // something newer was sent since
+      if (!d.events) throw 0;
+      $('ev-error').textContent = ''; EVENTS = d.events; evTeam = d.team || []; evDraw();
+    }).catch(function () { if (n !== evSent) return; if (!EVENTS) $('ev-body').innerHTML = ''; $('ev-error').textContent = 'The events couldn’t be loaded. Check your connection and refresh the page.'; });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && code() && EVENTS && !$('pt-tool-events').hidden && !$('ev-dialog').open) evLoad(); });
+  function evSend(body, btn, done) {
+    var n = ++evSent, err = $('ev-form').querySelector('[data-error]'); err.textContent = ''; btn.disabled = true;
+    api('/api/portal/events', { method: 'POST', body: body }).then(function (d) {
+      btn.disabled = false;
+      if (signedOut(d)) { evClear(); return; }
+      if (!d.ok) { err.textContent = d.error && d._status < 500 ? d.error : 'That didn’t save. Please try again.'; if (d.field) $('ev-form').elements[d.field].focus(); return; }
+      if (n === evSent) { EVENTS = d.events; if (done) done(); evDraw(); }
+      $('ev-dialog').close();
+    }).catch(function () { btn.disabled = false; err.textContent = 'That didn’t save. Check your connection and try again.'; });
+  }
+
+  function evDates(x) { return !x.start ? 'No date yet' : tkDate(x.start) + (x.end ? ' to ' + tkDate(x.end) : '') + (x.time ? ', ' + x.time : ''); }
+  function evSoon(x, today) {
+    if (!x.start || evLast(x) < today) return '';
+    if (x.start <= today) return '<span class="is-urgent">' + (x.end ? 'On now' : 'Today') + '</span>';
+    var n = Math.round((evAt(x.start) - evAt(today)) / 864e5);
+    return '<span' + (n <= 14 ? ' class="is-soon"' : '') + '>' + (n === 1 ? 'Tomorrow' : 'In ' + n + ' days') + '</span>';
+  }
+  function evRow(x) {
+    var d = x.start && evAt(x.start), today = tkDay(new Date()), over = x.start && evLast(x) < today;
+    var more = [x.place, x.partner && 'With ' + x.partner].filter(Boolean).join(', ');
+    return '<button type="button" class="ev-row is-' + x.kind + '" data-id="' + esc(x.id) + '"><span class="ev-when">' + (d ? '<b>' + d.getDate() + '</b>' + d.toLocaleDateString('en-GB', { month: 'short' }) : 'No date') + '</span><span><strong>' + esc(x.title) + '</strong>'
+      + (x.end || x.time ? '<em>' + evDates(x) + '</em>' : '') + (more ? '<em>' + esc(more) + '</em>' : '')
+      + '<span class="tk-meta">' + (x.who.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') || (over ? '' : '<span class="is-nobody">No one handling it yet</span>'))
+      + '<span>' + evLabel(EV_KINDS, x.kind) + '</span>' + (over ? '<span>Finished</span>' : '<span>' + evLabel(EV_STAGES, x.stage) + '</span>') + evSoon(x, today) + '</span></span></button>';
+  }
+  function evRows(list) { return '<div class="ev-rows">' + list.map(evRow).join('') + '</div>'; }
+
+  function evCalendar(list) {
+    var first = evMonth + '-01', today = tkDay(new Date()), out = '', day = evPlus(first, -((evAt(first).getDay() + 6) % 7)); // weeks start on Monday
+    var next = evAt(first); next.setMonth(next.getMonth() + 1); next = tkDay(next);
+    while (day < next) {
+      var sunday = evPlus(day, 6), cells = '', chips = '', lanes = []; // lanes: the last day taken on each line of this week
+      for (var i = 0; i < 7; i++) {
+        var on = evPlus(day, i), n = list.filter(function (x) { return x.start <= on && evLast(x) >= on; }).length;
+        cells += '<button type="button" class="ev-day' + (on.slice(0, 7) !== evMonth ? ' is-out' : '') + (on === today ? ' is-today' : '') + (on === evPicked ? ' is-picked' : '') + '" style="grid-column:' + (i + 1) + '" data-day="' + on + '" aria-label="'
+          + evAt(on).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (n ? ', ' + n + (n === 1 ? ' event' : ' events') : '') + '"><span>' + (+on.slice(8)) + '</span></button>';
+      }
+      list.forEach(function (x) {
+        if (x.start > sunday || evLast(x) < day) return;
+        var from = x.start < day ? day : x.start, to = evLast(x) > sunday ? sunday : evLast(x), lane = 0;
+        while (lanes[lane] && lanes[lane] >= from) lane++;
+        lanes[lane] = to;
+        var a = Math.round((evAt(from) - evAt(day)) / 864e5) + 1, b = Math.round((evAt(to) - evAt(day)) / 864e5) + 2;
+        chips += '<button type="button" class="ev-chip is-' + x.kind + (x.stage === 'idea' ? ' is-idea' : '') + (x.start < day ? ' from-before' : '') + (evLast(x) > sunday ? ' goes-on' : '') + '" style="grid-column:' + a + '/' + b + ';grid-row:' + (lane + 2) + '" data-id="' + esc(x.id)
+          + '" title="' + esc(x.title + ', ' + evDates(x)) + '"><b>' + esc(x.title) + '</b><small>' + (esc(x.who.join(', ')) || 'No one yet') + '</small></button>';
+      });
+      out += '<div class="ev-week" style="grid-template-rows:34px ' + (lanes.length ? 'repeat(' + lanes.length + ',auto) ' : '') + 'minmax(4px,1fr)">' + cells + chips + '</div>';
+      day = evPlus(day, 7);
+    }
+    var inMonth = list.filter(function (x) { return x.start < next && evLast(x) >= first; }), name = evAt(first).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    var onDay = evPicked && list.filter(function (x) { return x.start <= evPicked && evLast(x) >= evPicked; });
+    return '<div class="ev-nav"><h3 aria-live="polite">' + name + '</h3><button type="button" data-go="0">Today</button><button type="button" data-go="-1" aria-label="Month before">←</button><button type="button" data-go="1" aria-label="Month after">→</button></div>'
+      + '<div class="ev-cal"><div class="ev-heads" aria-hidden="true">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>' + out + '</div>'
+      + '<p class="ev-hint">Press a day to add something on it. A dashed outline means it’s still just an idea.</p>'
+      + '<div class="ev-agenda">' + (onDay
+        ? '<h3 class="ev-group">' + evAt(evPicked).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + '</h3>' + (onDay.length ? evRows(onDay) : '<p class="tk-none">Nothing on this day.</p>') + '<button type="button" class="tk-more" data-add="' + evPicked + '">+ Add on this day</button> <button type="button" class="tk-more" data-whole>Show the whole month</button>'
+        : '<h3 class="ev-group">In ' + name + '</h3>' + (inMonth.length ? evRows(inMonth) : '<p class="tk-none">Nothing this month.</p>')) + '</div>';
+  }
+  function evList(list) {
+    var today = tkDay(new Date()), out = '', month = '', past = list.filter(function (x) { return evLast(x) < today; }).reverse(), next = list.filter(function (x) { return evLast(x) >= today; }), run = [];
+    function flush() { if (run.length) out += '<h3 class="ev-group">' + month + '</h3>' + evRows(run); run = []; }
+    next.forEach(function (x) {
+      var m = x.start <= today ? 'On now' : evAt(x.start).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      if (m !== month) { flush(); month = m; }
+      run.push(x);
+    });
+    flush();
+    return { next: out || '<p class="tk-none">Nothing coming up.</p>', past: past.length ? '<details class="ev-past"><summary>Past events (' + past.length + ')</summary>' + evRows(past) + '</details>' : '' };
+  }
+  function evDraw() {
+    var people = peopleIn(EVENTS), sel = $('ev-who'), was = sel.value;
+    sel.innerHTML = '<option value="">Everyone’s events</option>' + people.map(function (p) { return '<option value="' + esc(p.toLowerCase()) + '">' + esc(p) + '</option>'; }).join('')
+      + (EVENTS.some(function (x) { return !x.who.length; }) && people.length ? '<option value="-">No one yet</option>' : '');
+    sel.value = was; if (sel.selectedIndex < 0) sel.value = '';
+    sel.hidden = !people.length;
+    $('ev-kinds').innerHTML = EV_KINDS.map(function (k) { return '<button type="button" class="is-' + k[0] + '" data-kind="' + k[0] + '" aria-pressed="' + (evKind === k[0]) + '"><i></i>' + k[2] + '</button>'; }).join('');
+    var who = sel.value, all = EVENTS.filter(function (x) { return (!evKind || x.kind === evKind) && (!who || (who === '-' ? !x.who.length : tkHas(x.who, who))); });
+    var dated = all.filter(function (x) { return x.start; }), loose = all.filter(function (x) { return !x.start; });
+    var isList = document.querySelector('[name=ev-view]:checked').value === 'list', parts = isList ? evList(dated) : { next: evCalendar(dated), past: '' };
+    var open = $('ev-body').querySelector('.ev-past[open]');
+    $('ev-body').innerHTML = parts.next + (loose.length ? '<h3 class="ev-group">No date yet</h3>' + evRows(loose) : '') + parts.past;
+    if (open && $('ev-body').querySelector('.ev-past')) $('ev-body').querySelector('.ev-past').open = true;
+  }
+
+  function evShowForm(x, day) {
+    var f = $('ev-form'), el = f.elements; f.reset(); f.querySelector('[data-error]').textContent = '';
+    evEditing = x ? x.id : null;
+    var opts = function (list) { return list.map(function (k) { return '<option value="' + k[0] + '">' + k[1] + '</option>'; }).join(''); };
+    $('ev-kind').innerHTML = opts(EV_KINDS); $('ev-stage').innerHTML = opts(EV_STAGES);
+    $('ev-title-h').textContent = x ? 'Edit event' : 'Add an event';
+    $('ev-save').textContent = x ? 'Update event' : 'Save event';
+    $('ev-delete').hidden = !x;
+    evNames.set(peopleIn(EVENTS.concat({ who: evTeam })), x ? x.who : []);
+    if (x) ['title', 'kind', 'stage', 'start', 'end', 'time', 'place', 'partner', 'notes'].forEach(function (k) { el[k].value = x[k] || ''; });
+    else { el.stage.value = 'planning'; el.start.value = day || ''; if (evKind) el.kind.value = evKind; }
+    el.end.min = el.start.value;
+    $('ev-dialog').showModal(); $('ev-dialog').scrollTop = 0; $('ev-title').focus();
+  }
+  $('ev-add').addEventListener('click', function () { if (EVENTS) evShowForm(null); });
+  $('ev-cancel').addEventListener('click', function () { $('ev-dialog').close(); });
+  $('ev-who').addEventListener('change', evDraw);
+  $('ev-start').addEventListener('change', function () { $('ev-end').min = this.value; });
+  document.querySelectorAll('[name=ev-view]').forEach(function (r) { r.addEventListener('change', function () { if (EVENTS) evDraw(); }); });
+  $('ev-kinds').addEventListener('click', function (e) {
+    var btn = e.target.closest('button'); if (!btn) return;
+    var k = btn.getAttribute('data-kind'); evKind = evKind === k ? '' : k; evDraw();
+    $('ev-kinds').querySelector('[data-kind=' + k + ']').focus();
+  });
+  $('ev-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = this.elements, body = { action: 'save', id: evEditing || undefined, who: evNames.take() };
+    ['title', 'kind', 'stage', 'start', 'end', 'time', 'place', 'partner', 'notes'].forEach(function (k) { body[k] = el[k].value; });
+    if (el.start.validity.badInput || el.end.validity.badInput || el.time.validity.badInput) { this.querySelector('[data-error]').textContent = 'One of the dates or times is only half filled in.'; return; }
+    evSend(body, $('ev-save'), function () { // show the month it's in
+      if (body.start) { evMonth = body.start.slice(0, 7); evPicked = ''; }
+    });
+  });
+  $('ev-delete').addEventListener('click', function () {
+    var x = evFind(evEditing); if (!x) { $('ev-dialog').close(); return; }
+    if (confirm('Delete “' + x.title + '”? This can’t be undone.')) evSend({ action: 'delete', id: x.id }, this);
+  });
+  $('ev-body').addEventListener('click', function (e) {
+    var btn = e.target.closest('button'); if (!btn || !EVENTS) return;
+    var id = btn.getAttribute('data-id'), day = btn.getAttribute('data-day'), go = btn.getAttribute('data-go'), add = btn.getAttribute('data-add');
+    if (id) { var x = evFind(id); if (x) evShowForm(x); return; }
+    if (add) { evShowForm(null, add); return; }
+    if (day && !evPhone.matches) { evShowForm(null, day); return; }
+    if (go) {
+      var d = go === '0' ? new Date() : evAt(evMonth + '-01'); if (go !== '0') d.setMonth(d.getMonth() + +go);
+      evMonth = tkDay(d).slice(0, 7); evPicked = '';
+    } else evPicked = day && day !== evPicked ? day : ''; // on a phone, a day shows what's on under the calendar
+    evDraw();
+    var again = $('ev-body').querySelector(go ? '[data-go="' + go + '"]' : day ? '[data-day="' + day + '"]' : '.ev-day'); if (again) again.focus({ preventScroll: true });
+  });
+  evPhone.addEventListener('change', function () { evPicked = ''; if (EVENTS && !$('pt-tool-events').hidden) evDraw(); });
 
   // ---------- Start ----------
   addRow(); preview();

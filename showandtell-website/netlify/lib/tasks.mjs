@@ -9,7 +9,7 @@ const GONE = 'That task wasn’t found. Someone may have deleted it.';
 const byOrder = (a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt);
 
 // The people doing a task: a list of names, each one once. The first tasks held a single name as text, so that works too.
-function names(who) {
+export function names(who) {
   const out = [];
   for (const v of Array.isArray(who) ? who : [who]) {
     const n = line(v, 60);

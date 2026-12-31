@@ -547,6 +547,26 @@ var COLLECTIONS = {
     emptyText: 'Our first invitations are on the way. In the meantime, here are some favourites.',
     fallback: ['card-11', 'p19', 'p05', 'white-canvas']
   },
+  'art-prints': {
+    // Nothing here yet, so the page says "Coming soon". These are for walls, not the iron-on prints in patches.html.
+    title: 'Art Prints',
+    kicker: 'Show and Tell',           // the script line above the title in the banner
+    intro: 'Art for your walls, from Show and Tell Co.',
+    colour: '#E4EE3F',
+    items: [],
+    emptyTitle: 'Coming soon',
+    emptyText: 'Our first art prints are on the way. Follow us on Instagram to see them first.'
+  },
+  'gift-items': {
+    // Nothing here yet, so the page says "Coming soon". Add product ids to items and they show instead.
+    title: 'Gift Items',
+    kicker: 'Show and Tell',           // the script line above the title in the banner
+    intro: 'Gifts for the people you love, from Show and Tell Co.',
+    colour: '#FFE3F2',
+    items: [],
+    emptyTitle: 'Coming soon',
+    emptyText: 'We’re putting our gift items together. Follow us on Instagram to see them first.'
+  },
   'games': {
     title: 'Games',
     kicker: "Let's play",           // the script line above the title in the banner
