@@ -420,6 +420,72 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   .ev-top select { flex: 1; }
 }
 
+/* Plans: a page for each type of customer, and everyone's together */
+#pt-tool-plans { padding-bottom: 100px; }
+.pl-violet { --c: #5D1AFA; --t: #FFFFFF; } .pl-pink { --c: #FFB3D1; --t: #1A0B45; } .pl-lime { --c: #E4EE3F; --t: #1A0B45; } .pl-orange { --c: #FF9A5C; --t: #1A0B45; } .pl-green { --c: #0B5D3B; --t: #FFFFFF; } .pl-lilac { --c: #D5CDEB; --t: #1A0B45; }
+.pl-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 22px; }
+.pl-nav a, .pl-nav button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid #CFC6F2; border-radius: 999px; background: #FFFFFF; box-sizing: border-box; font: inherit; font-size: 15px; font-weight: 600; color: #3B2E6B; text-decoration: none; cursor: pointer; }
+.pl-nav a[aria-current] { border-color: #1A0B45; background: #1A0B45; color: #FFFFFF; }
+.pl-nav button { border-style: dashed; background: none; color: #5D1AFA; }
+.pl-nav i, .pl-tag i { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+.pl-nav a:focus-visible, .pl-nav button:focus-visible, .pl-area:focus-visible, .pl-row:focus-visible, .pl-bar:focus-visible, .pl-note:focus-visible { outline: 3px solid #1A0B45; outline-offset: 2px; }
+.pl-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 40px 0 14px; }
+.pl-h h3 { flex: 1; margin: 0; font-size: 24px; color: #1A0B45; }
+.pl-sub { margin: 20px 0 10px; font-size: 16px; color: #1A0B45; }
+.pl-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.pl-area { display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: 18px; background: var(--c); color: var(--t); text-decoration: none; }
+.pt a.pl-area { color: var(--t); }
+.pl-area b { font-size: 24px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.pl-area span { margin-top: 4px; font-size: 16px; }
+.pl-area p { margin: 14px 0 16px; font-size: 15px; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pl-area small { margin-top: auto; padding-top: 12px; border-top: 1px solid currentColor; font-size: 14px; font-weight: 600; }
+/* The roadmap by month, with a row for each area */
+.pl-time { overflow: hidden; border: 1px solid #E3DCF7; border-radius: 18px; background: #FFFFFF; }
+.pl-line { position: relative; display: grid; grid-template-columns: 170px repeat(6, minmax(0, 1fr)); row-gap: 6px; padding: 12px 0; border-top: 1px solid #E3DCF7; }
+.pl-line:first-child { padding: 10px 0; border-top: 0; background: #F4F0FF; font-size: 14px; font-weight: 600; text-align: center; color: #3B2E6B; }
+.pl-line .is-now { color: #5D1AFA; }
+.pl-cell { grid-row: 1 / -1; margin: -12px 0; border-left: 1px solid #EEEAF6; }
+.pl-who { grid-row: 1 / -1; grid-column: 1; align-self: center; min-width: 0; margin-left: 12px; padding: 4px 8px 4px 12px; border-left: 6px solid var(--c); border-radius: 3px; font-size: 16px; font-weight: 600; line-height: 1.3; color: #1A0B45; text-decoration: none; overflow-wrap: anywhere; }
+.pl-who small { display: block; font-size: 14px; font-weight: 400; color: #4A3F6B; }
+.pl-none { grid-column: 2 / -1; grid-row: 1; align-self: center; padding: 8px 14px; font-size: 14px; color: #6B6B68; }
+.pl-bar { z-index: 1; min-width: 0; margin: 0 5px; padding: 7px 11px; border: 1.5px solid var(--c); border-radius: 9px; background: var(--c); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; text-align: left; color: var(--t); overflow-wrap: anywhere; cursor: pointer; }
+.pl-bar small { display: block; font-size: 13px; font-weight: 400; }
+.pl-bar.is-todo { border: 1.5px dashed #6B5CA5; background: linear-gradient(90deg, var(--c) 7px, #FFFFFF 7px); padding-left: 16px; color: #1A0B45; }
+.pl-bar.is-done { border-color: #E3DCF7; background: #F4F0FF; color: #4A3F6B; }
+.pl-bar.is-stuck { box-shadow: 0 0 0 3px #A81C4F; }
+.pl-bar.from-before { margin-left: 0; border-left: 0; border-radius: 0 9px 9px 0; }
+.pl-bar.goes-on { margin-right: 0; border-right: 0; border-radius: 9px 0 0 9px; }
+.pl-bar.from-before.goes-on { border-radius: 0; }
+/* Lists */
+.pl-rows { display: flex; flex-direction: column; gap: 10px; }
+.pl-row, .pl-note { display: block; width: 100%; padding: 14px 18px; border: 0; border-left: 7px solid var(--c); border-radius: 12px; background: #FFFFFF; box-shadow: 0 4px 14px rgba(26, 11, 69, 0.08); box-sizing: border-box; font: inherit; text-align: left; text-decoration: none; color: #1A0B45; cursor: pointer; }
+.pl-row:hover, .pl-note:hover { box-shadow: 0 8px 20px rgba(26, 11, 69, 0.15); }
+.pl-row strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.pl-row em, .pl-note em { display: block; margin-top: 4px; font-style: normal; font-size: 15px; line-height: 1.45; color: #4A3F6B; white-space: pre-line; overflow-wrap: anywhere; }
+.pl-row em { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.pl-note > span:first-child { display: block; font-size: 16px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.pl-tag { display: inline-flex; align-items: center; gap: 6px; }
+.pl-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+/* One area */
+.pl-head { padding: 28px; border-radius: 18px; background: var(--c); color: var(--t); }
+.pl-head-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; }
+.pl-head-top > div { flex: 1 1 220px; min-width: 0; }
+.pl-head h2 { margin: 0; font-size: 36px; line-height: 1.1; color: inherit; overflow-wrap: anywhere; }
+.pl-head-top p { margin-top: 6px; font-size: 18px; }
+.pl-head button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #1A0B45; cursor: pointer; }
+.pl-head dl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 40px; margin: 24px 0 0; }
+.pl-head dt { font-size: 16px; font-weight: 700; } .pl-head dd { margin: 6px 0 0; font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.pl-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.pl-cols > div { min-width: 0; }
+.pl-link { font-size: 15px; font-weight: 600; color: #5D1AFA; }
+.pl-past { margin-top: 18px; } .pl-past summary { min-height: 44px; font-size: 16px; font-weight: 600; color: #5D1AFA; cursor: pointer; }
+/* The first time */
+.pl-setup { max-width: 720px; margin-top: 18px; }
+.pl-setup-rows { display: grid; gap: 12px; }
+.pl-setup-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 900px) { .pl-cols { grid-template-columns: minmax(0, 1fr); } .pl-line { grid-template-columns: 130px repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pl-nav { flex-wrap: nowrap; margin: 0 -16px; padding: 18px 16px 18px; overflow-x: auto; scrollbar-width: none; } .pl-nav > * { flex: none; } .pl-head { padding: 22px 18px; } .pl-head h2 { font-size: 30px; } .pl-head dl { grid-template-columns: minmax(0, 1fr); } .pl-head-top > div { flex-basis: 100%; } .pl-notes { grid-template-columns: minmax(0, 1fr); } #pl-view { display: none; } }
+
 @media (max-width: 900px) {
   .pt-wrap { padding: 0 16px; }
   .pt-main { grid-template-columns: minmax(0, 1fr); }
@@ -449,7 +515,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
   <section class="st-hero" aria-labelledby="pt-title">
     <div class="st-hero-inner">
       <h1 id="pt-title"><span>Staff</span>Portal</h1>
-      <p>For the Show and Tell team. Send receipts, and keep track of orders, stock, vendors, tasks and events.</p>
+      <p>For the Show and Tell team. Send receipts, and keep track of orders, stock, vendors, tasks, events and plans.</p>
     </div>
   </section>
 
@@ -736,6 +802,58 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
         </form>
       </dialog>
     </div>
+
+    <div id="pt-tool-plans" hidden>
+      <p class="pt-error" id="pl-error" role="alert" style="padding-top:18px"></p>
+      <nav class="pl-nav" id="pl-nav" aria-label="Types of customer"></nav>
+      <div id="pl-body"></div>
+      <!-- Adding a type of customer, or changing one -->
+      <dialog class="tk-dialog" id="pl-area-dialog" aria-labelledby="pl-area-h">
+        <form class="pt-form" id="pl-area-form" data-kind="area" novalidate>
+          <h3 id="pl-area-h" style="margin:0"></h3>
+          <div class="pt-two">
+            <div class="pt-field"><label for="pl-a-name">Type of customer</label><input id="pl-a-name" name="name" type="text" maxlength="60" placeholder="e.g. Schools" autocomplete="off"></div>
+            <div class="pt-field"><label for="pl-a-manager">Project manager</label><input id="pl-a-manager" name="manager" type="text" maxlength="60" autocomplete="off"></div>
+          </div>
+          <div class="pt-field"><label for="pl-a-plan">The plan <span class="opt">(what you want to achieve with these customers)</span></label><textarea id="pl-a-plan" name="plan" maxlength="4000"></textarea></div>
+          <div class="pt-field"><label for="pl-a-about">Who they are <span class="opt">(optional: what they buy, what they care about)</span></label><textarea id="pl-a-about" name="about" maxlength="2000"></textarea></div>
+          <p class="pt-error" data-error role="alert"></p>
+          <div class="pt-confirm-btns"><button class="btn pt-go" type="submit"></button><button class="pt-cancel" type="button" data-close>Cancel</button><button class="pt-ord-del" type="button" data-delete>Delete area</button></div>
+        </form>
+      </dialog>
+      <!-- Adding to a roadmap, or changing something on it -->
+      <dialog class="tk-dialog" id="pl-plan-dialog" aria-labelledby="pl-plan-h">
+        <form class="pt-form" id="pl-plan-form" data-kind="plan" novalidate>
+          <h3 id="pl-plan-h" style="margin:0"></h3>
+          <div class="pt-field"><label for="pl-p-title">What’s the plan?</label><input id="pl-p-title" name="title" type="text" maxlength="140" autocomplete="off"></div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="pl-p-area">For</label><select id="pl-p-area" name="area"></select></div>
+            <div class="pt-field"><label for="pl-p-status">How’s it going?</label><select id="pl-p-status" name="status"></select></div>
+          </div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="pl-p-start">Starts</label><select id="pl-p-start" name="start"></select></div>
+            <div class="pt-field"><label for="pl-p-end">Finishes</label><select id="pl-p-end" name="end"></select></div>
+          </div>
+          <div class="pt-field"><label for="pl-p-notes">Notes <span class="opt">(optional)</span></label><textarea id="pl-p-notes" name="notes" maxlength="4000"></textarea></div>
+          <p class="pt-error" data-error role="alert"></p>
+          <div class="pt-confirm-btns"><button class="btn pt-go" type="submit"></button><button class="pt-cancel" type="button" data-close>Cancel</button><button class="pt-ord-del" type="button" data-delete>Delete plan</button></div>
+        </form>
+      </dialog>
+      <!-- Adding an insight, or changing one -->
+      <dialog class="tk-dialog" id="pl-insight-dialog" aria-labelledby="pl-insight-h">
+        <form class="pt-form" id="pl-insight-form" data-kind="insight" novalidate>
+          <h3 id="pl-insight-h" style="margin:0"></h3>
+          <div class="pt-field"><label for="pl-i-text">What have you learned?</label><textarea id="pl-i-text" name="text" maxlength="1500"></textarea></div>
+          <div class="pt-two">
+            <div class="pt-field"><label for="pl-i-area">About</label><select id="pl-i-area" name="area"></select></div>
+            <div class="pt-field"><label for="pl-i-kind">What kind is it?</label><select id="pl-i-kind" name="kind"></select></div>
+          </div>
+          <div class="pt-field"><label for="pl-i-source">Where it came from <span class="opt">(optional, e.g. Instagram messages)</span></label><input id="pl-i-source" name="source" type="text" maxlength="140" autocomplete="off"></div>
+          <p class="pt-error" data-error role="alert"></p>
+          <div class="pt-confirm-btns"><button class="btn pt-go" type="submit"></button><button class="pt-cancel" type="button" data-close>Cancel</button><button class="pt-ord-del" type="button" data-delete>Delete insight</button></div>
+        </form>
+      </dialog>
+    </div>
   </div>
 </main>
 
@@ -770,7 +888,9 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     { id: 'tasks', name: 'Tasks', blurb: 'A board of what the team needs to do, who’s doing it and when it’s due.', onOpen: function () { tkOpen(); },
       icon: '<rect x="3.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="9.7" y="4" width="4.6" height="10" rx="1.3"/><rect x="15.9" y="4" width="4.6" height="13" rx="1.3"/>' },
     { id: 'events', name: 'Events', blurb: 'A calendar of events, popups, collaborations and sales, and who’s handling each one.', onOpen: function () { evOpen(); },
-      icon: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3.5M8 17h7"/>' }
+      icon: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3.5M8 17h7"/>' },
+    { id: 'plans', name: 'Plans', blurb: 'Each type of customer, who looks after them, their roadmap and what we’re learning. See yours, or everyone’s together.', onOpen: function () { plOpen(); },
+      icon: '<path d="M4 6h9M8 12h9M12 18h8"/><path d="M4 3v18" opacity=".5"/>' }
   ];
   var svg = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   $('pt-home').innerHTML = TOOLS.map(function (t) {
@@ -803,7 +923,7 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
       err.textContent = d.message || 'That didn’t work. Please try again.';
     }).catch(function () { btn.disabled = false; err.textContent = 'Couldn’t reach the portal. Check your connection and try again.'; });
   });
-  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; tkClear(); evClear(); show(false); });
+  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; tkClear(); evClear(); plClear(); show(false); });
   function signedOut(d) { if (d && d._status === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} show(false); $('pt-login-error').textContent = 'Please sign in again.'; return true; } return false; }
 
   // ---------- Products to pick from (typing suggests them and fills in the price) ----------
@@ -2068,6 +2188,207 @@ a.pt-tool:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 3px; }
     var again = $('ev-body').querySelector(go ? '[data-go="' + go + '"]' : day ? '[data-day="' + day + '"]' : '.ev-day'); if (again) again.focus({ preventScroll: true });
   });
   evPhone.addEventListener('change', function () { evPicked = ''; if (EVENTS && !$('pt-tool-events').hidden) evDraw(); });
+
+  // ---------- Plans ----------
+  // A page for each type of customer (#plans/<id>) with its manager, plan, roadmap and insights, and
+  // everyone's together at #plans. Data: netlify/functions/portal-plans.mjs. Months are text like 2027-02.
+  var PLANS = null, plSent = 0, plEditing = null, plFrom = '', plAllNotes = false, plView = 'time', PL_SHOWN = 6, PL_MONTHS = 6;
+  var PL_STATUS = [['todo', 'Not started'], ['doing', 'In progress'], ['stuck', 'Stuck'], ['done', 'Done']];
+  var PL_KINDS = [['said', 'Customers said'], ['working', 'Working well'], ['not-working', 'Not working'], ['idea', 'Idea']];
+  var PL_START = ['Kids', 'Consumer', 'Weddings', 'Events'];
+  var plPhone = window.matchMedia('(max-width: 760px)');
+  function plIn(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }
+  function plArea(id) { return plIn(PLANS.areas, id); }
+  function plHere() { return location.hash.split('/')[1] || ''; }
+  function plNow() { return tkDay(new Date()).slice(0, 7); }
+  function plPlus(m, n) { return tkDay(new Date(+m.slice(0, 4), +m.slice(5) - 1 + n, 1)).slice(0, 7); }
+  function plGap(a, b) { return (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5)); }
+  function plMonth(m, long) { return new Date(m + '-01T12:00').toLocaleDateString('en-GB', long || m.slice(0, 4) !== plNow().slice(0, 4) ? { month: long ? 'long' : 'short', year: 'numeric' } : { month: 'short' }); }
+  function plLast(p) { return p.end || p.start; }
+  function plLate(p) { return p.status !== 'done' && !!p.start && plLast(p) < plNow(); }
+  function plDialogs() { return document.querySelectorAll('#pt-tool-plans dialog'); }
+  function plBusy() { return [].some.call(plDialogs(), function (d) { return d.open; }) || !!$('pl-setup'); }
+  function plClear() { PLANS = null; plEditing = null; plFrom = ''; plAllNotes = false; [].forEach.call(plDialogs(), function (d) { if (d.open) d.close(); d.querySelector('form').reset(); }); $('pl-nav').innerHTML = ''; $('pl-body').innerHTML = ''; }
+  function plOpen() {
+    $('pl-error').textContent = ''; plAllNotes = false;
+    if (PLANS) plDraw(); else $('pl-body').innerHTML = '<p class="tk-none">Loading…</p>';
+    plLoad();
+  }
+  function plLoad() {
+    var n = ++plSent;
+    api('/api/portal/plans').then(function (d) {
+      if (signedOut(d)) { plClear(); return; }
+      if (n !== plSent || !code()) return; // something newer was sent since
+      if (!d.areas) throw 0;
+      var typing = $('pl-setup') && !d.areas.length; // don't clear names being typed
+      $('pl-error').textContent = ''; PLANS = d; if (!typing) plDraw();
+    }).catch(function () { if (n !== plSent) return; if (!PLANS) $('pl-body').innerHTML = ''; $('pl-error').textContent = 'The plans couldn’t be loaded. Check your connection and refresh the page.'; });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && code() && PLANS && !$('pt-tool-plans').hidden && !plBusy()) plLoad(); });
+  function plSend(body, form, btn, done) {
+    var n = ++plSent, err = form.querySelector('[data-error]'); err.textContent = ''; btn.disabled = true;
+    api('/api/portal/plans', { method: 'POST', body: body }).then(function (d) {
+      btn.disabled = false;
+      if (signedOut(d)) { plClear(); return; }
+      if (!d.ok) { err.textContent = d.error && d._status < 500 ? d.error : 'That didn’t save. Please try again.'; if (d.field) form.elements[d.field].focus(); return; }
+      if (n === plSent) { PLANS = d; if (done) done(d); plDraw(); }
+      var box = form.closest('dialog'); if (box) box.close();
+    }).catch(function () { btn.disabled = false; err.textContent = 'That didn’t save. Check your connection and try again.'; });
+  }
+
+  function plTag(a) { return '<span class="pl-tag"><i></i>' + esc(a.name) + '</span>'; }
+  function plDates(p) { return p.start ? (p.end && p.end.slice(0, 4) === p.start.slice(0, 4) ? plMonth(p.start).split(' ')[0] : plMonth(p.start)) + (p.end ? ' to ' + plMonth(p.end) : '') : 'No date yet'; }
+  function plRow(p, all) {
+    var a = plArea(p.area); if (!a) return '';
+    return '<button type="button" class="pl-row pl-' + a.colour + '" data-plan="' + esc(p.id) + '"><strong>' + esc(p.title) + '</strong>' + (p.notes ? '<em>' + esc(p.notes) + '</em>' : '')
+      + '<span class="tk-meta">' + (all ? plTag(a) + (a.manager ? '<span>' + esc(a.manager) + '</span>' : '') : '') + '<span' + (p.status === 'stuck' ? ' class="is-late"' : '') + '>' + evLabel(PL_STATUS, p.status) + '</span>'
+      + '<span>' + plDates(p) + '</span>' + (plLate(p) ? '<span class="is-late">Running late</span>' : '') + '</span></button>';
+  }
+  function plRows(list, all) { return '<div class="pl-rows">' + list.map(function (p) { return plRow(p, all); }).join('') + '</div>'; }
+  // A roadmap as lists. Each plan is in one group only. few: just what the month-by-month view can't show.
+  function plGroups(list, all, few) {
+    var now = plNow(), left = list.slice(), take = function (test) { var out = left.filter(test); left = left.filter(function (p) { return !test(p); }); return out; };
+    var done = take(function (p) { return p.status === 'done'; }).sort(function (a, b) { return (b.doneAt || '').localeCompare(a.doneAt || ''); });
+    var help = take(function (p) { return p.status === 'stuck' || plLate(p); });
+    var on = take(function (p) { return p.status === 'doing' || p.start && p.start <= now; });
+    var next = take(function (p) { return p.start; });
+    var part = function (name, l) { return l.length ? '<h4 class="pl-sub">' + name + '</h4>' + plRows(l, all) : ''; };
+    var undated = few ? on.filter(function (p) { return !p.start; }).concat(left) : left;
+    return { top: part('Stuck or running late', help), rest: (few ? '' : part('Happening now', on) + part('Coming up', next)) + part('No date yet', undated)
+      + (done.length ? '<details class="pl-past"><summary>Done (' + done.length + ')</summary>' + plRows(done, all) + '</details>' : '') };
+  }
+  // Everyone's roadmap: a row for each area, a column for each month
+  function plTimeline() {
+    var end = plPlus(plFrom, PL_MONTHS - 1), months = [], now = plNow();
+    for (var i = 0; i < PL_MONTHS; i++) months.push(plPlus(plFrom, i));
+    return '<div class="pl-time"><div class="pl-line"><span></span>' + months.map(function (m) { return '<span' + (m === now ? ' class="is-now"' : '') + '>' + (m === now ? 'This month' : plMonth(m)) + '</span>'; }).join('') + '</div>'
+      + PLANS.areas.map(function (a) {
+        var lanes = [], bars = PLANS.plans.filter(function (p) { return p.area === a.id && p.start && p.start <= end && plLast(p) >= plFrom; }).map(function (p) {
+          var from = p.start < plFrom ? plFrom : p.start, to = plLast(p) > end ? end : plLast(p), lane = 0;
+          while (lanes[lane] && lanes[lane] >= from) lane++;
+          lanes[lane] = to;
+          return '<button type="button" class="pl-bar is-' + p.status + (p.start < plFrom ? ' from-before' : '') + (plLast(p) > end ? ' goes-on' : '') + '" data-plan="' + esc(p.id) + '" style="grid-column:' + (plGap(plFrom, from) + 2) + '/' + (plGap(plFrom, to) + 3) + ';grid-row:' + (lane + 1) + '" title="' + esc(p.title + ', ' + plDates(p)) + '">'
+            + esc(p.title) + '<small>' + evLabel(PL_STATUS, p.status) + (plLate(p) ? ', running late' : '') + '</small></button>';
+        }).join('');
+        return '<div class="pl-line pl-' + a.colour + '" style="grid-template-rows:repeat(' + Math.max(1, lanes.length) + ',auto)"><a class="pl-who" href="#plans/' + esc(a.id) + '">' + esc(a.name) + (a.manager ? '<small>' + esc(a.manager) + '</small>' : '') + '</a>'
+          + months.map(function (m, i) { return '<span class="pl-cell" style="grid-column:' + (i + 2) + '"></span>'; }).join('') + (bars || '<span class="pl-none">Nothing planned in these months.</span>') + '</div>';
+      }).join('') + '</div>';
+  }
+  function plNotes(list, all) {
+    var some = all && !plAllNotes ? list.slice(0, PL_SHOWN) : list;
+    return '<div class="' + (all ? 'pl-notes' : 'pl-rows') + '">' + some.map(function (i) {
+      var a = plArea(i.area); if (!a) return '';
+      return '<button type="button" class="pl-note pl-' + a.colour + '" data-insight="' + esc(i.id) + '"><span>' + esc(i.text) + '</span>' + (i.source ? '<em>From ' + esc(i.source) + '</em>' : '')
+        + '<span class="tk-meta">' + (all ? plTag(a) : '') + '<span>' + evLabel(PL_KINDS, i.kind) + '</span><span>' + tkDate(i.createdAt) + '</span></span></button>';
+    }).join('') + '</div>' + (some.length < list.length ? '<button type="button" class="tk-more" data-notes>Show all ' + list.length + ' insights</button>' : '');
+  }
+  function plCount(a) {
+    var l = PLANS.plans.filter(function (p) { return p.area === a.id && p.status !== 'done'; }), n = function (t) { return l.filter(t).length; };
+    var on = n(function (p) { return p.status === 'doing'; }), stuck = n(function (p) { return p.status === 'stuck'; }), late = n(function (p) { return p.status !== 'stuck' && plLate(p); }), next = l.length - on - stuck - n(function (p) { return p.status === 'todo' && plLate(p); });
+    return [on && on + ' in progress', stuck && stuck + ' stuck', late && late + ' running late', next && next + ' to start'].filter(Boolean).join(', ') || 'Nothing on the roadmap right now';
+  }
+  function plHead(title, btns) { return '<div class="pl-h"><h3>' + title + '</h3>' + (btns || '') + '</div>'; }
+  var plAddPlan = '<button type="button" class="pt-ord-add" data-new="plan">+ Add to the roadmap</button>', plAddNote = '<button type="button" class="pt-ord-add" data-new="insight">+ Add an insight</button>';
+
+  function plDrawAll() {
+    var time = plView === 'time' && !plPhone.matches, g = plGroups(PLANS.plans, true, time);
+    var seg = '<div class="pt-seg" id="pl-view" role="radiogroup" aria-label="How to show the roadmap"><label><input type="radio" name="pl-view" value="time"' + (time ? ' checked' : '') + '><span>By month</span></label><label><input type="radio" name="pl-view" value="list"' + (time ? '' : ' checked') + '><span>List</span></label></div>';
+    return '<div class="pl-areas">' + PLANS.areas.map(function (a) {
+      return '<a class="pl-area pl-' + a.colour + '" href="#plans/' + esc(a.id) + '"><b>' + esc(a.name) + '</b><span>' + (a.manager ? esc(a.manager) : 'No manager yet') + '</span><p>' + (esc(a.plan) || 'No plan written yet.') + '</p><small>' + plCount(a) + '</small></a>';
+    }).join('') + '</div>'
+      + plHead('Everyone’s roadmap', seg + plAddPlan) + g.top + (g.top && time ? '<h4 class="pl-sub">Month by month</h4>' : '')
+      + (time ? '<div class="ev-nav"><h3 aria-live="polite" style="font-size:18px">' + plMonth(plFrom, true) + ' to ' + plMonth(plPlus(plFrom, PL_MONTHS - 1), true) + '</h3><button type="button" data-go="0">Today</button><button type="button" data-go="-1" aria-label="Earlier months">←</button><button type="button" data-go="1" aria-label="Later months">→</button></div>' + plTimeline() + '<p class="ev-hint">A dashed outline means it hasn’t started yet.</p>'
+        : !PLANS.plans.length ? '<p class="tk-none">Nothing on the roadmap yet.</p>' : '') + g.rest
+      + plHead('What we’re learning', plAddNote) + (PLANS.insights.length ? plNotes(PLANS.insights, true) : '<p class="tk-none">No insights yet. Add what customers tell you, what’s selling and what isn’t.</p>');
+  }
+  function plDrawOne(a) {
+    var mine = function (x) { return x.area === a.id; }, plans = PLANS.plans.filter(mine), notes = PLANS.insights.filter(mine), g = plGroups(plans, false), who = a.manager, today = tkDay(new Date());
+    var tasks = who ? PLANS.tasks.filter(function (t) { return tkHas(t.who, who); }).sort(function (x, y) { return (x.due || '9999').localeCompare(y.due || '9999'); }) : [];
+    var events = who ? PLANS.events.filter(function (x) { return tkHas(x.who, who) && (!x.start || evLast(x) >= today); }) : [];
+    var also = function (name, tool, list, row, none) { return '<div>' + plHead(name, '<a class="pl-link" href="#' + tool + '">Open ' + (tool === 'tasks' ? 'Tasks' : 'Events') + '</a>') + (list.length ? '<div class="pl-rows">' + list.map(row).join('') + '</div>' : '<p class="tk-none">' + none + '</p>') + '</div>'; };
+    var row = function (href, title, meta) { return '<a class="pl-row pl-' + a.colour + '" href="#' + href + '"><strong>' + esc(title) + '</strong><span class="tk-meta">' + meta + '</span></a>'; };
+    return '<section class="pl-head pl-' + a.colour + '"><div class="pl-head-top"><div><h2 class="wide">' + esc(a.name) + '</h2><p>' + (who ? 'Managed by ' + esc(who) : 'No manager yet') + '</p></div><button type="button" data-edit-area>Edit</button></div>'
+      + '<dl><div><dt>The plan</dt><dd>' + (esc(a.plan) || 'Nothing written yet. Press Edit to add it.') + '</dd></div><div><dt>Who they are</dt><dd>' + (esc(a.about) || 'Nothing written yet.') + '</dd></div></dl></section>'
+      + '<div class="pl-cols"><div>' + plHead('Roadmap', plAddPlan) + (plans.length ? g.top + g.rest : '<p class="tk-none">Nothing here yet. Add the first thing you’re planning for these customers.</p>') + '</div>'
+      + '<div>' + plHead('Insights', plAddNote) + (notes.length ? plNotes(notes, false) : '<p class="tk-none">Nothing here yet. Add what customers tell you, what’s selling and what isn’t.</p>') + '</div>'
+      + (who ? also(esc(who) + '’s tasks', 'tasks', tasks, function (t) { return row('tasks', t.title, (t.urgent ? '<span class="is-urgent">Urgent</span>' : '') + '<span>' + evLabel(TK_COLS, t.column) + '</span>' + tkDue(t)); }, 'No tasks to do right now.')
+        + also(esc(who) + '’s events', 'events', events, function (x) { return row('events', x.title, '<span>' + evDates(x) + '</span>' + evSoon(x, today)); }, 'No events coming up.') : '') + '</div>';
+  }
+  function plSetUp() {
+    return '<form class="pt-card pt-form pl-setup" id="pl-setup" novalidate><div><h2 style="margin-bottom:8px">Who looks after which customers?</h2><p>Each one gets a page for its plan, roadmap and insights. You can change all of this later.</p></div>'
+      + '<div class="pl-setup-rows">' + PL_START.concat('').map(function (n, i) { return '<div><div class="pt-field"><label for="pl-s-' + i + '">Type of customer</label><input id="pl-s-' + i + '" type="text" maxlength="60" value="' + n + '" autocomplete="off"' + (n ? '' : ' placeholder="Another one (optional)"') + '></div><div class="pt-field"><label for="pl-m-' + i + '">Project manager</label><input id="pl-m-' + i + '" type="text" maxlength="60" autocomplete="off"></div></div>'; }).join('') + '</div>'
+      + '<p class="pt-error" data-error role="alert"></p><div class="pt-confirm-btns" style="margin:0"><button class="btn pt-go" type="submit">Create these areas</button></div></form>';
+  }
+  function plDraw() {
+    if (!PLANS) return;
+    if (!plFrom) plFrom = plNow();
+    if (!PLANS.areas.length) { $('pl-nav').innerHTML = ''; $('pl-nav').hidden = true; $('pl-body').innerHTML = plSetUp(); return; }
+    var a = plArea(plHere()), open = !!$('pl-body').querySelector('.pl-past[open]');
+    if (plHere() && !a) { history.replaceState(null, '', '#plans'); $('pl-error').textContent = 'That area wasn’t found. It may have been deleted.'; }
+    $('pl-nav').hidden = false;
+    $('pl-nav').innerHTML = '<a href="#plans"' + (a ? '' : ' aria-current="page"') + '>All together</a>' + PLANS.areas.map(function (x) { return '<a class="pl-' + x.colour + '" href="#plans/' + esc(x.id) + '"' + (x === a ? ' aria-current="page"' : '') + '><i></i>' + esc(x.name) + '</a>'; }).join('') + '<button type="button" id="pl-add-area">+ Add a type</button>';
+    $('pl-body').innerHTML = a ? plDrawOne(a) : plDrawAll();
+    var past = $('pl-body').querySelector('.pl-past'); if (open && past) past.open = true;
+  }
+
+  // The month boxes: a year back to two years ahead, plus whatever is already saved
+  function plMonths(sel, none, saved) {
+    var list = [], now = plNow(); for (var i = -12; i <= 24; i++) list.push(plPlus(now, i));
+    if (saved && list.indexOf(saved) < 0) { list.push(saved); list.sort(); }
+    sel.innerHTML = '<option value="">' + none + '</option>' + list.map(function (m) { return '<option value="' + m + '">' + plMonth(m, true) + '</option>'; }).join('');
+    sel.value = saved || '';
+  }
+  var PL_FORMS = {
+    area: { name: 'type of customer', fields: ['name', 'manager', 'plan', 'about'], list: 'areas' },
+    plan: { name: 'plan', fields: ['title', 'area', 'status', 'start', 'end', 'notes'], list: 'plans' },
+    insight: { name: 'insight', fields: ['text', 'area', 'kind', 'source'], list: 'insights' }
+  };
+  function plShowForm(kind, x) {
+    var o = PL_FORMS[kind], f = $('pl-' + kind + '-form'), el = f.elements; f.reset(); f.querySelector('[data-error]').textContent = '';
+    plEditing = x ? x.id : null;
+    var opts = function (list) { return list.map(function (k) { return '<option value="' + esc(k[0]) + '">' + esc(k[1]) + '</option>'; }).join(''); };
+    if (el.area) el.area.innerHTML = (x || plArea(plHere()) ? '' : '<option value="">Choose…</option>') + opts(PLANS.areas.map(function (a) { return [a.id, a.name]; }));
+    if (kind === 'plan') { el.status.innerHTML = opts(PL_STATUS); plMonths(el.start, 'No date yet', x && x.start); plMonths(el.end, 'Same month', x && x.end); }
+    if (kind === 'insight') el.kind.innerHTML = opts(PL_KINDS);
+    if (x) o.fields.forEach(function (k) { el[k].value = x[k] || ''; });
+    else if (el.area && plArea(plHere())) el.area.value = plHere();
+    $('pl-' + kind + '-h').textContent = x ? 'Edit ' + (kind === 'area' ? x.name : o.name) : kind === 'plan' ? 'Add to the roadmap' : kind === 'area' ? 'Add a type of customer' : 'Add an insight';
+    f.querySelector('.pt-go').textContent = x ? 'Update' : 'Save';
+    f.querySelector('[data-delete]').hidden = !x;
+    var box = $('pl-' + kind + '-dialog'); box.showModal(); box.scrollTop = 0; el[o.fields[0]].focus();
+  }
+  Object.keys(PL_FORMS).forEach(function (kind) {
+    var o = PL_FORMS[kind], f = $('pl-' + kind + '-form');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var body = { action: 'save-' + kind, id: plEditing || undefined }, isNew = !plEditing;
+      o.fields.forEach(function (k) { body[k] = f.elements[k].value; });
+      plSend(body, f, f.querySelector('.pt-go'), function (d) { if (kind === 'area' && isNew) location.hash = 'plans/' + d.id; });
+    });
+    f.querySelector('[data-close]').addEventListener('click', function () { f.closest('dialog').close(); });
+    f.querySelector('[data-delete]').addEventListener('click', function () {
+      var x = plIn(PLANS[o.list], plEditing); if (!x) { f.closest('dialog').close(); return; }
+      var what = x.name || x.title || 'this insight';
+      if (confirm('Delete ' + (what === 'this insight' ? what : '“' + what + '”') + '? This can’t be undone.')) plSend({ action: 'delete-' + kind, id: x.id }, f, this, function () { if (kind === 'area') history.replaceState(null, '', '#plans'); });
+    });
+  });
+  $('pl-nav').addEventListener('click', function (e) { if (e.target.closest('#pl-add-area')) plShowForm('area', null); });
+  $('pl-body').addEventListener('submit', function (e) {
+    e.preventDefault();
+    plSend({ action: 'set-up', areas: PL_START.concat('').map(function (n, i) { return { name: $('pl-s-' + i).value, manager: $('pl-m-' + i).value }; }) }, e.target, e.target.querySelector('.pt-go'));
+  });
+  $('pl-body').addEventListener('change', function (e) { if (e.target.name === 'pl-view') { plView = e.target.value; plDraw(); $('pl-body').querySelector('[name=pl-view]:checked').focus({ preventScroll: true }); } });
+  $('pl-body').addEventListener('click', function (e) {
+    var btn = e.target.closest('button'); if (!btn || !PLANS) return;
+    var get = function (k) { return btn.getAttribute('data-' + k); }, go = get('go');
+    if (get('plan')) plShowForm('plan', plIn(PLANS.plans, get('plan')));
+    else if (get('insight')) plShowForm('insight', plIn(PLANS.insights, get('insight')));
+    else if (get('new')) plShowForm(get('new'), null);
+    else if (btn.hasAttribute('data-edit-area')) plShowForm('area', plArea(plHere()));
+    else if (btn.hasAttribute('data-notes')) { plAllNotes = true; plDraw(); }
+    else if (go) { plFrom = go === '0' ? plNow() : plPlus(plFrom, +go * 3); plDraw(); $('pl-body').querySelector('[data-go="' + go + '"]').focus({ preventScroll: true }); }
+  });
+  plPhone.addEventListener('change', function () { if (PLANS && !$('pt-tool-plans').hidden && !$('pl-setup')) plDraw(); });
 
   // ---------- Start ----------
   addRow(); preview();
