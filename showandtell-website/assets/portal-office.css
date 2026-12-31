@@ -48,6 +48,21 @@
 @media (min-width: 821px) { #pt-tool-clients .num, #pt-tool-invoices .num, #pt-tool-proposals .num { padding-right: 36px; } }
 .ps-acts a.pt-ord-edit { text-decoration: none; }
 
+/* Client logo briefs */
+.of-brief-create { max-width: 900px; margin-bottom: 30px; }
+.of-brief-create h2, .of-brief-list h2 { margin: 0 0 8px; font-size: 25px; color: #1A0B45; }
+.of-brief-create .pt-go { width: auto; min-height: 48px; padding: 0 24px; }
+.of-brief-list { max-width: 1100px; }
+.of-brief { margin-top: 14px; padding: 20px; border: 1px solid #E3DCF7; border-radius: 14px; background: #FFFFFF; }
+.of-brief-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 18px; }
+.of-brief-top h3 { margin: 0; font-size: 20px; color: #1A0B45; }
+.of-brief-top p, .of-brief-meta { margin: 4px 0 0; color: #5A5170; font-size: 14px; overflow-wrap: anywhere; }
+.of-brief .of-btns { margin-top: 14px; }
+.of-brief details { margin-top: 14px; border-top: 1px solid #E3DCF7; padding-top: 12px; }
+.of-brief summary { color: #5D1AFA; font-weight: 600; cursor: pointer; }
+.of-brief .of-facts { margin-top: 10px; }
+.of-brief .of-facts dd { white-space: pre-line; }
+
 /* Ideas */
 .id-me { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 16px; color: #1A0B45; } .pt .id-me input { width: 150px; }
 .pt #id-topic { margin-left: 0; }

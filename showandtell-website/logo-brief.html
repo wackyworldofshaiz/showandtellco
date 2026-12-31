@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F6F1E7">
+  <title>Logo design brief · Show and Tell Co</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/logo-brief.css">
+  <script src="assets/logo-brief.js" defer></script>
+</head>
+<body>
+  <main class="lb-wrap">
+    <a class="lb-brand" href="index.html" aria-label="Show and Tell Co home">
+      <img src="images/brand/logo-horizontal-violet.png" width="299" height="42" alt="Show and Tell Co">
+    </a>
+    <section class="lb-card" aria-labelledby="lb-title">
+      <p class="lb-kicker">A little about your new logo</p>
+      <h1 id="lb-title">Let’s make it <span>feel like you.</span></h1>
+      <p class="lb-intro" id="lb-intro">Tell us about your business and what you want your new logo to say. The more you share, the better we can get started.</p>
+      <p class="lb-error" id="lb-load-error" role="alert" hidden></p>
+      <form id="lb-form" hidden novalidate>
+        <div class="lb-grid">
+          <label>Your name<input name="contactName" type="text" maxlength="100" autocomplete="name" required></label>
+          <label>Business or company<input name="company" type="text" maxlength="120" autocomplete="organization"></label>
+          <label class="lb-wide">Email<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+          <label class="lb-wide">What does your business do?<textarea name="business" maxlength="3000" required placeholder="What do you make, do or offer?"></textarea></label>
+          <label class="lb-wide">Who do you want to reach?<textarea name="audience" maxlength="2000" required placeholder="Tell us about the people you want to connect with."></textarea></label>
+          <label>What words should the logo include?<input name="logoText" type="text" maxlength="500" placeholder="Business name, initials, or no words"></label>
+          <label>Do you have a tagline?<input name="tagline" type="text" maxlength="500" placeholder="Optional"></label>
+          <label class="lb-wide">How should the logo feel?<textarea name="personality" maxlength="1500" placeholder="For example: playful, calm, bold, handmade, premium…"></textarea></label>
+          <label>Any colors you love?<textarea name="colors" maxlength="1000" placeholder="Colors, palettes, or links"></textarea></label>
+          <label>Anything to avoid?<textarea name="avoid" maxlength="1000" placeholder="Colors, symbols, styles, or ideas"></textarea></label>
+          <label class="lb-wide">Where will you use the logo?<textarea name="useCases" maxlength="1200" placeholder="Website, packaging, social media, signage, uniforms…"></textarea></label>
+          <label class="lb-wide">Any inspiration or links?<textarea name="inspiration" maxlength="2000" placeholder="Share brands, images, or links whose style you like, and what you like about them."></textarea></label>
+          <label class="lb-wide">Anything else we should know?<textarea name="notes" maxlength="3000" placeholder="Your story, competitors, must-haves, or anything else on your mind."></textarea></label>
+        </div>
+        <p class="lb-error" id="lb-error" role="alert"></p>
+        <button class="lb-submit" type="submit">Send my answers</button>
+        <p class="lb-small">Your answers will only be used by Show and Tell Co to work on your logo brief.</p>
+      </form>
+      <div class="lb-done" id="lb-done" hidden role="status">
+        <h2>Thank you<span>!</span></h2>
+        <p>Your answers are with us. We’ll be in touch about your logo.</p>
+      </div>
+    </section>
+    <p class="lb-footer">Show and Tell Co · Cards that tell it. Totes that show it.</p>
+  </main>
+</body>
+</html>

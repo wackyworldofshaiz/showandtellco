@@ -212,6 +212,44 @@ window.STCOffice = function (h) {
     f.addEventListener('submit', function (e) { e.preventDefault(); send('clients', { action: 'note', id: c.id, text: f.elements.text.value }, f.querySelector('.pt-go'), f.querySelector('[data-error]'), function (d) { go('#clients/' + d.id); }); });
     box.querySelectorAll('[data-unnote]').forEach(function (b) { b.addEventListener('click', function () { if (confirm('Delete this note? This can’t be undone.')) send('clients', { action: 'note-delete', id: c.id, entry: b.getAttribute('data-unnote') }, b, $('of-err-clients'), function () { draw('clients'); }); }); });
   }
+  // ---------- Client logo briefs ----------
+  function briefLink(x) { return location.origin + '/logo-brief.html?token=' + encodeURIComponent(x.token); }
+  function drawForms() {
+    var all = (DB.forms || {}).forms || [], box = $('of-forms');
+    box.innerHTML = '<section class="pt-card of-brief-create"><h2>Send a logo brief</h2><p class="of-hint">Create a private link for a client to share what they need in a new logo. Copy it or open WhatsApp to send it yourself.</p>'
+      + '<form class="of-form" data-form-create novalidate><div class="pt-add-grid">'
+      + field('clientName', 'Client name', '', { max: 100 })
+      + field('company', 'Business or company', '', { max: 120, opt: 1 })
+      + field('email', 'Email', '', { type: 'email', max: 200, opt: 1 })
+      + field('phone', 'WhatsApp or phone', '', { type: 'tel', max: 40, opt: 1 })
+      + '</div><p class="pt-error" data-error role="alert"></p><button class="btn pt-go" type="submit">Create logo brief link</button></form></section>'
+      + '<section class="of-brief-list"><h2>Logo briefs</h2>' + (!all.length ? '<p class="pt-empty">No logo briefs yet. Create one above to get a link for a client.</p>' : all.map(function (x) {
+        var link = briefLink(x), sub = x.submission, label = sub ? 'Submitted' : 'Waiting for client', cls = sub ? 'ok' : '';
+        var answers = sub ? [['Business', sub.business], ['Audience', sub.audience], ['Logo wording', sub.logoText], ['Tagline', sub.tagline], ['Personality and style', sub.personality], ['Colors', sub.colors], ['Avoid', sub.avoid], ['Where it will be used', sub.useCases], ['Inspiration', sub.inspiration], ['More notes', sub.notes]] : [];
+        return '<article class="of-brief"><div class="of-brief-top"><div><h3>' + esc(x.clientName) + '</h3><p>' + [x.company, x.email, x.phone].filter(Boolean).map(esc).join(' · ') + '</p></div><span class="of-tag ' + cls + '">' + label + '</span></div>'
+          + (sub ? '<p class="of-brief-meta">Sent ' + day(sub.submittedAt) + (sub.email ? ' by ' + esc(sub.email) : '') + '</p><details><summary>Read the answers</summary><dl class="of-facts">' + answers.filter(function (a) { return a[1]; }).map(function (a) { return '<div><dt>' + a[0] + '</dt><dd>' + esc(a[1]).replace(/\n/g, '<br>') + '</dd></div>'; }).join('') + '</dl></details>'
+          : '<p class="of-brief-meta">Created ' + day(x.createdAt) + '</p><div class="of-btns"><button class="pt-ord-edit" type="button" data-copy-brief="' + esc(x.id) + '">Copy link</button><a class="pt-ord-edit" href="' + esc(link) + '" target="_blank" rel="noopener">Preview form</a>'
+            + (x.email ? '<a class="pt-ord-edit" href="mailto:' + encodeURIComponent(x.email) + '?subject=' + encodeURIComponent('Logo design brief') + '&body=' + encodeURIComponent('Hi ' + x.clientName + ',\n\nPlease fill out this logo brief so we can get started:\n' + link) + '">Send by email</a>' : '')
+            + (x.phone && wa(x.phone) ? '<a class="pt-ord-add" href="https://wa.me/' + esc(wa(x.phone)) + '?text=' + encodeURIComponent('Hi ' + x.clientName + ', please fill out this logo brief so we can get started: ' + link) + '" target="_blank" rel="noopener">Send on WhatsApp</a>' : '') + '</div>')
+          + '</article>';
+      }).join('')) + '</section>';
+    var f = box.querySelector('[data-form-create]'), err = f.querySelector('[data-error]'), btn = f.querySelector('.pt-go');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = values(f, ['clientName', 'company', 'email', 'phone']);
+      b.action = 'create';
+      send('forms', b, btn, err, function () { drawForms(); box.querySelector('[data-form-create] input').focus(); });
+    });
+    box.querySelectorAll('[data-copy-brief]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var x = all.filter(function (v) { return v.id === b.getAttribute('data-copy-brief'); })[0];
+        if (!x) return;
+        var link = briefLink(x);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this logo brief link:', link); });
+        else prompt('Copy this logo brief link:', link);
+      });
+    });
+  }
   // What a new invoice or proposal starts with: #invoices/new/<client id>, or #invoices/new/from/<proposal id>
   function starter(p) { var c = p[2] && p[2] !== 'from' && find((DB.clients || {}).clients, p[2]); return c ? { client: c, clientId: c.auto ? '' : c.id } : {}; }
   function waitFor(tool, need) { if (DB[need]) return false; $('of-' + tool).innerHTML = '<p class="pt-empty">Loading…</p>'; SHOWN[tool] = ''; load(need, function () { if (!$('pt-tool-' + tool).hidden) draw(tool); }); return true; }
@@ -415,7 +453,7 @@ window.STCOffice = function (h) {
   }
 
   // ---------- Setting up ----------
-  var DRAW = { clients: drawClients, invoices: drawInvoices, proposals: drawProposals, ideas: drawIdeas };
+  var DRAW = { clients: drawClients, forms: drawForms, invoices: drawInvoices, proposals: drawProposals, ideas: drawIdeas };
   Object.keys(DRAW).forEach(function (t) { $('pt-tool-' + t).innerHTML = '<p class="pt-error" id="of-err-' + t + '" role="alert" style="padding-bottom:14px"></p><div id="of-' + t + '"></div>';
     $('of-' + t).addEventListener('input', function () { typed[t] = true; });
     $('of-' + t).addEventListener('click', function (e) { var r = e.target.closest('tr[data-go]'); if (r && !e.target.closest('a') && !String(getSelection())) location.hash = r.getAttribute('data-go'); });
