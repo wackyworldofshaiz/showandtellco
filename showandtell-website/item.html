@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show and Tell Co</title>
+<meta name="description" content="Gifts, art prints, games and stationery from Show and Tell Co.">
+<!-- Share previews (WhatsApp, Instagram, Facebook, X, iMessage). Images are in images/share/, 1200 x 630.
+     If the domain ever changes, change https://showandtellco.shop here on every page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Show and Tell Co">
+<meta property="og:title" content="Show and Tell Co">
+<meta property="og:description" content="Gifts, art prints, games and stationery from Show and Tell Co.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<style>
+/* The page of a product added in the staff portal (Inventory › Add a product), built like sketchbook.html.
+   Uses the homepage fonts, buttons and footer (assets/home.css). */
+.pz-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+.pz-crumb { padding: 20px 0 0; font-size: 14px; color: #6B6B68; }
+.home .pz-crumb a { color: #6B6B68; }
+.pz-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; padding: 24px 0 80px; align-items: start; }
+
+.pz-gallery { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+.pz-photo { aspect-ratio: 1 / 1; background: #F4F0FF; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pz-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pz-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.pz-thumb { flex: 0 1 84px; min-width: 0; aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 4px; background: #EDE5D6; cursor: pointer; overflow: hidden; }
+.pz-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pz-thumb[aria-pressed="true"] { border-color: #5D1AFA; }
+
+.pz-info { display: flex; flex-direction: column; gap: 18px; }
+.pz-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pz-new { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #1A0B45; color: #F6F1E7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pz-title { margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 0.95; color: #1A0B45; }
+.pz-title .script { display: block; margin-top: -0.05em; font-size: 1.05em; line-height: 0.9; color: #5D1AFA; }
+.pz-tagline { margin: 0; font-size: 20px; line-height: 1.45; }
+.pz-price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.pz-price { font-size: 26px; font-weight: 500; color: #1A0B45; }
+.pz-left { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #E4EE3F; color: #1A0B45; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pz-left.is-out { background: #1A0B45; color: #F6F1E7; }
+.pz-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pz-facts li { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1.5px solid #CFC6F2; border-radius: 999px; font-size: 13px; font-weight: 500; color: #1A0B45; }
+.pz-field { display: flex; flex-direction: column; gap: 10px; }
+.pz-qty { display: inline-flex; align-items: center; border: 1.5px solid #CFC6F2; border-radius: 10px; align-self: flex-start; }
+.pz-qty button { width: 52px; height: 52px; border: 0; background: none; color: #1A0B45; font: inherit; font-size: 22px; cursor: pointer; }
+.pz-qty button:disabled { color: #C9C4D9; cursor: not-allowed; }
+.pz-qty output { min-width: 40px; text-align: center; font-size: 18px; font-weight: 600; color: #1A0B45; }
+.pz-hint { margin: 0; font-size: 14px; color: #6B6B68; }
+.pz-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
+.pz-check input { width: 20px; height: 20px; accent-color: #5D1AFA; }
+.pz-total { margin: 0; font-size: 16px; }
+.pz-order { width: 100%; }
+.home .pz-order { background: #1A0B45; color: #F6F1E7; }
+.home .pz-order:hover { background: #5D1AFA; color: #FFFFFF; }
+.home .pz-order[aria-disabled="true"] { background: #E6E6E3; color: #6B6B68; pointer-events: none; }
+
+.pz-acc { margin-top: 8px; border-top: 1px solid #E6E6E3; }
+.pz-acc details { border-bottom: 1px solid #E6E6E3; }
+.pz-acc summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1A0B45; }
+.pz-acc summary::-webkit-details-marker { display: none; }
+.pz-acc summary::after { content: '+'; font-size: 22px; font-weight: 300; letter-spacing: 0; }
+.pz-acc details[open] summary::after { content: '−'; }
+.pz-acc-body { padding: 0 0 22px; font-size: 16px; line-height: 1.6; }
+.pz-acc-body p { margin: 0 0 12px; }
+.pz-acc-body p:last-child { margin-bottom: 0; }
+.pz-spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.pz-spec dt { font-weight: 500; color: #1A0B45; }
+.pz-spec dd { margin: 0; }
+
+/* More */
+.pz-more { padding: 80px 0 96px; }
+.pz-more .lockup { margin-bottom: 28px; }
+.pz-more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 900px) {
+  .pz-wrap { padding: 0 16px; }
+  .pz-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
+  .pz-gallery { position: static; }
+  .pz-tagline { font-size: 18px; }
+  .pz-more { padding: 56px 0 64px; }
+  .pz-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body class="home">
+<header><div id="site-header" data-page="shop"></div></header>
+<script src="assets/header.js"></script>
+
+<main id="item">
+<noscript><p style="padding: 16px">Please turn on JavaScript to see this product.</p></noscript>
+</main>
+
+<footer class="home-footer" id="site-footer"></footer>
+<script src="assets/footer.js"></script>
+
+<script src="/api/shop.js"></script>
+<script src="assets/prices.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/home.js"></script>
+<script>var BACK_FROM_PAYING = new URLSearchParams(location.search).has('paid');</script><!-- checkout.js takes ?paid= out of the address -->
+<script src="assets/checkout.js"></script>
+<script>
+// The products are in ADDED in assets/catalog.js, which come from the portal. Change them there, not here.
+// item.html?id=<id> shows one. What's left is its count in Inventory; with no count, it can always be ordered.
+(function () {
+  var root = document.getElementById('item'), q = new URLSearchParams(location.search);
+  var it0 = ADDED.find(function (p) { return p.id === q.get('id'); });
+  if (!it0) {
+    if (!BACK_FROM_PAYING) { location.replace('all-products.html?gone=1'); return; }
+    root.innerHTML = '<div class="pz-wrap" style="padding-top:48px;padding-bottom:96px"><p><a href="all-products.html">See everything we make</a></p></div>';
+    return; // back from paying for something that has since come off the shop
+  }
+  var sb = it0, state = { qty: 1, gift: false }, photo = '/api/shop/photo/' + sb.photo + '.jpg';
+  var PAGES = { 'gift-items': 'gift-items.html', 'art-prints': 'art-prints.html', 'games': 'games.html', 'stationery': 'stationery.html' };
+  function price1() { var v = sb[region()]; return v == null ? null : v; }
+  function stockLeft() { return sb.left == null ? 10 : Math.min(10, sb.left); } // ten at a time at most
+  document.title = sb.name + ' · Show and Tell Co';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function titleHtml(name) {
+    var words = name.split(' ');
+    if (words.length < 2) return esc(name);
+    var last = words.pop();
+    return esc(words.join(' ')) + '<span class="script">' + esc(last) + '</span>';
+  }
+  function isNew() { return badgesOf('added-' + sb.id).indexOf('New') >= 0; }
+
+  function orderLink() {
+    var price = price1();
+    var lines = ["Hi Show and Tell! I'd like to order:",
+      '- ' + sb.name + ', quantity ' + state.qty,
+      '- Total: ' + (price == null ? 'Coming soon' : money(price * state.qty))];
+    if (state.gift) lines.push('- It’s a gift, please add a gift note.');
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
+  }
+
+  function tile(it) {
+    var badges = badgesOf(it.id);
+    var shape = it.group === 'Cards' ? 'is-card' : (it.group === 'Designs' ? 'is-design' : 'is-blank');
+    return '<li><a class="ptile" href="' + esc(it.href) + '">'
+      + '<span class="ptile-img ' + shape + (it.bg ? ' has-bg" style="background:' + esc(it.bg) : '') + '">'
+      + (badges.length ? '<span class="ptile-badge">' + esc(badges.join(' | ')) + '</span>' : '')
+      + '<img src="' + esc(imgAt(it.img, 600)) + '" alt="" loading="lazy"></span>'
+      + '<span class="ptile-info"><span class="ptile-text"><span class="ptile-kind">' + esc(it.kind) + '</span>'
+      + '<span class="ptile-name">' + esc(it.name) + '</span></span>'
+      + '<span class="ptile-price">' + tilePrice(it) + '</span></span>'
+      + '</a></li>';
+  }
+
+  function render() {
+    var wasOpen = Array.prototype.map.call(root.querySelectorAll('.pz-acc details'), function (d) { return d.open; });
+    var price = price1();
+    var n = stockLeft();
+    var soldOut = n === 0;
+    if (state.qty > n) state.qty = Math.max(1, n);
+    var mine = function (p) { return p.id !== sb.id; }, near = ADDED.filter(function (p) { return mine(p) && p.section === sb.section; });
+    var more = catalogItems(near.concat(ADDED.filter(function (p) { return mine(p) && near.indexOf(p) < 0; })).map(function (p) { return 'added-' + p.id; }).concat(COLLECTIONS.bestsellers.items)).slice(0, 4);
+
+    root.innerHTML =
+      '<div class="pz-wrap">'
+      + '<nav class="pz-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="' + PAGES[sb.section] + '">' + esc(COLLECTIONS[sb.section].title) + '</a> / <span aria-current="page">' + esc(sb.name) + '</span></nav>'
+      + '<div class="pz-main">'
+      +   '<div class="pz-gallery">'
+      +     '<div class="pz-photo"><img src="' + photo + '" alt="' + esc(sb.name) + '"></div>'
+      +   '</div>'
+      +   '<div class="pz-info">'
+      +     '<div class="pz-tags"><span class="label">' + esc(sb.kind) + '</span>' + (isNew() ? '<span class="pz-new">New</span>' : '') + '</div>'
+      +     '<h1 class="wide pz-title">' + titleHtml(sb.name) + '</h1>'
+      +     '<div class="pz-price-row"><span class="pz-price">' + esc(money(price)) + '</span>'
+      +       (soldOut || (sb.left != null && sb.left <= 5) ? '<span class="pz-left' + (soldOut ? ' is-out' : '') + '">' + (soldOut ? 'Sold out' : 'Only ' + n + ' left') + '</span>' : '') + '</div>'
+      +     (soldOut ? '' :
+              '<div class="pz-field"><span class="label" id="qty-label">Quantity</span>'
+      +       '<div class="pz-qty" role="group" aria-labelledby="qty-label">'
+      +         '<button type="button" data-qty="-1" aria-label="One fewer"' + (state.qty <= 1 ? ' disabled' : '') + '>−</button>'
+      +         '<output aria-live="polite">' + state.qty + '</output>'
+      +         '<button type="button" data-qty="1" aria-label="One more"' + (state.qty >= n ? ' disabled' : '') + '>+</button>'
+      +       '</div>'
+      +       (state.qty >= n && sb.left === n ? '<p class="pz-hint">That’s all we have left.</p>' : '')
+      +     '</div>'
+      +     '<label class="pz-check"><input type="checkbox" data-gift' + (state.gift ? ' checked' : '') + '> It’s a gift (we’ll add a gift note)</label>')
+      +     (soldOut
+              ? '<a class="btn pz-order" aria-disabled="true">Sold out</a><p class="pz-total">This has sold out. Follow <a href="https://www.instagram.com/showandtell.co/">@showandtell.co</a> to hear when it’s back.</p>'
+              : '<p class="pz-total">Total: <strong>' + esc(price == null ? 'Coming soon' : money(price * state.qty)) + '</strong></p>'
+      +         (isOpen('added')
+                  ? (price == null
+                      ? '<a class="btn pz-order" href="' + esc(orderLink()) + '" target="_blank" rel="noopener">Order on WhatsApp</a>'
+                      : '<button type="button" class="btn pz-order" data-buy>Add to cart · ' + esc(money(price * state.qty)) + '</button>'
+                      +   '<p class="pz-hint">Add it, keep shopping, then pay for everything at once. Or <a href="' + esc(orderLink()) + '" target="_blank" rel="noopener">order on WhatsApp</a>.</p>')
+                  : '<a class="btn pz-order" aria-disabled="true">' + esc(SOON_LABEL) + '</a>'))
+      +     '<div class="pz-acc">'
+      +       (sb.desc ? '<details open><summary>Description</summary><div class="pz-acc-body"><p>' + esc(sb.desc).replace(/\n+/g, '</p><p>') + '</p></div></details>' : '')
+      +       '<details><summary>Delivery and orders</summary><div class="pz-acc-body"><p>Delivery and pickup are both available, and delivery is paid separately.</p><p><strong>In Abuja</strong>, we deliver with local delivery apps. We check the fee on the app, and that’s exactly what you pay. <strong>Elsewhere in Nigeria</strong>, we send it with our delivery partners and charge what they charge. We message you on WhatsApp with the fee before we send it.</p></div></details>'
+      +     '</div>'
+      +   '</div>'
+      + '</div></div>'
+
+      + '<section class="pz-more" aria-labelledby="more-h"><div class="pz-wrap">'
+      +   '<h2 id="more-h" class="lockup"><span class="script">You might</span><span class="wide">also like</span></h2>'
+      +   '<ul class="pz-more-grid">' + more.map(tile).join('') + '</ul>'
+      + '</div></section>';
+    if (wasOpen.length) Array.prototype.forEach.call(root.querySelectorAll('.pz-acc details'), function (d, i) { d.open = !!wasOpen[i]; });
+  }
+
+  root.addEventListener('click', function (e) {
+    var b;
+    if (e.target.closest('[data-buy]')) {
+      var price = price1();
+      openCheckout({
+        order: { item: 'added', id: sb.id, qty: state.qty, gift: state.gift },
+        title: sb.name,
+        sub: 'Quantity ' + state.qty + (state.gift ? ', with a gift note' : ''),
+        total: money(price * state.qty), img: photo
+      });
+      return;
+    }
+    if ((b = e.target.closest('[data-qty]'))) {
+      state.qty = Math.min(stockLeft(), Math.max(1, state.qty + +b.getAttribute('data-qty')));
+      render(); focusSel('[data-qty="' + b.getAttribute('data-qty') + '"]'); return;
+    }
+  });
+  root.addEventListener('change', function (e) {
+    if (e.target.matches('[data-gift]')) { state.gift = e.target.checked; render(); focusSel('[data-gift]'); }
+  });
+  function focusSel(sel) { var el = root.querySelector(sel); if (el && !el.disabled) el.focus(); }
+  window.addEventListener('regionchange', render);
+  render();
+})();
+</script>
+<script src="assets/menu.js"></script>
+</body>
+</html>

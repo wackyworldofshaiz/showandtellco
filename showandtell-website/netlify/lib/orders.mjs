@@ -12,7 +12,8 @@ import vm from 'node:vm';
 import { getStore } from '@netlify/blobs';
 import { env, newId, json, sendEmail } from './cards.mjs';
 import { loadPrices, checkPayment, CURRENCY } from './pay.mjs';
-import { getShop } from './shop.mjs';
+import { getShop, shopStore, addedLabel, leftOf } from './shop.mjs';
+import { getStock, saveStock, logChange } from './portal.mjs';
 
 export { json };
 
@@ -76,6 +77,7 @@ export async function soldCounts(s) {
 function stockKey(i) {
   if (i.type === 'sketchbook') return 'sketchbook-' + i.id;
   if (i.type === 'storykit') return 'storykit-' + i.id + '-' + i.size;
+  if (i.type === 'added') return 'added-' + i.id;
   return null;
 }
 
@@ -84,6 +86,7 @@ export function returnPath(i) {
   const e = encodeURIComponent;
   if (i.type === 'sketchbook') return '/sketchbook.html?book=' + e(i.id) + '&';
   if (i.type === 'storykit') return '/story-kit.html?kit=' + e(i.id) + '&';
+  if (i.type === 'added') return '/item.html?id=' + e(i.id) + '&';
   if (i.type === 'giftwrap') return '/gift-wrapping.html?';
   if (i.type === 'patch' || i.type === 'print') return '/patches.html?design=' + e(i.id) + '&type=' + i.type + '&';
   if (i.type === 'stickers' || i.type === 'sticker') return '/stickers.html?';
@@ -103,6 +106,21 @@ async function pickItem(input, origin, prices) {
   // These have one page each. The rest are checked in forSale.
   const single = { notebook: 'notebook', pins: 'pin', earrings: 'earrings' }[input.item];
   if (single && (await removedIds()).has(single)) return { error: 'Sorry, this isn’t available any more. Please remove it.' };
+
+  // A product added in the portal's Inventory. It has its own prices, and its count there is what's left.
+  if (input.item === 'added') {
+    const shop = await getShop(), p = shop.added.find((x) => x.id === clean(input.id, 20));
+    if (!p || shop.removed.some((x) => x.id === 'added-' + p.id)) return { error: 'Sorry, this isn’t available any more. Please remove it.' };
+    const unit = p[input.region === 'eu' ? 'eu' : 'ng'];
+    if (!(unit > 0)) return { error: 'This doesn’t have a price here yet. Please order on WhatsApp for now.' };
+    const qty = qtyOf();
+    if (!qty) return { error: 'Please pick how many you’d like.' };
+    const left = leftOf((await getStock(shopStore())).items, p);
+    if (left === 0) return { error: 'Sorry, this has sold out.' };
+    if (left !== null && qty > left) return { error: 'Sorry, there ' + (left === 1 ? 'is only 1' : 'are only ' + left) + ' left. Please pick fewer.' };
+    const gift = !!input.gift;
+    return { item: { type: 'added', id: p.id, title: p.name, qty, gift, unit, price: Math.round(unit * qty * 100) / 100, detail: 'quantity ' + qty + (gift ? ', gift note' : '') } };
+  }
 
   if (input.item === 'notebook') {
     const unit = prices.notebook;
@@ -631,6 +649,21 @@ function shopEmail(o) {
   };
 }
 
+// Products added in the portal come off their count in Inventory once they're paid for.
+async function takeOffAdded(o) {
+  const mine = o.items.filter((i) => i.type === 'added');
+  if (!mine.length) return;
+  const s = shopStore(), shop = await getShop(s), inv = await getStock(s);
+  let changed = false;
+  for (const i of mine) {
+    const p = shop.added.find((x) => x.id === i.id), it = p && inv.items[addedLabel(p)];
+    if (!it) continue; // not being counted
+    it.count -= i.qty; it.updatedAt = new Date().toISOString(); changed = true;
+    logChange(inv, { product: addedLabel(p), change: -i.qty, count: it.count, reason: 'Sold online, order ' + o.number });
+  }
+  if (changed) await saveStock(s, inv);
+}
+
 // Once Flutterwave confirms the payment. The "paid/<id>" entry makes sure this runs once,
 // even when the customer's return and the webhook arrive together.
 export async function finishOrderPayment(id, transactionId) {
@@ -648,10 +681,11 @@ export async function finishOrderPayment(id, transactionId) {
   o.number = await nextNumber(s);
   for (const i of o.items) {
     const key = stockKey(i);
-    if (key) await s.set('sold/' + key + '/' + o.id, String(i.qty));
+    if (key && i.type !== 'added') await s.set('sold/' + key + '/' + o.id, String(i.qty));
   }
   await s.setJSON('order/' + id, o);
   await saveIndex(s, o);
+  await takeOffAdded(o).catch((e) => console.error('stock', e)); // never blocks the order
   const sent = await sendEmail(customerEmail(o));
   o.emails = { customer: sent.id ? 'sent' : (sent.error || sent.note || 'not sent') };
   if (env('ORDERS_EMAIL')) { const shop = await sendEmail(shopEmail(o)); o.emails.shop = shop.id ? 'sent' : (shop.error || 'not sent'); }
