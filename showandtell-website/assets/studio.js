@@ -31,14 +31,17 @@
   // The photo invitation: the front is the customer's photo, so the colour is the striped back.
   function stripe(id, name, a, b) { return { id: id, name: name, main: a, on: '#FFFFFF', pop: b, swatch: 'repeating-linear-gradient(90deg,' + a + ' 0 9px,' + b + ' 9px 18px)' }; }
   var STRIPES = [stripe('stone', 'Stone', '#AFA69E', '#A0968F'), stripe('rose', 'Rose', '#C79089', '#BB827B'), stripe('sage', 'Sage', '#94A088', '#87937B'), stripe('blue', 'Blue', '#8299B0', '#748CA4'), stripe('midnight', 'Midnight', '#2B1D5C', '#1A0B45')];
+  // The holiday party: red and pale red stripes on the front, plain red on the back. The lettering is always cream.
+  function festive(id, name, a, b) { return { id: id, name: name, main: a, on: '#F8EFE3', pop: b, swatch: 'repeating-linear-gradient(90deg,' + a + ' 0 9px,' + b + ' 9px 18px)' }; }
+  var FESTIVE = [festive('red', 'Festive red', '#C95B4A', '#DB9484'), festive('green', 'Evergreen', '#2F5A45', '#6B8B78'), festive('midnight', 'Midnight', '#26335A', '#5F6B8E'), festive('berry', 'Berry', '#7B2F4B', '#A66E84')];
   // The occasions and the products, with the heading each one's page shows.
   var OCCASIONS = { holidays: 'Holiday Shop', weddings: 'Wedding Shop', birthdays: 'Birthday Shop', baby: 'Baby Shop', graduation: 'Graduation Shop' };
-  var FOR = Object.assign({ business: 'Small business' }, OCCASIONS);
-  var TYPES = { invitations: 'Invitations', 'save-the-dates': 'Save the dates', 'business-cards': 'Business cards', stickers: 'Stickers, labels and tags',
-    table: 'Menus and table cards', 'thank-you': 'Greeting cards', signs: 'Signs and posters', 'cards-and-signs': 'Business branding', clothing: 'Clothing and bags', stationery: 'Stationery gifts', 'guest-experience': 'Guest experience',
+  var FOR = OCCASIONS;
+  var TYPES = { invitations: 'Invitations', 'save-the-dates': 'Save the dates', stickers: 'Stickers, labels and tags',
+    table: 'Menus and table cards', 'thank-you': 'Greeting cards', signs: 'Signs and posters', clothing: 'Clothing and bags', stationery: 'Stationery gifts', 'guest-experience': 'Guest experience',
     'invitation-suites': 'Invitation suites', 'ceremony-and-reception': 'Ceremony and reception', 'parties-and-showers': 'Parties and showers', 'wedding-signs': 'Wedding signs', 'thank-you-cards': 'Wedding thank-you cards' };
   // A type that lists the designs of more than one type
-  var BOTH = { stationery: ['note-cards', 'notepads', 'notebooks', 'sticky-notes', 'journals', 'bookmarks'], 'cards-and-signs': ['business-cards', 'signs'] };
+  var BOTH = { stationery: ['note-cards', 'notepads', 'notebooks', 'sticky-notes', 'journals', 'bookmarks'] };
 
   // The wedding pages: the tiles under 'Just got engaged?' and the menu open these. Each lists these kinds of design (as in ?kind=...)
   var WEDDING_LISTS = {
@@ -51,18 +54,19 @@
 
   // name: what it says before anyone types. line: the second line, which people can change too.
   // {n} and {l} are where the name and the line go.
+  // off: true hides a design everywhere. The business designs are off, since we don't do those any more.
   var DESIGNS = [
     { id: 'loud-invite', type: 'invitations', colour: 'violet', title: 'Loud and proud', kind: 'Wedding invitation', who: 'weddings', name: 'Ada & Tolu', line: '12 June 2027, Abuja', stack: true,
       html: '<div class="n" data-fit>{n}</div><p>are getting married</p><p class="l">{l}</p>' },
-    { id: 'round-label', type: 'stickers', colour: 'red', title: 'Sunburst', kind: 'Sticker', who: 'business', name: 'Mama Nkechi', line: 'Small batch pepper sauce',
+    { id: 'round-label', off: true, type: 'stickers', colour: 'red', title: 'Sunburst', kind: 'Sticker', who: 'business', name: 'Mama Nkechi', line: 'Small batch pepper sauce',
       html: '<div class="burst"></div><div class="disc"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
     { id: 'stripe-menu', type: 'table', colour: 'green', title: 'Party stripes', kind: 'Menu card', who: 'weddings', name: 'Ada & Tolu', line: 'Dinner, 12 June 2027',
       html: '<div class="sheet"><b class="script">Menu</b><p>Pepper soup</p><p>Jollof rice and grilled chicken</p><p>Asun</p><p>Small chops</p><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
-    { id: 'block-card', type: 'business-cards', colour: 'ink', title: 'Two halves', kind: 'Business card', who: 'business', name: 'Zuri Okoro', line: 'Hair and make-up, Abuja', wide: true,
+    { id: 'block-card', off: true, type: 'business-cards', colour: 'ink', title: 'Two halves', kind: 'Business card', who: 'business', name: 'Zuri Okoro', line: 'Hair and make-up, Abuja', wide: true,
       html: '<div class="half"></div><div class="info"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
     { id: 'big-number', type: 'invitations', colour: 'red', title: 'The big one', kind: 'Birthday invitation', who: 'birthdays', name: 'Aunty Bola', line: 'Saturday 20 March, 6pm', extra: { label: 'Age', value: '50' },
       html: '<div class="num">{x}</div><div class="foot"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
-    { id: 'thanks-note', type: 'thank-you', colour: 'pink', title: 'Many thanks', kind: 'Thank-you card', who: 'business', name: 'Zuri Beauty', line: 'Your order was packed by hand', wide: true,
+    { id: 'thanks-note', type: 'thank-you', colour: 'pink', title: 'Many thanks', kind: 'Thank-you card', who: 'birthdays', name: 'Zara', line: 'For coming to my party', wide: true,
       html: '<b class="script">Thank you</b><div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
     { id: 'arch-invite', type: 'save-the-dates', colour: 'green', title: 'Garden gate', kind: 'Save the date', who: 'weddings', name: 'Ada & Tolu', line: '12 June 2027',
       html: '<div class="arch"><i></i><div class="n script" data-fit>{n}</div></div><p>Save the date</p><p class="l">{l}</p>' },
@@ -92,15 +96,25 @@
       ],
       html: STUDIO_ART.sunshine + '<div class="w"><div class="j">Join us to celebrate the birthday of</div><div class="n" data-fit>{n}</div><div class="d"><span>{date_month}</span><b>{date_day}</b><span>{time}</span></div><div class="v" data-fit>{place}</div><div class="a" data-fit>{address}</div></div>',
       back: STUDIO_ART.sunshineBack + '<div class="m" data-fit>{more}</div>' },
+    // logo: the customer adds their company's logo, which shows in the box on the back. also: a second occasion it's listed under
+    { id: 'holiday-party', type: 'invitations', colour: 'red', colours: FESTIVE, logo: true, title: 'Holiday party', kind: 'Holiday party invitation', who: 'holidays', find: 'christmas xmas festive office company corporate end of year stripes warm wishes', name: 'Company Name', nameLabel: 'Company name',
+      fields: [
+        { key: 'date', label: 'Date', kind: 'date', value: '2027-12-10' }, { key: 'time', label: 'Time', value: '7:00pm', max: 16 },
+        { key: 'place', label: 'Location', value: 'The Garden House', max: 34 }, { key: 'address', label: 'Address', value: '12 Palm Street, Lekki, Lagos', max: 60 },
+        { key: 'rsvp', label: 'Who to reply to', value: 'RSVP to Ngozi at 0800 000 0000', max: 60 },
+        { key: 'wish', label: 'Your message (on the back)', side: 'back', kind: 'lines', rows: 3, value: 'Cheers to a wonderful\nholiday season and a\nbright year ahead', max: 120 }
+      ],
+      html: '<div class="j">Please join us for a</div><b class="big">Party</b><img class="art" src="images/studio/holiday-word.svg" alt="Holiday"><div class="h" data-fit>Hosted by {n}</div><div class="d" data-fit><span>{date_full}</span><span>{time}</span></div><div class="v" data-fit>{place}</div><div class="a" data-fit>{address}</div><div class="r" data-fit>{rsvp}</div>',
+      back: '<img class="art" src="images/studio/holiday-warm.svg" alt="Warm"><b class="big">Wishes</b><div class="m" data-fit>{wish}</div><div class="logo">{logo}</div><div class="c" data-fit>{n}</div>' },
     { id: 'wavy-kids', type: 'invitations', colour: 'violet', title: 'Wobble', kind: 'Children\'s party invitation', who: 'birthdays', name: 'Zara', line: 'Sunday at 2pm, our house', extra: { label: 'Age', value: '6' },
       html: '<div class="blob">{x}</div><div class="n" data-fit>{n}</div><p>is having a party</p><p class="l">{l}</p>' },
     { id: 'bottle-label', type: 'stickers', colour: 'ink', title: 'House pour', kind: 'Drink label', who: 'birthdays', name: 'Bola at 50', line: 'Drink slowly, dance quickly', wide: true,
       html: '<div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
-    { id: 'swing-tag', type: 'stickers', colour: 'pink', title: 'Tag along', kind: 'Swing tag', who: 'business', name: 'Zuri Beauty', line: 'Made in Abuja',
+    { id: 'swing-tag', off: true, type: 'stickers', colour: 'pink', title: 'Tag along', kind: 'Swing tag', who: 'business', name: 'Zuri Beauty', line: 'Made in Abuja',
       html: '<div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
-    { id: 'loyalty-card', type: 'business-cards', colour: 'green', title: 'Tenth one free', kind: 'Loyalty card', who: 'business', name: 'Suya Corner', line: 'Buy nine, the tenth is on us', wide: true,
+    { id: 'loyalty-card', off: true, type: 'business-cards', colour: 'green', title: 'Tenth one free', kind: 'Loyalty card', who: 'business', name: 'Suya Corner', line: 'Buy nine, the tenth is on us', wide: true,
       html: '<div class="n" data-fit>{n}</div><div class="dots">' + new Array(11).join('<i></i>') + '</div><p class="l">{l}</p>' },
-    { id: 'open-poster', type: 'signs', colour: 'violet', title: 'Come in', kind: 'Poster', who: 'business', name: 'Suya Corner', line: 'Every day from 4pm',
+    { id: 'open-poster', off: true, type: 'signs', colour: 'violet', title: 'Come in', kind: 'Poster', who: 'business', name: 'Suya Corner', line: 'Every day from 4pm',
       html: '<div class="big">We are open</div><div class="low"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
     { id: 'table-number', type: 'table', colour: 'red', title: 'Find your seat', kind: 'Table number', who: 'weddings', name: 'Ada & Tolu', line: '12 June 2027', extra: { label: 'Table', value: '7' },
       html: '<b class="script">Table</b><div class="num">{x}</div><div style="width:100%"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' },
@@ -141,7 +155,7 @@
       html: '<div class="cap"><i></i></div><p>Class of {x}</p><div class="n" data-fit>{n}</div><p class="l">{l}</p>' },
     { id: 'did-it-poster', type: 'signs', colour: 'violet', title: 'We did it', kind: 'Graduation poster', who: 'graduation', name: 'Dami Bello', line: 'Class of 2027',
       html: '<div class="big">We<br>did<br>it!</div><div class="low"><div class="n" data-fit>{n}</div><p class="l">{l}</p></div>' }
-  ].concat(STUDIO_WEDDINGS);
+  ].concat(STUDIO_WEDDINGS).filter(function (d) { return !d.off; });
   // The matching wedding collections, in assets/studio-weddings.js: studio.html?set=thandi
   var SETS = { thandi: 'The Thandi collection', imani: 'The Imani collection' };
   // ---------- The filter beside a list of designs ----------
@@ -151,9 +165,9 @@
   // What each design looks like. A new design needs a line here to show up under Style.
   var STYLES = {
     Bold: ['loud-invite', 'round-label', 'big-number', 'open-poster', 'did-it-poster', 'swing-tag', 'couple-game', 'initial-journal', 'dot-book', 'list-pad'],
-    Classic: ['arch-invite', 'place-card', 'table-number', 'thanks-note', 'stripe-menu', 'ring-shower', 'photo-party'],
+    Classic: ['arch-invite', 'place-card', 'table-number', 'thanks-note', 'stripe-menu', 'ring-shower', 'photo-party', 'holiday-party'],
     Playful: ['dino-party', 'sunshine', 'wavy-kids', 'moon-shower', 'cap-invite', 'hello-baby', 'bauble-card', 'ribbon-tag', 'couple-game', 'square-note', 'stop-bookmark'],
-    Patterned: ['stripe-menu', 'bottle-label', 'check-note', 'stop-bookmark', 'square-note', 'loyalty-card'],
+    Patterned: ['stripe-menu', 'bottle-label', 'check-note', 'stop-bookmark', 'square-note', 'loyalty-card', 'holiday-party'],
     Simple: ['block-card', 'thanks-note', 'initial-journal', 'loyalty-card', 'list-pad'],
     Modern: ['photo-party']
   };
@@ -170,7 +184,7 @@
     { id: 'back', name: 'Back', options: ['Printed', 'Blank'], has: function (d, o) { return !!d.back === (o === 'Printed'); } },
     { id: 'set', name: 'Collection', options: ['Thandi', 'Imani'], has: function (d, o) { return d.set === o.toLowerCase(); } },
     // These two only show when the list has more than one
-    { id: 'occasion', name: 'Occasion', many: true, options: ['Weddings', 'Birthdays', 'Baby', 'Graduation', 'Holidays', 'Business', 'Gifts'], has: function (d, o) { return d.who === o.toLowerCase(); } },
+    { id: 'occasion', name: 'Occasion', many: true, options: ['Weddings', 'Birthdays', 'Baby', 'Graduation', 'Holidays', 'Gifts'], has: function (d, o) { return d.who === o.toLowerCase() || d.also === o.toLowerCase(); } },
     { id: 'kind', name: 'Product', many: true, options: DESIGNS.map(function (d) { return d.kind + 's'; }).filter(function (k, i, all) { return all.indexOf(k) === i; }), has: function (d, o) { return d.kind + 's' === o; } }
   ];
   // Every list starts with this: the request form, with the service and what it's for filled in
@@ -301,6 +315,8 @@
   // The customer's photo, cropped to fill the card. x and y (0 to 100) say which part shows.
   function photoStyle(p) { return 'object-position:' + p.x + '% ' + p.y + '%;transform-origin:' + p.x + '% ' + p.y + '%;transform:scale(' + p.zoom + ')'; }
   function photoImg(p, sample) { return p ? '<img src="' + p.src + '" alt="" draggable="false" style="' + photoStyle(p) + '">' : '<img src="images/studio/sample-' + sample + '.svg" alt="" draggable="false">'; }
+  // The customer's logo, whole. Until there is one, a picture icon shows where it goes.
+  function logoImg(p) { return p ? '<img src="' + p.src + '" alt="Your logo">' : '<svg viewBox="0 0 36 40" role="img" aria-label="Your logo goes here"><path fill="currentColor" fill-rule="evenodd" d="M4 6h15.5a9 9 0 0 0 12.5 10V36a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Zm6 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 35h24V31l-7-9-7 9-3-4-7 6ZM27 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 2.5-4 4 1.2 1.2 1.9-1.9V12h1.8V6.8l1.9 1.9L31 7.5Z"/></svg>'; }
   function draw(el, d, v) {
     var c = byId(d.colours || COLOURS, v.colour) || (d.colours || COLOURS)[0];
     var name = esc(v.name || d.name);
@@ -312,6 +328,7 @@
     var words = { n: name, l: esc(v.line || d.line || ''), x: esc(v.extra || (d.extra || {}).value || '') };
     (d.fields || []).forEach(function (f) { var value = v[f.key] === undefined ? f.value : v[f.key]; words[f.key] = show(f, value); extras(words, f, value); });
     if (d.photo) words.photo = photoImg(v.photo, d.set ? 'couple' : 'portrait');
+    if (d.logo) words.logo = logoImg(v.photo);
     // Initials, for monograms
     if (d.set) { words.i1 = esc((v.name || d.name).trim().charAt(0).toUpperCase()); words.i2 = esc((v.two === undefined ? ((d.fields.filter(function (f) { return f.key === 'two'; })[0] || {}).value || '') : v.two).trim().charAt(0).toUpperCase()); }
     var back = d.back && v.side === 'back';
@@ -386,6 +403,7 @@
   var ROWS = {
     invites: [
       stand('studio.html?kind=wedding-invitation', piece('thandi-invite'), '#E9E0CF', 'Wedding invitations'),
+      stand('studio.html?kind=holiday-party-invitation', piece('holiday-party'), '#F4D9CF', 'Holiday party invitations'),
       stand('studio.html?kind=graduation-invitation', piece('cap-invite', { colour: 'pink' }), '#0B5D3B', 'Graduation invitations'),
       stand('studio.html?type=save-the-dates', piece('imani-save'), '#FFB3DD', 'Save the dates'),
       stand('studio.html?kind=baby-shower-invitation', piece('moon-shower', { colour: 'ink' }), '#C9BBF5', 'Baby shower invitations'),
@@ -416,31 +434,19 @@
     ],
     categories: [
       link('studio.html?type=invitations', pic(piece('big-number', { cls: 'is-back', colour: 'violet' }) + piece('loud-invite', { cls: 'is-front', colour: 'red' }), LILAC), 'Invitations'),
-      link('studio.html?type=business-cards', pic(photo('studio/business-cards.webp', '', false, '1.4 100% 28%')), 'Business cards'),
       // Off for now, like its menu link in assets/header.js. Take away the two slashes to bring it back.
       // link('studio.html?type=clothing', pic(photo('totes/tote-pair-styled.webp', '', false, '1.2 50% 95%')), 'Clothing and bags'),
       link('studio.html?type=table', pic(piece('table-number', { cls: 'is-back', colour: 'violet' }) + piece('stripe-menu', { cls: 'is-front', colour: 'red' }), CREAM), 'Menus and table cards'),
       link('studio.html?type=thank-you', pic(piece('thanks-note', { colour: 'green' }), LILAC), 'Greeting cards'),
-      link('studio.html?type=signs', pic(piece('open-poster'), LIME), 'Signs and posters'),
       link('studio.html?type=save-the-dates', pic(piece('arch-invite', { colour: 'violet' }), PINK), 'Save the dates'),
       link('design-services.html', '<span class="su-pic" style="--bg:#5D1AFA;color:#fff"><span class="su-word"><i>Just</i>for you</span></span>', 'Design services')
     ],
-    popular: [product('thandi-invite'), product('imani-save'), product('sunshine'), product('photo-party'), product('loud-invite'), product('dino-party'), product('round-label'), product('stripe-menu'), product('thanks-note'), product('big-number', { colour: 'green' }), product('place-card')],
     collections: [
-      link('studio.html?for=holidays', pic(piece('bauble-card', { cls: 'is-back' }) + piece('ribbon-tag', { cls: 'is-front' }), PINK), OCCASIONS.holidays),
+      link('studio.html?for=holidays', pic(piece('bauble-card', { cls: 'is-back', colour: 'green' }) + piece('holiday-party', { cls: 'is-front' }), PINK), OCCASIONS.holidays),
       link('weddings.html', pic(piece('arch-invite', { cls: 'is-back', colour: 'violet' }) + piece('loud-invite', { cls: 'is-front', colour: 'pink' }), LILAC), OCCASIONS.weddings),
       link('studio.html?for=birthdays', pic(piece('big-number', { cls: 'is-back', colour: 'pink' }) + piece('bottle-label', { cls: 'is-front' }), LIME), OCCASIONS.birthdays),
       link('studio.html?for=baby', pic(piece('moon-shower', { cls: 'is-back' }) + piece('hello-baby', { cls: 'is-front' }), CREAM), OCCASIONS.baby),
       link('studio.html?for=graduation', pic(piece('did-it-poster', { cls: 'is-back' }) + piece('cap-invite', { cls: 'is-front' }), PINK), OCCASIONS.graduation)
-    ],
-    business: [product('block-card', { colour: 'green' }), product('swing-tag'), product('loyalty-card', { colour: 'violet' }), product('open-poster', { colour: 'red' }), product('thanks-note', { colour: 'ink' }), product('round-label', { colour: 'green' })],
-    services: [
-      link('design-services.html', '<span class="su-pic" style="--bg:#1A0B45;color:#E4EE3F"><span class="su-word"><i>From</i>scratch</span></span>', 'Design services', 'Our designers draw something new for you.'),
-      link('https://wa.me/' + WHATSAPP_NUMBER, '<span class="su-pic" style="--bg:#FF8FCF"><span class="su-word"><i>Hello</i>let\'s talk</span></span>', 'Help on WhatsApp', 'Ask a real person about wording, sizes or dates.'),
-      link('build-your-tote.html', pic(photo('totes/tote-lagos-navy.webp')), 'Build a tote', 'Pick a bag and choose the patches.'),
-      link('digital-invitations.html', pic(photo('invitations/shop/black-luxe-wedding-tile.webp')), 'Digital invitations', 'An invitation you send as a link.'),
-      link('gift-wrapping.html', '<span class="su-pic" style="--bg:#E4EE3F"><span class="su-word"><i>All</i>wrapped up</span></span>', 'Gift wrapping', 'Paper, ribbon or a custom bag.'),
-      link('events.html', pic(photo('home/hero-tote-patches.webp')), 'Patch bar for events', 'We press patches for your guests, live.')
     ],
     // The page at studio.html?type=gifts. Only things we already make or offer
     family: [
@@ -465,8 +471,7 @@
       wrap('paper', PINK, 'Wrapping paper', 'giftWrapPaper', ' more'),
       wrap('ribbon', LIME, 'Ribbon', 'giftWrapRibbon', ' more'),
       wrap('bag', LILAC, 'Custom paper bags', 'giftWrapBag', ' more'),
-      gift('ribbon-tag', CREAM, 'Gift labels'),
-      gift('swing-tag', '#0B5D3B', 'Swing tags')
+      gift('ribbon-tag', CREAM, 'Gift labels')
     ],
     // The page at studio.html?type=clothing: things to link to, not designs to edit
     clothing: [
@@ -555,7 +560,7 @@
   var type = query.get('type'), who = query.get('for'), set = SETS[query.get('set')] && !query.get('type') && !query.get('kind') ? query.get('set') : '', q = (query.get('q') || '').trim();
   var ofKind = DESIGNS.filter(function (d) { return slug(d.kind) === query.get('kind'); });
   function matches(d, words) {
-    var text = [d.title, d.kind, FOR[d.who], TYPES[d.type], d.find || ''].join(' ').toLowerCase();
+    var text = [d.title, d.kind, FOR[d.who], FOR[d.also] || '', TYPES[d.type], d.find || ''].join(' ').toLowerCase();
     return words.every(function (w) { return text.indexOf(w) >= 0; });
   }
   function fillRows(page) {
@@ -577,7 +582,7 @@
       if (WEDDING_LISTS[type]) return WEDDING_LISTS[type].indexOf(slug(d.kind)) >= 0;
       if (BOTH[type]) return BOTH[type].indexOf(d.type) >= 0;
       if (TYPES[type]) return d.type === type;
-      if (FOR[who]) return d.who === who;
+      if (FOR[who]) return d.who === who || d.also === who;
       if (set) return d.set === set;
       return matches(d, words);
     });
@@ -665,7 +670,7 @@
     $('editor').showModal();
     drawEditor(); drawPrices();
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) open(b.getAttribute('data-open'), b.getAttribute('data-with'), b.getAttribute('data-cut')); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('button[data-open]'); if (b) open(b.getAttribute('data-open'), b.getAttribute('data-with'), b.getAttribute('data-cut')); });
   $('ed-edges').onchange = function (e) { ed.edge = e.target.value; drawEditor(); drawPrices(); };
   // While the box is empty or under the smallest order, the last amount stays; leaving it puts a proper number back
   function setQty(n) { ed.qty = Math.min(MOST, Math.max(least(), Math.round(n) || ed.qty)); drawPrices(); }
@@ -688,9 +693,9 @@
   function resetPhoto(d) {
     if (resetPhoto.src) URL.revokeObjectURL(resetPhoto.src);
     resetPhoto.src = null;
-    $('ed-photo').hidden = !d.photo; $('ed-photo-tools').hidden = true; $('ed-file').value = '';
-    $('ed-file-label').textContent = 'Add your photo';
-    $('ed-photo-note').textContent = 'A tall photo with space above the head works best.';
+    $('ed-photo').hidden = !d.photo && !d.logo; $('ed-photo-tools').hidden = true; $('ed-file').value = '';
+    $('ed-file-label').textContent = d.logo ? 'Add your logo' : 'Add your photo';
+    $('ed-photo-note').textContent = d.logo ? 'It goes on the back. A light logo with a see-through background (PNG or SVG) works best. No logo? We\'ll leave the box out.' : 'A tall photo with space above the head works best.';
     $('ed-piece').removeAttribute('tabindex'); $('ed-piece').removeAttribute('aria-label'); $('ed-piece').removeAttribute('role');
   }
   // How far the photo sticks out past the card, across and down
@@ -719,22 +724,27 @@
       if (resetPhoto.src) URL.revokeObjectURL(resetPhoto.src);
       resetPhoto.src = src;
       ed.photo = { src: src, w: img.naturalWidth, h: img.naturalHeight, x: 50, y: 50, zoom: 1 };
+      if (d.logo) {
+        ed.side = 'back'; $('ed-side').querySelector('input[value="back"]').checked = true;
+        $('ed-file-label').textContent = 'Change logo'; $('ed-photo-note').textContent = 'Your logo is on the back.' + (/svg/.test(file.type) || Math.max(img.naturalWidth, img.naturalHeight) >= 600 ? '' : ' It\'s quite small, so it may look blurry when it\'s printed. Send us a bigger one if you have it.');
+        drawEditor(); return;
+      }
       turnTo('name');
       $('ed-zoom').value = 1; $('ed-photo-tools').hidden = false; $('ed-file-label').textContent = 'Change photo';
       $('ed-piece').tabIndex = 0; $('ed-piece').setAttribute('role', 'group'); $('ed-piece').setAttribute('aria-label', 'Your card. Use the arrow keys to move the photo.');
       drawEditor(); photoNote();
     };
-    img.onerror = function () { URL.revokeObjectURL(src); $('ed-photo-note').textContent = 'We couldn\'t open that photo. Try a JPG or PNG.'; };
+    img.onerror = function () { URL.revokeObjectURL(src); $('ed-photo-note').textContent = 'We couldn\'t open that ' + (d.logo ? 'logo' : 'photo') + '. Try a JPG or PNG.'; };
     img.src = src;
   };
   $('ed-zoom').oninput = function () { ed.photo.zoom = +this.value; if (ed.side === 'back') { turnTo('name'); drawEditor(); } placePhoto(); photoNote(); };
   var hold = null;
-  $('ed-piece').onpointerdown = function (e) { if (!ed.photo || ed.side === 'back') return; hold = [e.clientX, e.clientY]; this.setPointerCapture(e.pointerId); e.preventDefault(); this.focus({ preventScroll: true }); };
+  $('ed-piece').onpointerdown = function (e) { if (!ed.photo || ed.d.logo || ed.side === 'back') return; hold = [e.clientX, e.clientY]; this.setPointerCapture(e.pointerId); e.preventDefault(); this.focus({ preventScroll: true }); };
   $('ed-piece').onpointermove = function (e) { if (!hold) return; movePhoto(e.clientX - hold[0], e.clientY - hold[1]); hold = [e.clientX, e.clientY]; };
   $('ed-piece').onpointerup = $('ed-piece').onpointercancel = function () { hold = null; };
   $('ed-piece').onkeydown = function (e) {
     var by = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
-    if (by && ed.photo && ed.side !== 'back') { e.preventDefault(); movePhoto(by[0], by[1]); }
+    if (by && ed.photo && !ed.d.logo && ed.side !== 'back') { e.preventDefault(); movePhoto(by[0], by[1]); }
   };
   $('ed-fields').oninput = function (e) {
     // lines: the most lines that fit on the card
@@ -757,6 +767,7 @@
     if (one != null) add('Total', money(one * ed.qty));
     add('Notes', $('ed-notes').value.trim());
     if (d.photo) lines.push('- I\'ll send my photo in this chat');
+    if (d.logo) lines.push(ed.photo ? '- I\'ll send my logo in this chat' : '- No logo added, so please leave the logo box out');
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n') + regionNote());
   }
   $('ed-form').onsubmit = function (e) {

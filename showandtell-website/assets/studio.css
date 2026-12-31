@@ -23,7 +23,6 @@
 .su-slides::-webkit-scrollbar { display: none; }
 .su-hero-slide { --a: #5D1AFA; --b: #6B30FF; --box: #E4EE3F; position: relative; flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding-bottom: 34px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: var(--a) repeating-linear-gradient(90deg, var(--a) 0 46px, var(--b) 46px 92px); }
 .su-hero-slide.is-birthday { --a: #FF8FCF; --b: #FF9FD6; }
-.su-hero-slide.is-business { --a: #0B5D3B; --b: #126B46; --box: #FFC6E6; }
 .su-hero-slide.is-wedding { --a: #1A0B45; --b: #251456; --box: #FF8FCF; }
 .su-hero-nav { position: absolute; z-index: 10; left: 0; right: 0; bottom: 10px; max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); box-sizing: border-box; display: flex; pointer-events: none; }
 .su-hero-nav > div { display: flex; align-items: center; padding: 0 4px; border-radius: 12px; background: #FFFFFF; pointer-events: auto; }
@@ -44,10 +43,6 @@
 .su-pile > :nth-child(5) { width: 23%; left: 44%; top: 62%; transform: rotate(-12deg); z-index: 4; }
 .su-pile > :nth-child(6) { width: 29%; left: 68%; top: 44%; transform: rotate(8deg); z-index: 3; }
 .su-hero .is-all .su-pile > :nth-child(5) { width: 32%; left: 38%; top: 68%; }
-.is-business .su-pile > :nth-child(1) { width: 32%; left: 5%; top: 7%; transform: rotate(-7deg); }
-.is-business .su-pile > :nth-child(2) { width: 41%; left: 42%; top: 6%; transform: rotate(5deg); }
-.is-business .su-pile > :nth-child(3) { width: 41%; left: 57%; top: 40%; transform: rotate(-6deg); }
-.is-business .su-pile > :nth-child(4) { width: 40%; left: 28%; top: 64%; transform: rotate(4deg); }
 /* What Studio is, right under the banner */
 .su-about { padding: clamp(44px, 5vw, 76px) 0; background: #F3F3F2; }
 .su-about > .su-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(40px, 9vw, 140px); }
@@ -100,16 +95,18 @@
 .su-word i { display: block; margin-bottom: .3em; font: 400 2em/.8 'Pinyon Script', cursive; font-stretch: normal; text-transform: none; }
 
 /* Feature banner */
-.su-feature { margin-top: clamp(48px, 5vw, 72px); background: #FF8FCF; }
+.su-feature { margin-top: clamp(48px, 5vw, 72px); background: #E7D9D3; }
 .su-feature .su-in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
 .su-feature h2 { font-size: clamp(28px, 3.2vw, 44px); }
 .su-feature p { margin: 16px 0 26px; font-size: 19px; line-height: 1.45; max-width: 26em; }
-.su-table { position: relative; height: 360px; margin: 22px 0; overflow: hidden; border-radius: 14px; background: #1A0B45; }
+.su-feature .su-feature-more { margin: 18px 0 0; font-size: 17px; }
+.su .su-feature-more a { text-decoration: underline; text-underline-offset: 4px; }
+.su-table { position: relative; height: 380px; margin: 22px 0; overflow: hidden; border-radius: 14px; background: #C4A49B; }
 .su-table > span { position: absolute !important; }
-.su-table > :nth-child(1) { width: 32%; left: 7%; top: 9%; transform: rotate(-5deg); }
-.su-table > :nth-child(2) { width: 27%; left: 41%; top: 6%; transform: rotate(4deg); }
-.su-table > :nth-child(3) { width: 34%; right: 5%; bottom: 9%; transform: rotate(-6deg); z-index: 2; }
-.su-table > :nth-child(4) { width: 23%; right: 4%; top: 6%; transform: rotate(9deg); }
+.su-table > :nth-child(1) { width: 29%; left: 5%; top: 17%; transform: rotate(-7deg); }
+.su-table > :nth-child(2) { width: 34%; left: 26%; top: 6%; transform: rotate(2deg); z-index: 2; }
+.su-table > :nth-child(3) { width: 28%; left: 54%; top: 21%; transform: rotate(-4deg); z-index: 3; }
+.su-table > :nth-child(4) { width: 24%; right: 3%; top: 8%; transform: rotate(7deg); }
 
 /* How it works */
 .su-how { margin-top: clamp(56px, 6vw, 88px); padding: clamp(40px, 5vw, 64px) 0; background: #F3F3F2; }
@@ -162,7 +159,7 @@
 /* A longer form scrolls, and the card stays in view beside it */
 .su-ed-view:has(.su-side:not([hidden])) { align-items: start; }
 .su-ed-view:has(.su-side:not([hidden])) .su-stay { position: sticky; top: 32px; }
-.su-stay > .pc.p-dino-party, .su-stay > .pc.p-photo-party { width: min(100%, 440px, calc((100dvh - 180px) * .714)); }
+.su-stay > .pc.p-dino-party, .su-stay > .pc.p-photo-party, .su-stay > .pc.p-holiday-party { width: min(100%, 440px, calc((100dvh - 180px) * .714)); }
 .su-side { display: flex; gap: 6px; margin-top: 24px; }
 .su-side label { position: relative; }
 .su-side input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -248,7 +245,7 @@
   /* Two-sided cards: Front and Back sit beside the card */
   .su-ed-view:has(.su-side:not([hidden])) { height: 294px; }
   .su-ed-view:has(.su-side:not([hidden])) .su-stay { position: static; display: flex; justify-content: center; align-items: center; gap: 14px; }
-  .su-stay > .pc.p-dino-party, .su-stay > .pc.p-photo-party { width: 190px; }
+  .su-stay > .pc.p-dino-party, .su-stay > .pc.p-photo-party, .su-stay > .pc.p-holiday-party { width: 190px; }
   .su-stay > .pc.p-sunshine { width: 215px; }
   .su-side { flex-direction: column; margin: 0; }
   .su-ed-form, .su-ed-done { padding: 22px 18px; }
@@ -414,6 +411,28 @@
 .p-photo-party .n { height: 7.6cqw; margin: .8cqw 0; font: 400 6.6cqw/7.6cqw 'Italiana', Georgia, serif; letter-spacing: .05em; text-transform: uppercase; }
 .p-photo-party .is-back-side b { font-size: 14cqw; margin-bottom: 2cqw; }
 .p-photo-party .r { height: 9cqw; font: 400 3.3cqw/1.35 'Italiana', Georgia, serif; letter-spacing: .07em; text-transform: uppercase; }
+
+/* Holiday party. The two script words are drawings: images/studio/holiday-word.svg and holiday-warm.svg, each the size of the whole card */
+.p-holiday-party .face { background: linear-gradient(90deg, var(--main) 13.4%, var(--pop) 0 28.1%, var(--main) 0 42.7%, var(--pop) 0 57.3%, var(--main) 0 71.9%, var(--pop) 0 86.6%, var(--main) 0); font: 400 6.4cqw/1.2 'Instrument Serif', Georgia, serif; text-align: center; }
+.p-holiday-party .is-back-side { background: var(--main); }
+.p-holiday-party .face > * { position: absolute; left: 6cqw; right: 6cqw; white-space: nowrap; }
+.p-holiday-party .face > .art { inset: 0; width: 100%; height: 100%; }
+.p-holiday-party .j, .p-holiday-party .r, .p-holiday-party .m, .p-holiday-party .c { font-family: 'Poppins', 'Jost', sans-serif; font-weight: 500; }
+.p-holiday-party .j { top: 14.2cqw; font-size: 2.9cqw; line-height: 4cqw; letter-spacing: .365em; text-indent: .365em; text-transform: uppercase; }
+.p-holiday-party .face > .big { left: 0; right: 0; top: 45.3cqw; font: 400 29.8cqw/1 'Instrument Serif', Georgia, serif; text-transform: uppercase; }
+.p-holiday-party .h { top: 72.6cqw; height: 8cqw; line-height: 8cqw; font-size: 6.5cqw; letter-spacing: .034em; }
+.p-holiday-party .d { top: 87.8cqw; height: 6.6cqw; line-height: 6.6cqw; font-size: 5cqw; letter-spacing: .03em; font-style: italic; }
+.p-holiday-party .d span:not(:empty) + span:not(:empty)::before { content: "\2022"; margin: 0 .5em; font-style: normal; }
+.p-holiday-party .v { top: 99.8cqw; height: 8cqw; line-height: 8cqw; font-size: 6.5cqw; letter-spacing: .034em; }
+.p-holiday-party .a { top: 108cqw; height: 6.6cqw; line-height: 6.6cqw; font-size: 5cqw; letter-spacing: .03em; font-style: italic; }
+.p-holiday-party .r { top: 125cqw; height: 4.4cqw; line-height: 4.4cqw; font-size: 2.9cqw; letter-spacing: .265em; text-indent: .265em; text-transform: uppercase; }
+.p-holiday-party .is-back-side > .big { top: 41.1cqw; font-size: 17.2cqw; }
+.p-holiday-party .face > .m { left: 14cqw; right: 14cqw; top: 61cqw; height: 18.6cqw; display: grid; place-content: center; font-size: 2.9cqw; line-height: 1.95; letter-spacing: .175em; }
+.p-holiday-party .face > .logo { left: 28.8cqw; right: 28.8cqw; top: 95.4cqw; height: 17cqw; box-sizing: border-box; display: grid; place-items: center; border: .35cqw solid; }
+.p-holiday-party .logo svg { height: 11.6cqw; }
+.p-holiday-party .face > .logo:has(img) { border-color: transparent; }
+.p-holiday-party .logo img { display: block; width: 100%; height: 16.3cqw; object-fit: contain; }
+.p-holiday-party .face > .c { left: 14cqw; right: 14cqw; top: 116.9cqw; height: 4.4cqw; font-size: 2.9cqw; line-height: 4.4cqw; letter-spacing: .36em; text-indent: .36em; text-transform: uppercase; }
 
 /* Our little sunshine: the drawing is in assets/studio-art.js */
 .pc.p-sunshine { aspect-ratio: 5.5 / 4.25; }
