@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your invoice: Show and Tell Co</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* An invoice, opened from the link in an email or a chat. The id in the link is the key, so it's never shared with other sites. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #F4F0FF; color: #1A0B45; font: 17px/1.5 'Jost', Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+a { color: #5D1AFA; } p { margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+.logo { display: block; width: 200px; height: auto; margin-bottom: 26px; }
+.sheet { padding: 40px 44px 44px; border-radius: 18px; background: #FFFFFF; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px 32px; }
+h1 { margin: 0; font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: #5D1AFA; }
+.top h1 + p { margin-top: 10px; font-weight: 600; }
+.owed { min-width: 240px; padding: 16px 22px 18px; border-radius: 14px; background: #5D1AFA; color: #FFFFFF; }
+.owed span { display: block; font-weight: 600; color: #E4EE3F; } .owed b { font-size: 34px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .owed small { display: block; font-size: 16px; }
+.owed.done { background: #E4EE3F; color: #1A0B45; } .owed.done span { color: inherit; } .owed.off { background: #F4F0FF; color: #1A0B45; } .owed.off span { color: inherit; }
+.facts { display: flex; flex-wrap: wrap; gap: 18px 56px; margin: 30px 0 32px; } .facts small { display: block; font-size: 15px; font-weight: 600; color: #5A5170; } .facts div { white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid #CFC6F2; } .line:first-child { border-top: 2px solid #1A0B45; } .line span { overflow-wrap: anywhere; } .line small { display: block; font-size: 15px; color: #5A5170; } .line b { font-weight: 600; }
+.sums { max-width: 340px; margin: 10px 0 0 auto; } .sums div { display: flex; justify-content: space-between; gap: 20px; padding: 4px 0; } .sums .big { font-size: 22px; font-weight: 800; }
+.note { margin-top: 26px; white-space: pre-line; overflow-wrap: anywhere; }
+.pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin-top: 34px; padding: 26px 28px 28px; border-radius: 14px; background: #F4F0FF; }
+h2 { margin: 0 0 10px; font-size: 21px; font-weight: 700; } .pay p { white-space: pre-line; overflow-wrap: anywhere; } .pay small { display: block; margin-top: 10px; font-size: 15px; line-height: 1.45; color: #4A3F6B; }
+button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 10px; background: #5D1AFA; font: 600 18px/1.2 'Jost', Helvetica, Arial, sans-serif; color: #FFFFFF; cursor: pointer; }
+button:hover { background: #1A0B45; } button[disabled] { opacity: 0.6; cursor: default; } button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #1A0B45; outline-offset: 2px; }
+#pay { width: 100%; }
+.get { margin-top: 22px; border: 1.5px solid #CFC6F2; background: #FFFFFF; color: #1A0B45; } .get:hover { border-color: #5D1AFA; background: #FFFFFF; color: #5D1AFA; }
+label { display: block; margin-bottom: 6px; font-weight: 600; } input { width: 100%; min-height: 50px; margin-bottom: 12px; padding: 0 14px; border: 1.5px solid #CFC6F2; border-radius: 10px; font: inherit; color: inherit; }
+.err { margin-top: 10px; color: #B3122E; } .err:empty { display: none; }
+.say { margin-bottom: 22px; padding: 16px 20px; border-radius: 14px; background: #EAF7EE; color: #14532D; } .say.wait { background: #FFF4E5; color: #7A4A00; }
+.foot { margin-top: 24px; font-size: 16px; color: #4A3F6B; }
+@media (max-width: 560px) { main { padding: 22px 14px 48px; } .sheet { padding: 28px 20px 30px; } .owed { width: 100%; } .pay { padding: 22px 20px 24px; } h1 { font-size: 40px; } }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html"><img class="logo" src="images/brand/logo-horizontal-violet.png" alt="Show and Tell Co" width="640" height="90"></a>
+  <div id="say" class="say" role="status" hidden></div>
+  <div id="sheet" class="sheet"><p>Loading your invoice…</p></div>
+  <p class="foot">Any questions? <a href="https://wa.me/2347057776753">Message us on WhatsApp</a>.</p>
+</main>
+<script src="assets/pdf.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('id') || '', $ = function (x) { return document.getElementById(x); }, INV = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function money(n, cur) { var e = cur === 'EUR', d = e || n % 1 ? 2 : 0; return (n < 0 ? '−' : '') + (e ? '€' : '₦') + Math.abs(n || 0).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function day(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function ask(body) { return fetch('/api/invoice' + (body ? '' : '?id=' + encodeURIComponent(id)), body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ id: id }, body)) } : {}).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; }); }); }
+  function say(text, wait) { $('say').textContent = text; $('say').className = 'say' + (wait ? ' wait' : ''); $('say').hidden = false; }
+  function draw(v) {
+    INV = v; document.title = 'Invoice ' + v.number + ': Show and Tell Co';
+    var done = v.balance <= 0, off = v.status === 'cancelled', owing = !done && !off, m = function (n) { return money(n, v.currency); }, sum = function (a, b, big) { return '<div' + (big ? ' class="big"' : '') + '><span>' + a + '</span><span>' + b + '</span></div>'; };
+    $('sheet').innerHTML = '<div class="top"><div><h1>Invoice</h1><p>' + esc(v.number) + '</p></div><div class="owed' + (off ? ' off' : done ? ' done' : '') + '"><span>' + (off ? 'Cancelled' : done ? 'Paid in full' : v.paid ? 'Left to pay' : 'To pay') + '</span><b>' + m(off ? v.total : done ? v.paid : v.balance) + '</b>' + (owing && v.due ? '<small>' + (v.late ? 'Was due ' : 'Due ') + day(v.due) + '</small>' : '') + '</div></div>'
+      + '<div class="facts"><div><small>For</small>' + [v.client.name, v.client.company, v.client.address].filter(Boolean).map(esc).join('\n') + '</div><div><small>Date</small>' + day(v.date) + '</div></div>'
+      + '<div>' + v.items.map(function (r) { return '<div class="line"><span>' + esc(r.what) + '<small>' + r.qty.toLocaleString('en-GB') + ' × ' + m(r.price) + '</small></span><b>' + m(r.total) + '</b></div>'; }).join('') + '</div>'
+      + '<div class="sums">' + (v.delivery || v.discount ? sum('Subtotal', m(v.subtotal)) : '') + (v.delivery ? sum('Delivery', m(v.delivery)) : '') + (v.discount ? sum('Discount', m(-v.discount)) : '') + sum('Total', m(v.total), 1) + v.payments.map(function (p) { return sum('Paid ' + day(p.date), m(-p.amount)); }).join('') + (v.paid && owing ? sum('Left to pay', m(v.balance)) : '') + '</div>'
+      + (v.note ? '<p class="note">' + esc(v.note) + '</p>' : '')
+      + (owing && (v.online || v.bank) ? '<div class="pay">' + (v.online ? '<form id="payform" novalidate><h2>Pay online</h2>' + (v.askEmail ? '<label for="email">Your email</label><input id="email" type="email" autocomplete="email">' : '') + '<button id="pay" type="submit">Pay ' + m(v.balance) + '</button><p class="err" id="payerr" role="alert"></p><small>You’ll pay on Flutterwave’s secure page, then come back here.</small></form>' : '') + (v.bank ? '<div><h2>' + (v.online ? 'Or pay by bank transfer' : 'Pay by bank transfer') + '</h2><p>' + esc(v.bank) + '</p><small>Please use ' + esc(v.number) + ' as the reference, so we know the transfer is yours.</small></div>' : '') + '</div>' : '')
+      + '<button type="button" class="get" id="get">Download as a PDF</button><p class="err" id="geterr" role="alert"></p>';
+    if ($('payform')) $('payform').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = $('pay'), err = $('payerr'), mail = $('email') ? $('email').value.trim() : ''; err.textContent = '';
+      if ($('email') && !mail) { err.textContent = 'Add your email first.'; $('email').focus(); return; }
+      b.disabled = true;
+      ask({ action: 'pay', email: mail }).then(function (d) {
+        if (d.link) { location.href = d.link; return; }
+        b.disabled = false;
+        if (d.error === 'nothing-to-pay') { load(); return; }
+        err.textContent = d.error === 'email' ? 'Please check your email address.' : 'We couldn’t open the payment page just now. Please try again in a minute.';
+      }).catch(function () { b.disabled = false; err.textContent = 'We couldn’t open the payment page. Check your connection and try again.'; });
+    });
+    $('get').addEventListener('click', function () {
+      var b = this; b.disabled = true; $('geterr').textContent = '';
+      STCPdf.invoice(INV, { bank: INV.bank, online: INV.online, link: location.origin + location.pathname + '?id=' + id }).then(function (p) { var a = document.createElement('a'), u = URL.createObjectURL(p); a.href = u; a.download = 'Show and Tell invoice ' + INV.number + '.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); b.disabled = false; })
+        .catch(function () { b.disabled = false; $('geterr').textContent = 'The PDF couldn’t be made. Check your connection and try again.'; });
+    });
+  }
+  function missing() { $('sheet').innerHTML = '<h1>We can’t find this invoice</h1><p style="margin-top:16px">Check that you opened the whole link. If it still doesn’t work, message us and we’ll send it again.</p>'; }
+  function broken() { if (!INV) $('sheet').innerHTML = '<p>The invoice couldn’t be loaded. Check your connection and refresh the page.</p>'; }
+  function load() { return ask().then(function (d) { if (d.invoice) draw(d.invoice); else if (d._status === 404) missing(); else broken(); }).catch(broken); }
+  // Back from Flutterwave: check the payment before saying thank you. Its details come off the address either way.
+  var txRef = q.get('tx_ref'), tx = q.get('transaction_id'), status = q.get('status');
+  if (id) history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id));
+  load().then(function () {
+    if (!INV || !txRef) return;
+    if (!tx || status === 'cancelled') { say('The payment wasn’t finished, so nothing was taken. You can try again below.', true); return; }
+    say('Checking your payment…', true);
+    return ask({ action: 'paid', txRef: txRef, transactionId: tx }).then(function (d) {
+      if (d.invoice) draw(d.invoice);
+      if (d.justPaid) say('Thank you! We’ve received your payment.');
+      else if (d.pending) say('Your payment is still going through. This page will show it once it arrives, so please don’t pay again.', true);
+      else say('We couldn’t confirm that payment. If money left your account, message us before trying again.', true);
+    }).catch(function () { say('We couldn’t check your payment just now. It can take a few minutes to show here, so please don’t pay again yet.', true); });
+  });
+})();
+</script>
+</body>
+</html>

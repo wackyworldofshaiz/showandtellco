@@ -144,7 +144,7 @@
 .pt-ord-add { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 10px; border: 0; box-sizing: border-box; background: #5D1AFA; color: #FFFFFF; text-decoration: none; cursor: pointer; }
 .pt-ord-add:hover { background: #1A0B45; }
 .pt a.pt-ord-add { color: #FFFFFF; }
-.ps-acts .pt-ord-edit { min-height: 44px; padding: 8px 16px; font-size: 15px; font-weight: 600; color: #1A0B45; }
+.ps-acts .pt-ord-edit { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 8px 16px; font-size: 15px; font-weight: 600; color: #1A0B45; }
 .pt-oform { margin: 0 0 18px; padding: 20px; border-radius: 16px; background: #FFFFFF; border: 2px solid #5D1AFA; }
 .pt-oform h3 { margin: 0 0 4px; font-size: 20px; color: #1A0B45; }
 .pt-oform > p { margin: 0 0 14px !important; font-size: 14px; color: #6B6B68; }
@@ -523,7 +523,7 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
 .ps-sub { margin: 0; font-size: 21px; font-weight: 600; color: #1A0B45; }
 
 /* Dashboard */
-.ds-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 4px 0 34px; }
+.ds-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 34px; }
 .ds-quick button { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 96px; padding: 16px; border: 1px solid #CFC6F2; border-radius: 12px; background: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: left; color: #1A0B45; cursor: pointer; }
 .ds-quick button:hover { border-color: #5D1AFA; background: #F4F0FF; } .ds-quick button:focus-visible { outline: 3px solid #5D1AFA; outline-offset: 2px; }
 .ds-quick svg { flex: none; width: 26px; height: 26px; color: #5D1AFA; }
@@ -553,7 +553,6 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
 @media (max-width: 1180px) {
   .pt-main { grid-template-columns: minmax(0, 1fr); } .pt-preview { position: static; }
   .pt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ds-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
   /* Small screens: the tools slide in from the left */
@@ -589,6 +588,7 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
 }
 @media (prefers-reduced-motion: reduce) { .ps-app, .ps-side { transition: none !important; } }
 </style>
+<link rel="stylesheet" href="assets/portal-office.css">
 </head>
 <body class="home">
 <div class="pt ps-out" id="ps">
@@ -633,6 +633,10 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
       <div class="ps-acts" data-for="home" hidden><label class="ds-me">Show work for <select id="ds-me"></select></label></div>
       <div class="ps-acts" data-for="orders" hidden><button type="button" class="pt-ord-edit" id="ord-costs-open">Cost prices</button><button type="button" class="pt-ord-edit" id="ex-list-open">Expenses</button><button type="button" class="pt-ord-edit" id="ex-add-open">+ Add an expense</button><button type="button" class="pt-ord-add" id="ord-add-open">+ Add an order</button></div>
       <div class="ps-acts" data-for="receipts" hidden><a class="pt-ord-add" id="rc-new" href="#receipts/new">+ New receipt</a></div>
+      <div class="ps-acts" data-for="invoices" hidden><a class="pt-ord-edit" href="#invoices/bank">Bank details</a><a class="pt-ord-add" href="#invoices/new">+ New invoice</a></div>
+      <div class="ps-acts" data-for="clients" hidden><a class="pt-ord-add" href="#clients/new">+ Add a client</a></div>
+      <div class="ps-acts" data-for="proposals" hidden><a class="pt-ord-edit" href="#proposals/wording">Usual wording</a><a class="pt-ord-add" href="#proposals/new">+ New proposal</a></div>
+      <div class="ps-acts" data-for="ideas" hidden><button type="button" class="pt-ord-add" id="id-add">+ Add an idea</button></div>
       <div class="ps-acts" data-for="inventory" hidden><button type="button" class="pt-ord-add" id="pr-add">+ Add a product</button></div>
       <div class="ps-acts" data-for="vendors" hidden><button type="button" class="pt-ord-add" id="vn-add">+ Add a vendor</button></div>
       <div class="ps-acts" data-for="tasks" hidden><button type="button" class="pt-ord-add" id="tk-add">+ Add a task</button></div>
@@ -934,6 +938,12 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
       </dialog>
     </div>
 
+    <!-- Filled in by assets/portal-office.js -->
+    <div id="pt-tool-clients" hidden></div>
+    <div id="pt-tool-invoices" hidden></div>
+    <div id="pt-tool-proposals" hidden></div>
+    <div id="pt-tool-ideas" hidden></div>
+
     <div id="pt-tool-plans" hidden>
       <p class="pt-error" id="pl-error" role="alert" style="padding-bottom:14px"></p>
       <nav class="ps-tabs" id="pl-nav" aria-label="Types of customer"></nav>
@@ -991,6 +1001,8 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
 
 <script src="assets/prices.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/pdf.js"></script>
+<script src="assets/portal-office.js"></script>
 <script>
 (function () {
   var KEY = 'stc-portal-code';
@@ -1013,6 +1025,12 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
       icon: '<path d="M4 7h16l-1.5 12h-13z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/>' },
     { id: 'receipts', name: 'Receipts', blurb: 'Send receipts to customers and see the ones you’ve sent.', onOpen: function () { rcOpen(); },
       icon: '<path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>' },
+    { id: 'invoices', name: 'Invoices', badge: 'overdue', blurb: 'Ask to be paid, and see who still owes you.', onOpen: function () { OF.open('invoices'); },
+      icon: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9.5 12h6M9.5 15h6M9.5 18h3"/>' },
+    { id: 'clients', name: 'Clients', badge: 'to follow up', blurb: 'Everyone who buys from us or might, and what’s next with them.', onOpen: function () { OF.open('clients'); },
+      icon: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20c.5-3.8 2.9-6 6.2-6s5.7 2.2 6.2 6"/><path d="M15.5 5.3a3.5 3.5 0 0 1 0 6.4M17.3 14.6c2.2.7 3.6 2.6 3.9 5.4"/>' },
+    { id: 'proposals', name: 'Proposals', blurb: 'Pitch to a client. It comes out as a PDF in our own design.', onOpen: function () { OF.open('proposals'); },
+      icon: '<path d="M5 3.5h14v17H5z"/><path d="M8.5 8h7M8.5 11.5h7"/><path d="M8.5 17c1.5-2.5 2.5-2.5 3 0 .8-1.5 1.7-1.5 4 0"/>' },
     { id: 'inventory', name: 'Inventory', blurb: 'Count your stock, change prices and spot what’s running low.', onOpen: function () { loadStock(); },
       icon: '<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/>' },
     { id: 'vendors', name: 'Vendors', blurb: 'The people you buy from and the shops that sell for you.', onOpen: function () { vnOpen(); },
@@ -1022,7 +1040,9 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
     { id: 'events', name: 'Events', blurb: 'Events, popups, collaborations and sales, and who’s handling them.', onOpen: function () { evOpen(); },
       icon: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3.5M8 17h7"/>' },
     { id: 'plans', name: 'Plans', blurb: 'Each type of customer, who looks after them, and what’s planned.', onOpen: function () { plOpen(); },
-      icon: '<path d="M4 6h9M8 12h9M12 18h8"/><path d="M4 3v18" opacity=".5"/>' }
+      icon: '<path d="M4 6h9M8 12h9M12 18h8"/><path d="M4 3v18" opacity=".5"/>' },
+    { id: 'ideas', name: 'Ideas', blurb: 'Drop ideas here, with links and pictures of what inspired them.', onOpen: function () { OF.open('ideas'); },
+      icon: '<path d="M9 17.5c0-2-3-3.6-3-7.3a6 6 0 0 1 12 0c0 3.7-3 5.3-3 7.3z"/><path d="M9.5 20.5h5"/>' }
   ];
   var svg = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   $('ps-side').innerHTML = TOOLS.map(function (t) {
@@ -1080,7 +1100,7 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
       err.textContent = d.message || 'That didn’t work. Please try again.';
     }).catch(function () { btn.disabled = false; err.textContent = 'Couldn’t reach the portal. Check your connection and try again.'; });
   });
-  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; RECEIPTS = null; $('pt-list').innerHTML = ''; LAST = null; ORDERS = {}; $('ord-list').innerHTML = ''; $('ord-stats').innerHTML = ''; tkClear(); evClear(); plClear(); dsClear(); if ($('pr-dialog').open) $('pr-dialog').close(); $('pr-done').hidden = true; show(false); });
+  $('pt-signout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); VENDORS = null; vnDrafts = {}; $('vn-one').innerHTML = ''; $('vn-list').innerHTML = ''; RECEIPTS = null; $('pt-list').innerHTML = ''; LAST = null; ORDERS = {}; $('ord-list').innerHTML = ''; $('ord-stats').innerHTML = ''; tkClear(); evClear(); plClear(); OF.clear(); dsClear(); if ($('pr-dialog').open) $('pr-dialog').close(); $('pr-done').hidden = true; show(false); });
   function signedOut(d) { if (d && d._status === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} show(false); $('pt-login-error').textContent = 'Please sign in again.'; return true; } return false; }
 
   // ---------- Products to pick from (typing suggests them and fills in the price) ----------
@@ -2648,7 +2668,7 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
   // ---------- Dashboard ----------
   // What needs doing, from all the tools at once. Each part shows as soon as it has loaded.
   var DASH = {}, dsSent = 0, dsBadges = {};
-  var DS_FROM = { orders: '/api/portal/orders', plans: '/api/portal/plans', vendors: '/api/portal/vendors', stock: '/api/portal/inventory' }; // plans comes with the tasks and events
+  var DS_FROM = { orders: '/api/portal/orders', plans: '/api/portal/plans', vendors: '/api/portal/vendors', stock: '/api/portal/inventory', clients: '/api/portal/clients' }; // plans comes with the tasks and events
   function dsMe() { try { return localStorage.getItem('stc-portal-show') || ''; } catch (e) { return ''; } }
   function dsClear() { DASH = {}; dsSent++; dsBadges = {}; $('ds-body').innerHTML = ''; $('ds-me').innerHTML = ''; }
   function dsLoad() {
@@ -2665,6 +2685,10 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
   function dsCount() {
     if (DASH.orders && DASH.orders.orders) psBadge('orders', DASH.orders.orders.filter(toSend).length);
     if (DASH.plans && DASH.plans.tasks) psBadge('tasks', DASH.plans.tasks.filter(tkLate).length);
+    if (DASH.clients && DASH.clients.clients) { psBadge('clients', DASH.clients.clients.filter(OF.late).length); psBadge('invoices', dsUnpaid().length); }
+  }
+  function dsUnpaid() { // overdue invoices, each with who it's for
+    return ((DASH.clients || {}).clients || []).reduce(function (l, c) { return l.concat(c.activity.filter(function (a) { return a.kind === 'invoice' && a.status === 'overdue'; }).map(function (a) { return { who: OF.who(c), balance: a.balance, currency: a.currency }; })); }, []);
   }
   function dsOpen() { dsDraw(); dsLoad(); }
   function dsRow(tool, title, small, go) {
@@ -2686,8 +2710,11 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
     ((SHOP_SET && SHOP_SET.removed) || []).forEach(function (x) { gone[x.label] = 1; });
     var low = Object.keys(s.items || {}).filter(function (k) { return !gone[k] && isLow(s.items[k]); });
     var owe = some(v.vendors, function (x) { return x.kind === 'supplier' && x.balance > 0; }), sum = function (l) { return l.reduce(function (t, x) { return t + x.balance; }, 0); };
+    var unpaid = dsUnpaid(), follow = some((DASH.clients || {}).clients, function (c) { return OF.late(c) && mine(c); });
     var title = function (x) { return x.title; }, open = '<em>Open</em>';
     var rows = (send.length ? dsRow('orders', many(send.length, 'order to send', 'orders to send'), few(send, function (x) { return x.name || x.number; }), open) : '')
+      + (unpaid.length ? dsRow('invoices', many(unpaid.length, 'invoice overdue', 'invoices overdue') + ', ' + OF.sums(unpaid.reduce(function (t, x) { t[x.currency] = (t[x.currency] || 0) + x.balance; return t; }, {})), few(unpaid, function (x) { return x.who; }), open) : '')
+      + (follow.length ? dsRow('clients', many(follow.length, 'client to follow up', 'clients to follow up'), few(follow, OF.who), open) : '')
       + (late.length ? dsRow('tasks', many(late.length, 'task overdue', 'tasks overdue'), few(late, title), open) : '')
       + (stuck.length ? dsRow('plans', many(stuck.length, 'plan stuck or running late', 'plans stuck or running late'), few(stuck, title), open) : '')
       + (nobody.length ? dsRow('events', many(nobody.length, 'event soon with no one handling it', 'events soon with no one handling them'), few(nobody, title), open) : '')
@@ -2710,11 +2737,22 @@ html { scroll-padding-top: 84px; } /* clear of the bar on top */
   }
   $('ds-me').addEventListener('change', function () { try { localStorage.setItem('stc-portal-show', this.value); } catch (e) {} dsDraw(); });
 
+  // ---------- Clients, Invoices, Proposals and Ideas (assets/portal-office.js) ----------
+  var OF = STCOffice({
+    $: $, esc: esc, api: api, signedOut: signedOut, route: route, date: tkDate, day: tkDay, names: namePicker, has: tkHas,
+    team: function (more) { var a = allPeople(); return peopleIn([{ who: a }].concat(more)); },
+    types: function () { return ((DASH.plans || {}).areas || []).map(function (a) { return a.name; }); },
+    price: function (label, cur) { var p = PRODUCTS[label]; return p ? p[cur === 'EUR' ? 'eu' : 'ng'] : null; },
+    me: function (name) { try { if (name !== undefined) localStorage.setItem('stc-portal-me', name); return localStorage.getItem('stc-portal-me') || dsMe(); } catch (e) { return name || ''; } },
+    picture: function (path) { return fetch(path, { headers: { 'x-portal-code': code() } }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }); },
+    changed: function () { var n = dsSent; api(DS_FROM.clients).then(function (d) { if (n === dsSent && d.ok && code()) { DASH.clients = d; dsCount(); } }).catch(function () {}); }
+  });
+
   // Quick actions: each opens its tool with the form ready. [name, tool, the button to press there, true once that tool has loaded]
   var DS_QUICK = [
-    ['Add an order', 'orders', 'ord-add-open', function () { return true; }], ['New receipt', 'receipts/new'],
+    ['Add an order', 'orders', 'ord-add-open', function () { return true; }], ['New invoice', 'invoices/new'], ['New receipt', 'receipts/new'],
     ['Add a task', 'tasks', 'tk-add', function () { return TASKS; }], ['Add an event', 'events', 'ev-add', function () { return EVENTS; }],
-    ['Add an expense', 'orders', 'ex-add-open', function () { return true; }, '<path d="M3.5 7.5h17v11h-17z"/><path d="M3.5 7.5 15 4.5v3"/><circle cx="16.5" cy="13" r="1"/>'], ['Add a product', 'inventory', 'pr-add', function () { return STOCK && SHOP_SET; }]
+    ['Add an expense', 'orders', 'ex-add-open', function () { return true; }, '<path d="M3.5 7.5h17v11h-17z"/><path d="M3.5 7.5 15 4.5v3"/><circle cx="16.5" cy="13" r="1"/>'], ['Add an idea', 'ideas', 'id-add', function () { return OF.ready('ideas'); }], ['Add a product', 'inventory', 'pr-add', function () { return STOCK && SHOP_SET; }]
   ], dsWait = 0;
   $('ds-quick').innerHTML = DS_QUICK.map(function (a, i) {
     return '<button type="button" data-quick="' + i + '">' + svg(a[4] || TOOLS.filter(function (t) { return t.id === a[1].split('/')[0]; })[0].icon) + a[0] + '</button>';
